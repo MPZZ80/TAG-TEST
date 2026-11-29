@@ -10,7 +10,7 @@
  *     fullness_level: 1 seats likely, 2 busy, 3 full; missing = unknown (never shown as empty, SPEC-05)
  *   by_scenario{key: {state, delay, exp_dep, exp_arr, platform, platform_may_change, position, reason, facts[{label, value, source, time, status}]}}}
  * Source: mock
- * Updated: 2026-11-21
+ * Updated: 2026-11-30
  */
 window.DATA = window.DATA || {};
 DATA.runs = {
@@ -208,6 +208,44 @@ DATA.runs = {
                    facts: [{ label: "Arrival", value: "19:00 (+12)", source: "Operator, live", time: "18:20", status: "confirmed" }] },
       cancelled: { state: "late", delay: 12, exp_dep: "17:47", exp_arr: "19:00", platform: "14",
                    facts: [{ label: "Arrival", value: "19:00 (+12)", source: "Operator, live", time: "18:20", status: "confirmed" }] }
+    }
+  },
+  // Verona – Munich across the Brenner, for trip T4: mock times, a realistic length (about 5 h 30), not the real timetable
+  EC84: {
+    service: "EuroCity 84", operator: "International rail operators",
+    from: "Verona Porta Nuova", to: "München Hbf", dep: "09:34", arr: "15:00",
+    platform_dep: "1", usual_platform: "1", platform_arr: "12",
+    stops: [{ name: "Verona Porta Nuova", time: "09:34", lat: 45.4290, lon: 10.9825 }, { name: "Rovereto", time: "09:56", lat: 45.8907, lon: 11.0340 },
+            { name: "Trento", time: "10:13", lat: 46.0722, lon: 11.1192 }, { name: "Bolzano", time: "10:50", lat: 46.4967, lon: 11.3577 },
+            { name: "Brennero", time: "11:55", lat: 47.0024, lon: 11.5060 }, { name: "Innsbruck Hbf", time: "12:30", lat: 47.2633, lon: 11.4008 },
+            { name: "Kufstein", time: "13:40", lat: 47.5836, lon: 12.1650 }, { name: "Rosenheim", time: "14:22", lat: 47.8500, lon: 12.1197 },
+            { name: "München Hbf", time: "15:00", lat: 48.1402, lon: 11.5600 }],
+    usual_delay: { minutes: 9, runs: 20 },
+    by_scenario: {
+      none:      { state: "planned", delay: 0, exp_dep: "09:34", exp_arr: "15:00", platform: "1", facts: [] },
+      on_time:   { state: "on time", delay: 0, exp_dep: "09:34", exp_arr: "15:00", platform: "1",
+                   facts: [{ label: "Departure", value: "09:34, platform 1", source: "Operator, live", time: "07:15", status: "confirmed" }] },
+      late:      { state: "on time", delay: 0, exp_dep: "09:34", exp_arr: "15:00", platform: "1",
+                   facts: [{ label: "Departure", value: "09:34, platform 1", source: "Operator, live", time: "07:35", status: "confirmed" }] },
+      cancelled: { state: "on time", delay: 0, exp_dep: "09:34", exp_arr: "15:00", platform: "1",
+                   facts: [{ label: "Departure", value: "09:34, platform 1", source: "Operator, live", time: "07:35", status: "confirmed" }] }
+    }
+  },
+  "S3-1512": {
+    service: "S-Bahn S3", operator: "Munich city rail",
+    from: "München Hbf", to: "Marienplatz", dep: "15:12", arr: "15:16",
+    platform_dep: "S-Bahn, towards Holzkirchen", usual_platform: "S-Bahn, towards Holzkirchen", platform_arr: "—",
+    stops: [{ name: "München Hbf", time: "15:12", lat: 48.1402, lon: 11.5585 }, { name: "Karlsplatz (Stachus)", time: "15:14", lat: 48.1390, lon: 11.5658 },
+            { name: "Marienplatz", time: "15:16", lat: 48.1372, lon: 11.5755 }],
+    usual_delay: { minutes: 1, runs: 20 },
+    by_scenario: {
+      none:      { state: "planned", delay: 0, exp_dep: "15:12", exp_arr: "15:16", platform: "S-Bahn, towards Holzkirchen", facts: [] },
+      on_time:   { state: "on time", delay: 0, exp_dep: "15:12", exp_arr: "15:16", platform: "S-Bahn, towards Holzkirchen",
+                   facts: [{ label: "Service", value: "Every 5 minutes on the trunk line", source: "Operator, live", time: "07:15", status: "confirmed" }] },
+      late:      { state: "on time", delay: 0, exp_dep: "15:12", exp_arr: "15:16", platform: "S-Bahn, towards Holzkirchen",
+                   facts: [{ label: "Service", value: "Every 5 minutes on the trunk line", source: "Operator, live", time: "07:35", status: "confirmed" }] },
+      cancelled: { state: "on time", delay: 0, exp_dep: "15:12", exp_arr: "15:16", platform: "S-Bahn, towards Holzkirchen",
+                   facts: [{ label: "Service", value: "Every 5 minutes on the trunk line", source: "Operator, live", time: "07:35", status: "confirmed" }] }
     }
   }
 };

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 00:18
+date: 2026-11-30 00:28
 method: synthesis
 status: draft
 grade: n/a
@@ -262,7 +262,7 @@ Concepts and families are references only: the flow comes from the stories.
 - **How it ends:** the step Done shows what was set and what is missing; "Go to Today" leads to the start page, which opens on the trip of the day. Leaving halfway keeps what was entered; the rest stays missing.
 - **Changed or deleted later:** every element, at any time, from the set-up reached through the navigation of the start page, or from the `<missing-setup>` link of the behaviour that needs it. A change applies from the next trip it touches; a deleted usual trip is no longer used by any behaviour.
 - **When things go wrong:** a run of the usual trip no longer in the schedule: the commuter is told and asked to choose another; the usual trip is kept until then, marked.
-- **Data:** what is set up is held in `profile`. The prototype starts from the mock profile of the Verona–Milan commuter: home in Verona, an apartment in Milan, an office in Milan, a client in Brescia (the places of the doors are entered in the set-up); three trips (Home to Milan apartment, followed today: car to Verona Porta Nuova, high-speed train 9707 to Milano Centrale, underground M2 from Milano Centrale FS to Loreto, on foot to the apartment; Office to home; Home to the client in Brescia), the first made on Tuesdays and Wednesdays, the second on Wednesdays, the third 1 day a month; a minimum change time of 8 minutes (10 at Milano Centrale), a margin of 10 minutes, at most 2 changes, notifications on the phone, position off. With scenario `none`, the set-up is empty.
+- **Data:** what is set up is held in `profile`. The prototype starts from the mock profile of the Verona–Milan commuter: home in Verona, an apartment in Milan, an office in Milan, a client in Brescia, a place near Marienplatz in Munich (the places of the doors are entered in the set-up); four trips (Home to Milan apartment, followed today: car to Verona Porta Nuova, high-speed train 9707 to Milano Centrale, underground M2 from Milano Centrale FS to Loreto, on foot to the apartment; Office to home; Home to the client in Brescia; Home to Munich: car to Verona Porta Nuova, EuroCity 84 across the Brenner to München Hbf, S-Bahn S3 to Marienplatz, on foot), the first made on Tuesdays and Wednesdays, the second on Wednesdays, the third and the fourth 1 day a month; a minimum change time of 8 minutes (10 at Milano Centrale), a margin of 10 minutes, at most 2 changes, notifications on the phone, position off. With scenario `none`, the set-up is empty.
 - **Provides:** doors, usual trip, how often each trip is made and so the days of travel, own rules, needs, channels and consent to use position, to the specifications named in the table above.
 - **Open:** whether the product may suggest a usual trip from trips the commuter repeats ([OQ-04](01_Open_Questions/OQ-04_suggesting-the-usual-trip.md)). Decided: the commuter keeps more than one trip, as a free list in Trips ([OQ-05](01_Open_Questions/OQ-05_more-than-one-usual-trip.md), [SPEC-17](SPEC-17_trips.md)).
 

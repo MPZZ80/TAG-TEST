@@ -7,7 +7,7 @@
  *   own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg},
  *   needs{step_free}, channels[], position
  * Source: mock
- * Updated: 2026-11-29
+ * Updated: 2026-11-30
  */
 window.DATA = window.DATA || {};
 DATA.profile = {
@@ -17,7 +17,8 @@ DATA.profile = {
     { id: "home",   name: "Home",   place: "Verona, San Massimo" },
     { id: "apartment", name: "Milan apartment", place: "Milan, near Loreto" },
     { id: "office", name: "Office", place: "Milan, Via Vittor Pisani" },
-    { id: "client", name: "Client", place: "Brescia, Via Gramsci" }
+    { id: "client", name: "Client", place: "Brescia, Via Gramsci" },
+    { id: "munich", name: "Munich", place: "Munich, near Marienplatz" }
   ],
   // a free list of trips door to door; the commuter chooses which to monitor (SPEC-17).
   // repeat: how often the trip is made, asked when it is set up (SPEC-01, Initial set-up, step 3; Marco, 2026-11-29):
@@ -46,6 +47,16 @@ DATA.profile = {
         { mode: "lift",        from: "Home",               to: "Verona Porta Nuova", minutes: 15, stage: "first mile" },
         { mode: "train",       from: "Verona Porta Nuova", to: "Brescia",            run: "RE2614",  stage: "main leg" },
         { mode: "walk",        from: "Brescia",            to: "Client",             minutes: 12, stage: "last mile" }
+      ] },
+    // a trip abroad about once a month, across the Brenner (Marco, 2026-11-30)
+    { id: "T4", name: "Home to Munich", from: "home", to: "munich", monitored: false, repeat: { kind: "month", n: 1 },
+      legs: [
+        { mode: "car",         from: "Home",               to: "Verona Porta Nuova", minutes: 15, stage: "first mile",
+          route: [{ name: "Home", lat: 45.4378, lon: 10.9403 }, { name: "Ring road", lat: 45.4330, lon: 10.9600 }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825 }] },
+        { mode: "train",       from: "Verona Porta Nuova", to: "München Hbf",        run: "EC84",    stage: "main leg" },
+        { mode: "train",       from: "München Hbf",        to: "Marienplatz",        run: "S3-1512", stage: "transfer" },
+        { mode: "walk",        from: "Marienplatz",        to: "Munich",             minutes: 4,  stage: "last mile",
+          route: [{ name: "Marienplatz", lat: 48.1372, lon: 11.5755 }, { name: "Munich", lat: 48.1360, lon: 11.5790 }] }
       ] }
   ],
   own_rules: {

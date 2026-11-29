@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 00:28
+
+- **Files:** `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/data/README.md`, `05_Prototype/data/profile.js`, `05_Prototype/data/runs.js`, `05_Prototype/instructions/Prototype_Instructions.md`
+- **Change:** A fourth trip in the mock profile, T4 "Home to Munich", made 1 day a month: car to Verona Porta Nuova, EuroCity 84 across the Brenner to München Hbf (mock times 09:34 – 15:00, stops Rovereto, Trento, Bolzano, Brennero, Innsbruck, Kufstein, Rosenheim), S-Bahn S3 to Marienplatz, 4 minutes on foot; a new door "Munich, near Marienplatz"; runs `EC84` and `S3-1512` in `runs.js`. The mock profile in SPEC-01 and the persona in the prototype instructions updated.
+- **Why:** Marco: "crea uno dei Trips che parte da Verona e va a Monaco di Baviera".
+
 ## 2026-11-30 00:18
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-15_the-route-stays-with-the-driver.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/way-facts.js`, `05_Prototype/components/way-results.js`, `05_Prototype/data/README.md`, `05_Prototype/data/drive.js`, `05_Prototype/data/notifications.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/ways.js`
