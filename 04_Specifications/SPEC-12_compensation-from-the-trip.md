@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 22:56
+date: 2026-11-29 23:05
 method: synthesis
 status: draft
 grade: n/a
@@ -49,8 +49,8 @@ Shows the commuter's past trips with a delay and, only where the delay meets the
 - **Rules:**
   1. For each past trip with a delay, say whether the delay may give compensation under its operator's conditions, and how much of the price.
   2. Show "Ask for compensation" only on a trip whose delay meets its operator's conditions; on the others, say from how many minutes that operator pays.
-  3. "Ask for compensation" opens a modal with the operator's conditions for that trip (the shares by minutes late and the other conditions: time to ask, ticket code, and so on), the ticket, and "Request on the operator's website".
-  4. "Request on the operator's website" leads to the operator's own website, where the request is made; the product says so, and goes no further: it does not fill, send or follow the claim (Marco, 2026-11-29). A ticket bought from a seller is claimed from the operator too.
+  3. "Ask for compensation" opens a modal with the operator's conditions for that trip (the shares by minutes late and the other conditions: time to ask, ticket code, and so on), the ticket, a message that the commuter will be taken to the operator's website to file the claim, and "File claim".
+  4. "File claim" takes the commuter to the operator's own website, where the claim is filed; the product does not fill, send or follow the claim (Marco, 2026-11-29). In the prototype "File claim" does nothing. A ticket bought from a seller is claimed from the operator too.
 - **States:** A past trip: compensation possible, or not, under its operator's conditions. No state of a claim: the claim is made outside the product.
 - **The user receives:** Inside the product: whether compensation is possible, the conditions, and the way to the operator's website. Outside the product: a message after a delayed trip that meets the conditions.
 - **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); Tickets held ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md))
@@ -61,13 +61,13 @@ Shows the commuter's past trips with a delay and, only where the delay meets the
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Claims** (PG-08): the whole page; **Tickets** (PG-07): a link to the claims of past trips, under the tickets.
 - **Components:**
   - `<claim-list>`: the past trips with a delay, each with its run, date, minutes late and their source, operator and seller, and whether it may give compensation and how much; "Ask for compensation" only where the conditions are met; reads `claims.trips[]`, `claims.operators[]`; reacts to "Ask for compensation", which opens `<claim-conditions>`.
-  - `<claim-conditions>`: the modal: the operator's conditions for the trip, the ticket, "Request on the operator's website", which says that the request is made there and nothing more, and "Close"; reads the trip and its operator.
+  - `<claim-conditions>`: the modal: the operator's conditions for the trip, the ticket, the message that the commuter will be taken to the operator's website to file the claim, "File claim" (which does nothing in the prototype) and "Close"; reads the trip and its operator.
 - **Datasets:**
   - `claims` (defined here): `operators[{id, name, rules[{from_minutes, share}], conditions[], site}]`, `trips[{id, date, run, operator, delay, delay_source, ticket, seller, price}]`. Mock: four past trips of the Verona–Milan commuter, two that meet the conditions (34 and 65 minutes with the national operator) and two that do not (12 minutes; 42 minutes with an operator that pays from 60).
   - `notifications` (defined in the foundation): a `claims` entry, the message after a delayed trip that meets the conditions.
 - **Simulated events:**
   - The message after a delayed trip: the lock screen shows the `claims` entry of `notifications`, which opens Claims.
-  - "Request on the operator's website" opens nothing: a line says the request would be made there.
+  - "File claim" does nothing: the operator's website is not opened.
 
 ## When things go wrong
 
@@ -83,8 +83,8 @@ Refunds for tickets not used (SPEC-10). Filling, sending and following the claim
 
 - **Given** a trip 34 minutes late with an operator that pays from 30 minutes **when** the commuter opens Claims **then** the trip shows that it may give 25% of the price back, and "Ask for compensation".
 - **Given** a trip 42 minutes late with an operator that pays from 60 minutes **when** the commuter opens Claims **then** there is no button, and the trip says from how many minutes that operator pays.
-- **Given** "Ask for compensation" **when** the commuter taps it **then** a modal shows the operator's conditions, the ticket and "Request on the operator's website".
-- **Given** "Request on the operator's website" **when** the commuter taps it **then** the product says the request is made on the operator's website, and nothing else happens.
+- **Given** "Ask for compensation" **when** the commuter taps it **then** a modal shows the operator's conditions, the ticket, a message that they will be taken to the operator's website to file the claim, and "File claim".
+- **Given** "File claim" in the prototype **when** the commuter taps it **then** nothing happens.
 
 ## Open questions
 

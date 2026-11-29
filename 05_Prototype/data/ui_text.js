@@ -469,8 +469,8 @@ DATA.ui_text = {
     rules: "The operator's conditions",
     rule: "From {n} minutes late: {share} of the price.",
     ticket_line: "Your ticket: {ticket}.",
-    request: "Request on the operator's website",
-    request_said: "The request is made on {site}: the product would open it with the trip and the ticket. Nothing more is built in this prototype.",
+    request: "File claim",
+    request_said: "You will be taken to {site} to file the claim, with the trip and the ticket.",
     close: "Close",
     none: "No past trips."
   },

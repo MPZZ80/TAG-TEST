@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 23:05
+
+- **Files:** `04_Specifications/SPEC-12_compensation-from-the-trip.md`, `05_Prototype/components/README.md`, `05_Prototype/components/claim-conditions.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`
+- **Change:** In the modal of Claims, the message that the commuter will be taken to the operator's website to file the claim is shown at once, above the button, now called "File claim", which does nothing in the prototype. SPEC-12 rules 3 and 4, `<claim-conditions>`, simulated events and acceptance criteria corrected.
+- **Why:** Marco, correcting the build: the modal warns the user that they will be sent to the operator's website, and clicking "File claim" does nothing.
+
 ## 2026-11-29 22:56
 
 - **Files:** `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/OQ-27_claims-on-tickets-from-a-seller.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-12_compensation-from-the-trip.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/ticket-list.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/claims.js`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/claim-conditions.js`, `05_Prototype/components/claim-list.js`, `05_Prototype/html/claims.html`, `05_Prototype/js/claims.js`
