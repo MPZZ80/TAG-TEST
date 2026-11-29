@@ -2,7 +2,7 @@
  * Dataset: notifications
  * What it holds: the messages that reach the commuter when the product is closed,
  *   shown on a fake lock screen of a phone (lockscreen.html), reached from the configurator (instructions, section 9).
- * Used by: lockscreen.html, today.html, tickets.html, claims.html, connection.html, stop.html, drive.html, sessions.html
+ * Used by: lockscreen.html, today.html, tickets.html, claims.html, station.html, connection.html, stop.html, drive.html, sessions.html
  * Fields: screen{scenario or "any": [{channel, text, page, run}]}; page (and run): where opening the message leads, by default
  *   the page of its screen (SPEC-01, Information architecture). Shown on the lock screen (lockscreen.html) and, for today, on the leg it is about.
  * Source: mock
@@ -36,6 +36,11 @@ DATA.notifications = {
   tickets: {
     // whether the product says so first is OQ-26: provisional, it does, once the days travelled change against the fare held
     any: [{ channel: "Notification on the phone", text: "You travelled 6 days in the last 4 weeks: a carnet would cost € 60.00 less than single tickets. Open to compare." }]
+  },
+  station: {
+    // a facility that fails before the commuter gets there (SPEC-13): the car park full when they leave later
+    late:      [{ channel: "Notification on the phone", text: "The car park at Verona Porta Nuova is full (car park operator, 07:38). Via Città di Nimes has about 20 places, 6 min on foot." }],
+    cancelled: [{ channel: "Notification on the phone", text: "The car park at Verona Porta Nuova is full (car park operator, 07:38). Via Città di Nimes has about 20 places, 6 min on foot." }]
   },
   claims: {
     // after a delayed trip whose delay meets the operator's conditions (SPEC-12 rule 1)

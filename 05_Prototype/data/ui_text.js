@@ -477,11 +477,18 @@ DATA.ui_text = {
   station: {
     title: "The station ahead",
     intro: "What you need at the station, at the hour you get there.",
-    at_hour: "{name}, at {hour}.",
+    at_hour: "At {hour}, the hour you will be there.",
     parking: "Parking", bikes: "Bike places", staff: "Staff", light: "Light on the walk", lifts: "Lifts and lights on your way",
     no_facts: "Nothing known.",
     lifts_not_needed: "Step-free access is not one of your needs on the way.",
-    show_anyway: "Show anyway"
+    show_anyway: "Show anyway",
+    back: "Back",
+    of_trip: "Stations of your trip",
+    at: "at {hour}",
+    all_well: "nothing failing",
+    failing: "{n} failing",
+    see: "See the station",
+    other_stations: "Other stations"
   },
   stop: {
     title: "The stop approaching",

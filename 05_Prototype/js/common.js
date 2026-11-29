@@ -173,6 +173,9 @@
     return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.n;
   }
 
+  // A fact of a station as it stands in the scenario (stations.js, by_scenario).
+  function stationFact(f) { return Object.assign({}, f, f.by_scenario && f.by_scenario[dataKey]); }
+
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
@@ -180,5 +183,5 @@
     configBar: configBar, head: head, fill: fill, el: el, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
-    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays };
+    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, stationFact: stationFact };
 })();

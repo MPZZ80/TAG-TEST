@@ -21,7 +21,7 @@ One dataset per file. Each adds one property to the global `DATA` object and sta
 | `scenarios.js` | the scenarios the configurator switches between, and the mock clock of each. |
 | `screens.js` | the screens built so far, with their page and specification, for the index and for the links between screens. |
 | `sessions.js` | a parking session at the station and a shared bike ride at the Milan end (SPEC-17),  with the return zones near the destination. |
-| `stations.js` | the state of the stations on the trip at the hour of travel (SPEC-14): parking and bike places,  staff, light on the walk, lifts; each as a fact with its source and age. |
+| `stations.js` | the state of the stations of the trip at the hour of travel (SPEC-13): parking, bike places, staff, light, lifts, each a fact with source and age, changing with the scenario; the station car park of Verona full when the trip is late. |
 | `stop.js` | the run the commuter is on and the stop to get off (SPEC-15), and how the warning is repeated. |
 | `tickets.js` | the tickets held (SPEC-10), bought in the product or entered, the runs or days each can be moved to and the cost; `no_move` when the seller does not allow it. |
 | `timing.js` | the trip followed today timed at the length each part really takes (SPEC-09): planned and real, with sources; the works announced; the arrival planned, expected and with the works. |
