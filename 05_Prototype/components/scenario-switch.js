@@ -3,8 +3,8 @@
  * Defined in: SPEC-01 (Architecture)
  * Used by: every screen, in a bar of its own at the top of the page (common.js)
  * Reads: `DATA.scenarios`, `DATA.config`, the trip followed today (`DATA.profile.trips`) for its legs
- * Reacts to: choosing a scenario, where the commuter is, the day or the signal, which reloads the page with `?scenario=`, `?at=`,
- *   `?day=`, `?signal=`;
+ * Reacts to: choosing a scenario, where the commuter is, the day, the signal or the view, which reloads the page with `?scenario=`, `?at=`,
+ *   `?day=`, `?signal=`, `?view=`;
  *   the link to the lock screen, where the messages outside the product are
  */
 (function () {
@@ -33,20 +33,31 @@
   // the scenario, where the commuter is on the trip followed today, whether today is a travel day, and the signal.
   class ScenarioSwitch extends HTMLElement {
     connectedCallback() {
-      this.className = "config-bar";
       this.setAttribute("role", "region");
       this.setAttribute("aria-label", C.config);
+      // Mobile: a bar at the top. Desktop: a gear top right, hidden until hovered or focused, that drops the bar down.
+      let bar = this;
+      if (P.view === "desktop") {
+        this.className = "config-float";
+        const gear = el("button", "config-gear", "⚙");
+        gear.type = "button";
+        gear.setAttribute("aria-label", C.config);
+        this.appendChild(gear);
+        bar = this.appendChild(el("div"));
+      }
+      bar.className = "config-bar";
       const scenarios = Object.keys(DATA.scenarios.list).map(function (k) { return { value: k, label: DATA.scenarios.list[k].label }; });
       const legs = P.followedTrip().legs.map(function (l, n) { return { value: "leg-" + (n + 1), label: P.fill(C.at_leg, { n: n + 1, from: l.from, to: l.to }) }; });
       const at = [{ value: "before", label: C.at_before }].concat(legs, [{ value: "after", label: C.at_after }]);
       const days = [{ value: "travel", label: C.day_travel }, { value: "off", label: C.day_off }];
-      this.appendChild(choice(C.scenario, "scenario", scenarios, P.scenarioKey));
+      bar.appendChild(choice(C.view, "view", [{ value: "mobile", label: C.view_mobile }, { value: "desktop", label: C.view_desktop }], P.view));
+      bar.appendChild(choice(C.scenario, "scenario", scenarios, P.scenarioKey));
       const where = choice(C.at, "at", at, P.at);
       where.querySelector("select").disabled = !P.travelDay; // on a day with no travel the commuter is not on a trip
-      this.appendChild(where);
-      this.appendChild(choice(C.day, "day", days, P.travelDay ? "travel" : "off"));
-      this.appendChild(choice(C.signal, "signal", [{ value: "on", label: C.signal_on }, { value: "off", label: C.signal_off }], P.signal ? "on" : "off"));
-      this.appendChild(P.link("lockscreen.html", C.lock));
+      bar.appendChild(where);
+      bar.appendChild(choice(C.day, "day", days, P.travelDay ? "travel" : "off"));
+      bar.appendChild(choice(C.signal, "signal", [{ value: "on", label: C.signal_on }, { value: "off", label: C.signal_off }], P.signal ? "on" : "off"));
+      bar.appendChild(P.link("lockscreen.html", C.lock));
     }
   }
 

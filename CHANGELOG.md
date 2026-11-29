@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 22:42
+
+- **Files:** `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/components/README.md`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/css/style.css`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/js/common.js`
+- **Change:** The configurator gains a View choice (`?view=`, default `mobile` in `config.js`). Mobile: the bar at the top and the page under it in a phone frame of 390 × 844 CSS px with a thick border. Desktop: the page at full width and the configurator behind a gear top right, invisible until hovered or focused, that drops the bar down. The view is kept from screen to screen. SPEC-01 (`<scenario-switch>`, `config`) and the prototype instructions updated; "where it goes on a phone is to be designed" removed.
+- **Why:** Marco: "farei uno switch anche per mobile e desktop … se è mobile si vedono i controlli e subito sotto la schermata dentro una specie di mock-up … desktop … un'iconcina di un ingranaggio traslucida in alto a destra … scende giù il menu con il configuratore … e poi scompare".
+
 ## 2026-11-29 22:41
 
 - **Files:** `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/way-results.js`

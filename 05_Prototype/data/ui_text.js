@@ -30,6 +30,9 @@ DATA.ui_text = {
     signal: "Signal",
     signal_on: "On",
     signal_off: "No signal",
+    view: "View",
+    view_mobile: "Mobile",
+    view_desktop: "Desktop",
     yes: "Yes",
     no: "No",
     money: "€ {n}"

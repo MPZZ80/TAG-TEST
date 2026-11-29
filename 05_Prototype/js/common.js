@@ -11,6 +11,7 @@
   const at = params.get("at") || DATA.config.at;
   const travelDay = (params.get("day") || DATA.config.day) !== "off";
   const signal = (params.get("signal") || DATA.config.signal) !== "off";
+  const view = (params.get("view") || DATA.config.view) === "desktop" ? "desktop" : "mobile";
   if (!travelDay) Object.assign(DATA.clock, DATA.clock.off_day);
   // On a day with no travel the next trip has no live facts yet: its runs show as planned, from the on-time data.
   const dataKey = travelDay ? scenarioKey : "on_time";
@@ -35,7 +36,7 @@
   function href(file, extra) {
     const q = new URLSearchParams(extra || {});
     q.set("scenario", scenarioKey);
-    ["at", "day", "signal"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
+    ["at", "day", "signal", "view"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
     if (params.get("choice") && !q.has("choice") && !(extra && extra.nochoice)) q.set("choice", params.get("choice"));
     q.delete("nochoice");
     return file + "?" + q.toString();
@@ -54,8 +55,9 @@
   // The configurator, in a bar of its own at the top, then the app bar: product, mock clock, navigation
   // (SPEC-01, Information architecture), in <app-bar>.
   function shell() {
-    document.body.insertBefore(document.createElement("app-bar"), document.body.firstChild);
     configBar();
+    const page = document.querySelector(".device") || document.body;
+    page.insertBefore(document.createElement("app-bar"), page.querySelector("main"));
   }
 
   // The head of a page, <page-head>: way back, title, intro, notes (see the component).
@@ -66,7 +68,15 @@
   }
 
   // The configurator alone, at the very top: every screen has it, the lock screen without the app bar.
-  function configBar() { document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild); }
+  // In the mobile view the page goes inside a phone frame (.device) under the configurator; called before the page is drawn.
+  function configBar() {
+    if (view === "mobile") {
+      const device = el("div", "device");
+      while (document.body.firstChild) device.appendChild(document.body.firstChild);
+      document.body.appendChild(device);
+    }
+    document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild);
+  }
 
   // The state of a run in the current scenario.
   function runState(id) {
@@ -166,7 +176,7 @@
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
-    dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
+    dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
