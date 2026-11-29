@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:30
+date: 2026-11-29 23:33
 method: synthesis
 status: draft
 grade: n/a
@@ -123,6 +123,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<claim-conditions>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | `<station-state>` | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
 | `<stop-watch>` | [SPEC-14](SPEC-14_stop-approaching.md) | [SPEC-14](SPEC-14_stop-approaching.md) |
+| `<stop-line>` | [SPEC-14](SPEC-14_stop-approaching.md) | [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<route-proposal>` | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | `<toll-warning>` | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | `<session-card>` | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |

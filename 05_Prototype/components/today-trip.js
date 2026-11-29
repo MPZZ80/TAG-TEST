@@ -3,7 +3,7 @@
  * Defined in: SPEC-04 (Architecture), used only there
  * Used by: SPEC-04, first on the Today page
  * Reads: the trip followed today (`DATA.profile.trips`) as changed by a chosen alternative, `DATA.runs`,
- *   `DATA.connections`, `DATA.leg_events`, `DATA.scenarios`; holds <share-updates> in the box of the arrival (SPEC-06),
+ *   `DATA.connections`, `DATA.leg_events`, `DATA.scenarios`; holds <share-updates> in the box of the arrival (SPEC-06), <stop-line> on the leg in progress (SPEC-14),
  *   with the link to the trip at real times (SPEC-09, `DATA.timing`)
  * Reacts to: the name of a leg, which opens the Run page on that leg (SPEC-02); the change (SPEC-07).
  *   Each leg shows its state: to do, in progress or completed, from where the configurator puts the commuter (SPEC-01, States)
@@ -61,6 +61,12 @@
         head.appendChild(document.createTextNode(r.service + " · "));
         head.appendChild(P.el("span", P.stateClass(known ? s.state : "no news"), known ? P.fill(T.states.run[s.state], s) : T.states.run["no news"]));
         section.appendChild(head);
+        // While the trip is under way, where the commuter gets off and when they will be told (SPEC-14).
+        if (states[n] === "active") {
+          const sl = document.createElement("stop-line");
+          sl.setAttribute("trip", planned.id); sl.setAttribute("leg", n + 1); sl.leg = l;
+          section.appendChild(sl);
+        }
         // The news about this run, on its own leg and not above the trip; it leads to the leg and its alternatives.
         (DATA.notifications.today[P.dataKey] || []).filter(function (m) { return m.run === l.run; }).forEach(function (m) {
           const news = P.el("p", "notice");

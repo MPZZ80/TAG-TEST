@@ -16,6 +16,7 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `way.js` | Fills the Way detail page (SPEC-09, SPEC-10) |
 | `tickets.js` | Fills the Tickets page (SPEC-10, SPEC-11) |
 | `claims.js` | Fills the Claims page (SPEC-12) |
+| `stop.js` | Fills the Stop page (SPEC-14) with the leg in progress or the next leg with a run |
 | `alerts.js` | Fills the Alerts page (SPEC-03) |
 | `connection.js` | Fills the Connection page (SPEC-07) |
 | `lockscreen.js` | Fills the lock screen with the messages of the scenario |

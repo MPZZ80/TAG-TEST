@@ -1,19 +1,18 @@
 /*
  * Dataset: stop
- * What it holds: the run the commuter is on and the stop to get off (SPEC-15), and how the warning is repeated.
- * Used by: stop.html
- * Fields: run, stop, from_trip, stops[], warn_before, repeat_every, repeat_max
+ * What it holds: how the commuter is told that their stop is approaching (SPEC-14). The run and the stop come from the
+ *   trip of the day: the leg in progress, or the next leg with a run; the commuter can change the stop when boarding.
+ * Used by: stop.html (<stop-watch>), today.html (<stop-line>)
+ * Fields: warn_before (minutes before the stop), repeat_every (minutes), repeat_max, channels_without_looking[]
  * Source: mock
- * Updated: 2026-11-16
+ * Updated: 2026-11-29
  */
 window.DATA = window.DATA || {};
 DATA.stop = {
-  run: "HS9722",
-  stop: "Verona Porta Nuova",   // given by the trip of the day
-  from_trip: true,
-  stops: ["Brescia", "Desenzano", "Peschiera", "Verona Porta Nuova", "Vicenza"], // to choose from when boarding
   // how far before and how often: provisional, OQ-29; reaching someone asleep is OQ-30
-  warn_before: "5 minutes before the stop",
-  repeat_every: "2 minutes",
-  repeat_max: 3
+  warn_before: 5,
+  repeat_every: 2,
+  repeat_max: 3,
+  // the channels that reach the commuter without looking (OQ-03): provisional, vibration and sound with the notification
+  channels_without_looking: ["Vibration and sound"]
 };

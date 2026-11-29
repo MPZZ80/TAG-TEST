@@ -28,7 +28,8 @@ DATA.notifications = {
     on_time: [{ channel: "Notification on the phone", text: "Connection at Milano Centrale holds: 4 minutes to spare." }]
   },
   stop: {
-    any: [{ channel: "Vibration and sound", text: "Verona Porta Nuova in 5 minutes. Get ready to get off." }]
+    // the stop of the leg in progress of today's trip (SPEC-14); how far before is OQ-29
+    any: [{ channel: "Vibration and sound", text: "Milano Centrale in 5 minutes. Get ready to get off.", page: "stop.html" }]
   },
   drive: {
     any: [{ channel: "Spoken while driving", text: "Queue ahead after Brescia. Exit at Brescia Est to save 9 minutes? Say yes or no." }]

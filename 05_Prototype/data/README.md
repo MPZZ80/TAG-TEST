@@ -22,7 +22,7 @@ One dataset per file. Each adds one property to the global `DATA` object and sta
 | `screens.js` | the screens built so far, with their page and specification, for the index and for the links between screens. |
 | `sessions.js` | a parking session at the station and a shared bike ride at the Milan end (SPEC-17),  with the return zones near the destination. |
 | `stations.js` | the state of the stations on the trip at the hour of travel (SPEC-14): parking and bike places,  staff, light on the walk, lifts; each as a fact with its source and age. |
-| `stop.js` | the run the commuter is on and the stop to get off (SPEC-15), and how the warning is repeated. |
+| `stop.js` | how the commuter is told that their stop is approaching (SPEC-14): minutes before, repeats, the channels that need no looking; the run and the stop come from the trip of the day. |
 | `tickets.js` | the tickets held (SPEC-10), bought in the product or entered, the runs or days each can be moved to and the cost; `no_move` when the seller does not allow it. |
 | `timing.js` | the trip followed today timed at the length each part really takes (SPEC-09): planned and real, with sources; the works announced; the arrival planned, expected and with the works. |
 | `ui_text.js` | every interface text of the prototype: titles, labels, buttons, messages, state names.  {name} is filled by the scripts. Another language is another version of this file. |
