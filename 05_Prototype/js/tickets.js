@@ -1,7 +1,8 @@
 /*
  * Script: tickets (page PG-07, Tickets). Shows SPEC-10, the tickets held, first: shown in one step, also with no
- * signal, and moved to another run or day up to departure; then adding a ticket bought elsewhere.
- * Uses the components <page-head> and <ticket-list> (with <ticket-card> and <ticket-entry>).
+ * signal, and moved to another run or day up to departure; then adding a ticket bought elsewhere. Below them SPEC-11,
+ * the fare that fits the days; with no usual trip, the commuter is led to the set-up.
+ * Uses the components <page-head>, <ticket-list> (with <ticket-card> and <ticket-entry>), <fare-advice> and <missing-setup>.
  */
 (function () {
   const P = Proto, K = P.T.tickets;
@@ -10,4 +11,10 @@
   const main = document.querySelector("main");
   P.head(main, { title: K.title, intro: K.intro });
   main.appendChild(document.createElement("ticket-list"));
+  if (P.scenario.setup) main.appendChild(document.createElement("fare-advice"));
+  else {
+    const missing = document.createElement("missing-setup");
+    missing.setAttribute("what", "usual_trip"); // set before it is placed: the component reads it when connected
+    main.appendChild(missing);
+  }
 })();

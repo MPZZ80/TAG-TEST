@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:36
+date: 2026-11-29 21:06
 method: synthesis
 status: draft
 grade: n/a
@@ -152,7 +152,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 | Dataset | What it holds | Fields | Used by |
 | --- | --- | --- | --- |
-| `profile` | What the commuter set up (Initial set-up, below) | `persona`, `doors[{id, name, place}]`, `trips[{id, name, from, to, monitored, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}]`, `days[]`, `own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg}`, `needs{step_free}`, `channels[]`, `position` | every specification |
+| `profile` | What the commuter set up (Initial set-up, below) | `persona`, `doors[{id, name, place}]`, `trips[{id, name, from, to, monitored, expected_days{n, per}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}]`, `days[]`, `own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg}`, `needs{step_free}`, `channels[]`, `position` | every specification |
 | `runs` | The runs of the commuter's trips, planned, their real state in each scenario as facts, and the other ways to make each leg | `service`, `operator`, `from`, `to`, `dep`, `arr`, `platform_dep`, `usual_platform`, `platform_arr`, `usual_delay{minutes, runs}`, `approach[]`, `stops[{name, time, lat, lon}]`, `alternatives[{id, mode, service, operator, from, to, dep, arr, door_arrival, ticket_valid, cost, source, note, fullness, fullness_level, fullness_source, legs_after[], route[]}]`, `by_scenario.<key>{state, delay, exp_dep, exp_arr, platform, platform_may_change, position, reason, facts[]}` | SPEC-02 to SPEC-07, SPEC-09, SPEC-14 |
 | `connections` | The change on the usual trip and its state in each scenario | `station`, `from_run`, `to_run`, `walk_minutes`, `board_where`, `by_scenario.<key>{state, margin, next_dep, door_arrival, warn_at}` | SPEC-04, SPEC-07, SPEC-09 |
 | `ways` | The ways from door to door for a search, and, for the ways out when the trip breaks, the run they replace and the last way | `search{from, to, day, when, time, back_after, ways[]}` (`when`: leave after or arrive by), `ways_out{run, last_way}` (the ways out are the alternatives of that run in `runs`) | SPEC-05, SPEC-08, SPEC-10 |
@@ -239,7 +239,7 @@ Concepts and families are references only: the flow comes from the stories.
 
 - **The steps, in order,** each on its own page of the flow, each with what it shows and asks:
   1. **Doors, the favourite addresses:** at least home and one destination, each with a name and an address, typed with suggestions as in the search of the Ways page; as many as the commuter wants. They are suggested first, marked as favourites, wherever an address is typed ([SPEC-08](SPEC-08_every-way-door-to-door.md)). Marco, 2026-11-22.
-  2. **First trip:** between two doors, the legs and the runs usually taken, chosen from the schedule; or one of the ways found by [SPEC-08](SPEC-08_every-way-door-to-door.md), saved as a trip. More trips are added later from Trips ([SPEC-17](SPEC-17_trips.md)), as a free list with no days of their own; the commuter chooses the one to follow today.
+  2. **First trip:** between two doors, the legs and the runs usually taken, chosen from the schedule; or one of the ways found by [SPEC-08](SPEC-08_every-way-door-to-door.md), saved as a trip. For every trip, however it is entered, the product asks how many days the commuter expects to make it, as a number of days a week or a month (for example 2 a week, 1 a month): an estimate, not which weekdays, used to choose the fare that fits ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)); it can be skipped and changed later (Marco, 2026-11-29). More trips are added later from Trips ([SPEC-17](SPEC-17_trips.md)), as a free list with no days of their own; the commuter chooses the one to follow today.
   3. **Days of travel** of the usual trip; they can differ week by week (F-12: office days that fell to one a week).
   4. **Own rules:** minimum change time (one default, and optionally one per station), margin, maximum number of changes, and an own leg the commuter always makes (for example a lift or a bicycle).
   5. **Needs on the way** that change how a trip can be made, such as step-free access (F-20).
@@ -251,7 +251,8 @@ Concepts and families are references only: the flow comes from the stories.
 | --- | --- |
 | Doors | No trip door to door: [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) ask for them |
 | Usual trip | Nothing to open on, watch or alert about: [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-13](SPEC-13_the-station-ahead.md) |
-| Days of travel | No travel days: [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
+| Days of travel | No travel days: [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
+| Days expected for a trip | The fare is compared on the completed trips only, or the commuter enters the days on Tickets: [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | Own rules | The defaults of the schedule are used and said so: [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | Needs | No need is assumed: [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-13](SPEC-13_the-station-ahead.md) |
 | Channels | Nothing is sent outside the product, and the commuter is told so inside it: [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
@@ -261,8 +262,8 @@ Concepts and families are references only: the flow comes from the stories.
 - **How it ends:** "Done" leads to the start page, which opens on the trip of the day. Leaving halfway keeps what was entered; the rest stays missing.
 - **Changed or deleted later:** every element, at any time, from the set-up reached through the navigation of the start page, or from the `<missing-setup>` link of the behaviour that needs it. A change applies from the next trip it touches; a deleted usual trip is no longer used by any behaviour.
 - **When things go wrong:** a run of the usual trip no longer in the schedule: the commuter is told and asked to choose another; the usual trip is kept until then, marked.
-- **Data:** what is set up is held in `profile`. The prototype starts from the mock profile of the Verona–Milan commuter: home in Verona, an apartment in Milan, an office in Milan, a client in Brescia (the places of the doors are entered in the set-up); three trips (Home to Milan apartment, followed today: car to Verona Porta Nuova, high-speed train 9707 to Milano Centrale, underground M2 from Milano Centrale FS to Loreto, on foot to the apartment; Office to home; Home to the client in Brescia), on Tuesdays and Wednesdays, a minimum change time of 8 minutes (10 at Milano Centrale), a margin of 10 minutes, at most 2 changes, notifications on the phone, position off. With scenario `none`, the set-up is empty.
-- **Provides:** doors, usual trip, days of travel, own rules, needs, channels and consent to use position, to the specifications named in the table above.
+- **Data:** what is set up is held in `profile`. The prototype starts from the mock profile of the Verona–Milan commuter: home in Verona, an apartment in Milan, an office in Milan, a client in Brescia (the places of the doors are entered in the set-up); three trips (Home to Milan apartment, followed today: car to Verona Porta Nuova, high-speed train 9707 to Milano Centrale, underground M2 from Milano Centrale FS to Loreto, on foot to the apartment; Office to home; Home to the client in Brescia), each expected 2 days a week, the Brescia one 1 day a month; on Tuesdays and Wednesdays, a minimum change time of 8 minutes (10 at Milano Centrale), a margin of 10 minutes, at most 2 changes, notifications on the phone, position off. With scenario `none`, the set-up is empty.
+- **Provides:** doors, usual trip, the days expected for each trip, days of travel, own rules, needs, channels and consent to use position, to the specifications named in the table above.
 - **Open:** whether the product may suggest a usual trip from trips the commuter repeats ([OQ-04](01_Open_Questions/OQ-04_suggesting-the-usual-trip.md)). Decided: the commuter keeps more than one trip, as a free list in Trips ([OQ-05](01_Open_Questions/OQ-05_more-than-one-usual-trip.md), [SPEC-17](SPEC-17_trips.md)).
 
 ## Acceptance criteria

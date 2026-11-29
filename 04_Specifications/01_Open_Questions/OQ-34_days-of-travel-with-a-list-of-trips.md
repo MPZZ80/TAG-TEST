@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-18 23:19
+date: 2026-11-29 21:06
 method: synthesis
 status: draft
 grade: n/a
@@ -21,7 +21,7 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Research support** | ⚠ Not supported by the research: the stories name days of travel for one trip only |
 | **State** | open |
 | **Decision** | none yet |
-| **Decided on** | none yet |
+| **Decided on** | 2026-11-29, in part: for the fare, each trip has the days a week or a month the commuter expects to make it, asked when it is entered (Marco); the days of the alerts are still open |
 
 ## Why it is open
 

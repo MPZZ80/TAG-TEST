@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 21:07
+
+- **Files:** `05_Prototype/components/fare-advice.js` (created), `05_Prototype/html/tickets.html`, `05_Prototype/js/tickets.js`, `05_Prototype/data/fares.js`, `05_Prototype/data/profile.js`, `05_Prototype/data/notifications.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-11_the-fare-that-fits-the-days.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md`
+- **Change:** SPEC-11 built on Tickets, below the tickets: `<fare-advice>` shows the trip followed, the days the commuter said they expect, the days travelled in 4 weeks with one day less or more, the cost of single tickets, carnet and pass for those days, the cheapest and the saving against the fare held; with nothing set up, `<missing-setup>`. Each trip gets `expected_days{n, per}` (days a week or a month), asked when the trip is entered: SPEC-01 Initial set-up step 2, the profile dataset, the set-up table and Provides; SPEC-17 rule 7; SPEC-11 rules 1 and 5, components, datasets, acceptance criteria; SPEC-00 a dependency row; OQ-34 decided in part. A lock-screen message that the fare no longer fits (provisional, OQ-26).
+- **Why:** Marco: "esegui la SPEC-11 … che venga chiesto … quanti giorni pensi di fare questo viaggio, perché in base a quello si può capire se prendere un carnet, un abbonamento mensile … questo dovrebbe andare nella spec della creazione del viaggio da zero".
+
 ## 2026-11-29 17:39
 
 - **Files:** `05_Prototype/html/today.html`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `06_Design/Style.md`

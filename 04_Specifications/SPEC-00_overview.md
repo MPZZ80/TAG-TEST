@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:42
+date: 2026-11-29 21:06
 method: synthesis
 status: draft
 grade: n/a
@@ -61,7 +61,8 @@ One row per element that a specification needs and another provides.
 | --- | --- | --- |
 | Channels | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | Consent to use position | [SPEC-01](SPEC-01_foundation.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
-| Days of travel | [SPEC-01](SPEC-01_foundation.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
+| Days of travel | [SPEC-01](SPEC-01_foundation.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
+| Days expected for each trip | [SPEC-01](SPEC-01_foundation.md) | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | Doors | [SPEC-01](SPEC-01_foundation.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | Needs on the way | [SPEC-01](SPEC-01_foundation.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-13](SPEC-13_the-station-ahead.md) |
 | Own rules | [SPEC-01](SPEC-01_foundation.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |

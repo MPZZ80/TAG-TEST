@@ -3,11 +3,11 @@
  * What it holds: the commuter's set-up (SPEC-02): doors, trips, days of travel, own rules,
  *   needs on the way, channels, consent to use position. Every screen reads it, so all screens agree.
  * Used by: setup.html and every other screen
- * Fields: persona, doors[{id, name, place}], trips[{id, name, from, to, monitored, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}],
+ * Fields: persona, doors[{id, name, place}], trips[{id, name, from, to, monitored, expected_days{n, per}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}],
  *   days[], own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg},
  *   needs{step_free}, channels[], position
  * Source: mock
- * Updated: 2026-11-21
+ * Updated: 2026-11-29
  */
 window.DATA = window.DATA || {};
 DATA.profile = {
@@ -19,9 +19,11 @@ DATA.profile = {
     { id: "office", name: "Office", place: "Milan, Via Vittor Pisani" },
     { id: "client", name: "Client", place: "Brescia, Via Gramsci" }
   ],
-  // a free list of trips door to door, with no days of their own; the commuter chooses which to monitor (SPEC-17)
+  // a free list of trips door to door, with no weekdays of their own; the commuter chooses which to monitor (SPEC-17).
+  // expected_days: how many days a week or a month the commuter expects to make the trip, asked when it is set up;
+  // used to choose the fare (SPEC-11). Marco, 2026-11-29
   trips: [
-    { id: "T1", name: "Home to Milan apartment", from: "home", to: "apartment", monitored: true,
+    { id: "T1", name: "Home to Milan apartment", from: "home", to: "apartment", monitored: true, expected_days: { n: 2, per: "week" },
       legs: [
         { mode: "car",         from: "Home",                to: "Verona Porta Nuova", minutes: 15, stage: "first mile",
           route: [{ name: "Home", lat: 45.4378, lon: 10.9403 }, { name: "Ring road", lat: 45.4330, lon: 10.9600 }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825 }] },
@@ -30,7 +32,7 @@ DATA.profile = {
         { mode: "walk",        from: "Loreto",              to: "Milan apartment",    minutes: 5,  stage: "last mile",
           route: [{ name: "Loreto", lat: 45.4858, lon: 9.2160 }, { name: "Via Padova", lat: 45.4874, lon: 9.2186 }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }] }
       ] },
-    { id: "T2", name: "Office to home", from: "office", to: "home", monitored: false,
+    { id: "T2", name: "Office to home", from: "office", to: "home", monitored: false, expected_days: { n: 2, per: "week" },
       legs: [
         { mode: "walk",        from: "Office",             to: "Repubblica",         minutes: 6,  stage: "first mile" },
         { mode: "underground", from: "Repubblica",         to: "Milano Centrale",    run: "M3-1722", stage: "transfer" },
@@ -38,7 +40,7 @@ DATA.profile = {
         { mode: "lift",        from: "Verona Porta Nuova", to: "Home",               minutes: 15, stage: "last mile" }
       ] },
     // a client visit about once a month
-    { id: "T3", name: "Home to the client in Brescia", from: "home", to: "client", monitored: false,
+    { id: "T3", name: "Home to the client in Brescia", from: "home", to: "client", monitored: false, expected_days: { n: 1, per: "month" },
       legs: [
         { mode: "lift",        from: "Home",               to: "Verona Porta Nuova", minutes: 15, stage: "first mile" },
         { mode: "train",       from: "Verona Porta Nuova", to: "Brescia",            run: "RE2614",  stage: "main leg" },

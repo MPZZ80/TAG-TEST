@@ -2,11 +2,11 @@
  * Dataset: notifications
  * What it holds: the messages that reach the commuter when the product is closed,
  *   shown on a fake lock screen of a phone (lockscreen.html), reached from the configurator (instructions, section 9).
- * Used by: lockscreen.html, today.html, connection.html, stop.html, drive.html, sessions.html
+ * Used by: lockscreen.html, today.html, tickets.html, connection.html, stop.html, drive.html, sessions.html
  * Fields: screen{scenario or "any": [{channel, text, page, run}]}; page (and run): where opening the message leads, by default
  *   the page of its screen (SPEC-01, Information architecture). Shown on the lock screen (lockscreen.html) and, for today, on the leg it is about.
  * Source: mock
- * Updated: 2026-11-21
+ * Updated: 2026-11-29
  */
 window.DATA = window.DATA || {};
 DATA.notifications = {
@@ -32,6 +32,10 @@ DATA.notifications = {
   },
   drive: {
     any: [{ channel: "Spoken while driving", text: "Queue ahead after Brescia. Exit at Brescia Est to save 9 minutes? Say yes or no." }]
+  },
+  tickets: {
+    // whether the product says so first is OQ-26: provisional, it does, once the days travelled change against the fare held
+    any: [{ channel: "Notification on the phone", text: "You travelled 6 days in the last 4 weeks: a carnet would cost € 60.00 less than single tickets. Open to compare." }]
   },
   sessions: {
     any: [{ channel: "Notification on the phone", text: "Your parking at Verona Porta Nuova is still running. End it?" }]
