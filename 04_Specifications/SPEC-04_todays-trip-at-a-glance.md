@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:42
+date: 2026-11-29 17:39
 method: synthesis
 status: draft
 grade: n/a
@@ -68,6 +68,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
 ## Architecture
 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01): the trip of the day, first.
+- **Style:** on Today the band at the top and the accent (links, primary button, selected item) are dark blue (`#1b3a6b`, fields on the band `#16305a`) in place of the green of [Style.md](../06_Design/Style.md); "on time" stays green. Set by Marco on 2026-11-29.
 - **Components:**
   - `<today-trip>`: the trip of the day divided into legs, each a section with its number, stage and means of transport, its run, state and platforms or its time, the change, and the arrival at the door, with nothing in front of it; the name of each leg leads to the Run page on that leg; it is the first content of the start page once the set-up is done; reads `profile.trips` (the trip followed today), `profile.days`, `runs`, `connections`, `clock`, `scenarios`; reacts to the scenario changing and to a leg being opened (leads to SPEC-02 or SPEC-07).
   - `<run-card>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.

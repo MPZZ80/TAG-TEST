@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 17:39
+
+- **Files:** `05_Prototype/html/today.html`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `06_Design/Style.md`
+- **Change:** On Today only, the green of the band (`--colour-brand`, `--colour-brand-field`) and of the accent (`--colour-accent`) swapped for a dark blue (`#1b3a6b`, `#16305a`) by an override in the page's head; "on time" (`--colour-ok`) and the underground line keep their green. SPEC-04 Architecture gets a "Style" bullet; Style.md a note under the colour tokens.
+- **Why:** Marco: "Cambia il verde con un blu scuro all'interno del file 05_Prototype/html/today.html"; reason not stated.
+
 ## 2026-11-23 21:46
 
 - **Files:** `AGENTS.md`
