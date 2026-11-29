@@ -17,11 +17,11 @@
   P.head(main, { title: P.travelDay ? TD.title : TD.title_off,
     notes: next ? [["state", P.fill(TD.next_trip, { weekday: next.weekday, date: next.date, when: next.n === 1 ? TD.tomorrow : P.fill(TD.in_days, next) })]] : [] });
 
-  // Nothing set up: the search of the Ways page plans a trip from here (SPEC-08), then the way into the set-up.
+  // Nothing set up: the search of the Ways page plans a trip from here, its ways open on the Results page (SPEC-08);
+  // then the way into the set-up.
   if (!P.scenario.setup) {
     const search = document.createElement("way-search");
     search.setAttribute("heading", P.T.ways.plan);
-    search.setAttribute("go", "");
     main.appendChild(search);
     main.appendChild(document.createElement("first-trip-cta"));
     return;

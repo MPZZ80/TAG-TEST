@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 17:39
+date: 2026-11-29 21:26
 method: synthesis
 status: draft
 grade: n/a
@@ -78,6 +78,8 @@ From transit-itinerary (revision of 2026-11-23).
 | `--colour-coach` | `#295f84` | Default colour of a coach or bus leg | 1Jelbi-Home |
 | `--colour-underground` | `#1a7f3c` | Default colour of an underground leg | proposal |
 | `--colour-car` | `#3a3a3c` | A car leg | proposal |
+| `--colour-tram` | `#d9730d` | A tram leg | proposal, 2026-11-29 |
+| `--colour-scooter` | `#2a9d8f` | A shared scooter or bike leg | proposal, 2026-11-29 |
 | `--colour-phone`, `--colour-phone-text`, `--colour-phone-card` | `#1c1c1e`, `#ffffff`, `rgba(255, 255, 255, 0.94)` | The simulated phone and its lock screen | transit-live-activity |
 | `--colour-config` | `#f0f0f2` | The prototype's configurator, outside the product | neutral |
 
@@ -249,6 +251,8 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
   --colour-coach: #295f84;
   --colour-underground: #1a7f3c;
   --colour-car: #3a3a3c;
+  --colour-tram: #d9730d;
+  --colour-scooter: #2a9d8f;
   --colour-phone: #1c1c1e;
   --colour-phone-text: #ffffff;
   --colour-phone-card: rgba(255, 255, 255, 0.94);

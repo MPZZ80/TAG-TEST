@@ -2,7 +2,7 @@
  * Component: <fare-advice>
  * Defined in: SPEC-11 (Architecture), used only there
  * Used by: SPEC-11, on the Tickets page, below the tickets
- * Reads: `DATA.fares`; the days the commuter expects to make the followed trip, `expected_days` of `DATA.profile.trips`
+ * Reads: `DATA.fares`; how often the commuter makes the followed trip, `repeat` of `DATA.profile.trips`
  * Reacts to: "One day less" and "One day more", which correct the count of days and work the comparison out again (shown, not kept)
  */
 (function () {
@@ -24,17 +24,17 @@
   // saving against the fare held (rules 1-4).
   class FareAdvice extends HTMLElement {
     connectedCallback() {
-      const F = DATA.fares, trip = P.followedTrip(), exp = trip.expected_days;
+      const F = DATA.fares, trip = P.followedTrip(), expected = P.repeatDays(trip.repeat);
       const card = this.appendChild(P.el("section", "card"));
       card.appendChild(P.el("h2", "", K.title));
       card.appendChild(P.el("p", "muted", P.fill(K.for_trip, { trip: trip.name })));
 
-      // What the commuter said when the trip was set up (SPEC-01, Initial set-up, step 2), changed in the set-up.
-      const said = card.appendChild(P.el("p", "", exp ? P.fill(K.expected, { n: exp.n, per: K.per[exp.per] }) + " " : K.no_expected + " "));
-      said.appendChild(P.link("setup.html", K.change));
+      // How often the commuter said they make the trip (SPEC-01, Initial set-up, step 3), changed in the set-up.
+      const said = card.appendChild(P.el("p", "", expected != null ? P.fill(K.expected, { repeat: P.repeatText(trip.repeat), n: expected }) + " " : K.no_expected + " "));
+      said.appendChild(P.link("setup.html", K.change, { step: "repeat" }));
 
       // The days actually travelled, from completed trips; with none yet, the days expected over the period (rule 1).
-      let days = F.days_travelled != null ? F.days_travelled : exp ? Math.round(exp.n * (exp.per === "week" ? 4 : 1)) : 0;
+      let days = F.days_travelled != null ? F.days_travelled : expected || 0;
       card.appendChild(P.el("p", "meta", F.days_travelled != null ? K.from_trips : K.from_expected));
       const row = card.appendChild(P.el("p", "actions"));
       row.appendChild(P.el("span", "", P.fill(K.days, { period: F.period }) + " "));

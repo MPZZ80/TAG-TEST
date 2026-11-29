@@ -44,7 +44,7 @@
       });
       if (!manage) return;
       this.appendChild(note);
-      this.appendChild(P.el("p")).appendChild(P.link("setup.html", TR.add));
+      this.appendChild(P.el("p")).appendChild(P.link("setup.html", TR.add, { step: "trip" }));
     }
   }
 

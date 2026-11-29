@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 21:06
+date: 2026-11-29 21:25
 method: synthesis
 status: draft
 grade: n/a
@@ -45,27 +45,27 @@ Tells the commuter which pass, carnet or single tickets cost least for the days 
 ## Operating logic
 
 - **Starts when:** The commuter asks, or the days actually travelled over a period change against the ticket held [not traced: whether the product says so first].
-- **Needs to know:** The days actually travelled: the completed trips of the day (SPEC-04); the days the commuter expects to make the trip, asked when the trip is set up (SPEC-01, Initial set-up, step 2; Marco, 2026-11-29); the fares for the trip followed (operators); the ticket held (SPEC-10).
+- **Needs to know:** The days actually travelled: the completed trips of the day (SPEC-04); how often the commuter makes the trip, asked when the trip is set up (SPEC-01, Initial set-up, step 3, How often; Marco, 2026-11-29); the fares for the trip followed (operators); the ticket held (SPEC-10).
 - **Rules:**
-  1. Count the days actually travelled over a period, from completed trips, or, when there are none yet, from the days the commuter said they expect to make the trip (a number of days a week or a month), worked out over the period.
+  1. Count the days actually travelled over a period, from completed trips, or, when there are none yet, from how often the commuter said they make the trip, worked out over the period: set weekdays or days a week times 4, days a month as they are, a trip made once as 1.
   2. Compare the cost of a pass, a carnet and single tickets for those days.
   3. Say which costs least, and how much it saves against the ticket held.
   4. Let the commuter correct the count of days, one day less or more; the comparison is worked out again at once.
-  5. Show the days the commuter said they expect, next to the days counted, with the way to change them in the set-up.
+  5. Show how often the commuter said they make the trip and the days it gives over the period, next to the days counted, with the way to change it in the set-up.
 - **States:** None of its own.
 - **The user receives:** Inside the product: the cheapest fare for the days travelled, with the comparison behind it.
-- **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); Days expected for each trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 2); Tickets held ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md)); Usual trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up)
+- **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); How often each trip is made ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3); Tickets held ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md)); Usual trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up)
 - **Provides:** none
 
 ## Architecture
 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Tickets** (PG-07): the fare that fits the days, below the tickets.
 - **Components:**
-  - `<fare-advice>`: the trip it is about, the days the commuter said they expect, the days travelled over the period with "one day less" and "one day more", the cost of each fare for those days, the cheapest, the fare held, and the saving against it; reads `fares`, `profile.trips[].expected_days` of the trip followed; reacts to the two buttons; the costs are worked out in the component from the dataset: single tickets by the ride, a carnet by the ride used, a pass at its price for the period (provisional).
+  - `<fare-advice>`: the trip it is about, how often it is made and the days that gives, the days travelled over the period with "one day less" and "one day more", the cost of each fare for those days, the cheapest, the fare held, and the saving against it; reads `fares`, `profile.trips[].repeat` of the trip followed; reacts to the two buttons; the costs are worked out in the component from the dataset: single tickets by the ride, a carnet by the ride used, a pass at its price for the period (provisional).
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the message that the fare held no longer fits.
 - **Datasets:**
   - `fares` (defined here): `period`, `days_travelled`, `trips_per_day`, `held`, `options[{id, name, kind, price, rides}]`.
-  - `profile` (defined in the foundation): `trips[].expected_days{n, per}`, `per` being `week` or `month`.
+  - `profile` (defined in the foundation): `trips[].repeat{kind, days[], n, date}` (SPEC-01, Initial set-up, step 3).
   - `notifications` (defined in the foundation): a `tickets` entry: the message that the fare held no longer fits, leading to Tickets (provisional, [OQ-26](01_Open_Questions/OQ-26_telling-first-that-the-fare-no-longer-fits.md)).
 - **Simulated events:**
   - The message that the fare no longer fits: the lock screen shows the `tickets` entry of `notifications`.
@@ -73,7 +73,7 @@ Tells the commuter which pass, carnet or single tickets cost least for the days 
 ## When things go wrong
 
 - **No usual trip:** no fare can be compared; the commuter is led to SPEC-01.
-- **No completed trips and no days expected:** the count starts at zero, the commuter is told the days expected are missing, and enters the days with "one day more" or in the set-up.
+- **No completed trips and not said how often:** the count starts at zero, the commuter is told how often is missing, and enters the days with "one day more" or in the set-up.
 - **A fare unknown:** that option is shown as unknown.
 
 ## Out of scope
@@ -84,7 +84,7 @@ Buying the fare (SPEC-10).
 
 - **Given** about one office day a week and a monthly pass **when** the commuter asks **then** they see that single tickets or a carnet cost less, and by how much.
 - **Given** the commuter corrects the days to three a week **when** the comparison is shown again **then** it uses three days.
-- **Given** a trip set up with "2 days a week" and no completed trips yet **when** the commuter opens Tickets **then** the days are counted from those 2 days a week over the period, and they are told so.
+- **Given** a trip set up as made "2 days a week" and no completed trips yet **when** the commuter opens Tickets **then** the days are counted from those 2 days a week over the period, and they are told so.
 - **Given** nothing set up **when** the commuter opens Tickets **then** the tickets are shown and, in place of the fare, what is missing and the way to the set-up.
 
 ## Open questions

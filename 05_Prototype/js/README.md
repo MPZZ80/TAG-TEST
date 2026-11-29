@@ -10,9 +10,11 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `run.js` | Fills the Run page (SPEC-02): the map first, the card over it; opens `<sources-dialog>` |
 | `alternative.js` | Fills the page of an alternative and passes the choice to Run and Today (`?choice=`) |
 | `trips.js` | Fills the Trips page (SPEC-17) |
-| `ways.js` | Fills the Ways page (SPEC-08); `<way-results>` orders the ways |
+| `ways.js` | Fills the Ways page (SPEC-08): the search |
+| `results.js` | Fills the Ways found page (SPEC-08) from the search in the address; `<way-results>` orders the ways and marks the best |
+| `setup.js` | Fills the Set-up page (SPEC-01) with `<setup-flow>` |
 | `way.js` | Fills the Way detail page (SPEC-09, SPEC-10) |
-| `tickets.js` | Fills the Tickets page (SPEC-10) |
+| `tickets.js` | Fills the Tickets page (SPEC-10, SPEC-11) |
 | `alerts.js` | Fills the Alerts page (SPEC-03) |
 | `connection.js` | Fills the Connection page (SPEC-07) |
 | `lockscreen.js` | Fills the lock screen with the messages of the scenario |

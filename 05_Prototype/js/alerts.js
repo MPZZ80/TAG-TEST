@@ -10,7 +10,7 @@
   const main = document.querySelector("main");
   const setup = P.scenario.setup;
   P.head(main, { title: A.title, intro: A.intro, notes: setup ? [
-    ["", P.fill(A.for_trip, { trip: P.followedTrip().name, days: DATA.profile.days.join(", ") })],
+    ["", P.fill(A.for_trip, { trip: P.followedTrip().name, days: P.repeatText(P.followedTrip().repeat) })],
     ["notice", DATA.profile.channels.length ? null : A.no_channel]
   ] : [] });
 

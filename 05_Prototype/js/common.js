@@ -130,7 +130,7 @@
 
   // The next travel day after a day with no travel: its weekday, date and how many days away.
   function nextTravelDay() {
-    const wd = T.weekdays, days = DATA.profile.days, d = new Date(DATA.clock.iso + "T12:00:00");
+    const wd = T.weekdays, days = tripDays(followedTrip()), d = new Date(DATA.clock.iso + "T12:00:00");
     for (let n = 1; n <= 7; n++) {
       const next = new Date(d.getTime() + n * 86400000), name = wd[(next.getDay() + 6) % 7];
       if (days.indexOf(name) !== -1) return { weekday: name, date: next.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), n: n };
@@ -145,11 +145,30 @@
     return { cls: a.ticket_valid ? "state-on-time" : "muted", text: (a.ticket_valid ? R.alt_ticket_valid : R.alt_ticket_not_valid) + " · " + a.cost };
   }
 
+  // The weekdays a trip is made on: only a trip made on set days has them (profile.trips[].repeat).
+  function tripDays(t) { return t && t.repeat && t.repeat.kind === "days" ? t.repeat.days : []; }
+
+  // How often a trip is made, in words: "on Tuesday, Wednesday", "2 days a week", "1 day a month", "once, on 24 Nov".
+  function repeatText(r) {
+    const R = T.repeat;
+    if (!r) return R.unknown;
+    if (r.kind === "once") return fill(R.text_once, { date: r.date ? new Date(r.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : R.no_date });
+    if (r.kind === "days") return r.days.length === 5 && T.weekdays.slice(0, 5).every(function (d) { return r.days.indexOf(d) !== -1; }) ? R.text_weekdays : fill(R.text_days, { days: r.days.join(", ") });
+    return fill(R["text_" + r.kind], { n: r.n });
+  }
+
+  // The days a trip is expected to be made over 4 weeks, the period of the fare (OQ-25, provisional).
+  function repeatDays(r) {
+    if (!r) return null;
+    return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.n;
+  }
+
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
-    choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates };
+    choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
+    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays };
 })();

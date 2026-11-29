@@ -43,6 +43,8 @@
   --colour-coach: #295f84;
   --colour-underground: #1a7f3c;
   --colour-car: #3a3a3c;
+  --colour-tram: #d9730d;
+  --colour-scooter: #2a9d8f;
   --colour-phone: #1c1c1e;
   --colour-phone-text: #ffffff;
   --colour-phone-card: rgba(255, 255, 255, 0.94);
@@ -54,7 +56,7 @@
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
-alert-settings, alert-log, announced-list, connection-state, way-search, way-card,
+alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
 app-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
@@ -246,6 +248,42 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
 .key-coach, .key-bus { background: var(--colour-coach); color: var(--colour-surface); }
 .key-underground { background: var(--colour-underground); color: var(--colour-surface); }
 .key-car { background: var(--colour-car); color: var(--colour-surface); }
+.key-tram { background: var(--colour-tram); color: var(--colour-surface); }
+.key-scooter { background: var(--colour-scooter); color: var(--colour-surface); }
+
+/* The ways found, one compact row each: the strip, then times, length and price on one line (Marco, 2026-11-29). */
+.way-rows { list-style: none; margin: var(--space-2) 0; padding: 0; }
+.way-rows li { border-bottom: 1px solid var(--colour-line); }
+.way-row { display: block; padding: var(--space-2) 0; color: inherit; text-decoration: none; }
+label.way-row { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-items: center; }
+label.way-row > :not(input) { grid-column: 2; }
+.way-row way-strip { margin: 0 0 var(--space-1); }
+.way-row .key { min-height: 1.75rem; font-size: var(--size-caption); }
+.way-line { margin: 0; font-size: var(--size-small); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.way-row .meta { margin: var(--space-1) 0 0; }
+
+/* Chips that can be turned on and off: the means of transport, the weekdays (the filters of a map app). */
+fieldset { border: 0; padding: 0; margin: var(--space-3) 0; }
+legend { font-weight: 600; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.chip { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0;
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--colour-field);
+  font-size: var(--size-small); cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip:has(input:checked) { background: var(--colour-accent); color: var(--colour-surface); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--colour-text); outline-offset: 2px; }
+.chip-note { font-size: var(--size-caption); opacity: 0.8; }
+.repeat-kind { display: flex; margin: var(--space-2) 0; }
+.repeat-part { margin: 0 0 var(--space-2) var(--space-4); }
+
+/* The steps of the set-up, in a row that scrolls; the current one marked. */
+.steps { display: flex; gap: var(--space-1); overflow-x: auto; list-style: none; padding: 0; margin: var(--space-3) 0 var(--space-1); }
+.steps button { min-height: 2.25rem; padding: var(--space-1) var(--space-3); font-size: var(--size-small); white-space: nowrap; }
+.steps button[aria-current] { background: var(--colour-accent); color: var(--colour-surface); }
+.door-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.summary { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); }
+.summary dt { font-weight: 600; }
+.summary dd { margin: 0; }
 route-map .meta .key { flex: none; min-height: 0; margin-right: var(--space-1); }
 
 /* The sketch of a route: one colour per means of transport. */

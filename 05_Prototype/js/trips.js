@@ -12,7 +12,6 @@
 
   if (!P.scenario.setup) {
     const cta = document.createElement("first-trip-cta");
-    cta.setAttribute("to", "setup.html"); // on Trips, the invitation leads straight to adding the trip
     main.appendChild(cta);
     return;
   }

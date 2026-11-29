@@ -1,7 +1,7 @@
 /*
  * Dataset: fares
  * What it holds: the fares for the trip followed and the days actually travelled over a period (SPEC-11); null days_travelled:
- *   no completed trips yet, so the days the commuter expects (profile.trips[].expected_days) are used.
+ *   no completed trips yet, so the days from how often the trip is made (profile.trips[].repeat) are used.
  * Used by: tickets.html (<fare-advice>)
  * Fields: period, days_travelled, trips_per_day, held, options[{id, name, kind, price, rides}]
  * Source: mock

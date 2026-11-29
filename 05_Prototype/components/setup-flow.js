@@ -1,0 +1,221 @@
+/*
+ * Component: <setup-flow>
+ * Defined in: SPEC-01 (Initial set-up), used only there
+ * Used by: SPEC-01, the Set-up page (PG-15); reached from Today at the first opening, "Add a trip" on Trips (step trip),
+ *   "Save to your trips" on Way detail (step repeat, with the way), and every "Set it up" link
+ * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found;
+ *   the address: ?step= (doors, trip, repeat, rules, needs, channels, position, done) and ?way= (a way saved as a trip)
+ * Holds: <mode-picker>, <way-results choose>, <trip-repeat>
+ * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
+ *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
+ */
+(function () {
+  const P = Proto, S = P.T.setup, W = P.T.ways;
+  const STEPS = ["doors", "trip", "repeat", "rules", "needs", "channels", "position", "done"];
+
+  // <setup-flow>: the initial set-up, one step at a time, every step skippable (SPEC-01, Initial set-up).
+  class SetupFlow extends HTMLElement {
+    connectedCallback() {
+      const self = this, pr = DATA.profile, set = P.scenario.setup;
+      const saved = DATA.ways.search.ways.find(function (w) { return w.id === P.params.get("way"); });
+      const first = set ? pr.trips[0] : null;
+      // What the flow starts from: the mock profile once set up, nothing before; a way saved arrives as a new trip.
+      const state = {
+        doors: set ? pr.doors.map(function (d) { return { name: d.name, place: d.place }; }) : [{ name: "Home", place: "" }, { name: "", place: "" }],
+        from: set ? P.doorName(first.from) : "", to: set ? P.doorName(first.to) : "",
+        way: saved || (set ? DATA.ways.search.ways.find(function (w) { return w.id === DATA.timing.way; }) : null),
+        name: saved ? "" : set ? first.name : "",
+        exclude: [],
+        repeat: saved ? null : set ? first.repeat : null,
+        rules: set ? pr.own_rules : { min_change: "", per_station: [], margin: "", max_changes: "", own_leg: "" },
+        step_free: set ? pr.needs.step_free : false,
+        channels: set ? pr.channels.slice() : [],
+        position: set ? pr.position : false,
+        skipped: {}
+      };
+      let step = Math.max(0, STEPS.indexOf(P.params.get("step") || "doors"));
+
+      const nav = this.appendChild(P.el("ol", "steps"));
+      const counter = this.appendChild(P.el("p", "meta"));
+      const body = this.appendChild(P.el("section", "card"));
+      const bar = this.appendChild(P.el("div", "actions"));
+      this.appendChild(P.el("p", "meta", S.not_kept));
+
+      function input(label, value, type) {
+        const l = P.el("label", "", label + " ");
+        const i = l.appendChild(P.el("input"));
+        if (type) i.type = type;
+        i.value = value == null ? "" : value;
+        body.appendChild(P.el("p")).appendChild(l);
+        return i;
+      }
+      function check(label, on) {
+        const l = P.el("label");
+        const i = l.appendChild(P.el("input"));
+        i.type = "checkbox";
+        i.checked = !!on;
+        l.appendChild(document.createTextNode(" " + label));
+        body.appendChild(P.el("p")).appendChild(l);
+        return i;
+      }
+      function placesList() {
+        const list = body.appendChild(P.el("datalist"));
+        list.id = "setup-places";
+        DATA.places.forEach(function (a) { const o = P.el("option"); o.value = a; list.appendChild(o); });
+        return list.id;
+      }
+
+      // Each step draws itself into the card and returns a function that reads it back into the state.
+      const draw = {
+        doors: function () {
+          body.appendChild(P.el("p", "", S.doors_intro));
+          const id = placesList(), rows = body.appendChild(P.el("div"));
+          const fields = [];
+          function row(d) {
+            const p = rows.appendChild(P.el("p", "door-row"));
+            const n = p.appendChild(P.el("label", "", S.door_name + " ")).appendChild(P.el("input"));
+            n.value = d.name;
+            n.placeholder = S.door_placeholder.split(":")[0];
+            const a = p.appendChild(P.el("label", "", S.door_place + " ")).appendChild(P.el("input"));
+            a.value = d.place;
+            a.placeholder = W.place_hint;
+            a.setAttribute("list", id);
+            fields.push([n, a]);
+          }
+          state.doors.forEach(row);
+          const add = body.appendChild(P.el("button", "", S.add_door));
+          add.type = "button";
+          add.addEventListener("click", function () { row({ name: "", place: "" }); });
+          return function () {
+            state.doors = fields.map(function (f) { return { name: f[0].value.trim(), place: f[1].value.trim() }; })
+              .filter(function (d) { return d.name || d.place; });
+          };
+        },
+        trip: function () {
+          body.appendChild(P.el("p", "", S.trip_intro));
+          const names = state.doors.map(function (d) { return d.name; }).filter(Boolean);
+          function door(label, value) {
+            const s = P.el("select");
+            [""].concat(names).forEach(function (n) { const o = P.el("option", "", n); o.value = n; o.selected = n === value; s.appendChild(o); });
+            body.appendChild(P.el("p")).appendChild(P.el("label", "", label + " ")).appendChild(s);
+            return s;
+          }
+          const from = door(W.from, state.from), to = door(W.to, state.to);
+          const modes = document.createElement("mode-picker");
+          modes.setAttribute("exclude", state.exclude.join(","));
+          body.appendChild(modes);
+          const go = body.appendChild(P.el("button", "button", S.trip_search));
+          go.type = "button";
+          const chosen = body.appendChild(P.el("p", "state"));
+          chosen.setAttribute("role", "status");
+          const found = body.appendChild(P.el("div"));
+          const name = input(S.trip_name, state.name);
+          function say() { chosen.textContent = state.way ? P.fill(S.trip_chosen, { way: state.way.label }) : S.trip_none; }
+          function search() {
+            found.textContent = "";
+            const results = document.createElement("way-results");
+            results.setAttribute("choose", "");
+            if (state.way) results.setAttribute("chosen", state.way.id);
+            results.query = { when: DATA.ways.search.when, time: DATA.ways.search.time, exclude: modes.excluded };
+            found.appendChild(results);
+          }
+          go.addEventListener("click", search);
+          found.addEventListener("way-choose", function (e) { state.way = e.detail.way; say(); });
+          if (state.way) search();
+          say();
+          return function () {
+            state.from = from.value; state.to = to.value; state.exclude = modes.excluded;
+            state.name = name.value.trim() || (state.from && state.to ? P.fill(S.trip_name_auto, { from: state.from, to: state.to }) : "");
+          };
+        },
+        repeat: function () {
+          if (saved) body.appendChild(P.el("p", "state", P.fill(S.trip_from_way, { way: saved.label })));
+          body.appendChild(P.el("p", "", S.repeat_intro));
+          const r = document.createElement("trip-repeat");
+          r.repeat = state.repeat;
+          body.appendChild(r);
+          return function () { state.repeat = r.value; };
+        },
+        rules: function () {
+          body.appendChild(P.el("p", "", S.rules_intro));
+          const ru = state.rules, ps = ru.per_station[0] || { station: "", minutes: "" };
+          const f = {
+            min_change: input(S.min_change, ru.min_change, "number"),
+            station: input(S.per_station, ps.station),
+            minutes: input("", ps.minutes, "number"),
+            margin: input(S.margin, ru.margin, "number"),
+            max_changes: input(S.max_changes, ru.max_changes, "number"),
+            own_leg: input(S.own_leg, ru.own_leg)
+          };
+          f.minutes.setAttribute("aria-label", S.per_station);
+          return function () {
+            state.rules = { min_change: f.min_change.value, margin: f.margin.value, max_changes: f.max_changes.value, own_leg: f.own_leg.value,
+              per_station: f.station.value ? [{ station: f.station.value, minutes: f.minutes.value }] : [] };
+          };
+        },
+        needs: function () {
+          body.appendChild(P.el("p", "", S.needs_intro));
+          const i = check(S.step_free, state.step_free);
+          return function () { state.step_free = i.checked; };
+        },
+        channels: function () {
+          body.appendChild(P.el("p", "", S.channels_intro));
+          const boxes = S.channel_list.map(function (c) { const i = check(c, state.channels.indexOf(c) !== -1); i.value = c; return i; });
+          return function () { state.channels = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); };
+        },
+        position: function () {
+          const i = check(S.position_label, state.position);
+          body.appendChild(P.el("p", "meta", S.position_hint));
+          return function () { state.position = i.checked; };
+        },
+        done: function () {
+          body.appendChild(P.el("p", "", S.done_intro));
+          const r = state.rules;
+          const rows = [
+            [S.doors, state.doors.map(function (d) { return d.name; }).filter(Boolean).join(", ")],
+            [S.usual_trip, state.way ? (state.name || state.way.label) : ""],
+            [S.steps.repeat, state.repeat && (state.repeat.kind !== "days" || state.repeat.days.length) ? P.repeatText(state.repeat) : ""],
+            [S.own_rules, r.min_change !== "" || r.max_changes !== "" ? [r.min_change && r.min_change + " min", r.margin && "+" + r.margin + " min", r.max_changes !== "" && r.max_changes + " max"].filter(Boolean).join(" · ") : ""],
+            [S.needs, state.step_free ? S.step_free : ""],
+            [S.channels, state.channels.join(", ")],
+            [S.position, state.position ? S.set : ""]
+          ];
+          const dl = body.appendChild(P.el("dl", "summary"));
+          rows.forEach(function (x) {
+            dl.appendChild(P.el("dt", "", x[0]));
+            dl.appendChild(P.el("dd", x[1] ? "" : "muted", x[1] || S.missing));
+          });
+          return function () {};
+        }
+      };
+
+      let read = function () {};
+      function go(n) {
+        read();
+        step = n;
+        body.textContent = ""; nav.textContent = ""; bar.textContent = "";
+        STEPS.forEach(function (k, i) {
+          const b = nav.appendChild(P.el("li")).appendChild(P.el("button", "", S.steps[k]));
+          b.type = "button";
+          if (i === step) b.setAttribute("aria-current", "step");
+          b.addEventListener("click", function () { go(i); });
+        });
+        counter.textContent = P.fill(S.step_of, { n: step + 1, total: STEPS.length });
+        body.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
+        read = draw[STEPS[step]]();
+        if (step > 0) button(S.back, "", function () { go(step - 1); });
+        if (STEPS[step] === "done") { bar.appendChild(P.link("today.html", S.finish)).classList.add("button"); return; }
+        button(S.skip, "", function () { read = function () {}; go(step + 1); }); // a skipped step stays as it was: missing, not assumed
+        button(S.next, "button", function () { go(step + 1); });
+      }
+      function button(text, cls, fn) {
+        const b = bar.appendChild(P.el("button", cls, text));
+        b.type = "button";
+        b.addEventListener("click", fn);
+      }
+      go(step);
+    }
+  }
+
+  customElements.define("setup-flow", SetupFlow);
+})();

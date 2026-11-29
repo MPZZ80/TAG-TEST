@@ -2,7 +2,7 @@
  * Component: <alert-log>
  * Defined in: SPEC-03 (Architecture)
  * Used by: SPEC-03
- * Reads: `DATA.alerts.sent[scenario]`, `DATA.profile.days`, `DATA.clock.weekday`
+ * Reads: `DATA.alerts.sent[scenario]`, the weekdays of the trip followed (`repeat` of `DATA.profile.trips`), `DATA.clock.weekday`
  * Reacts to: the scenario changing (the page reloads with it)
  */
 (function () {
@@ -12,7 +12,7 @@
   class AlertLog extends HTMLElement {
     connectedCallback() {
       this.appendChild(P.el("h2", "", A.sent));
-      if (DATA.profile.days.indexOf(DATA.clock.weekday) === -1) {
+      if (P.tripDays(P.followedTrip()).indexOf(DATA.clock.weekday) === -1) {
         this.appendChild(P.el("p", "muted", P.fill(A.not_travel_day, { weekday: DATA.clock.weekday })));
         return;
       }

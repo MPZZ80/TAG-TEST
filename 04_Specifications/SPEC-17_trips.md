@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 21:06
+date: 2026-11-29 21:25
 method: synthesis
 status: draft
 grade: n/a
@@ -51,9 +51,9 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
   2. Let the commuter choose the trip to follow today; one trip is followed at a time, and choosing another replaces it.
   3. The trip followed today is the trip of the day for [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), and the trip [SPEC-02](SPEC-02_real-state-of-the-run.md) shows first.
   4. Each trip leads to its runs on the Run page ([SPEC-02](SPEC-02_real-state-of-the-run.md)).
-  5. "Add a trip" opens the step of the initial set-up where a trip is entered (doors, legs and runs), or saves a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md).
+  5. "Add a trip" opens the trip step of the initial set-up (two doors, the means, the ways found, one picked), then How often; "Save to your trips" on a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md) opens How often directly (Marco, 2026-11-29).
   6. A trip can be renamed or deleted at any time; a deleted trip is no longer followed or shown anywhere.
-  7. Trips have no weekdays of their own; each has the number of days a week or a month the commuter expects to make it, asked when it is entered ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 2) and used for the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)); how the days of travel apply to the alerts is open ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
+  7. Each trip says how often it is made: just once, on set weekdays, some days a week or some days a month, asked when it is entered ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3; Marco, 2026-11-29). The weekdays of the trip followed are the days of travel of the alerts and of Today; how often it is made, the days of the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)) ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
 - **States:** A trip is `followed today` or not.
 - **The user receives:** Inside the product: the list of trips, which one is followed today, and the way to add, rename and delete them.
 - **Depends on:** Doors and the first trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
@@ -66,7 +66,7 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
   - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` with the choice "Follow today" and the buttons to rename and delete it.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when nothing is set up, leading to the set-up.
 - **Datasets:**
-  - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, expected_days{n, per}, legs[{mode, from, to, run, minutes, stage}]}]`, `doors`.
+  - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage}]}]`, `doors`.
 - **Simulated events:** None: what the commuter changes is shown, not kept; the trips come from `profile.trips`.
 
 ## When things go wrong

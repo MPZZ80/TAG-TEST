@@ -1,22 +1,27 @@
 /*
  * Component: <way-results>
- * Defined in: SPEC-08 (Architecture), used only there
- * Used by: SPEC-08, on the Ways page under <way-search>
- * Reads: `DATA.ways.search` (the ways, leave after or arrive by, the time); holds <way-card> and <confirm-choice>
- * Reacts to: "way-search" from <way-search> (orders the ways again); "way-today" (asked first) and "way-save" from a
- *   <way-card>, which say what would happen; nothing is kept
+ * Defined in: SPEC-08 (Architecture)
+ * Used by: SPEC-08, on the Results page; SPEC-01, in the trip step of the set-up (attribute `choose`)
+ * Reads: `DATA.ways.search` (the ways), `DATA.profile.own_rules.max_changes` once set up; the search in `.query`
+ *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-strip>
+ * Reacts to: tapping a way, which opens its detail (way.html); with `choose`, tapping selects it and sends "way-choose"
+ *   with the way. Attribute `chosen`: the id of the way selected at the start
  */
 (function () {
   const P = Proto, W = P.T.ways;
 
   function min(t) { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  function changes(w) { return Math.max(0, w.modes.length - 1); }
+  function duration(m) {
+    const h = Math.floor(m / 60);
+    return h ? P.fill(P.T.run.alt_duration, { h: h, m: m % 60 }) : P.fill(P.T.run.alt_duration_min, { m: m });
+  }
 
   // Leave after: the earliest departure first, from that time on. Arrive by: the arrival closest to the time first,
   // those arriving in time before those arriving late; a sold-out way goes last (SPEC-08 rule 3).
-  function order(q) {
+  function order(ways, q) {
     const t = min(q.time);
-    const ways = q.ways.filter(function (w) { return q.when === "arrive_by" || min(w.dep) >= t; });
-    return ways.sort(function (a, b) {
+    return ways.filter(function (w) { return q.when === "arrive_by" || min(w.dep) >= t; }).sort(function (a, b) {
       if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
       if (q.when === "leave_after") return min(a.dep) - min(b.dep);
       const da = t - min(a.arr_door), db = t - min(b.arr_door);
@@ -25,37 +30,67 @@
     });
   }
 
-  // <way-results>: every way found, side by side, in the order of the search.
+  // The best for the commuter: not sold out, in time, within their maximum of changes once set up, then the shortest (rule 12).
+  function best(ways, q) {
+    const max = P.scenario.setup ? DATA.profile.own_rules.max_changes : null;
+    const fit = ways.filter(function (w) {
+      return !w.sold_out && (q.when !== "arrive_by" || min(w.arr_door) <= min(q.time)) && (max == null || changes(w) <= max);
+    });
+    return fit.sort(function (a, b) { return a.minutes - b.minutes; })[0] || null;
+  }
+
+  // <way-results>: every way found, one compact row each: the legs as a strip, times, length, price; the best marked.
   class WayResults extends HTMLElement {
     connectedCallback() {
-      const q = DATA.ways.search;
-      const status = this.appendChild(P.el("p", "notice"));
-      status.setAttribute("role", "status");
-      status.hidden = true;
-      const count = this.appendChild(P.el("p", "meta"));
-      const list = this.appendChild(P.el("div"));
-      const confirm = this.appendChild(document.createElement("confirm-choice"));
-      function say(text) { status.hidden = false; status.textContent = text; }
+      const self = this, choose = this.hasAttribute("choose");
+      const q = this.query || {
+        when: P.params.get("when") || DATA.ways.search.when,
+        time: P.params.get("time") || DATA.ways.search.time,
+        exclude: (P.params.get("exclude") || "").split(",").filter(Boolean)
+      };
+      // A way is left out when it uses a means the commuter excluded (rule 11).
+      const all = order(DATA.ways.search.ways, q);
+      const ways = all.filter(function (w) { return !w.modes.some(function (m) { return q.exclude.indexOf(m) !== -1; }); });
+      const top = best(ways, q);
+      const max = P.scenario.setup ? DATA.profile.own_rules.max_changes : null;
 
-      function draw() {
-        list.textContent = "";
-        const ways = order(q);
-        count.textContent = ways.length ? P.fill(W.count, { n: ways.length, order: P.fill(W.order[q.when], q) }) : W.none;
-        ways.forEach(function (w) {
-          const card = document.createElement("way-card");
-          card.way = w;
-          list.appendChild(card);
-        });
-      }
-      draw();
+      if (!ways.length) { this.appendChild(P.el("p", "muted", W.none)); }
+      else if (top) {
+        const why = max == null ? W.best_why_none : q.when === "arrive_by" ? W.best_why : W.best_why_after;
+        this.appendChild(P.el("p", "meta", P.fill(why, { time: q.time, changes: changes(top), max: max })));
+      } else this.appendChild(P.el("p", "notice", W.best_none));
 
-      document.addEventListener("way-search", function (e) { q.when = e.detail.when; q.time = e.detail.time || q.time; draw(); });
-      // A way chosen for today becomes the trip of today (SPEC-04); saved, it joins the trips (SPEC-17). Not kept.
-      this.addEventListener("way-today", function (e) {
-        const w = e.detail.way;
-        confirm.ask(P.fill(W.confirm_title, { way: w.label }), W.confirm_text, function () { say(P.fill(W.today_done, { way: w.label })); });
+      const list = this.appendChild(P.el("ul", "way-rows"));
+      // The best first, then the order of the search.
+      (top ? [top].concat(ways.filter(function (w) { return w !== top; })) : ways).forEach(function (w) {
+        const li = list.appendChild(P.el("li"));
+        let row;
+        if (choose) {
+          row = li.appendChild(P.el("label", "way-row"));
+          const radio = row.appendChild(P.el("input"));
+          radio.type = "radio";
+          radio.name = "way-choice";
+          radio.disabled = !!w.sold_out;
+          radio.checked = self.getAttribute("chosen") === w.id;
+          radio.setAttribute("aria-label", W.choose + ": " + w.label);
+          radio.addEventListener("change", function () { self.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: w } })); });
+        } else {
+          row = li.appendChild(P.link("way.html", "", { way: w.id, from: P.params.get("from") || "", to: P.params.get("to") || "",
+            when: q.when, time: q.time, exclude: q.exclude.join(",") }));
+          row.classList.add("way-row");
+          row.setAttribute("aria-label", w.label);
+        }
+        const strip = document.createElement("way-strip");
+        strip.legs = w.legs;
+        row.appendChild(strip);
+        const line = row.appendChild(P.el("p", "way-line", P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown })));
+        if (w === top) line.appendChild(P.el("span", "badge badge-active", W.best));
+        if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
+        else if (q.when === "arrive_by" && min(w.arr_door) > min(q.time)) line.appendChild(P.el("span", "badge", P.fill(W.late, q)));
+        if (w.searched) row.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
       });
-      this.addEventListener("way-save", function (e) { say(P.fill(W.save_done, { way: e.detail.way.label })); });
+      const hidden = all.length - ways.length;
+      if (hidden) this.appendChild(P.el("p", "meta", P.fill(W.hidden, { n: hidden })));
     }
   }
 

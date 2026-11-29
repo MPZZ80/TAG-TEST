@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:42
+date: 2026-11-29 21:24
 method: synthesis
 status: draft
 grade: n/a
@@ -45,19 +45,23 @@ Shows every way of making a trip door to door, for a given day and time, side by
 
 ## Operating logic
 
-- **Starts when:** The commuter asks for ways between two places for a day and a time to leave after or to arrive by, on the Ways page.
+- **Starts when:** The commuter asks for ways between two places for a day and a time to leave after or to arrive by, on the Ways page, on Today when nothing is set up, or in the trip step of the set-up.
 - **Needs to know:** The doors (SPEC-01) or places the commuter enters; schedules of the services; travel times by car (third party); prices (operators, third parties); timing of each leg and connection (SPEC-09).
 - **Rules:**
   1. List every way that reaches the destination door, side by side, including car and public transport and their combinations. The car between cities is a way of one leg from door to door; the means of each leg follow its kind, in a city or between cities ([SPEC-02](SPEC-02_real-state-of-the-run.md) rule 20). Added by Marco on 2026-11-21.
-  2. Show for each: departure, arrival at the door, total time, price, and who runs each leg.
+  2. Show for each: departure, arrival at the door, total time, price, and who runs each leg. The list shows only the legs, the times, the length and the price; the rest is on the Way detail page (rule 13).
   3. When the wanted service is sold out, put first the way arriving closest to the wanted time.
   4. For a return, show when each way brings the commuter back to the door at the end of the working day.
   5. Mark a price that is unknown as unknown.
-  6. Let the commuter choose a way for a trip: it becomes the trip of the day (SPEC-04), or it is saved to their trips ([SPEC-17](SPEC-17_trips.md)), the free list of trips that replaced the single usual trip on 2026-11-18.
+  6. Let the commuter choose a way for a trip, on its Way detail page: it becomes the trip of the day (SPEC-04), or it is saved to their trips ([SPEC-17](SPEC-17_trips.md)), the free list of trips that replaced the single usual trip on 2026-11-18. Saving opens the set-up at the step that asks how often the trip is made ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3; Marco, 2026-11-29).
   7. The two places are typed as in an address search, with suggestions as the commuter types: their favourite addresses (the doors of [SPEC-01](SPEC-01_foundation.md), Initial set-up) first, marked, then the matching addresses and stations. Before the set-up there are no favourites. Marco, 2026-11-22.
   8. Let the commuter search by a time to leave after or a time to arrive by. Leave after: the earliest departure first. Arrive by: the arrival closest to that time first, the ways that arrive in time before those that arrive late, each late one marked; a sold-out way goes last.
-  9. Let the commuter choose which means a way may use, one choice per means (train, coach, underground, car, bicycle, shared), each on or off; ways that use a means turned off are left out (Marco's note on the moodboard image 1Jelbi-Home, 2026-11-23).
+  9. Let the commuter choose which means a way may use, one choice per means, each on or off, as in a map app; ways that use a means turned off are left out, and the product says how many (Marco's note on the moodboard image 1Jelbi-Home, 2026-11-23). Every means is included unless turned off: car, high-speed train, regional train, underground, tram, local bus, coach, ride sharing, car sharing, shared scooter or bike, own bike, taxi; walking is always included (Marco, 2026-11-29).
   10. Lay the ways out on one time axis: each way is a row of segments that starts at its departure and is as long as it takes, a segment per leg in the colour of its line or means, walking and waiting in grey (Marco's note on the moodboard images transit-hero and transit-itinerary, 2026-11-23: "i risultati della ricerca disposti in una linea temporale in base a che ora partono e quanto durano").
+  11. The ways found open on a page of their own, Ways found (PG-18), not on the Ways page, which holds only the search (Marco, 2026-11-29).
+  12. Each way found is one compact row: the legs as a strip, each with its means and its distance or line ("Car 165 km", "Bus 7 km", "Regional 2610", "M2"), then one line with departure → arrival at the door, total time and price. The way that fits the commuter best comes first, marked "Best for you", with why: not sold out, at the door in time (arrive by), within their maximum number of changes once the own rules are set, then the shortest. With no own rules set, the time alone counts, and the commuter is told so. When none fits, the product says so and the order of the search follows (Marco, 2026-11-29).
+  13. For the services of others (ride sharing such as BlaBlaCar, shared scooters and bikes such as Lime), the search is made inside that service, and the way says what it found there and which offer it took: "Searched in BlaBlaCar: 3 found; this one leaves Verona Sud at 07:40, 1 seat left" (Marco, 2026-11-29).
+  14. Opening a way found shows its Way detail (PG-06): departure, arrival, total time, the full price, what was found in another service, who runs it, how full, the way back, the source; then "Take this way today" and "Save to your trips", then booking ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md)) and its real times ([SPEC-09](SPEC-09_times-that-can-be-kept.md)).
 - **States:** A search has no state; a chosen way becomes a trip (`planned`).
 - **The user receives:** Inside the product: the ways side by side.
 - **Depends on:** Doors ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Own rules ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Timing of legs and connections ([SPEC-09](SPEC-09_times-that-can-be-kept.md))
@@ -65,19 +69,22 @@ Shows every way of making a trip door to door, for a given day and time, side by
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01), when nothing is set up: `<way-search>` under "Plan a trip"; **Ways** (PG-05): the whole page, reached from the navigation and from the search on Today when nothing is set up, which is this page's `<way-search>` (Marco, 2026-11-22); **Trips** (PG-16): a way saved arrives here ([SPEC-17](SPEC-17_trips.md)). **Way detail** (PG-06) belongs to [SPEC-09](SPEC-09_times-that-can-be-kept.md).
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01), when nothing is set up: `<way-search>` under "Plan a trip" (Marco, 2026-11-22); **Ways** (PG-05): the search, reached from the navigation; **Ways found** (PG-18): the whole page, the ways found by the search of Ways or of Today, with "Change the search" back to Ways (Marco, 2026-11-29); **Way detail** (PG-06): `<way-facts>` and `<way-actions>` for a way found, with [SPEC-09](SPEC-09_times-that-can-be-kept.md) and [SPEC-10](SPEC-10_tickets-that-work-when-needed.md); **Set-up** (PG-15): `<mode-picker>` and `<way-results>` in the trip step ([SPEC-01](SPEC-01_foundation.md)); **Trips** (PG-16): a way saved arrives here through the set-up ([SPEC-17](SPEC-17_trips.md)).
 - **Components:**
-  - `<way-search>`: two addresses typed with suggestions (the favourite addresses first, then `places`), the day, and a time to leave after or to arrive by; reads `ways.search{from, to, day, when, time}`, `profile.doors`, `places`; the means turned on or off (rule 9), from `ui_text.modes`; reacts to typing (suggestions), to a means turned on or off, which leaves out the ways that use it, and to "Search": on the Ways page, leave after or arrive by and the time reorder the ways; on Today when nothing is set up (attribute `go`), it opens the Ways page with the search in the address. The places and the day are shown, not kept.
-  - `<way-card>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, side by side: legs, departure, arrival at the door, total time, price (unknown when not known), who runs it, how full (unknown when not known), when it brings the commuter back home at the end of the working day, its source, "Sold out" when it is; "Take this way today" (asked first, with `<confirm-choice>`) and "Save to your trips". Saving replaces the `<save-usual>` of the first version.
-  - `<way-results>`: the ways found, each a `<way-card>`, on one time axis (rule 10), ordered by leave after or arrive by, a sold-out way last; reads `ways.search`; reacts to the search and to "way-today" and "way-save" (said so, not kept).
-  - `<way-strip>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, inside each `<way-card>`.
+  - `<way-search>`: two addresses typed with suggestions (the favourite addresses first, then `places`), the day, a time to leave after or to arrive by, and `<mode-picker>`; reads `ways.search{from, to, day, when, time}`, `profile.doors`, `places`; reacts to typing (suggestions) and to "Search", which opens Ways found (PG-18) with the search in the address (`from`, `to`, `when`, `time`, `exclude`). The places and the day are shown, not kept.
+  - `<mode-picker>` (defined here): every means of `modes` as a chip, all on; one tapped is left out; "Include all"; reads `modes`; sends the means left out. Used by `<way-search>` and the trip step of the set-up.
+  - `<way-results>` (defined here): the ways found, one compact row each (rule 12): `<way-strip>`, departure → arrival, total time, short price, "Best for you" with why, "Arrives after" or "Sold out", what was found in another service; the means left out leave their ways out, and the number left out is said; reads `ways.search`, `profile.own_rules.max_changes` once set up, the search; each row opens its Way detail; with the attribute `choose` (the set-up), each row is selected instead and sends "way-choose".
+  - `<way-facts>` (defined here): on Way detail, what the compact row leaves out: departure, arrival at the door, total time, the full price (unknown when not known), what was found in another service, who runs it, how full (unknown when not known), when it brings the commuter back home at the end of the working day, its source.
+  - `<way-actions>` (defined here): on Way detail, "Take this way today" (asked first, with `<confirm-choice>`, said so and not kept) and "Save to your trips", which opens the set-up at the step "How often" with the way; nothing for a sold-out way.
+  - `<way-strip>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in each row of `<way-results>` and on Way detail.
   - `<confirm-choice>`: defined in the foundation; asks before a way becomes the trip of today.
 - **Datasets:**
-  - `ways` (defined in the foundation): `search{from, to, day, when, time, back_after, ways[{id, label, legs[{mode, text}], dep, arr_door, minutes, price, operators, back_home, fullness, sold_out, source}]}`; `price` or `back_home` null is unknown. Mock ways from the Verona home to the Milan apartment, one per kind of means between the cities: high-speed trains of two operators, a regional, a coach, a shared car, the car the whole way.
+  - `ways` (defined in the foundation): `search{from, to, day, when, time, back_after, ways[{id, label, modes[], legs[{mode, text}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source, searched{service, found, pick}}]}`; `modes` the ids of `modes` the way uses, walking left out; `fare` the short price of the row; `searched` what the search found inside another service; `price` or `back_home` null is unknown. Mock ways from the Verona home to the Milan apartment, one per kind of means between the cities: high-speed trains of two operators, a regional, a coach, a ride shared through BlaBlaCar, a shared scooter to a regional and a tram, the car the whole way.
+  - `modes` (defined here): `[{id, name, examples}]`, every means the search may use, with the services of that kind as examples (BlaBlaCar, Lime, FlixBus).
   - `profile` (defined in the foundation): `doors`, the favourite addresses.
   - `places` (defined here): the addresses and stations suggested as the commuter types; mock, in place of an address service.
 - **Simulated events:**
-  - None: the ways of the search are read from `ways.search`. A way taken today or saved is said so, and not kept: Today and Trips show the mock data.
+  - None: the ways of the search are read from `ways.search`, whatever places are typed; the search inside another service is the `searched` of the way. A way taken today is said so, and not kept; a way saved opens the set-up, whose answers are not kept: Today and Trips show the mock data.
 
 ## When things go wrong
 
@@ -99,6 +106,12 @@ Booking the way as one journey (SPEC-10); timing legs at their real length (SPEC
 - **Given** a way whose price is unknown **when** it is shown **then** the price is marked unknown.
 - **Given** the coach turned off **when** the commuter searches **then** the way by bus and coach is not shown.
 - **Given** the six ways from Verona to Milan **when** they are shown **then** each is a row on the same time axis, starting at its departure and as long as it takes.
+- **Given** the search on Today with nothing set up **when** the commuter presses "Search" **then** the ways open on Ways found, not on Ways.
+- **Given** the ways found **when** they are shown **then** each is one row: its legs with means and distance or line, departure → arrival, time and price, and nothing more.
+- **Given** a maximum of 2 changes and arrive by 09:30 **when** the ways are shown **then** the car, high-speed train and underground way comes first, marked "Best for you", with why.
+- **Given** the car and the coach left out **when** the commuter searches **then** the ways using them are not shown, and the product says 4 were left out.
+- **Given** ride sharing included **when** the ways are shown **then** the shared-car way says what the search inside BlaBlaCar found and which ride it took.
+- **Given** a way found **when** the commuter presses "Save to your trips" **then** the set-up opens at "How often", for that way.
 
 ## Open questions
 
