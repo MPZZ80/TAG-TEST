@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:08
+date: 2026-11-29 23:30
 method: synthesis
 status: draft
 grade: n/a
@@ -10,6 +10,8 @@ related: [US-F-15_parking-bike-space-station.md, US-F-17a_staffed-station-lit-wa
 ---
 
 # SPEC-13: The Station Ahead
+
+**Paused on 2026-11-29 (Marco): not built in the prototype, as secondary.** The station facilities do not interest Marco for now; the stories F-15, F-17a and F-20 stay without a behaviour until the specification is taken up again. The rest of this file is kept as written.
 
 Use this file as a prompt: it describes one behaviour to build within the architecture of the foundation: a frontend-only prototype made of web components, with all data from mock datasets in `data/`.
 
@@ -60,18 +62,16 @@ Tells the commuter, before they get to a station on their trip, the state of wha
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Station** (PG-09): the whole page, for one station (by default the first of the trip), with the other stations of the trip under it; **Today (start page)** (PG-01): a facility that fails, as a line on the leg that reaches its station, leading to the station page; **Way detail** (PG-06): the state of the stations of the usual trip, as lines leading to the station page.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Station** (PG-09): the whole page; **Today (start page)** (PG-01): a facility that fails on the trip, as a line; **Way detail** (PG-06): the state of its stations, as lines leading to the station page.
 - **Components:**
-  - `<station-state>`: one station, at the hour the commuter will be there: parking and bike places, staff, light on the walk, lifts, each as a fact, a failing one marked; nothing known said so; the lifts shown at once to a commuter who needs step-free access, to the others under "Show anyway"; reads `stations[]` as they stand in the scenario, `profile.needs`; reacts to "Show anyway".
-  - `<station-lines>`: one line per station of the trip, with its hour and how many facilities fail ("nothing failing" otherwise), leading to its station page; on Way detail, and on the Station page for the other stations; reads `stations[]`.
-  - `<station-alert>`: on a leg of Today that reaches a station, a line for each facility that fails there and matters to that leg: parking for a car leg, bike places for a bike leg, lifts for a commuter who needs step-free access, staff and light for everyone; leads to the station page; reads `stations[]`, `profile.needs`; not on a completed leg.
+  - `<station-state>`: for each station of the trip, at the hour the commuter will be there: parking and bike places, staff, light on the walk, lifts, each as a fact; reads `stations.stations[]`, `profile.needs`; reacts to the scenario changing.
   - `<fact-line>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
 - **Datasets:**
-  - `stations` (defined here): `stations[{id, name, hour, parking[], bikes[], staff[], light[], lifts[]}]`, each fact `{label, value, source, time, status, fails, by_scenario}`; `fails` marks a facility that fails; `by_scenario` the fact as it changes with the scenario. Mock: Verona Porta Nuova at 07:30 and Milano Centrale at 09:00; the station car park of Verona full in the scenarios late and cancelled, with another car park 6 minutes away; a lift out of service at Milano Centrale.
+  - `stations` (defined here): `stations[{id, name, hour, parking[], bikes[], staff[], light[], lifts[]}]`, each fact `{label, value, source, time, status}`.
   - `profile` (defined in the foundation): `needs.step_free`, `trips` (the trip followed today).
 - **Simulated events:**
-  - A facility failing before the commuter gets there: the scenario late or cancelled of the configurator fills the station car park of Verona; the leg of Today that reaches it shows the line, and the lock screen the message (`notifications.station`).
+  - A facility failing before the commuter gets there (a lift out, the car park full): a control shows the changed fact and a message in `<message-preview>`.
 
 ## When things go wrong
 
@@ -88,8 +88,6 @@ Changing the route because of a station (SPEC-05, SPEC-09).
 - **Given** a car park full at 8:00 **when** the woman driving to the station checks before leaving **then** she sees it is full, with the source and age.
 - **Given** a station unstaffed after 22:00 **when** the daily traveller travels at 23:00 **then** she sees it is not staffed at that hour.
 - **Given** a lift out of order **when** the wheelchair user approaches that station **then** he is told before getting off.
-- **Given** the scenario late **when** the Verona–Milan commuter opens Today **then** the car leg to Verona Porta Nuova says the station car park is full, with source and time, and leads to the station page, which shows the other car park.
-- **Given** step-free access not among the commuter's needs **when** they open Milano Centrale **then** the lifts are under "Show anyway", and the lift out of service is not a line on Today.
 
 ## Open questions
 

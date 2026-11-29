@@ -56,7 +56,7 @@
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
-alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, station-state, station-lines, station-alert, trip-repeat, setup-flow, fare-advice,
+alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
 app-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
@@ -126,9 +126,6 @@ app-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
 
 .fact { margin: var(--space-2) 0; }
 .fact-outdated .fact-value { text-decoration: line-through; }
-.fact-fails .fact-value { color: var(--colour-bad); font-weight: 600; }
-.station-lines { list-style: none; padding: 0; }
-.station-lines li { padding: var(--space-2) 0; border-bottom: 1px solid var(--colour-line); }
 
 .notice { border-left: 4px solid var(--colour-warn-fill); padding: var(--space-1) 0 var(--space-1) var(--space-3); }
 

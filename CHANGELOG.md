@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 23:30
+
+- **Files:** `04_Specifications/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-13_the-station-ahead.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/station-alert.js`, `05_Prototype/components/station-lines.js`, `05_Prototype/components/station-state.js`, `05_Prototype/components/today-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/stations.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/station.html`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/js/README.md`, `05_Prototype/js/common.js`, `05_Prototype/js/station.js`, `05_Prototype/js/way.js`
+- **Change:** The build of SPEC-13 of the previous change undone: the Station page, `<station-state>`, `<station-lines>`, `<station-alert>`, `station.js`, the lines on Today and Way detail, the lock-screen message, the scenario changes of `stations.js`, `Proto.stationFact`, and the rows of the READMEs. SPEC-13 marked paused at its top; SPEC-01 and SPEC-00 mark page PG-09 and the holdings of SPEC-13 on Today and Way detail as paused; the specifications README too. The specification text is kept.
+- **Why:** Marco: "metti questa spec in pausa, non inseriamola, perché sono cose che a me non interessano, sono cose secondarie".
+- **Do not:** build SPEC-13 or the Station page until Marco takes it up again.
+
 ## 2026-11-29 23:08
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-13_the-station-ahead.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/today-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/stations.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/js/README.md`, `05_Prototype/js/common.js`, `05_Prototype/js/way.js`, `05_Prototype/components/station-alert.js`, `05_Prototype/components/station-lines.js`, `05_Prototype/components/station-state.js`, `05_Prototype/html/station.html`, `05_Prototype/js/station.js`

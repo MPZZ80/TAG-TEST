@@ -22,9 +22,6 @@ The web components of the prototype, one file per component, named after its tag
 | `ticket-entry.js` | `<ticket-entry>`: adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `claim-list.js` | `<claim-list>`: the past trips with a delay; "Ask for compensation" only where the operator's conditions are met | SPEC-12 | SPEC-12 |
 | `claim-conditions.js` | `<claim-conditions>`: the modal with the operator's conditions, the message that the claim is filed on the operator's website, and "File claim" (does nothing) | SPEC-12 | SPEC-12 |
-| `station-state.js` | `<station-state>`: one station at the hour of the trip, each fact with source and age, a failing one marked | SPEC-13 | SPEC-13 |
-| `station-lines.js` | `<station-lines>`: the stations of the trip, each with its hour and how many facilities fail | SPEC-13 | SPEC-13, SPEC-09 |
-| `station-alert.js` | `<station-alert>`: a facility that fails, as a line on the leg of Today that reaches its station | SPEC-13 | SPEC-13, SPEC-04 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
 | `missing-setup.js` | `<missing-setup>`: what is missing and where it is set up | SPEC-01 | every specification |

@@ -2,7 +2,7 @@
  * Script: way (page PG-06, Way detail). Shows SPEC-09, the way at the length each part really takes, and how tight
  * its change is; and SPEC-10, booking the way as one journey.
  * The way: ?way=ID of ways.js, or ?trip=ID for a trip of the commuter (the usual trip on Today).
- * Uses the components <page-head>, <way-strip>, <way-facts>, <way-actions>, <works-note>, <leg-timing>, <change-tightness>, <usual-delay>, <station-lines> and <way-booking>.
+ * Uses the components <page-head>, <way-strip>, <way-facts>, <way-actions>, <works-note>, <leg-timing>, <change-tightness>, <usual-delay> and <way-booking>.
  */
 (function () {
   const P = Proto, TM = P.T.timing, t = DATA.timing;
@@ -38,7 +38,6 @@
     const usual = document.createElement("usual-delay");
     usual.setAttribute("run", DATA.connections.from_run);
     main.appendChild(usual);
-    main.appendChild(document.createElement("station-lines")); // the state of its stations, leading to the station page (SPEC-13)
   }
   // Booking the way as one journey (SPEC-10).
   if (way && !way.sold_out) {

@@ -19,7 +19,7 @@ The specifications built from the user stories, one file per behaviour, each usa
 | `SPEC-10_tickets-that-work-when-needed.md` | Tickets That Work When Needed |
 | `SPEC-11_the-fare-that-fits-the-days.md` | The Fare That Fits the Days |
 | `SPEC-12_compensation-from-the-trip.md` | Compensation From the Trip |
-| `SPEC-13_the-station-ahead.md` | The Station Ahead |
+| `SPEC-13_the-station-ahead.md` | The Station Ahead (paused on 2026-11-29: not built) |
 | `SPEC-14_stop-approaching.md` | The Stop Approaching |
 | `SPEC-15_the-route-stays-with-the-driver.md` | The Route Stays With the Driver |
 | `SPEC-16_sessions-still-running.md` | Sessions Still Running |
