@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 00:41
+date: 2026-11-30 00:47
 method: synthesis
 status: draft
 grade: n/a
@@ -132,7 +132,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<fact-line>` | One fact: its value, its source, its time and its status (confirmed, estimated, reported, outdated) | a fact `{label, value, source, time, status}` from `runs` or `stations` | none | SPEC-02, SPEC-04, SPEC-12, SPEC-13 |
 | `<run-card>` | One run: its state first (with an information button when two sources disagree), then, unless it is cancelled, planned and expected times, platform and position; "Why" only for a problem; the facts and `<usual-delay>` under "Details", closed; "no news since" when nothing is known | `runs.<id>` and its `by_scenario.<scenario>` | the scenario changing; "Details"; the information button, which sends a "sources" event | SPEC-02, SPEC-04, SPEC-07 |
 | `<usual-delay>` | How late a run usually is, and over how many past runs | `runs.<id>.usual_delay` | none | SPEC-02 (inside `<run-card>`), SPEC-09 |
-| `<trip-card>` | One trip door to door: its name, the doors at both ends and its legs, leading to its runs | one trip of `profile.trips`, `profile.doors` | opening the trip | SPEC-02, SPEC-17 |
+| `<trip-card>` | One trip door to door: its name, the doors at both ends, its legs and how often it is made, leading to its runs | one trip of `profile.trips`, `profile.doors` | opening the trip | SPEC-02, SPEC-17 |
 | `<leg-problem>` | What changes a leg the commuter makes on their own: traffic or an accident on a car leg, works or a closed street on a walking leg, with the extra minutes, the way round and its source, age and status; nothing when the leg is clear | `leg_events.<trip>-<leg>.by_scenario.<scenario>` | none | SPEC-02, SPEC-04 |
 | `<first-trip-cta>` | The invitation to set up the first trip, in place of a behaviour that needs one | `ui_text.run.no_trip_*` | "Set up your first trip", which opens the set-up at its first step | SPEC-01 (Start page), SPEC-02, SPEC-17 |
 | `<confirm-choice>` | A proposed change and its yes and no; nothing changes until yes; no answer leaves everything as it was | the proposal passed by the specification | yes, no, the moment passing | SPEC-02, SPEC-05, SPEC-10, SPEC-15 |
@@ -145,7 +145,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<app-bar>` | The product, the mock clock and the navigation (Information architecture, below), the page open marked | `ui_text.nav`, `clock`, the hour of the scenario | none: plain links | every specification |
 | `<page-head>` | The head of a page: the way back, the title, the line under it, a state badge and the notes of the whole page | what the specification passes | the way back | every specification |
 | `<lock-phone>` | The fake phone of the lock screen, holding `<message-preview>` | `clock` | none | the specifications that use `<message-preview>` |
-| `<trip-list>` | The trips as `<trip-card>`s; on Trips, also the trip followed today, rename and delete (shown, not kept) | `profile.trips`, `profile.doors` | "Follow today", rename, delete | SPEC-04, SPEC-17 |
+| `<trip-list>` | The trips as `<trip-card>`s; on Trips, also the mark of the trip followed today and the choice to move it, rename in a field, delete asked first (shown, not kept) | `profile.trips`, `profile.doors` | "Follow today", rename, delete | SPEC-04, SPEC-17 |
 | `<way-strip>` | A way as one row of segments, each in the colour of its means | the legs of one way of `ways.search.ways[]` | none | SPEC-08 (in each row of `<way-results>`, and on Way detail), SPEC-09 |
 
 - **Datasets in `data/`, all mock.** Invented but plausible, consistent with the stories and the evidence, for one commuter, the Verona–Milan commuter, so that every page tells the same story. Real data from a client go into the same datasets with the same fields. The datasets two or more specifications read:

@@ -164,7 +164,7 @@
     if (!r) return R.unknown;
     if (r.kind === "once") return fill(R.text_once, { date: r.date ? new Date(r.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : R.no_date });
     if (r.kind === "days") return r.days.length === 5 && T.weekdays.slice(0, 5).every(function (d) { return r.days.indexOf(d) !== -1; }) ? R.text_weekdays : fill(R.text_days, { days: r.days.join(", ") });
-    return fill(R["text_" + r.kind], { n: r.n });
+    return fill(R["text_" + r.kind + (r.n === 1 ? "_one" : "")], { n: r.n });
   }
 
   // The days a trip is expected to be made over 4 weeks, the period of the fare (OQ-25, provisional).

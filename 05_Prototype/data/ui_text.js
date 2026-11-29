@@ -129,6 +129,7 @@ DATA.ui_text = {
     text_once: "once, on {date}", no_date: "a day not set",
     text_days: "on {days}", text_weekdays: "every weekday",
     text_week: "{n} days a week", text_month: "{n} days a month",
+    text_week_one: "1 day a week", text_month_one: "1 day a month",
     unknown: "how often not said"
   },
   today: {
@@ -252,7 +253,17 @@ DATA.ui_text = {
     rename: "Rename",
     delete: "Delete",
     not_kept: "In this prototype what you change is not kept: the trips come from the mock data.",
-    legs: "{n} legs"
+    legs: "{n} legs",
+    made: "Made {repeat}.",
+    name_label: "Name of the trip",
+    save_name: "Save",
+    cancel: "Cancel",
+    renamed: "Renamed. In this prototype it is not kept.",
+    delete_q: "Delete \"{name}\"?",
+    delete_text: "It is no longer followed or shown anywhere. Nothing changes until you say yes.",
+    deleted: "Deleted. In this prototype it is not kept: the trips come back when you open the page again.",
+    none_followed: "No trip is followed today until you choose one: Today will say so.",
+    followed_now: "{name} is now followed today. In this prototype it is not kept."
   },
   lock: {
     title: "Lock screen",

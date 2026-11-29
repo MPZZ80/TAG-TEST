@@ -54,6 +54,8 @@
 }
 
 * { box-sizing: border-box; }
+/* What a component hides stays hidden, whatever display its class sets (badges, rows of buttons). */
+[hidden] { display: none !important; }
 
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,

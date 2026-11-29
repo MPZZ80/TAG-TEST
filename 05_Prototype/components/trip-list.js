@@ -3,7 +3,8 @@
  * Defined in: SPEC-17 (Architecture)
  * Used by: SPEC-04 (the other trips, under the trip of the day), SPEC-17 (the Trips page, with `manage`)
  * Reads: `DATA.profile.trips`; attributes `heading` (a title over the list), `exclude` (a trip left out), `manage`
- * Reacts to: with `manage`, choosing the trip followed today, "Rename" and "Delete" (shown, not kept)
+ * Reacts to: with `manage`, choosing the trip followed today (its mark moves), "Rename" (the name in a field), "Delete"
+ *   (asked first with <confirm-choice>, then the trip leaves the page); all shown, not kept
  */
 (function () {
   const P = Proto, TR = P.T.trips;
@@ -18,11 +19,20 @@
       const note = P.el("p", "meta");
       note.setAttribute("role", "status");
       const box = this.appendChild(P.el(manage ? "form" : "div")); // in the page first, so that each <trip-card> draws itself before its controls
+      const confirm = manage ? this.appendChild(document.createElement("confirm-choice")) : null;
+      const badges = [];
+      function say(text) { note.textContent = text; }
       trips.forEach(function (t) {
         const card = document.createElement("trip-card");
         card.setAttribute("trip", t.id);
         box.appendChild(card);
         if (!manage) return;
+        const title = card.querySelector("h3"), link = title.querySelector("a");
+        // The trip followed today, marked; choosing another moves the mark (rule 2).
+        title.appendChild(document.createTextNode(" "));
+        const badge = title.appendChild(P.el("span", "badge badge-active", TR.monitored));
+        badge.hidden = !t.monitored;
+        badges.push(badge);
         const controls = P.el("p", "actions");
         const label = P.el("label", "");
         const radio = P.el("input");
@@ -30,17 +40,42 @@
         radio.name = "followed";
         radio.value = t.id;
         radio.checked = !!t.monitored;
-        radio.addEventListener("change", function () { note.textContent = TR.not_kept; });
+        radio.addEventListener("change", function () {
+          badges.forEach(function (b) { b.hidden = b !== badge; });
+          say(P.fill(TR.followed_now, { name: link.textContent }));
+        });
         label.appendChild(radio);
         label.appendChild(document.createTextNode(" " + TR.monitor));
         controls.appendChild(label);
-        [TR.rename, TR.delete].forEach(function (text) {
-          const b = P.el("button", "", text);
-          b.type = "button";
-          b.addEventListener("click", function () { note.textContent = TR.not_kept; });
-          controls.appendChild(b);
+        // Rename: the name in a field, saved on the page (rule 6).
+        const rename = controls.appendChild(P.el("button", "", TR.rename));
+        rename.type = "button";
+        const edit = P.el("p", "actions");
+        edit.hidden = true;
+        const field = edit.appendChild(P.el("label", "", TR.name_label + " ")).appendChild(P.el("input"));
+        const save = edit.appendChild(P.el("button", "button", TR.save_name));
+        save.type = "button";
+        const cancel = edit.appendChild(P.el("button", "", TR.cancel));
+        cancel.type = "button";
+        rename.addEventListener("click", function () { field.value = link.textContent; edit.hidden = false; controls.hidden = true; field.focus(); });
+        cancel.addEventListener("click", function () { edit.hidden = true; controls.hidden = false; rename.focus(); });
+        save.addEventListener("click", function () {
+          if (field.value.trim()) link.textContent = field.value.trim();
+          edit.hidden = true; controls.hidden = false; rename.focus();
+          say(TR.renamed);
+        });
+        // Delete: asked first; a deleted trip leaves the page, and if it was followed, none is (rule 6).
+        const del = controls.appendChild(P.el("button", "", TR.delete));
+        del.type = "button";
+        del.addEventListener("click", function () {
+          confirm.ask(P.fill(TR.delete_q, { name: link.textContent }), TR.delete_text, function () {
+            const was = radio.checked;
+            card.remove();
+            say(was ? TR.deleted + " " + TR.none_followed : TR.deleted);
+          });
         });
         card.appendChild(controls);
+        card.appendChild(edit);
       });
       if (!manage) return;
       this.appendChild(note);

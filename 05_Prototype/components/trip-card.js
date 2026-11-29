@@ -21,6 +21,7 @@
       this.appendChild(title);
       const legs = t.legs.map(function (l) { return T.modes[l.mode] || l.mode; }).join(", ");
       this.appendChild(P.el("p", "meta", P.fill(T.run.trip_legs, { from: door(t.from), to: door(t.to), legs: legs })));
+      this.appendChild(P.el("p", "meta", P.fill(T.trips.made, { repeat: P.repeatText(t.repeat) }))); // how often it is made (SPEC-17 rule 7)
     }
   }
 

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 00:47
+
+- **Files:** `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`, `05_Prototype/README.md`, `05_Prototype/components/trip-card.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/trips.html`, `05_Prototype/js/common.js`
+- **Change:** SPEC-17 carried out on the Trips page, which existed from the first draft: each `<trip-card>` now says how often the trip is made; `<trip-list>` marks the trip followed today and moves the mark when another is chosen; "Rename" opens the name in a field with Save and Cancel; "Delete" asks first with `<confirm-choice>`, removes the trip from the page and, if it was followed, says none is. A global `[hidden]` rule in `style.css` so that hidden elements stay hidden; "1 day a month" in the singular. SPEC-17 (rules 1, 2, 6, components, acceptance criteria with the four current trips) and SPEC-01 (`<trip-card>`, `<trip-list>`) updated.
+- **Why:** Marco: "esegui la SPEC-17".
+
 ## 2026-11-30 00:41
 
 - **Files:** `04_Specifications/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-16_sessions-still-running.md`, `05_Prototype/README.md`
