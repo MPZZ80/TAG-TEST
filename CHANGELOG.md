@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 22:36
+
+- **Files:** `02_Analysis/01_Touchpoints/TP-046_choosing-bike-car-station.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`, `05_Prototype/components/mode-picker.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/modes.js`, `05_Prototype/data/ui_text.js`, `Index.md`, `04_Specifications/01_Open_Questions/OQ-39_own-or-shared-bike-and-scooter.md`
+- **Change:** The means regrouped as Citymapper has them: public transport; cars (car, car sharing, ride sharing, taxi); bikes and scooters (bike, e-scooter, moped), with own and shared no longer told apart. `<mode-picker>` shows only the three groups as chips, each with "Details" to leave out one means; a group partly on is marked "2 of 3". File created: OQ-39, own or shared bike and scooter (research: partly, through TP-046), linked from SPEC-08, SPEC-01, SPEC-00, the open questions index (39) and README, TP-046, `Index.md`. SPEC-08: rule 9, `<mode-picker>`, `modes`, an acceptance criterion; Out of scope: offering a ride on BlaBlaCar, for a second release.
+- **Why:** Marco: "facciamo come fa Citymapper … deve poter specificare, magari nelle impostazioni, se usa una bici di proprietà o qualcosa di floating … teniamo aperto"; on the ride offered on BlaBlaCar: "non mettiamolo, perché non è emersa dalla ricerca … facciamo in un secondo release".
+- **Do not:** split the means into own and shared vehicles, or build the ride offered on BlaBlaCar, before Marco decides OQ-39 and the second release.
+
 ## 2026-11-29 21:36
 
 - **Files:** `02_Analysis/01_Touchpoints/TP-079_sitting-traffic-nothing-else.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md`, `04_Specifications/01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-02_real-state-of-the-run.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `Index.md`, `04_Specifications/01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md`

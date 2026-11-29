@@ -860,3 +860,4 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 - OQ-36_the-map-of-a-route.md — [design, internal, questions, disruption, mode-choice · draft · n/a · n/a]
 - OQ-37_legs-moving-on-without-position.md — [design, internal, questions, information · draft · n/a · n/a]
 - OQ-38_city-traffic-on-the-legs-in-a-city.md — [design, desk, questions, disruption, mode-choice, first-last-mile · draft · n/a · n/a]
+- OQ-39_own-or-shared-bike-and-scooter.md — [design, desk, questions, mode-choice, first-last-mile · draft · n/a · n/a]

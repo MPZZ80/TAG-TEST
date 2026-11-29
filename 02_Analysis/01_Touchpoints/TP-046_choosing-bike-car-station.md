@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-03 00:09
+date: 2026-11-29 22:35
 method: synthesis
 status: draft
 grade: n/a
 confidence: low
 tags: [research, desk, synthesis]
-related: []
+related: [OQ-39_own-or-shared-bike-and-scooter.md]
 ---
 
 # TP-046: Choosing bike or car to the station by the weather
@@ -29,3 +29,4 @@ One row of [00_Touchpoints_index.md](00_Touchpoints_index.md), where the types, 
 ## Connections
 
 - No feature answers this touchpoint.
+- [OQ-39_own-or-shared-bike-and-scooter.md](../../04_Specifications/01_Open_Questions/OQ-39_own-or-shared-bike-and-scooter.md): an open question of the specifications whose chain to the research passes through this file.
