@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-18 19:55
+date: 2026-11-29 22:56
 method: synthesis
 status: draft
 grade: n/a
@@ -19,9 +19,9 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Raised in** | [SPEC-12](../SPEC-12_compensation-from-the-trip.md) |
 | **Marker** | [technology choice open] |
 | **Research support** | ⚠ Not supported by the research: it shows the situation at most, not the answer |
-| **State** | open |
-| **Decision** | none yet |
-| **Decided on** | none yet |
+| **State** | decided |
+| **Decision** | The product does not send the claim: it explains the operator's conditions and leads to the operator's own website, where the request is made, whoever sold the ticket ([SPEC-12](../SPEC-12_compensation-from-the-trip.md)). Story F-16 asks that compensation not depend on going to the train company: that part is left unanswered |
+| **Decided on** | 2026-11-29 (Marco) |
 
 ## Why it is open
 

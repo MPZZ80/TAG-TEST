@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 22:35
+date: 2026-11-29 22:56
 method: synthesis
 status: draft
 grade: n/a
@@ -120,7 +120,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<ticket-entry>` | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) |
 | `<fare-advice>` | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `<claim-list>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
-| `<claim-prepared>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
+| `<claim-conditions>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | `<station-state>` | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
 | `<stop-watch>` | [SPEC-14](SPEC-14_stop-approaching.md) | [SPEC-14](SPEC-14_stop-approaching.md) |
 | `<route-proposal>` | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
@@ -178,7 +178,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-05 **Ways** | The search for every way door to door: two places, a day and time, the means of transport | The navigation; "Change the search" on Ways found | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | PG-06 **Way detail** | One way, leg by leg, at the length each really takes, with its stations and its ticket | A way on Ways; the usual trip on Today | [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | PG-07 **Tickets** | The tickets held: show, move, enter one bought elsewhere; which fare fits the days travelled | The navigation; a ticket on Ways out or Way detail | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
-| PG-08 **Claims** | The past trips with a delay, what may be owed, and the claim prepared from the trip | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
+| PG-08 **Claims** | The past trips with a delay, what may be owed, and, where the operator's conditions are met, the conditions and the way to the operator's website | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | PG-09 **Station** | The state of a station at the hour the commuter will be there: parking, bike places, staff, light, lifts | A station line on Today or Way detail; a message about a facility | [SPEC-13](SPEC-13_the-station-ahead.md) |
 | PG-10 **Stop** | The stops still to come and when the commuter will be told of theirs | Today while the trip is under way; the stop message | [SPEC-14](SPEC-14_stop-approaching.md) |
 | PG-11 **Drive** | The route the driver chose, a faster one proposed, and the tolls the route needs | Today on a car leg; the car way on Ways; the spoken question | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |

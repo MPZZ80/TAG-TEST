@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-18 19:55
+date: 2026-11-29 22:56
 method: synthesis
 status: draft
 grade: n/a
@@ -19,7 +19,7 @@ One row per story this specification serves, copied as written.
 
 | Story ID or feature | Persona | Story | What this specification covers of it |
 | --- | --- | --- | --- |
-| [F-16](../02_Analysis/03_User_Stories/US-F-16_compensation-claim-started-delayed.md) | a British traveller (desk persona) | As a British traveller (desk persona), after a delay on a ticket bought through a ticket seller, I want to start the compensation claim from the delayed trip itself, wherever the ticket was bought, so that the compensation does not depend on going to the train company. | All of it |
+| [F-16](../02_Analysis/03_User_Stories/US-F-16_compensation-claim-started-delayed.md) | a British traveller (desk persona) | As a British traveller (desk persona), after a delay on a ticket bought through a ticket seller, I want to start the compensation claim from the delayed trip itself, wherever the ticket was bought, so that the compensation does not depend on going to the train company. | Part of it: whether the delay gives a right, the conditions, and the way to the operator's website, whoever sold the ticket; the claim itself is made on that website, so it still goes through the train company (Marco, 2026-11-29) |
 
 **Why these stories belong together:** One story.
 
@@ -40,55 +40,57 @@ Concepts and families are references only: the behaviour below comes from the st
 
 ## Description
 
-Lets the commuter start a compensation claim or a complaint from the delayed trip itself, wherever the ticket was bought.
+Shows the commuter's past trips with a delay and, only where the delay meets the conditions of the trip's operator, lets them ask for compensation: the conditions are explained, and the request is made on the operator's own website (Marco, 2026-11-29).
 
 ## Operating logic
 
-- **Starts when:** A trip of the commuter arrives late enough to give a right to compensation, or the commuter opens a past trip.
-- **Needs to know:** The trip and its real delay (SPEC-04, SPEC-02); the ticket used and its seller (SPEC-10); the compensation rules of the operator.
+- **Starts when:** The commuter opens the claims from Tickets, or a message after a delayed trip whose delay meets the operator's conditions.
+- **Needs to know:** The trip and its real delay, with its source (SPEC-04, SPEC-02); the ticket used and its seller (SPEC-10); the compensation conditions of each operator, which the product is taken to have (Marco, 2026-11-29).
 - **Rules:**
-  1. After a delayed trip, tell the commuter whether the delay may give compensation under the operator's rules.
-  2. Start the claim from the trip, with the trip, the delay and the ticket filled in.
-  3. Send the claim to whoever handles it, whether the ticket was bought from the operator or a seller [technology choice open].
-  4. Show the state of the claim until it is answered.
-- **States:** Claim: `possible` → `started` → `sent` → `answered` or `refused`.
-- **The user receives:** Inside the product: whether a claim is possible, and its state.
+  1. For each past trip with a delay, say whether the delay may give compensation under its operator's conditions, and how much of the price.
+  2. Show "Ask for compensation" only on a trip whose delay meets its operator's conditions; on the others, say from how many minutes that operator pays.
+  3. "Ask for compensation" opens a modal with the operator's conditions for that trip (the shares by minutes late and the other conditions: time to ask, ticket code, and so on), the ticket, and "Request on the operator's website".
+  4. "Request on the operator's website" leads to the operator's own website, where the request is made; the product says so, and goes no further: it does not fill, send or follow the claim (Marco, 2026-11-29). A ticket bought from a seller is claimed from the operator too.
+- **States:** A past trip: compensation possible, or not, under its operator's conditions. No state of a claim: the claim is made outside the product.
+- **The user receives:** Inside the product: whether compensation is possible, the conditions, and the way to the operator's website. Outside the product: a message after a delayed trip that meets the conditions.
 - **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); Tickets held ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md))
 - **Provides:** none
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Claims** (PG-08): the whole page; **Tickets** (PG-07): a link to the claims of past trips.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Claims** (PG-08): the whole page; **Tickets** (PG-07): a link to the claims of past trips, under the tickets.
 - **Components:**
-  - `<claim-list>`: the past trips with a delay, what may be owed for each, and the state of its claim; reads `claims.trips[]`, `claims.rules[]`; reacts to a trip being opened.
-  - `<claim-prepared>`: the claim prepared from the trip: run, delay with its source, ticket and seller, ready to send; reads `claims.trips[]`, `tickets[]`; reacts to "Send".
-  - `<fact-line>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the delay and its source.
+  - `<claim-list>`: the past trips with a delay, each with its run, date, minutes late and their source, operator and seller, and whether it may give compensation and how much; "Ask for compensation" only where the conditions are met; reads `claims.trips[]`, `claims.operators[]`; reacts to "Ask for compensation", which opens `<claim-conditions>`.
+  - `<claim-conditions>`: the modal: the operator's conditions for the trip, the ticket, "Request on the operator's website", which says that the request is made there and nothing more, and "Close"; reads the trip and its operator.
 - **Datasets:**
-  - `claims` (defined here): `rules[{from_minutes, share}]`, `trips[{id, date, run, delay, ticket, seller, via_seller, price, state, answer}]`.
-  - `tickets` (defined in the foundation): the ticket of the trip.
+  - `claims` (defined here): `operators[{id, name, rules[{from_minutes, share}], conditions[], site}]`, `trips[{id, date, run, operator, delay, delay_source, ticket, seller, price}]`. Mock: four past trips of the Verona–Milan commuter, two that meet the conditions (34 and 65 minutes with the national operator) and two that do not (12 minutes; 42 minutes with an operator that pays from 60).
+  - `notifications` (defined in the foundation): a `claims` entry, the message after a delayed trip that meets the conditions.
 - **Simulated events:**
-  - The answer to a claim: a control moves the claim to `answered` and shows `answer`.
+  - The message after a delayed trip: the lock screen shows the `claims` entry of `notifications`, which opens Claims.
+  - "Request on the operator's website" opens nothing: a line says the request would be made there.
 
 ## When things go wrong
 
-- **No ticket entered for the trip:** the claim cannot be filled; the commuter is led to SPEC-10 to enter it.
-- **The real delay is unknown:** the commuter enters it, marked as their own.
-- **The claim cannot be sent:** it is kept and the commuter is told.
+- **No ticket entered for the trip:** the conditions are shown, and the commuter is told to have the ticket at hand; it can be entered in Tickets (SPEC-10).
+- **The real delay is unknown:** no compensation is said possible; the operator's conditions still say from how many minutes it pays.
+- **The conditions of an operator are unknown:** the trip says so, with no button.
 
 ## Out of scope
 
-Refunds for tickets not used (SPEC-10).
+Refunds for tickets not used (SPEC-10). Filling, sending and following the claim inside the product: it is made on the operator's website (Marco, 2026-11-29).
 
 ## Acceptance criteria
 
-- **Given** a trip 40 minutes late on a ticket bought from a seller **when** the commuter opens it **then** they can start the claim with the trip, delay and ticket filled in.
-- **Given** a sent claim **when** the commuter looks **then** they see its state.
+- **Given** a trip 34 minutes late with an operator that pays from 30 minutes **when** the commuter opens Claims **then** the trip shows that it may give 25% of the price back, and "Ask for compensation".
+- **Given** a trip 42 minutes late with an operator that pays from 60 minutes **when** the commuter opens Claims **then** there is no button, and the trip says from how many minutes that operator pays.
+- **Given** "Ask for compensation" **when** the commuter taps it **then** a modal shows the operator's conditions, the ticket and "Request on the operator's website".
+- **Given** "Request on the operator's website" **when** the commuter taps it **then** the product says the request is made on the operator's website, and nothing else happens.
 
 ## Open questions
 
 Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open_questions_index.md), with its chain to the research.
 
-- **[OQ-27](01_Open_Questions/OQ-27_claims-on-tickets-from-a-seller.md)** How does a compensation claim reach the operator when the ticket was bought from a ticket seller? [technology choice open] Research: ⚠ not supported.
+- **[OQ-27](01_Open_Questions/OQ-27_claims-on-tickets-from-a-seller.md)** How does a compensation claim reach the operator when the ticket was bought from a ticket seller? [technology choice open] Research: ⚠ not supported. Decided on 2026-11-29: the request is made on the operator's website, whoever sold the ticket.
 
 ## Connections
 

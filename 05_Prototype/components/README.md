@@ -20,6 +20,8 @@ The web components of the prototype, one file per component, named after its tag
 | `ticket-show.js` | `<ticket-show>`: the ticket ready to show in one step, also with no signal | SPEC-10 | SPEC-10 |
 | `ticket-move.js` | `<ticket-move>`: the runs or days a ticket can be moved to, with the cost, before yes | SPEC-10 | SPEC-10 |
 | `ticket-entry.js` | `<ticket-entry>`: adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
+| `claim-list.js` | `<claim-list>`: the past trips with a delay; "Ask for compensation" only where the operator's conditions are met | SPEC-12 | SPEC-12 |
+| `claim-conditions.js` | `<claim-conditions>`: the modal with the operator's conditions and the way to its website | SPEC-12 | SPEC-12 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
 | `missing-setup.js` | `<missing-setup>`: what is missing and where it is set up | SPEC-01 | every specification |

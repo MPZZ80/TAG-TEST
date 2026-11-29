@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 22:56
+
+- **Files:** `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/OQ-27_claims-on-tickets-from-a-seller.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-12_compensation-from-the-trip.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/ticket-list.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/claims.js`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/claim-conditions.js`, `05_Prototype/components/claim-list.js`, `05_Prototype/html/claims.html`, `05_Prototype/js/claims.js`
+- **Change:** SPEC-12 built: page Claims (`claims.html`), reached from a link under the tickets and from a lock-screen message. `<claim-list>` shows the past trips with a delay; "Ask for compensation" only where the delay meets the operator's conditions (dataset `claims` rewritten with two operators, their shares, conditions and website, four trips). `<claim-conditions>` is a modal with the conditions, the ticket and "Request on the operator's website", which only says the request is made there. SPEC-12 rewritten to match (rules 1–4, states, architecture, acceptance criteria, F-16 covered in part); `<claim-prepared>`, claim states and the simulated answer removed. SPEC-01 and SPEC-00: page PG-08 and components. OQ-27 decided.
+- **Why:** Marco: "esegui la SPEC-12, però fai in modo che compaia una CTA (ask for compensation) solo per le tratte che hanno un ritardo o corrispondono alle condizioni delle singole compagnie … si apre una modale che spiega le condizioni e c'è una CTA ulteriore per fare una request direttamente sul sito della compagnia, inserisci un messaggio che dica questo e poi non sviluppiamo nulla di più".
+- **Do not:** fill, send or follow the claim inside the product.
+
 ## 2026-11-29 22:42
 
 - **Files:** `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/components/README.md`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/css/style.css`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/js/common.js`

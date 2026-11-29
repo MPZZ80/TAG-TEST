@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 22:42
+date: 2026-11-29 22:56
 method: synthesis
 status: draft
 grade: n/a
@@ -186,7 +186,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-05 | **Ways** | The search for every way door to door: two places, a day and time, the means of transport | The navigation; "Change the search" on Ways found | [SPEC-08](SPEC-08_every-way-door-to-door.md) the whole page; [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) the car way leads to the drive page |
 | PG-06 | **Way detail** | One way, leg by leg, at the length each really takes, with its stations and its ticket | A way on Ways; the usual trip on Today | [SPEC-09](SPEC-09_times-that-can-be-kept.md) the legs and connections at their real length, and their tightness; [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) buying the way as one journey; [SPEC-13](SPEC-13_the-station-ahead.md) the state of its stations, as lines leading to the station page |
 | PG-07 | **Tickets** | The tickets held: show, move, enter one bought elsewhere; which fare fits the days travelled | The navigation; a ticket on Ways out or Way detail | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) the tickets, first; [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) the fare that fits the days, below the tickets; [SPEC-12](SPEC-12_compensation-from-the-trip.md) a link to the claims of past trips |
-| PG-08 | **Claims** | The past trips with a delay, what may be owed, and the claim prepared from the trip | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) the whole page |
+| PG-08 | **Claims** | The past trips with a delay, what may be owed, and, where the operator's conditions are met, the conditions and the way to the operator's website | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) the whole page |
 | PG-09 | **Station** | The state of a station at the hour the commuter will be there: parking, bike places, staff, light, lifts | A station line on Today or Way detail; a message about a facility | [SPEC-13](SPEC-13_the-station-ahead.md) the whole page |
 | PG-10 | **Stop** | The stops still to come and when the commuter will be told of theirs | Today while the trip is under way; the stop message | [SPEC-14](SPEC-14_stop-approaching.md) the whole page |
 | PG-11 | **Drive** | The route the driver chose, a faster one proposed, and the tolls the route needs | Today on a car leg; the car way on Ways; the spoken question | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) the whole page |

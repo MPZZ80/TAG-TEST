@@ -31,7 +31,7 @@ The questions the specifications leave open, one file each, with the chain that 
 | `OQ-24_moving-a-ticket-with-no-signal.md` | Moving a ticket with no signal (SPEC-10; research: ⚠ not supported) |
 | `OQ-25_period-over-which-days-are-counted.md` | The period over which days of travel are counted (SPEC-11; research: partly) |
 | `OQ-26_telling-first-that-the-fare-no-longer-fits.md` | Telling first that the fare no longer fits (SPEC-11; research: ⚠ not supported) |
-| `OQ-27_claims-on-tickets-from-a-seller.md` | Handing a claim to the operator for a ticket from a seller (SPEC-12; research: ⚠ not supported) |
+| `OQ-27_claims-on-tickets-from-a-seller.md` | Handing a claim to the operator for a ticket from a seller (SPEC-12; research: ⚠ not supported; decided 2026-11-29: the request is made on the operator's website) |
 | `OQ-28_source-of-the-state-of-facilities.md` | Where the state of station facilities comes from (SPEC-13; research: ⚠ not supported) |
 | `OQ-29_how-far-before-the-stop.md` | How far before the stop, and how many repeats (SPEC-14; research: ⚠ not supported) |
 | `OQ-30_reaching-a-commuter-who-is-asleep.md` | Reaching a commuter who is asleep (SPEC-14; research: ⚠ not supported) |

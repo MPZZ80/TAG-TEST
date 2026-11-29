@@ -2,7 +2,7 @@
  * Component: <ticket-list>
  * Defined in: SPEC-10 (Architecture), used only there
  * Used by: SPEC-10, on the Tickets page
- * Reads: `DATA.tickets`; holds <ticket-card> and <ticket-entry>
+ * Reads: `DATA.tickets`; holds <ticket-card> and <ticket-entry>; links to the claims of past trips (claims.html, SPEC-12)
  * Reacts to: "ticket-add" from <ticket-entry>, which adds the ticket typed to the list (shown, not kept)
  */
 (function () {
@@ -20,6 +20,7 @@
       DATA.tickets.forEach(add);
       if (!DATA.tickets.length) list.appendChild(P.el("p", "muted", K.none));
       this.appendChild(P.el("p")).appendChild(P.link("ways.html", K.book));
+      this.appendChild(P.el("p")).appendChild(P.link("claims.html", P.T.claim.link)); // the claims of past trips (SPEC-12)
       this.appendChild(document.createElement("ticket-entry"));
       const status = this.appendChild(P.el("p", "meta"));
       status.setAttribute("role", "status");
