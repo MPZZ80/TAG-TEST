@@ -7,11 +7,13 @@
  */
 :root {
   --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --size-display: 1.75rem;
-  --size-title: 1.375rem;
-  --size-text: 1rem;
-  --size-small: 0.875rem;
-  --size-caption: 0.8125rem;
+  --size-display: 1.875rem;
+  --size-title: 1.5rem;
+  --size-card-title: 1.3125rem;
+  --size-text: 1.0625rem; /* 17px, the body size of a phone (WCAG 1.4.4; nothing below 14px, --size-caption) */
+  --size-small: 0.9375rem;
+  --size-caption: 0.875rem;
+  --target: 2.75rem; /* 44px, the smallest touch target of every control (WCAG 2.5.8, Apple HIG) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -84,7 +86,7 @@ h2 {
 h3, h4 { font-size: var(--size-text); font-weight: 600; margin: 0 0 var(--space-1); }
 /* Inside a card, in a dialog and for the trip of the day, h2 is the title of the card, not a section label. */
 .card h2, .modal h2, today-trip > h2 {
-  font-size: 1.25rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--colour-text);
+  font-size: var(--size-card-title); font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--colour-text);
   margin: 0 0 var(--space-1);
 }
 today-trip > h2 { margin-top: var(--space-4); }
@@ -103,7 +105,7 @@ app-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
 .app-bar .meta { color: var(--colour-brand-text); }
 .app-bar nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
 .app-bar nav a, .app-bar .not-built {
-  display: inline-block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; min-height: var(--target); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
   background: var(--colour-brand-field); color: var(--colour-brand-text); font-weight: 500;
 }
 .app-bar nav a[aria-current="page"] { background: var(--colour-surface); color: var(--colour-text); box-shadow: var(--shadow-float); }
@@ -144,20 +146,24 @@ app-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
 /* Controls: white pills with a shadow ("Leave now"); fields on the tinted grey ("Find more trips"); the primary in green. */
 button, select, input { font: inherit; color: var(--colour-text); }
 button {
-  min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill);
+  min-height: var(--target); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill);
   background: var(--colour-surface); box-shadow: var(--shadow-float); font-weight: 500; cursor: pointer;
 }
 button:disabled { opacity: 0.5; cursor: default; }
 select, input:not([type="checkbox"]):not([type="radio"]) {
-  padding: var(--space-2) var(--space-3); border: 0; border-radius: 0.625rem; background: var(--colour-field);
+  min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: 0.625rem; background: var(--colour-field);
 }
-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent); width: 1.1rem; height: 1.1rem; }
+label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; }
+label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--target); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; }
+/* One focus ring for every control: dark on the white page, white on the band and on the phone (WCAG 2.4.7). */
+:focus-visible, input[type="time"]:focus { outline: 3px solid var(--colour-text); outline-offset: 2px; }
+app-bar :focus-visible, .phone :focus-visible { outline-color: var(--colour-brand-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
-  min-height: 2.75rem; background: var(--colour-accent); color: var(--colour-surface);
+  min-height: var(--target); background: var(--colour-accent); color: var(--colour-surface);
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
 }
 .button:hover { text-decoration: none; }
@@ -167,13 +173,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
 .share-apps { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 details { margin-top: var(--space-2); }
-summary { cursor: pointer; color: var(--colour-accent); font-weight: 600; }
+summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color: var(--colour-accent); font-weight: 600; }
 
 /* Small round buttons, white with a shadow, as the close and position buttons on the map. */
 .info {
-  min-height: 0; width: 1.75rem; height: 1.75rem; padding: 0; border-radius: var(--radius-pill);
+  position: relative; min-height: 0; width: 1.75rem; height: 1.75rem; padding: 0; border-radius: var(--radius-pill);
   color: var(--colour-accent); font-style: italic; vertical-align: middle;
 }
+.info::after { content: ""; position: absolute; inset: calc((1.75rem - var(--target)) / 2); } /* the same small circle, a 44px touch area */
 
 .modal {
   border: 0; border-radius: var(--radius); box-shadow: var(--shadow-float); padding: var(--space-4);
@@ -194,7 +201,7 @@ summary { cursor: pointer; color: var(--colour-accent); font-weight: 600; }
 }
 .notification:hover { text-decoration: none; }
 
-.back { display: inline-block; margin-top: var(--space-2); }
+.back { display: inline-flex; align-items: center; min-height: var(--target); margin-top: var(--space-2); }
 
 /* The legs of the trip of the day, as on the right screen of the reference: a ride in a white card, with a line in
    the colour of its means and hollow rings; walking between the cards on a dotted grey line. */
@@ -219,7 +226,9 @@ summary { cursor: pointer; color: var(--colour-accent); font-weight: 600; }
 .leg.mode-walk, .leg.mode-lift, .leg.mode-bicycle { --leg-colour: var(--colour-muted); }
 .leg.mode-walk::after, .leg.mode-lift::after, .leg.mode-bicycle::after { background: none; border-left: 3px dotted var(--leg-colour); width: 0; top: 0; }
 .leg.mode-walk::before, .leg.mode-lift::before, .leg.mode-bicycle::before { width: 0.6rem; height: 0.6rem; left: 1.27rem; top: 1.3rem; background: var(--leg-colour); border: 0; }
-.leg-done { opacity: 0.55; }
+/* A leg done is greyed by its colour and its line, not by opacity, so that its text keeps 4.5:1 (WCAG 1.4.3). */
+.leg-done, .leg-done h3 a { color: var(--colour-muted); }
+.leg-done::before, .leg-done::after { opacity: 0.55; }
 .leg-active::before { background: var(--leg-colour); }
 today-trip > .card { margin-top: var(--space-4); }
 .alt { margin-left: var(--space-3); }
@@ -267,12 +276,12 @@ fieldset { border: 0; padding: 0; margin: var(--space-3) 0; }
 legend { font-weight: 600; padding: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
 .chip { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0;
-  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--colour-field);
+  justify-content: center; min-height: var(--target); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--colour-field);
   font-size: var(--size-small); cursor: pointer; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip:has(input:checked) { background: var(--colour-accent); color: var(--colour-surface); }
 .chip:has(input:focus-visible) { outline: 2px solid var(--colour-text); outline-offset: 2px; }
-.chip-note { font-size: var(--size-caption); opacity: 0.8; }
+.chip-note { font-size: var(--size-caption); }
 .chip-group { font-weight: 600; }
 .mode-details { margin: var(--space-1) 0; }
 .mode-details summary { font-size: var(--size-small); }
@@ -282,7 +291,7 @@ legend { font-weight: 600; padding: 0; }
 
 /* The steps of the set-up, in a row that scrolls; the current one marked. */
 .steps { display: flex; gap: var(--space-1); overflow-x: auto; list-style: none; padding: 0; margin: var(--space-3) 0 var(--space-1); }
-.steps button { min-height: 2.25rem; padding: var(--space-1) var(--space-3); font-size: var(--size-small); white-space: nowrap; }
+.steps button { min-height: var(--target); padding: var(--space-1) var(--space-3); font-size: var(--size-small); white-space: nowrap; }
 .steps button[aria-current] { background: var(--colour-accent); color: var(--colour-surface); }
 .door-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .summary { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); }
@@ -372,6 +381,8 @@ polyline { fill: none; }
 /* Mobile view: the page in a phone frame, 390 × 844 CSS px (the common size of today's phones), a thick line for the body. */
 .device { box-sizing: content-box; width: 390px; height: 844px; margin: var(--space-4) auto; border: 12px solid #1a1a1a; border-radius: 52px; overflow: auto; background: var(--colour-page); }
 .device .phone { max-width: none; min-height: 100%; margin: 0; border-radius: 0; box-sizing: border-box; }
+/* On a screen narrower than the frame (a real phone, 320px included) the frame goes and the page takes the screen (WCAG 1.4.10). */
+@media (max-width: 440px) { .device { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; } }
 
 /* Desktop view: the configurator behind a gear top right, invisible until the pointer or the focus gets there. */
 .config-float { position: fixed; top: var(--space-2); right: var(--space-2); z-index: 100; }
@@ -387,5 +398,5 @@ polyline { fill: none; }
 .phone .notification { background: var(--colour-phone-card); color: var(--colour-text); }
 .phone .notification .meta { color: var(--colour-muted); }
 .phone-open, .lock-none { text-align: center; }
-.phone-open a { color: var(--colour-phone-text); }
+.phone-open a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--colour-phone-text); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

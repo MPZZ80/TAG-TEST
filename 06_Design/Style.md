@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 21:26
+date: 2026-11-29 23:31
 method: synthesis
 status: draft
 grade: n/a
@@ -97,11 +97,11 @@ From transit-itinerary (revision of 2026-11-23).
 
 | Token | Size | Weight | Use |
 | --- | --- | --- | --- |
-| `--size-display` | 1.75rem | 600 | The leading fact of a card |
-| `--size-title` | 1.375rem | 600 | Page titles; card titles at 1.25rem |
-| `--size-text` | 1rem | 500 | Text, rows of lists |
-| `--size-small` | 0.875rem | 500 | Subtitles, durations, captions |
-| `--size-caption` | 0.8125rem | 500, uppercase, letter-spacing 0.04em | Section labels ("Other options"), table heads |
+| `--size-display` | 1.875rem | 600 | The leading fact of a card |
+| `--size-title` | 1.5rem | 600 | Page titles; card titles at `--size-card-title` 1.3125rem |
+| `--size-text` | 1.0625rem (17px) | 500 | Text, rows of lists |
+| `--size-small` | 0.9375rem | 500 | Subtitles, durations, captions |
+| `--size-caption` | 0.875rem (14px, the smallest text) | 500, uppercase, letter-spacing 0.04em | Section labels ("Other options"), table heads |
 
 ## Spacing and grid
 
@@ -215,11 +215,13 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 ```css
 :root {
   --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --size-display: 1.75rem;
-  --size-title: 1.375rem;
-  --size-text: 1rem;
-  --size-small: 0.875rem;
-  --size-caption: 0.8125rem;
+  --size-display: 1.875rem;
+  --size-title: 1.5rem;
+  --size-card-title: 1.3125rem;
+  --size-text: 1.0625rem;
+  --size-caption: 0.875rem;
+  --size-small: 0.9375rem;
+  --target: 2.75rem; /* 44px, the least height of every control */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;

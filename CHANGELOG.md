@@ -30,6 +30,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Why:** Marco: "esegui la SPEC-12, però fai in modo che compaia una CTA (ask for compensation) solo per le tratte che hanno un ritardo o corrispondono alle condizioni delle singole compagnie … si apre una modale che spiega le condizioni e c'è una CTA ulteriore per fare una request direttamente sul sito della compagnia, inserisci un messaggio che dica questo e poi non sviluppiamo nulla di più".
 - **Do not:** fill, send or follow the claim inside the product.
 
+## 2026-11-29 23:31
+
+- **Files:** `.claude/agents/accessibility.md`, `05_Prototype/Accessibility_report.md`, `05_Prototype/css/style.css`, `05_Prototype/README.md`, `06_Design/Style.md`, `AGENTS.md`
+- **Change:** File created: the accessibility agent (WCAG 2.2 AA, mobile 390 × 844 reference: font sizes, 44px targets, contrast, reflow at 320px, focus), which writes its report in a file created: `Accessibility_report.md` (A11Y-01 to A11Y-23, doubts for Marco). Applied in `style.css`: type larger (body 17px, smallest text 14px, titles up), `--target` 44px on pills, buttons, fields, chips, steps, disclosures and checkbox rows, a visible focus ring, completed legs grey instead of faded, the phone frame dropped below 440px wide. Style.md typography and tokens updated to match. Open, waiting for Marco: white on the green band (2.4:1), tram and scooter segments (3.3:1), map labels, text links. AGENTS.md instruction 54; 42 noted as updated.
+- **Why:** Marco: "mi sembra che gli elementi sono troppo piccoli per quella dimensione. Crea un agente dedicato all'accessibilità … almeno ad un livello AA"; "fagli creare un report delle irregolarità e delle azioni per risolverle, se ci sono dei dubbi fammi sapere".
+
 ## 2026-11-29 22:42
 
 - **Files:** `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/components/README.md`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/css/style.css`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/js/common.js`
