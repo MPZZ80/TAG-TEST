@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 21:36
+
+- **Files:** `02_Analysis/01_Touchpoints/TP-079_sitting-traffic-nothing-else.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md`, `04_Specifications/01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-02_real-state-of-the-run.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `Index.md`, `04_Specifications/01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md`
+- **Change:** File created: OQ-38, city traffic on the legs inside a city, partly decided (the options available in the city are shown as the alternatives elsewhere, SPEC-02 rule 20); open: the source of the traffic, how much slower counts, whether the commuter is told before leaving. Chain to the research through TP-079, the interview notes it quotes, GR-035 and AP-027; research: partly. Linked from SPEC-08 and SPEC-02 (Open questions, Connections, related), SPEC-00, the open questions index (count now 38: 2 supported, 11 partly, 25 not supported) and README, OQ-35, TP-079, `Index.md`. OQ-34 state set to partly decided, matching its decision of the previous change.
+- **Why:** Marco: "apri la domanda aperta sul traffico cittadino: … il traffico cittadino avrà le opzioni disponibili in città, quindi verranno visualizzate le opzioni come fatto nelle altre occasioni".
+
 ## 2026-11-29 21:28
 
 - **Files:** `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`, `05_Prototype/components/mode-picker.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/modes.js`, `05_Prototype/data/ways.js`

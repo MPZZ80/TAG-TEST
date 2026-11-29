@@ -42,6 +42,7 @@ The questions the specifications leave open, one file each, with the chain that 
 | `OQ-35_problems-on-car-and-walking-legs.md` | Problems on car and walking legs, and the source of the data (SPEC-02; research: partly) |
 | `OQ-36_the-map-of-a-route.md` | The map of the route of an alternative (SPEC-02; research: ⚠ not supported) |
 | `OQ-37_legs-moving-on-without-position.md` | How legs move on without consent to use the position (SPEC-01; research: ⚠ not supported) |
+| `OQ-38_city-traffic-on-the-legs-in-a-city.md` | City traffic on the legs inside a city (SPEC-08, SPEC-02; research: partly; partly decided 2026-11-29: the city options shown as alternatives) |
 
 - 33 questions, all `open`. Research support: 2 supported, 9 partly, 22 not supported (marked ⚠).
 - Read the index first, then open only the question you need. Each file holds the question, why it is open, the chain to the research and what the research says.

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 21:25
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
@@ -19,8 +19,8 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Raised in** | [SPEC-17](../SPEC-17_trips.md) |
 | **Marker** | [not traced] |
 | **Research support** | ⚠ Not supported by the research: the stories name days of travel for one trip only |
-| **State** | open |
-| **Decision** | none yet |
+| **State** | partly decided |
+| **Decision** | Every trip says how often it is made; the weekdays of the trip followed are the days of travel of the alerts and of Today; how often gives the days of the fare. Open: alerts for a trip with no set weekdays |
 | **Decided on** | 2026-11-29 (Marco): every trip says how often it is made (once, on set weekdays, some days a week, some days a month), asked when it is entered; the weekdays of the trip followed are the days of travel of the alerts and of Today, and how often it is made gives the days of the fare. Open: alerts for a trip with no set weekdays |
 
 ## Why it is open

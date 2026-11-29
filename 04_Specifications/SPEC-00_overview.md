@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-29 21:25
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, output, planning, information, disruption]
-related: [Spec_instructions.md, SPEC-01_foundation.md, SPEC-02_real-state-of-the-run.md, SPEC-03_alerts-on-the-usual-trip.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-06_those-waiting-are-told.md, SPEC-07_the-connection-ahead.md, SPEC-08_every-way-door-to-door.md, SPEC-09_times-that-can-be-kept.md, SPEC-10_tickets-that-work-when-needed.md, SPEC-11_the-fare-that-fits-the-days.md, SPEC-12_compensation-from-the-trip.md, SPEC-13_the-station-ahead.md, SPEC-14_stop-approaching.md, SPEC-15_the-route-stays-with-the-driver.md, SPEC-16_sessions-still-running.md, SPEC-17_trips.md, 00_User_Stories_index.md, 00_Features_index.md, 00_Touchpoints_index.md, 00_How_might_we_index.md, 03_Families_index.md, 04_Ideas_prioritization.md, 00_Open_questions_index.md]
+related: [Spec_instructions.md, SPEC-01_foundation.md, SPEC-02_real-state-of-the-run.md, SPEC-03_alerts-on-the-usual-trip.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-06_those-waiting-are-told.md, SPEC-07_the-connection-ahead.md, SPEC-08_every-way-door-to-door.md, SPEC-09_times-that-can-be-kept.md, SPEC-10_tickets-that-work-when-needed.md, SPEC-11_the-fare-that-fits-the-days.md, SPEC-12_compensation-from-the-trip.md, SPEC-13_the-station-ahead.md, SPEC-14_stop-approaching.md, SPEC-15_the-route-stays-with-the-driver.md, SPEC-16_sessions-still-running.md, SPEC-17_trips.md, 00_User_Stories_index.md, 00_Features_index.md, 00_Touchpoints_index.md, 00_How_might_we_index.md, 03_Families_index.md, 04_Ideas_prioritization.md, 00_Open_questions_index.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # Specifications: Overview
@@ -282,6 +282,7 @@ All the open questions of the specifications, 33 in all, one file each in [01_Op
 | [OQ-35](01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md) | Problems on car and walking legs: whether commuters want them, and the source of the data | SPEC-02 | [not traced] [technology choice open] | partly |
 | [OQ-36](01_Open_Questions/OQ-36_the-map-of-a-route.md) | The map of a leg and of a route, with the live position | SPEC-02 | [technology choice open] | ⚠ not supported |
 | [OQ-37](01_Open_Questions/OQ-37_legs-moving-on-without-position.md) | Legs moving on without the position | SPEC-01 | [not traced] | ⚠ not supported |
+| [OQ-38](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md) | City traffic on the legs in a city | SPEC-08, SPEC-02 | [not traced] [technology choice open] | partly |
 
 ## Connections
 
@@ -314,3 +315,4 @@ All the open questions of the specifications, 33 in all, one file each in [01_Op
 - [OQ-35_problems-on-car-and-walking-legs.md](01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md): an open question of the specifications.
 - [OQ-36_the-map-of-a-route.md](01_Open_Questions/OQ-36_the-map-of-a-route.md): an open question of the specifications.
 - [OQ-37_legs-moving-on-without-position.md](01_Open_Questions/OQ-37_legs-moving-on-without-position.md): an open question of the specifications.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md): an open question of the specifications.

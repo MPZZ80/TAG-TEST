@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-21 17:53
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, desk, questions, disruption, first-last-mile]
-related: [00_Open_questions_index.md, SPEC-02_real-state-of-the-run.md, F-14b_state-usual-drive-known.md, F-05_legs-both-ends-real.md, TP-045_checking-traffic-app-before.md, TP-079_sitting-traffic-nothing-else.md, TP-108_car-commuter-meets-traffic.md, 07_survey_results.md, Matteo_Rizzetto_notes.md, GR-035_bfs-are_2023_mikrozensus-mobilitaet-verkehr-2021.md, OR-001_apple-app-store_2026_google-maps-it.md]
+related: [00_Open_questions_index.md, SPEC-02_real-state-of-the-run.md, F-14b_state-usual-drive-known.md, F-05_legs-both-ends-real.md, TP-045_checking-traffic-app-before.md, TP-079_sitting-traffic-nothing-else.md, TP-108_car-commuter-meets-traffic.md, 07_survey_results.md, Matteo_Rizzetto_notes.md, GR-035_bfs-are_2023_mikrozensus-mobilitaet-verkehr-2021.md, OR-001_apple-app-store_2026_google-maps-it.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # OQ-35: Problems on car and walking legs
@@ -50,6 +50,7 @@ Traffic on the way to work is common (a fifth of drivers weekly in Switzerland) 
 ## Connections
 
 - [SPEC-02_real-state-of-the-run.md](../SPEC-02_real-state-of-the-run.md): the specification that raises this question.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](OQ-38_city-traffic-on-the-legs-in-a-city.md): the same traffic, as a reason to change means on a leg inside a city.
 - [F-14b_state-usual-drive-known.md](../../02_Analysis/02_Features/F-14b_state-usual-drive-known.md), [F-05_legs-both-ends-real.md](../../02_Analysis/02_Features/F-05_legs-both-ends-real.md): the features behind it.
 - [TP-045_checking-traffic-app-before.md](../../02_Analysis/01_Touchpoints/TP-045_checking-traffic-app-before.md), [TP-079_sitting-traffic-nothing-else.md](../../02_Analysis/01_Touchpoints/TP-079_sitting-traffic-nothing-else.md), [TP-108_car-commuter-meets-traffic.md](../../02_Analysis/01_Touchpoints/TP-108_car-commuter-meets-traffic.md): the touchpoints of the chain.
 - [07_survey_results.md](../../01_Research/05_Survey/07_survey_results.md), [Matteo_Rizzetto_notes.md](../../01_Research/04_Interviews/Matteo_Rizzetto_notes.md), [GR-035_bfs-are_2023_mikrozensus-mobilitaet-verkehr-2021.md](../../01_Research/03_Desk_Research/Doc_Notes/Global_Reports/GR-035_bfs-are_2023_mikrozensus-mobilitaet-verkehr-2021.md), [OR-001_apple-app-store_2026_google-maps-it.md](../../01_Research/03_Desk_Research/Doc_Notes/Online_Reviews/OR-001_apple-app-store_2026_google-maps-it.md): the evidence quoted.

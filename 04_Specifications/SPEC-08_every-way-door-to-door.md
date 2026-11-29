@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-29 21:28
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, output, planning, mode-choice, tools, habit]
-related: [US-F-04_one-search-one-booking.md, US-F-10_car-against-train-office.md, F-04_one-search-one-booking.md, F-10_car-against-train-office.md, HMW-06_help-verona-milan-commuter-booking.md, HMW-07_let-verona-milan-commuter-he.md, HMW-13_help-como-commuter-looking-timetables.md, SPEC-00_overview.md, SPEC-01_foundation.md, SPEC-09_times-that-can-be-kept.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-10_tickets-that-work-when-needed.md, SPEC-17_trips.md, OQ-19_a-lift-as-a-way.md, OQ-20_which-car-costs-are-counted.md]
+related: [US-F-04_one-search-one-booking.md, US-F-10_car-against-train-office.md, F-04_one-search-one-booking.md, F-10_car-against-train-office.md, HMW-06_help-verona-milan-commuter-booking.md, HMW-07_let-verona-milan-commuter-he.md, HMW-13_help-como-commuter-looking-timetables.md, SPEC-00_overview.md, SPEC-01_foundation.md, SPEC-09_times-that-can-be-kept.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-10_tickets-that-work-when-needed.md, SPEC-17_trips.md, OQ-19_a-lift-as-a-way.md, OQ-20_which-car-costs-are-counted.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # SPEC-08: Every Way Door to Door
@@ -122,6 +122,7 @@ Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open
 
 - **[OQ-19](01_Open_Questions/OQ-19_a-lift-as-a-way.md)** Does a lift from a relative or friend count as one of the ways from door to door? [not traced] Research: supported.
 - **[OQ-20](01_Open_Questions/OQ-20_which-car-costs-are-counted.md)** Which costs of the car are counted when it is compared with the train: fuel, tolls, parking? [not traced] Research: partly.
+- **[OQ-38](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md)** How does city traffic count on the legs inside a city: its source, how much slower counts, told before leaving? Partly decided: the options available in the city are shown, as the alternatives elsewhere. [not traced] [technology choice open] Research: partly.
 
 ## Connections
 
@@ -141,3 +142,4 @@ Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open
 - [SPEC-17_trips.md](SPEC-17_trips.md): depends on elements this specification provides: a way saved joins the trips.
 - [OQ-19_a-lift-as-a-way.md](01_Open_Questions/OQ-19_a-lift-as-a-way.md): an open question this specification raises.
 - [OQ-20_which-car-costs-are-counted.md](01_Open_Questions/OQ-20_which-car-costs-are-counted.md): an open question this specification raises.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md): an open question this specification raises.

@@ -1,19 +1,19 @@
 ---
 source: Claude
-date: 2026-11-22 17:31
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, synthesis]
-related: [SPEC-00_overview.md, 04_open_issues.md, OQ-01_sources-of-the-real-position.md, OQ-02_age-limit-of-a-fact.md, OQ-03_reaching-the-commuter-without-looking.md, OQ-04_suggesting-the-usual-trip.md, OQ-05_more-than-one-usual-trip.md, OQ-06_length-of-the-record-of-past-runs.md, OQ-07_saying-that-nothing-changed.md, OQ-08_how-early-works-and-strikes-are-told.md, OQ-09_first-view-with-no-usual-trip.md, OQ-10_another-run-taken-without-saying.md, OQ-11_whether-every-break-is-sent.md, OQ-12_cost-of-each-way-out.md, OQ-13_when-a-vehicle-not-seen-is-not-coming.md, OQ-14_minors-using-the-product-alone.md, OQ-15_when-the-contact-is-told-again.md, OQ-16_telling-the-contact-when-to-set-off.md, OQ-17_how-early-before-a-change.md, OQ-18_asking-a-connection-to-wait.md, OQ-19_a-lift-as-a-way.md, OQ-20_which-car-costs-are-counted.md, OQ-21_source-of-walking-times.md, OQ-22_how-long-records-are-kept-to-time-a-leg.md, OQ-23_booking-and-paying-across-sellers.md, OQ-24_moving-a-ticket-with-no-signal.md, OQ-25_period-over-which-days-are-counted.md, OQ-26_telling-first-that-the-fare-no-longer-fits.md, OQ-27_claims-on-tickets-from-a-seller.md, OQ-28_source-of-the-state-of-facilities.md, OQ-29_how-far-before-the-stop.md, OQ-30_reaching-a-commuter-who-is-asleep.md, OQ-31_whether-a-drivers-route-fits.md, OQ-32_how-a-session-is-known-and-ended.md, OQ-33_the-reminder-interval.md, OQ-34_days-of-travel-with-a-list-of-trips.md, OQ-35_problems-on-car-and-walking-legs.md, OQ-36_the-map-of-a-route.md, OQ-37_legs-moving-on-without-position.md]
+related: [SPEC-00_overview.md, 04_open_issues.md, OQ-01_sources-of-the-real-position.md, OQ-02_age-limit-of-a-fact.md, OQ-03_reaching-the-commuter-without-looking.md, OQ-04_suggesting-the-usual-trip.md, OQ-05_more-than-one-usual-trip.md, OQ-06_length-of-the-record-of-past-runs.md, OQ-07_saying-that-nothing-changed.md, OQ-08_how-early-works-and-strikes-are-told.md, OQ-09_first-view-with-no-usual-trip.md, OQ-10_another-run-taken-without-saying.md, OQ-11_whether-every-break-is-sent.md, OQ-12_cost-of-each-way-out.md, OQ-13_when-a-vehicle-not-seen-is-not-coming.md, OQ-14_minors-using-the-product-alone.md, OQ-15_when-the-contact-is-told-again.md, OQ-16_telling-the-contact-when-to-set-off.md, OQ-17_how-early-before-a-change.md, OQ-18_asking-a-connection-to-wait.md, OQ-19_a-lift-as-a-way.md, OQ-20_which-car-costs-are-counted.md, OQ-21_source-of-walking-times.md, OQ-22_how-long-records-are-kept-to-time-a-leg.md, OQ-23_booking-and-paying-across-sellers.md, OQ-24_moving-a-ticket-with-no-signal.md, OQ-25_period-over-which-days-are-counted.md, OQ-26_telling-first-that-the-fare-no-longer-fits.md, OQ-27_claims-on-tickets-from-a-seller.md, OQ-28_source-of-the-state-of-facilities.md, OQ-29_how-far-before-the-stop.md, OQ-30_reaching-a-commuter-who-is-asleep.md, OQ-31_whether-a-drivers-route-fits.md, OQ-32_how-a-session-is-known-and-ended.md, OQ-33_the-reminder-interval.md, OQ-34_days-of-travel-with-a-list-of-trips.md, OQ-35_problems-on-car-and-walking-legs.md, OQ-36_the-map-of-a-route.md, OQ-37_legs-moving-on-without-position.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # Open Questions of the Specifications
 
 The questions the specifications leave open, one file each, so that they can be checked and decided later. Each file traces the question back to the research: specification, user story, feature, touchpoint, and the interview, survey or source quoted there.
 
-33 questions. Research support: 2 supported, 9 partly, 22 not supported. A question the research does not support is kept and marked ⚠.
+38 questions. Research support: 2 supported, 11 partly, 25 not supported. A question the research does not support is kept and marked ⚠.
 
 ## How to read it
 
@@ -58,10 +58,11 @@ The questions the specifications leave open, one file each, so that they can be 
 | [OQ-31](OQ-31_whether-a-drivers-route-fits.md) | Does a product mostly about public transport also look after a commuter's drive, as story F-14a asks? | SPEC-15 | [not traced] | partly | open |
 | [OQ-32](OQ-32_how-a-session-is-known-and-ended.md) | How does the product know that a paid session (parking, a shared vehicle) is running, and can it end the session by itself? | SPEC-16 | [technology choice open] | ⚠ not supported | open |
 | [OQ-33](OQ-33_the-reminder-interval.md) | After how long is the commuter reminded of a session still running, and how often? | SPEC-16 | [not traced] | ⚠ not supported | open |
-| [OQ-34](OQ-34_days-of-travel-with-a-list-of-trips.md) | Trips have no days of their own: which days do the alerts and the fare count as days of travel? | SPEC-17 | [not traced] | ⚠ not supported | open |
+| [OQ-34](OQ-34_days-of-travel-with-a-list-of-trips.md) | Trips have no days of their own: which days do the alerts and the fare count as days of travel? | SPEC-17 | [not traced] | ⚠ not supported | partly decided 2026-11-29: every trip says how often it is made; open: alerts for a trip with no set weekdays |
 | [OQ-35](OQ-35_problems-on-car-and-walking-legs.md) | Do commuters want to be told of traffic, accidents and works on their car and walking legs, and which services would tell the product? | SPEC-02 | [not traced] [technology choice open] | partly | open |
 | [OQ-36](OQ-36_the-map-of-a-route.md) | Which map shows the route of an alternative in the product, and from which service? | SPEC-02 | [technology choice open] | ⚠ not supported | open |
 | [OQ-37](OQ-37_legs-moving-on-without-position.md) | Without consent to use the position, how does a leg move from to do to in progress to completed? | SPEC-01 | [not traced] | ⚠ not supported | open |
+| [OQ-38](OQ-38_city-traffic-on-the-legs-in-a-city.md) | How does city traffic count on the legs inside a city: its source, how much slower counts, told before leaving? | SPEC-08, SPEC-02 | [not traced] [technology choice open] | partly | partly decided 2026-11-29: the city options are shown as the alternatives elsewhere |
 
 ## Connections
 
@@ -104,3 +105,4 @@ The questions the specifications leave open, one file each, so that they can be 
 - [OQ-35_problems-on-car-and-walking-legs.md](OQ-35_problems-on-car-and-walking-legs.md): one open question.
 - [OQ-36_the-map-of-a-route.md](OQ-36_the-map-of-a-route.md): one open question.
 - [OQ-37_legs-moving-on-without-position.md](OQ-37_legs-moving-on-without-position.md): one open question.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](OQ-38_city-traffic-on-the-legs-in-a-city.md): one open question.

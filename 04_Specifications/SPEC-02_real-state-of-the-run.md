@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-23 21:36
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, output, information, disruption, late-info, unreliable-service]
-related: [OQ-37_legs-moving-on-without-position.md, OQ-36_the-map-of-a-route.md, OQ-35_problems-on-car-and-walking-legs.md, US-F-01_real-state-vehicle-source.md, US-F-02_ways-still-open-trip.md, F-02_ways-still-open-trip.md, HMW-03_help-teenager-waiting-late-evening.md, SPEC-17_trips.md, F-01_real-state-vehicle-source.md, HMW-01_help-como-commuter-standing-platform.md, HMW-02_spare-como-commuter-platform-during.md, SPEC-00_overview.md, SPEC-01_foundation.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-03_alerts-on-the-usual-trip.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-06_those-waiting-are-told.md, SPEC-07_the-connection-ahead.md, SPEC-09_times-that-can-be-kept.md, SPEC-12_compensation-from-the-trip.md, SPEC-14_stop-approaching.md, OQ-01_sources-of-the-real-position.md, OQ-02_age-limit-of-a-fact.md, OQ-06_length-of-the-record-of-past-runs.md]
+related: [OQ-37_legs-moving-on-without-position.md, OQ-36_the-map-of-a-route.md, OQ-35_problems-on-car-and-walking-legs.md, US-F-01_real-state-vehicle-source.md, US-F-02_ways-still-open-trip.md, F-02_ways-still-open-trip.md, HMW-03_help-teenager-waiting-late-evening.md, SPEC-17_trips.md, F-01_real-state-vehicle-source.md, HMW-01_help-como-commuter-standing-platform.md, HMW-02_spare-como-commuter-platform-during.md, SPEC-00_overview.md, SPEC-01_foundation.md, SPEC-04_todays-trip-at-a-glance.md, SPEC-03_alerts-on-the-usual-trip.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-06_those-waiting-are-told.md, SPEC-07_the-connection-ahead.md, SPEC-09_times-that-can-be-kept.md, SPEC-12_compensation-from-the-trip.md, SPEC-14_stop-approaching.md, OQ-01_sources-of-the-real-position.md, OQ-02_age-limit-of-a-fact.md, OQ-06_length-of-the-record-of-past-runs.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # SPEC-02: The Real State of the Run
@@ -151,6 +151,7 @@ Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open
 - **[OQ-02](01_Open_Questions/OQ-02_age-limit-of-a-fact.md)** After how long without news is a fact (a time, a state, a position) marked outdated, and a run marked `no news`? [not traced] Research: ⚠ not supported.
 - **[OQ-36](01_Open_Questions/OQ-36_the-map-of-a-route.md)** Which map shows the route of an alternative in the product, and from which service? [technology choice open] Research: ⚠ not supported.
 - **[OQ-35](01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md)** Do commuters want to be told of traffic, accidents and works on their car and walking legs, and which services would tell the product? [not traced] [technology choice open] Research: partly.
+- **[OQ-38](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md)** How does city traffic count on the legs inside a city? Partly decided: a city leg slowed by traffic gets the options available in the city, shown as the alternatives of rule 20. [not traced] [technology choice open] Research: partly.
 - **[OQ-06](01_Open_Questions/OQ-06_length-of-the-record-of-past-runs.md)** Over how many past runs, or how long a period, is the record kept to tell how late a run usually is? [not traced] Research: ⚠ not supported.
 
 ## Connections
@@ -177,5 +178,6 @@ Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open
 - [HMW-03_help-teenager-waiting-late-evening.md](../03_Ideation/01_How_Might_We/HMW-03_help-teenager-waiting-late-evening.md): the problem question written from story F-02.
 - [SPEC-17_trips.md](SPEC-17_trips.md): provides the list of trips and the trip followed today.
 - [OQ-35_problems-on-car-and-walking-legs.md](01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md): an open question this specification raises.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md): an open question this specification raises.
 - [OQ-36_the-map-of-a-route.md](01_Open_Questions/OQ-36_the-map-of-a-route.md): an open question this specification raises.
 - [OQ-37_legs-moving-on-without-position.md](01_Open_Questions/OQ-37_legs-moving-on-without-position.md): an open question about the states of the legs.

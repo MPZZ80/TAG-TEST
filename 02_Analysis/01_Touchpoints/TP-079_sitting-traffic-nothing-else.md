@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-11-18 23:55
+date: 2026-11-29 21:36
 method: synthesis
 status: draft
 grade: n/a
 confidence: low
 tags: [research, desk, synthesis]
-related: [, OQ-35_problems-on-car-and-walking-legs.md]
+related: [OQ-35_problems-on-car-and-walking-legs.md, OQ-38_city-traffic-on-the-legs-in-a-city.md]
 ---
 
 # TP-079: Sitting in traffic, with nothing else to do
@@ -30,3 +30,4 @@ One row of [00_Touchpoints_index.md](00_Touchpoints_index.md), where the types, 
 
 - No feature answers this touchpoint.
 - [OQ-35_problems-on-car-and-walking-legs.md](../../04_Specifications/01_Open_Questions/OQ-35_problems-on-car-and-walking-legs.md): an open question of the specifications whose chain to the research passes through this file.
+- [OQ-38_city-traffic-on-the-legs-in-a-city.md](../../04_Specifications/01_Open_Questions/OQ-38_city-traffic-on-the-legs-in-a-city.md): an open question of the specifications whose chain to the research passes through this file.
