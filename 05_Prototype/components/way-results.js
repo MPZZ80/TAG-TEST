@@ -3,7 +3,8 @@
  * Defined in: SPEC-08 (Architecture)
  * Used by: SPEC-08, on the Results page; SPEC-01, in the trip step of the set-up (attribute `choose`)
  * Reads: `DATA.ways.search` (the ways), `DATA.profile.own_rules.max_changes` once set up; the search in `.query`
- *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-strip>
+ *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-strip>;
+ *   for a way the commuter drives, its road and tolls by the price (SPEC-15)
  * Reacts to: tapping a way, which opens its detail (way.html); with `choose`, tapping selects it and sends "way-choose"
  *   with the way. Attribute `chosen`: the id of the way selected at the start
  */
@@ -11,6 +12,11 @@
   const P = Proto, W = P.T.ways;
 
   function min(t) { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  // The tolls or stickers of a way driven by the commuter: listed, none, or unknown (SPEC-15 rule 3).
+  function tollText(w) {
+    if (w.tolls === null) return W.toll_unknown;
+    return w.tolls.length ? w.tolls.map(function (t) { return P.fill(W.toll, t); }).join("; ") : W.no_toll;
+  }
   function changes(w) { return Math.max(0, w.modes.length - 1); }
   function duration(m) {
     const h = Math.floor(m / 60);
@@ -88,6 +94,8 @@
         if (w === top) line.appendChild(P.el("span", "badge badge-active", W.best));
         if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
         else if (q.when === "arrive_by" && min(w.arr_door) > min(q.time)) line.appendChild(P.el("span", "badge", P.fill(W.late, q)));
+        // The road a driven way takes and its tolls or stickers, by the price (SPEC-15).
+        if (w.tolls !== undefined) row.appendChild(P.el("p", "meta way-toll", P.fill(W.road, w) + " · " + tollText(w)));
         if (w.searched) row.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
       });
       const hidden = all.length - ways.length;

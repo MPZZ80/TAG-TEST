@@ -6,9 +6,11 @@
  * Used by: results.html and setup.html (the ways found, <way-results>), way.html (one way), run.html (ways_out)
  * Fields: search{from, to, day, when ("leave_after" or "arrive_by"), time, back_after,
  *   ways[{id, label, modes[], legs[{mode, text}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source,
- *   not_bookable, searched{service, found, pick}}]},
+ *   not_bookable, searched{service, found, pick}, route, tolls[{road, needs, cost}]}]},
  *   modes: the ids of modes.js the way uses (walking left out); fare: the price in short, for the list of ways found;
  *   searched: what the search found inside another service (ride sharing, shared scooters), and the one chosen
+ *   route, tolls: for a way the commuter drives, the road it takes and the tolls or stickers it needs, shown by the price
+ *   (SPEC-15); tolls [] none needed, null unknown
  *   ways_out{run, last_way}
  *   price or back_home null: unknown, and said so (SPEC-08 rule 5)
  * Source: mock. Times follow runs.js where the run is there (9707, M2); the others are realistic, from public
@@ -23,6 +25,7 @@ DATA.ways = {
     ways: [
       { id: "W1", label: "Car, high-speed train, underground", source: "Schedule",
         modes: ["car", "high_speed", "underground"],
+        route: "City roads to Verona Porta Nuova", tolls: [],
         legs: [{ mode: "car", text: "Car 6 km" }, { mode: "train", text: "High-speed 9707" }, { mode: "underground", text: "M2" }, { mode: "walk", text: "5 min" }],
         dep: "07:20", fare: "€ 42.40", arr_door: "09:23", minutes: 123, price: "€ 42.40 (train 32.90, underground 2.20, car park 7.30)",
         operators: "National rail operator, City transport, Car park operator", back_home: "20:05, with the 18:35 from Centrale",
@@ -35,6 +38,7 @@ DATA.ways = {
         fullness: "Busy: standing likely after Brescia" },
       { id: "W3", label: "Car, high-speed train of another operator, underground", source: "Schedule",
         modes: ["car", "high_speed", "underground"],
+        route: "City roads to Verona Porta Nuova", tolls: [],
         legs: [{ mode: "car", text: "Car 6 km" }, { mode: "train", text: "Italo 8913" }, { mode: "underground", text: "M2" }, { mode: "walk", text: "5 min" }],
         dep: "07:45", fare: "€ 39.20", arr_door: "09:36", minutes: 111, price: "€ 39.20 (train 29.70, underground 2.20, car park 7.30)",
         operators: "Private rail operator, City transport, Car park operator", back_home: "20:12, with the 18:40 from Centrale",
@@ -56,7 +60,8 @@ DATA.ways = {
       { id: "W6", label: "Car the whole way", source: "Third party, with traffic",
         modes: ["car"],
         legs: [{ mode: "car", text: "Car 165 km" }],
-        dep: "07:00", fare: "€ 13 toll + fuel", arr_door: "09:10", minutes: 130, price: "€ 13 toll, approximate, + fuel unknown",
+        dep: "07:00", fare: "€ 13 + fuel", arr_door: "09:10", minutes: 130, price: "€ 13 toll, approximate, + fuel unknown",
+        route: "A4 motorway, Verona – Milan", tolls: [{ road: "A4 Verona Sud – Milano Est", needs: "toll, paid at the exit", cost: "€ 13" }],
         operators: "Motorway operator", back_home: "20:15 to 20:45, with evening traffic",
         not_bookable: "the tolls are paid on the motorway." },
       // a shared e-scooter found inside its own service, to the station: a leg inside the city (e_scooter, modes.js)

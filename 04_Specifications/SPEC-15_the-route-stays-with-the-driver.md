@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-21 19:34
+date: 2026-11-30 00:18
 method: synthesis
 status: draft
 grade: n/a
@@ -44,35 +44,33 @@ When the commuter drives, asks them before the route is changed, and warns them 
 
 ## Operating logic
 
-- **Starts when:** A driving leg is under way and a faster route is found, or a route enters a road with a toll or sticker.
-- **Needs to know:** The driving route (here); traffic and road rules: queues, tolls, stickers by country (third parties).
+- **Starts when:** The commuter looks at a way they would drive among the ways found, or at its detail; or, while driving, a faster route is found.
+- **Needs to know:** The road a driven way takes; tolls and stickers by road and country; traffic and queues (third parties).
 - **Rules:**
   1. Keep the route the driver chose until they agree to change it.
-  2. When a faster route is found, ask the driver, with the reason and the time saved.
-  3. Before a route enters a road that needs a toll or sticker, warn the driver what it needs.
+  2. When a faster route is found while driving, ask the driver, with the reason and the time saved, in a form a driver can take in: a spoken question, as a message outside the product.
+  3. Before the drive, show by the price of a way the commuter would drive the road it takes and the tolls or stickers it needs, with what they cost; "No tolls" when none, "Tolls unknown" when not known. In the ways found and on Way detail, not on a page of its own (Marco, 2026-11-29).
   4. Change nothing if the driver does not answer.
 - **States:** Route: `kept` → `change asked` → `changed` or `kept`.
-- **The user receives:** A question and a warning, in a form a driver can take in [technology choice open].
-- **Depends on:** none
+- **The user receives:** Inside the product: the road and the tolls by the price of a driven way. Outside it: the spoken question when a faster route is found [technology choice open].
+- **Depends on:** Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
 - **Provides:** none
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Drive** (PG-11): the whole page; **Today (start page)** (PG-01): a line leading to the drive page on a car leg; **Ways** (PG-05): the car way leads to the drive page.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Ways found** (PG-18): under the line of the price of a driven way, its road and tolls; **Way detail** (PG-06): the same under the full price. No page of its own: page PG-11 Drive dropped on 2026-11-29 (Marco). The spoken question leads to Today.
 - **Components:**
-  - `<route-proposal>`: the route the driver chose and a faster route found on the way, with its reason, the minutes saved and its source; reads `drive.route`, `drive.faster`; reacts to yes or no through `<confirm-choice>`.
-  - `<toll-warning>`: the toll or sticker a route needs and what it costs; reads `drive.toll`; no events.
-  - `<confirm-choice>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
-  - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
+  - `<way-results>` and `<way-facts>`: defined in [SPEC-08](SPEC-08_every-way-door-to-door.md); they show, for a way with `tolls`, "By <road> · <toll>: <what it needs>, <cost>", or "No tolls", or "Tolls unknown".
+  - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the spoken question on the lock screen.
 - **Datasets:**
-  - `drive` (defined here): `route{name, eta}`, `faster{name, reason, saves, eta, source, time, status}`, `toll{road, needs, cost}`.
-  - `notifications` (defined in the foundation): `drive.any[]`.
+  - `ways` (defined in the foundation): for a way the commuter drives, `route` (the road) and `tolls[{road, needs, cost}]`; `[]` no tolls, `null` unknown. Mock: the car the whole way by the A4, toll € 13 paid at the exit; the car to Verona Porta Nuova by city roads, no tolls.
+  - `notifications` (defined in the foundation): `drive.any[]`, the spoken question, leading to Today.
 - **Simulated events:**
-  - A queue ahead: the lock screen shows the spoken question of `notifications.drive` as text with its channel; how it is heard while driving is [technology choice open] ([OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md)).
+  - A queue ahead: the lock screen shows the spoken question of `notifications.drive` as text with its channel; the answer is not simulated, and with no answer the route is kept. How it is heard while driving is [technology choice open] ([OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md)).
 
 ## When things go wrong
 
-- **No toll data for a country:** the driver is told it is unknown.
+- **No toll data for a road or a country:** "Tolls unknown", by the price.
 - **The driver does not answer:** the route stays as it was.
 
 ## Out of scope
@@ -81,8 +79,10 @@ Comparing car and train (SPEC-08).
 
 ## Acceptance criteria
 
-- **Given** a queue ahead and a faster route **when** the product finds it **then** the driver is asked before the route changes.
-- **Given** a route onto a foreign motorway that needs a sticker **when** it is planned **then** the driver is warned.
+- **Given** the car the whole way among the ways found **when** they are shown **then** by its price the row says it goes by the A4 and the toll costs € 13, paid at the exit.
+- **Given** a driven way with no tolls **when** it is shown **then** it says "No tolls".
+- **Given** a route onto a foreign motorway that needs a sticker **when** it is shown **then** the sticker and its cost are by the price.
+- **Given** a queue ahead and a faster route **when** the product finds it **then** the driver is asked before the route changes, by a spoken question.
 - **Given** the driver does not answer **when** the question times out **then** the route stays as it was.
 
 ## Open questions

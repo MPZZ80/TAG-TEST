@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 22:41
+date: 2026-11-30 00:18
 method: synthesis
 status: draft
 grade: n/a
@@ -80,7 +80,7 @@ Shows every way of making a trip door to door, for a given day and time, side by
   - `<way-strip>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in each row of `<way-results>` and on Way detail.
   - `<confirm-choice>`: defined in the foundation; asks before a way becomes the trip of today.
 - **Datasets:**
-  - `ways` (defined in the foundation): `search{from, to, day, when, time, back_after, ways[{id, label, modes[], legs[{mode, text}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source, searched{service, found, pick}}]}`; `modes` the ids of `modes` the way uses, walking left out; `fare` the short price of the row; `searched` what the search found inside another service; `price` or `back_home` null is unknown. Mock ways from the Verona home to the Milan apartment, one per kind of means between the cities: high-speed trains of two operators, a regional, a coach, a ride shared through BlaBlaCar, a shared e-scooter to a regional and a tram, the car the whole way.
+  - `ways` (defined in the foundation): `search{from, to, day, when, time, back_after, ways[{id, label, modes[], legs[{mode, text}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source, searched{service, found, pick}}]}`; `modes` the ids of `modes` the way uses, walking left out; `fare` the short price of the row; `searched` what the search found inside another service; `route` and `tolls[{road, needs, cost}]` for a way the commuter drives, shown by the price ([SPEC-15](SPEC-15_the-route-stays-with-the-driver.md)); `price` or `back_home` null is unknown. Mock ways from the Verona home to the Milan apartment, one per kind of means between the cities: high-speed trains of two operators, a regional, a coach, a ride shared through BlaBlaCar, a shared e-scooter to a regional and a tram, the car the whole way.
   - `modes` (defined here): `[{id, name, note, modes[{id, name, examples}]}]`, the three groups (public transport, cars, bikes and scooters) and every means the search may use, with the services of that kind as examples (BlaBlaCar, Lime, FlixBus); the note of the bikes and scooters says they are for the legs inside a city.
   - `profile` (defined in the foundation): `doors`, the favourite addresses.
   - `places` (defined here): the addresses and stations suggested as the commuter types; mock, in place of an address service.

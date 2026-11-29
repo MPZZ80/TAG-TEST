@@ -10,7 +10,7 @@ The web components of the prototype, one file per component, named after its tag
 | `usual-delay.js` | `<usual-delay>`: how late a run usually is | SPEC-01 | SPEC-02, SPEC-09 |
 | `way-search.js` | `<way-search>`: two addresses with suggestions (favourites first), the day, leave after or arrive by and the time, the means (`<mode-picker>`); "Search" opens `results.html`; also on Today when nothing is set up | SPEC-08 | SPEC-08 |
 | `mode-picker.js` | `<mode-picker>`: only the three groups of means (public transport, cars, bikes and scooters) as chips, all included; a group tapped is left out, and its details leave out one means at a time | SPEC-08 | SPEC-08, SPEC-01 |
-| `way-facts.js` | `<way-facts>`: on Way detail, what the compact row leaves out: times, full price, what was found in another service, who runs it, how full, the way back, the source | SPEC-08 | SPEC-08 |
+| `way-facts.js` | `<way-facts>`: on Way detail, what the compact row leaves out: times, full price, the road and tolls of a driven way, what was found in another service, who runs it, how full, the way back, the source | SPEC-08 | SPEC-08, SPEC-15 |
 | `way-actions.js` | `<way-actions>`: on Way detail, take the way today (asked first) or save it to the trips (opens the set-up at How often) | SPEC-08 | SPEC-08 |
 | `works-note.js` | `<works-note>`: the arrival at the door, planned, expected at real times and with the works | SPEC-09 | SPEC-09 |
 | `leg-timing.js` | `<leg-timing>`: each part of the trip, planned and real, with its source | SPEC-09 | SPEC-09 |
@@ -50,7 +50,7 @@ The web components of the prototype, one file per component, named after its tag
 | `sources-dialog.js` | `<sources-dialog>`: the dialog with what each source says, opened from the info button of `<run-card>` | SPEC-02 | SPEC-02 |
 | `alternative-detail.js` | `<alternative-detail>`: an alternative's details, its route, the trip with it, the arrival at the door, "Choose this way" | SPEC-02 | SPEC-02 |
 | `way-strip.js` | `<way-strip>`: a way as one row of segments in the colours of its means | SPEC-08 | SPEC-08, SPEC-09 |
-| `way-results.js` | `<way-results>`: the ways found, one compact row each (strip, times, length, price), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up | SPEC-08 | SPEC-08, SPEC-01 |
+| `way-results.js` | `<way-results>`: the ways found, one compact row each (strip, times, length, price), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
 | `ticket-list.js` | `<ticket-list>`: the tickets held, the way to book, adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |
 | `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>` | SPEC-01 | the lock screen |
