@@ -487,7 +487,8 @@ DATA.ui_text = {
     to_go: "{n} stops to {stop}",
     delay: "+{n} min",
     rule: "You will be told {before} minutes before {stop}, also with the phone in your pocket.",
-    warning: "Told: {stop} in {n} minutes. Get ready to get off."
+    in_mins: "in {n} mins",
+    now: "now"
   },
   drive: {
     title: "The route stays with the driver",

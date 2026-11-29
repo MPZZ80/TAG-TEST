@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 00:09
+
+- **Files:** `04_Specifications/SPEC-14_stop-approaching.md`, `05_Prototype/components/README.md`, `05_Prototype/components/stop-track.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`
+- **Change:** `<stop-track>`: "2 stops to Milano Centrale" is now a summary with a chevron, closed until opened; the dots of the stops and the cursor sit on the line of the leg itself, not on a line beside it; each stop ahead shows the minutes to it ("in 5 mins", "now") beside its time, counting down; the warning on the page removed, as it is only a lock-screen message. SPEC-14 rules 1–3, states, `<stop-track>`, simulated event and acceptance criteria updated.
+- **Why:** Marco: "fai in modo che la scritta '2 stops to Milano Centrale' sia espandibile con un chevron e i puntini delle fermate siano sulla linea della leg, non un'altra linea a fianco. Il messaggio '… Get ready to get off.' compare solo sul lock screen … vicino all'orario c'è anche un countdown di minuti con scritto 'in 5 mins'".
+
 ## 2026-11-30 00:01
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-14_stop-approaching.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/stop-line.js`, `05_Prototype/components/stop-watch.js`, `05_Prototype/components/today-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/stop.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/stop.html`, `05_Prototype/html/today.html`, `05_Prototype/js/README.md`, `05_Prototype/js/stop.js`, `05_Prototype/components/stop-track.js`
