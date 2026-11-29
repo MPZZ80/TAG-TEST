@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:39
+date: 2026-11-29 23:43
 method: synthesis
 status: draft
 grade: n/a
@@ -60,7 +60,7 @@ From transit-itinerary (revision of 2026-11-23).
 | --- | --- | --- | --- |
 | `--colour-brand` | `#84b817` | The band at the top | transit-itinerary, left (header) |
 | `--colour-brand-field` | `#77a514` | Fields and pills on the band | transit-itinerary, left (station fields) |
-| `--colour-brand-text` | `#ffffff` | Text on the band | transit-itinerary, left |
+| `--colour-brand-text` | `#1c1c1e` | Text on the band: dark, since white on the green is 2.4:1 (WCAG AA, Marco 2026-11-29) | transit-itinerary, left; changed for contrast |
 | `--colour-text` | `#1c1c1e` | Text, titles, icons | transit-itinerary |
 | `--colour-muted` | `#6d6d72` | Secondary text: durations, section labels, captions | transit-itinerary ("25 min", "OTHER OPTIONS") |
 | `--colour-page` | `#ffffff` | Page background | transit-itinerary |
@@ -78,8 +78,8 @@ From transit-itinerary (revision of 2026-11-23).
 | `--colour-coach` | `#295f84` | Default colour of a coach or bus leg | 1Jelbi-Home |
 | `--colour-underground` | `#1a7f3c` | Default colour of an underground leg | proposal |
 | `--colour-car` | `#3a3a3c` | A car leg | proposal |
-| `--colour-tram` | `#d9730d` | A tram leg | proposal, 2026-11-29 |
-| `--colour-scooter` | `#2a9d8f` | A shared scooter or bike leg | proposal, 2026-11-29 |
+| `--colour-tram` | `#b35f0b` | A tram leg | proposal, 2026-11-29 |
+| `--colour-scooter` | `#238277` | A shared scooter or bike leg | proposal, 2026-11-29 |
 | `--colour-phone`, `--colour-phone-text`, `--colour-phone-card` | `#1c1c1e`, `#ffffff`, `rgba(255, 255, 255, 0.94)` | The simulated phone and its lock screen | transit-live-activity |
 | `--colour-config` | `#f0f0f2` | The prototype's configurator, outside the product | neutral |
 
@@ -232,7 +232,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
   --max-width: 40rem;
   --colour-brand: #84b817;
   --colour-brand-field: #77a514;
-  --colour-brand-text: #ffffff;
+  --colour-brand-text: #1c1c1e;
   --colour-text: #1c1c1e;
   --colour-muted: #6d6d72;
   --colour-page: #ffffff;
@@ -251,8 +251,8 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
   --colour-coach: #295f84;
   --colour-underground: #1a7f3c;
   --colour-car: #3a3a3c;
-  --colour-tram: #d9730d;
-  --colour-scooter: #2a9d8f;
+  --colour-tram: #b35f0b;
+  --colour-scooter: #238277;
   --colour-phone: #1c1c1e;
   --colour-phone-text: #ffffff;
   --colour-phone-card: rgba(255, 255, 255, 0.94);
@@ -262,7 +262,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 
 ## Open questions
 
-1. **White on the green band** has a contrast of 2.4 (2.9 on its fields), below 4.5, as in Transit. Dark text on the band would give 7.2; Marco to decide.
+1. **White on the green band** had a contrast of 2.4 (2.9 on its fields), below 4.5, as in Transit. Decided 2026-11-29: dark text on the band (`--colour-brand-text` `#1c1c1e`, 7.2:1); see `05_Prototype/Accessibility_report.md`, A11Y-18.
 2. **The font.** The rounded system font shows only where the browser has it (Safari on Apple devices); elsewhere the system font. Loading Nunito from outside would make it the same everywhere.
 3. **The colours of the means** (`--colour-train`, `--colour-underground`, `--colour-car`) and `--colour-warn` are proposals: the images show the lines of Paris and Berlin, not those of the Verona–Milan trip.
 4. **The map in the prototype.** Principle 3 needs a map on many pages; a frontend-only prototype without libraries can show a static image or a drawing, not a live map. Today, Ways and Way detail have none yet.

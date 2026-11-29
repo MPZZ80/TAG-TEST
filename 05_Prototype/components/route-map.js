@@ -37,21 +37,26 @@
       for (let i = 0; i < pts.length - 1; i++) {
         box.appendChild(svg("line", { x1: x(pts[i]), y1: y(pts[i]), x2: x(pts[i + 1]), y2: y(pts[i + 1]), class: "seg seg-" + pts[i].mode }));
       }
-      // Labels never overlap: each tries above, then below its point, and is left out when both sides are taken.
-      // The start and the end are placed first, so they always have theirs.
-      const boxes = [];
+      // Labels never overlap and are left out when every place is taken; the start and the end are placed first.
+      // The stops are taken first, so that no label covers a dot; each label tries above, below, then beside its point.
+      const boxes = pts.map(function (p) { return [x(p) - 6, x(p) + 6, y(p) - 6, y(p) + 6]; });
       pts.forEach(function (p, i) {
         box.appendChild(svg("circle", { cx: x(p), cy: y(p), r: i === 0 || i === pts.length - 1 ? 4 : 3, class: "stop" }));
       });
       [0, pts.length - 1].concat(pts.map(function (p, i) { return i; }).slice(1, -1)).forEach(function (i) {
-        const p = pts[i], w = p.name.length * 5.2, anchor = x(p) > W / 2 ? "end" : "start";
-        const x0 = anchor === "end" ? x(p) - 6 - w : x(p) + 6, x1 = x0 + w;
-        const spot = [y(p) - 7, y(p) + 15].find(function (ly) {
-          return !boxes.some(function (q) { return x0 < q[1] && x1 > q[0] && ly - 9 < q[3] && ly + 2 > q[2]; });
+        // Width estimated at 7.5 units a letter for 13-unit labels; kept inside the map so that no name is cut.
+        const p = pts[i], w = p.name.length * 7.5, px = x(p), py = y(p);
+        const tries = [["middle", py - 10], ["middle", py + 21], ["start", py - 8], ["end", py - 8], ["start", py + 19], ["end", py + 19]];
+        const pick = tries.map(function (c) {
+          const x0 = c[0] === "middle" ? px - w / 2 : c[0] === "start" ? px + 6 : px - 6 - w;
+          return { y: c[1], x0: Math.max(2, Math.min(W - 2 - w, x0)) };
+        }).find(function (c) {
+          return !boxes.some(function (q) { return c.x0 < q[1] && c.x0 + w > q[0] && c.y - 13 < q[3] && c.y + 3 > q[2]; });
         });
-        if (spot === undefined) return;
-        boxes.push([x0, x1, spot - 9, spot + 2]);
-        const label = svg("text", { x: anchor === "end" ? x1 : x0, y: spot, class: "stop-label", "text-anchor": anchor });
+        if (!pick) return;
+        const x0 = pick.x0, spot = pick.y;
+        boxes.push([x0, x0 + w, spot - 13, spot + 3]);
+        const label = svg("text", { x: x0, y: spot, class: "stop-label" });
         label.textContent = p.name;
         box.appendChild(label);
       });

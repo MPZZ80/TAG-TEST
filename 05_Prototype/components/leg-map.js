@@ -73,18 +73,19 @@
 
       // Each label tries above, below, then beside its point, centred first; it is left out if every place is taken.
       // The first and the last stop are placed first, so they always have theirs.
-      const boxes = [];
+      // The stops, the events, the vehicle (where it starts) and the commuter are taken first, so that no label covers them.
+      const boxes = main.concat(events.map(function (e) { return e.at; }), pos ? [pos] : [], you ? [you] : []).map(function (p) { return [x(p) - 6, x(p) + 6, y(p) - 6, y(p) + 6]; });
       [0, main.length - 1].concat(main.map(function (p, i) { return i; }).slice(1, -1)).forEach(function (i) {
-        const p = main[i], w = p.name.length * 5.2, px = x(p), py = y(p);
-        const tries = [["middle", py - 9], ["middle", py + 17], ["start", py - 7], ["end", py - 7], ["start", py + 15], ["end", py + 15]];
+        const p = main[i], w = p.name.length * 7.5, px = x(p), py = y(p); // 7.5 units a letter for 13-unit labels
+        const tries = [["middle", py - 10], ["middle", py + 21], ["start", py - 8], ["end", py - 8], ["start", py + 19], ["end", py + 19]];
         const pick = tries.map(function (c) {
           const x0 = c[0] === "middle" ? px - w / 2 : c[0] === "start" ? px + 6 : px - 6 - w;
           return { y: c[1], x0: Math.max(2, Math.min(W - 2 - w, x0)) };
         }).find(function (c) {
-          return !boxes.some(function (q) { return c.x0 < q[1] && c.x0 + w > q[0] && c.y - 9 < q[3] && c.y + 2 > q[2]; });
+          return !boxes.some(function (q) { return c.x0 < q[1] && c.x0 + w > q[0] && c.y - 13 < q[3] && c.y + 3 > q[2]; });
         });
         if (!pick) return;
-        boxes.push([pick.x0, pick.x0 + w, pick.y - 9, pick.y + 2]);
+        boxes.push([pick.x0, pick.x0 + w, pick.y - 13, pick.y + 3]);
         const t = svg("text", { x: pick.x0, y: pick.y, class: "stop-label" });
         t.textContent = p.name;
         box.appendChild(t);

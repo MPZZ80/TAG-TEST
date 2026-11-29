@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 23:44
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/components/leg-map.js`, `05_Prototype/components/route-map.js`, `05_Prototype/Accessibility_report.md`, `06_Design/Style.md`
+- **Change:** Accessibility doubts decided. Dark text on the green band (`--colour-brand-text` `#ffffff` → `#1c1c1e`; the focus ring on the lock screen keeps white). Tram and scooter colours darkened (`#d9730d` → `#b35f0b`, `#2a9d8f` → `#238277`). Station labels on the maps 9 → 13 units with a white halo; `<leg-map>` and `<route-map>` keep labels inside the map and off the stops, events, vehicle and commuter. Text links left as they are. Report A11Y-18 to A11Y-21 and its doubts 1, 2, 9, 10 closed; Style.md colours and its open question 1 updated.
+- **Why:** Marco: "1b, 2a, sistema le etichette delle mappe, lascia i link".
+
 ## 2026-11-29 23:39
 
 - **Files:** `05_Prototype/html/today.html`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `06_Design/Style.md`
