@@ -31,10 +31,11 @@
   }
 
   // The best for the commuter: not sold out, in time, within their maximum of changes once set up, then the shortest (rule 12).
+  // The car the whole way is shown when cars are included, but is never the best (Marco, 2026-11-29).
   function best(ways, q) {
     const max = P.scenario.setup ? DATA.profile.own_rules.max_changes : null;
     const fit = ways.filter(function (w) {
-      return !w.sold_out && (q.when !== "arrive_by" || min(w.arr_door) <= min(q.time)) && (max == null || changes(w) <= max);
+      return !w.sold_out && w.modes.join() !== "car" && (q.when !== "arrive_by" || min(w.arr_door) <= min(q.time)) && (max == null || changes(w) <= max);
     });
     return fit.sort(function (a, b) { return a.minutes - b.minutes; })[0] || null;
   }

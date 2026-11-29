@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 22:41
+
+- **Files:** `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/way-results.js`
+- **Change:** The car the whole way stays among the ways found when cars are included, but is never marked "Best for you": `<way-results>` leaves it out of the best; SPEC-08 rule 12 and a new acceptance criterion.
+- **Why:** Marco, choosing between removing it (and leaving story F-10 unanswered) and keeping it: "la 2, tienila ma mai come best for you"; earlier: nobody would use the app to be told to make the whole trip by car.
+
 ## 2026-11-29 22:36
 
 - **Files:** `02_Analysis/01_Touchpoints/TP-046_choosing-bike-car-station.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`, `05_Prototype/components/mode-picker.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/modes.js`, `05_Prototype/data/ui_text.js`, `Index.md`, `04_Specifications/01_Open_Questions/OQ-39_own-or-shared-bike-and-scooter.md`
