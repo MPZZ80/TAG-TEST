@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-29 23:39
+
+- **Files:** `05_Prototype/html/today.html`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `06_Design/Style.md`
+- **Change:** The dark blue override of Today (entry of 2026-11-29 17:39) removed: the band and the accent of Today are green again, as on the other screens. The "Style" bullet of SPEC-04 and the note in Style.md removed.
+- **Why:** Marco: "Riporta i colori di Today al colore verde delle altre schermate"; reason not stated.
+- **Do not:** give Today its own colours; it uses the green of Style.md like every other screen.
+
 ## 2026-11-29 23:33
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-14_stop-approaching.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/today-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/notifications.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/stop.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/today.html`, `05_Prototype/js/README.md`, `05_Prototype/components/stop-line.js`, `05_Prototype/components/stop-watch.js`, `05_Prototype/html/stop.html`, `05_Prototype/js/stop.js`

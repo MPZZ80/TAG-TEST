@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:31
+date: 2026-11-29 23:39
 method: synthesis
 status: draft
 grade: n/a
@@ -82,8 +82,6 @@ From transit-itinerary (revision of 2026-11-23).
 | `--colour-scooter` | `#2a9d8f` | A shared scooter or bike leg | proposal, 2026-11-29 |
 | `--colour-phone`, `--colour-phone-text`, `--colour-phone-card` | `#1c1c1e`, `#ffffff`, `rgba(255, 255, 255, 0.94)` | The simulated phone and its lock screen | transit-live-activity |
 | `--colour-config` | `#f0f0f2` | The prototype's configurator, outside the product | neutral |
-
-**Today (PG-01), 2026-11-29 (Marco):** on Today `--colour-brand` and `--colour-accent` are dark blue `#1b3a6b`, `--colour-brand-field` `#16305a`, set in the page itself; `--colour-ok` stays green. See [SPEC-04](../04_Specifications/SPEC-04_todays-trip-at-a-glance.md#architecture).
 
 **The line comes first.** A leg takes the colour of its line from the data; the `--colour-<means>` tokens are only the fallback.
 
