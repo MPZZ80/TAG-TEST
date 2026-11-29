@@ -484,23 +484,10 @@ DATA.ui_text = {
     show_anyway: "Show anyway"
   },
   stop: {
-    title: "The stop approaching",
-    intro: "Told when your stop is coming, so you can travel without watching for it.",
-    set_stop: "Where you get off",
-    from_trip_hint: "From today's trip; change it when you board, if you get off elsewhere.",
-    rule: "{stop} at {arr}: told {before} minutes before, then every {every} minutes, up to {max} times, until you respond.",
-    channels: "Told on: {channels}.",
-    no_channel: "No channel set up: you are told here only, not when the product is closed.",
-    cannot: "No run to follow on this leg: neither the vehicle's position nor yours is known, so the product cannot warn you.",
-    not_yet: "You are not on this run yet: it is the next one of your trip.",
-    simulate: "Simulate",
-    approach: "The train approaches the stop",
-    no_response: "No response",
-    arrive: "Arrive",
-    first_warning: "Warning",
-    repeat_channel: "Repeat {n}",
-    warning: "{stop} in {n} minutes. Get ready to get off.",
-    line: "You get off at {stop}: told {n} minutes before."
+    to_go: "{n} stops to {stop}",
+    delay: "+{n} min",
+    rule: "You will be told {before} minutes before {stop}, also with the phone in your pocket.",
+    warning: "Told: {stop} in {n} minutes. Get ready to get off."
   },
   drive: {
     title: "The route stays with the driver",

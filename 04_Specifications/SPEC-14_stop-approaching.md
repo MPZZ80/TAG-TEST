@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:33
+date: 2026-11-30 00:01
 method: synthesis
 status: draft
 grade: n/a
@@ -44,38 +44,39 @@ Tells the commuter when their stop is approaching, so they can travel without wa
 
 ## Operating logic
 
-- **Starts when:** The commuter is on a run whose stop to get off is known: the leg in progress of the trip of the day, or, before it, the next leg with a run.
-- **Needs to know:** The stop to get off: from the trip of the day (SPEC-04) or set by the commuter on boarding (here); where the vehicle is (SPEC-02) or the commuter's position if allowed (SPEC-01); the channels (SPEC-01).
+- **Starts when:** The commuter is on a run of the trip of the day: the leg in progress, whose stop to get off is the end of the leg.
+- **Needs to know:** The stop to get off, from the trip of the day (SPEC-04); where the vehicle is (SPEC-02) or the commuter's position if allowed (SPEC-01); the delay of the run (SPEC-02); the channels (SPEC-01).
 - **Rules:**
-  1. Let the commuter set the stop to get off when boarding, if the trip of the day does not give it.
-  2. Tell the commuter, in a way that reaches them without looking, when the stop is approaching [not traced: how far before].
-  3. Repeat if the commuter does not respond, until the stop [not traced: how often].
-- **States:** `watching` → `told` → `arrived`.
-- **The user receives:** A message on the chosen channel, in a form that reaches them without looking [technology choice open].
+  1. On the leg in progress, show the stops still to come to the commuter's stop, one under the other on the line of the leg, as a map app does, with a small cursor that moves along them as the vehicle goes; no page of its own (Marco, 2026-11-29). The stop to get off is the end of the leg; it is not set when boarding.
+  2. Mark a delay on the name of each stop ("+18 min"), with the planned time struck through and the expected time beside it.
+  3. Tell the commuter, in a way that reaches them without looking, when the stop is approaching [not traced: how far before, provisional 5 minutes]; on the leg, the warning shows when the cursor is that close.
+  4. Repeat the message if the commuter does not respond, until the stop [not traced: how often, provisional every 2 minutes, up to 3 times]; not simulated on the page.
+- **States:** `watching` → `told` → `arrived`, shown by the cursor and the warning on the leg.
+- **The user receives:** Inside the product: the stops still to come and the warning, on the leg in progress of Today. Outside it: a message on the chosen channel, in a form that reaches them without looking [technology choice open].
 - **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); Consent to use position ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Channels ([SPEC-01](SPEC-01_foundation.md), Initial set-up)
 - **Provides:** none
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Stop** (PG-10): the whole page, for the leg in progress (or the next leg with a run), reached also from the stop message; **Today (start page)** (PG-01): on the leg in progress when it has a run, the line "You get off at <stop>: told 5 minutes before", leading to the stop page.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01): on the leg in progress when it has a run, the stops still to come; the stop message also leads to Today. No page of its own: page PG-10 Stop was dropped on 2026-11-29 (Marco).
 - **Components:**
-  - `<stop-watch>`: the run the commuter is on, the state of the watch (watching, told, arrived), the stop to get off from the trip with a choice of the run's stops to change it when boarding, when they will be told (minutes before the expected arrival, repeats), the stops still to come with their expected times, the commuter's own marked, and the channels it reaches them on (those set up, with vibration and sound, which need no looking); a "Simulate" box: "The train approaches the stop" (told, the warning shown), "No response" (repeated, up to the maximum), "Arrive" (arrived); reads the leg, `runs`, `stop`, `profile.channels`.
-  - `<stop-line>`: on Today, the line on the leg in progress, leading to the stop page; reads the leg and `stop`.
+  - `<stop-track>`: on the leg in progress, "N stops to <stop>", the stops from the boarding stop to the commuter's own, each with its time (planned struck through and expected when late) and the delay on its name, a cursor that moves along them, the warning when the cursor is `warn_before` minutes from the stop, and how the commuter will be told; reads the leg, its run in `runs`, the hour of the scenario, `stop`; reacts to nothing: the cursor moves on its own, by simulated minutes.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the warning on the lock screen.
 - **Datasets:**
-  - `stop` (defined here): `warn_before` (minutes, provisional 5, OQ-29), `repeat_every` (minutes, provisional 2), `repeat_max` (provisional 3), `channels_without_looking[]` (provisional: vibration and sound, OQ-03). The run and the stop are not stored here: they come from the trip of the day (`profile.trips`) and its runs.
-  - `runs` (defined in the foundation): the run the commuter is on, its stops and expected times.
-  - `notifications` (defined in the foundation): `stop.any[]`.
+  - `stop` (defined here): `warn_before` (minutes, provisional 5, OQ-29), `repeat_every` (minutes, provisional 2), `repeat_max` (provisional 3), `channels_without_looking[]` (provisional: vibration and sound, OQ-03). The run and the stop come from the trip of the day (`profile.trips`) and its runs.
+  - `runs` (defined in the foundation): the run the commuter is on, its stops, its delay.
+  - `notifications` (defined in the foundation): `stop.any[]`, leading to Today.
 - **Simulated events:**
-  - The stop approaching: the buttons of the "Simulate" box show the warning and its repeats on the page, up to `repeat_max`; the lock screen shows the warning of `notifications.stop` (Milano Centrale, the stop of the leg in progress). How it reaches a commuter who is asleep is [technology choice open].
-  - Where the commuter is: the configurator; with the commuter on leg 2, Today shows the line on the train leg.
+  - The vehicle moving: the cursor moves from the hour of the scenario to the stop, one simulated minute at a time (slower, by bigger steps, when the device asks for reduced motion); the warning shows when it is 5 minutes from the stop.
+  - Where the commuter is: the configurator; with the commuter on leg 2, the train leg shows its stops; in the scenario late, each with +18 min.
+  - The message: the lock screen shows the warning of `notifications.stop`. How it reaches a commuter who is asleep is [technology choice open].
 
 ## When things go wrong
 
 - **Neither the vehicle's position nor the commuter's is known:** the product says it cannot warn on this run.
 - **No stop set:** nothing is watched; the commuter is asked to set it.
-- **Nothing set up:** the stop page shows the invitation to set up the first trip.
-- **Not yet on the run:** the stop page shows the next run of the trip, and says so.
+- **The run is cancelled:** no stops are shown; the leg leads to its alternatives (SPEC-02).
+- **Not on a run:** a leg made by car or on foot has no stops to show.
 
 ## Out of scope
 
@@ -83,10 +84,10 @@ Anything after getting off (SPEC-13).
 
 ## Acceptance criteria
 
-- **Given** a stop set on boarding **when** the bus is two stops before it **then** the commuter is told.
-- **Given** no position available **when** the commuter sets a stop **then** they are told the product cannot warn on this run.
-- **Given** the commuter on the high-speed train of today's trip **when** they open Today **then** the train leg says they get off at Milano Centrale and will be told 5 minutes before, and leads to the stop page.
-- **Given** the warning sent **when** the commuter does not respond **then** it is repeated every 2 minutes, at most 3 times.
+- **Given** the commuter on a run of today's trip **when** they open Today **then** the leg in progress shows the stops still to come to their stop, with a cursor moving along them.
+- **Given** the run 18 minutes late **when** the stops are shown **then** each name carries "+18 min", with the planned time struck through and the expected time beside it.
+- **Given** the cursor 5 minutes from the commuter's stop **when** it gets there **then** the warning shows on the leg.
+- **Given** no position available **when** the commuter is on a run **then** they are told the product cannot warn on this run.
 
 ## Open questions
 

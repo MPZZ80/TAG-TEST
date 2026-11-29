@@ -1,8 +1,8 @@
 /*
  * Dataset: stop
  * What it holds: how the commuter is told that their stop is approaching (SPEC-14). The run and the stop come from the
- *   trip of the day: the leg in progress, or the next leg with a run; the commuter can change the stop when boarding.
- * Used by: stop.html (<stop-watch>), today.html (<stop-line>)
+ *   trip of the day: the leg in progress, whose stops still to come are shown on Today with a moving cursor.
+ * Used by: today.html (<stop-track>)
  * Fields: warn_before (minutes before the stop), repeat_every (minutes), repeat_max, channels_without_looking[]
  * Source: mock
  * Updated: 2026-11-29

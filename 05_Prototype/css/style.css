@@ -58,7 +58,7 @@
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
-alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, stop-watch, stop-line, trip-repeat, setup-flow, fare-advice,
+alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
 app-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
@@ -403,7 +403,14 @@ polyline { fill: none; }
 .phone-open a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--colour-phone-text); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The stops still to come on the Stop page, the commuter's own marked (SPEC-14). */
-.stop-list { padding-left: var(--space-4); }
-.stop-list li { padding: var(--space-1) 0; }
-.stop-mine { font-weight: 700; color: var(--colour-accent); }
+/* The stops still to come on the leg in progress, as a map app shows them: one under the other on the line of the leg,
+   the commuter's stop marked, a small cursor moving along them, a delay on the name of the stop (SPEC-14). */
+.stop-track { position: relative; list-style: none; margin: var(--space-2) 0; padding: 0 0 0 1.75rem; }
+.stop-track::before { content: ""; position: absolute; left: 0.55rem; top: 0.9rem; bottom: 0.9rem; width: 3px; background: var(--leg-colour, var(--colour-accent)); opacity: 0.35; }
+.stop-track li { position: relative; display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) 0; min-height: var(--target, 2.75rem); align-items: center; }
+.stop-track li::before { content: ""; position: absolute; left: -1.45rem; top: 50%; width: 0.7rem; height: 0.7rem; margin-top: -0.35rem; border-radius: 50%; background: var(--colour-surface); border: 2px solid var(--leg-colour, var(--colour-accent)); box-sizing: border-box; }
+.stop-track .stop-mine { font-weight: 700; }
+.stop-delay { color: var(--colour-bad); font-weight: 600; }
+.stop-time { white-space: nowrap; }
+.stop-cursor { position: absolute; left: 0.2rem; width: 1rem; height: 1rem; margin-top: -0.5rem; border-radius: 50%; background: var(--leg-colour, var(--colour-accent)); border: 2px solid var(--colour-surface); box-shadow: var(--shadow-float); transition: top 0.6s linear; }
+@media (prefers-reduced-motion: reduce) { .stop-cursor { transition: none; } }
