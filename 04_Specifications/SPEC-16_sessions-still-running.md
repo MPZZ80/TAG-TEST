@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-21 19:34
+date: 2026-11-30 00:41
 method: synthesis
 status: draft
 grade: n/a
@@ -10,6 +10,8 @@ related: [US-F-18_parking-works-paying-leaving.md, US-F-21_where-shared-vehicle-
 ---
 
 # SPEC-16: Sessions Still Running
+
+**Paused on 2026-11-30 (Marco), as SPEC-13: not built in the prototype.** The stories it serves (F-18, F-21) stay without a behaviour until the specification is taken up again. The rest of this file is kept as written.
 
 Use this file as a prompt: it describes one behaviour to build within the architecture of the foundation: a frontend-only prototype made of web components, with all data from mock datasets in `data/`.
 

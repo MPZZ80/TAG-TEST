@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 00:41
+
+- **Files:** `04_Specifications/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-16_sessions-still-running.md`, `05_Prototype/README.md`
+- **Change:** SPEC-16, sessions still running, paused as SPEC-13: a note at its top (stories F-18, F-21 left without a behaviour), page PG-12 and its line on Today marked paused in SPEC-01 and SPEC-00, the specifications README and the prototype README. Nothing was built for it in the prototype; the specification text is kept.
+- **Why:** Marco: "ignoriamo SPEC-16 come fatto per la 13".
+- **Do not:** build SPEC-16 or the Sessions page until Marco takes it up again.
+
 ## 2026-11-30 00:28
 
 - **Files:** `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/data/README.md`, `05_Prototype/data/profile.js`, `05_Prototype/data/runs.js`, `05_Prototype/instructions/Prototype_Instructions.md`

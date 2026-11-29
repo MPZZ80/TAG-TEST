@@ -22,7 +22,7 @@ The specifications built from the user stories, one file per behaviour, each usa
 | `SPEC-13_the-station-ahead.md` | The Station Ahead (paused on 2026-11-29: not built) |
 | `SPEC-14_stop-approaching.md` | The Stop Approaching |
 | `SPEC-15_the-route-stays-with-the-driver.md` | The Route Stays With the Driver |
-| `SPEC-16_sessions-still-running.md` | Sessions Still Running |
+| `SPEC-16_sessions-still-running.md` | Sessions Still Running (paused on 2026-11-30: not built) |
 | `SPEC-17_trips.md` | Trips |
 | `01_Open_Questions/` | One file per open question, with its chain to the research and whether the research supports an answer; see its `README.md` |
 
