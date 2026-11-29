@@ -59,13 +59,13 @@ DATA.ways = {
         dep: "07:00", fare: "€ 13 toll + fuel", arr_door: "09:10", minutes: 130, price: "€ 13 toll, approximate, + fuel unknown",
         operators: "Motorway operator", back_home: "20:15 to 20:45, with evening traffic",
         not_bookable: "the tolls are paid on the motorway." },
-      // a shared scooter found inside its own service, to the station (micromobility, modes.js)
-      { id: "W7", label: "Shared scooter, regional train, tram", source: "Schedule; scooter from the sharing service",
-        modes: ["micromobility", "regional", "tram"],
-        legs: [{ mode: "scooter", text: "Scooter 3 km" }, { mode: "train", text: "Regional 2612" }, { mode: "tram", text: "Tram 5" }, { mode: "walk", text: "4 min" }],
-        searched: { service: "Lime", found: 4, pick: "a scooter 200 m from home, 80% charged" },
-        dep: "06:55", arr_door: "09:35", minutes: 160, fare: "€ 17.95", price: "€ 17.95 (shared scooter about 3.50, train 12.25, tram 2.20)",
-        operators: "Scooter sharing service, Regional rail operator, City transport", back_home: "20:50, with the 18:25 regional",
+      // a shared e-scooter found inside its own service, to the station: a leg inside the city (e_scooter, modes.js)
+      { id: "W7", label: "E-scooter, regional train, tram", source: "Schedule; e-scooter from the sharing service",
+        modes: ["e_scooter", "regional", "tram"],
+        legs: [{ mode: "scooter", text: "E-scooter 3 km" }, { mode: "train", text: "Regional 2612" }, { mode: "tram", text: "Tram 5" }, { mode: "walk", text: "4 min" }],
+        searched: { service: "Lime", found: 4, pick: "an e-scooter 200 m from home, 80% charged" },
+        dep: "06:55", arr_door: "09:35", minutes: 160, fare: "€ 17.95", price: "€ 17.95 (shared e-scooter about 3.50, train 12.25, tram 2.20)",
+        operators: "E-scooter sharing service, Regional rail operator, City transport", back_home: "20:50, with the 18:25 regional",
         fullness: "Busy: standing likely after Brescia" }
     ]
   },

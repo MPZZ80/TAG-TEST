@@ -273,6 +273,9 @@ legend { font-weight: 600; padding: 0; }
 .chip:has(input:checked) { background: var(--colour-accent); color: var(--colour-surface); }
 .chip:has(input:focus-visible) { outline: 2px solid var(--colour-text); outline-offset: 2px; }
 .chip-note { font-size: var(--size-caption); opacity: 0.8; }
+.mode-group { margin: var(--space-2) 0; }
+.mode-group legend { font-weight: 600; font-size: var(--size-small); }
+.mode-group > .meta { margin: 0; }
 .repeat-kind { display: flex; margin: var(--space-2) 0; }
 .repeat-part { margin: 0 0 var(--space-2) var(--space-4); }
 
