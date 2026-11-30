@@ -4,7 +4,6 @@ One HTML file per screen; `index.html` is the entry point. Each file loads the s
 
 | File | Screen | Page | Specification |
 | --- | --- | --- | --- |
-| `store.html` | A fake app store page, for the prototype only: icon, name, "Get", a simulated installation, "Open" | — | SPEC-01 (Account and first opening) |
 | `splash.html` | The splash: a placeholder logo and the name, then the welcome | PG-19 Splash | SPEC-01 |
 | `welcome.html` | Log in or create an account; after registering, a way to pay (fake card or PayPal) or skip, then the set-up | PG-20 Log in or register | SPEC-01 |
 | `index.html` | The starting point: a notification from the app; opening it lands on the Run page. Below, all screens for review | — | SPEC-02 (the message) |

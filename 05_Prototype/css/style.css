@@ -60,7 +60,7 @@
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
-alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, store-listing, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
+alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
 app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
@@ -501,10 +501,7 @@ polyline { fill: none; }
 .lock-card-meta { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); }
 .connection-stops { font-weight: 700; }
 
-/* The first opening (SPEC-01, Account and first opening): the store page, the splash with a placeholder logo, the welcome. */
-.store-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-.store-head h1 { margin: 0; }
-.app-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; background: var(--colour-brand); color: var(--colour-brand-text); font-size: var(--size-display); font-weight: 800; }
+/* The first opening (SPEC-01, Account and first opening): the splash with a placeholder logo, the welcome. */
 .splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); min-height: 70vh; text-align: center; }
 .splash-logo { display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; border-radius: 2rem; border: 3px dashed var(--colour-muted); color: var(--colour-muted); font-weight: 700; }
 .splash h1 { margin: 0; }

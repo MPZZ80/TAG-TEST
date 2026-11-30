@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 20:17
+
+- **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/store-listing.js`, `05_Prototype/css/style.css`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/store.html`, `05_Prototype/js/README.md`, `05_Prototype/js/store.js`
+- **Change:** The fake app store page removed: `store.html`, `store.js`, `<store-listing>`, its texts, styles, screen row and README rows; SPEC-01 and SPEC-00 no longer describe it. The first opening starts from the splash.
+- **Why:** Marco: "elimina lo store, era un'idea di merda. Partiamo dalla splash page".
+- **Do not:** bring back a fake app store page.
+
 ## 2026-11-30 20:03
 
 - **Files:** `05_Prototype/components/way-results.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `06_Design/Style.md`, `05_Prototype/Accessibility_report.md`

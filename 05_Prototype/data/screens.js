@@ -8,7 +8,6 @@
  */
 window.DATA = window.DATA || {};
 DATA.screens = [
-  { file: "store.html", title: "App store: download the app", page: "—", specs: "SPEC-01 (account and first opening)", stage: "Before the first opening" },
   { file: "splash.html", title: "Splash", page: "PG-19", specs: "SPEC-01", stage: "First opening" },
   { file: "welcome.html", title: "Log in or register, a way to pay", page: "PG-20", specs: "SPEC-01", stage: "First opening" },
   { file: "index.html", title: "Start: a notification",     page: "—",     specs: "SPEC-02", stage: "The prototype starts here" },

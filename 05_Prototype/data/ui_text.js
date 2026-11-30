@@ -268,18 +268,6 @@ DATA.ui_text = {
     none_followed: "No trip is followed today until you choose one: Today will say so.",
     followed_now: "{name} is now followed today. In this prototype it is not kept."
   },
-  store: {
-    icon: "C",
-    name: "Commute",
-    tagline: "Door to door, every way, with the real state of every run",
-    get: "Get",
-    installing: "Installing…",
-    installing_note: "Downloading and installing the app.",
-    installed: "Installed.",
-    open: "Open",
-    about_title: "About this app",
-    about: "Your trips door to door: the real state of each run, the ways out when a trip breaks, every way to make it and the tickets you need. In this prototype nothing is downloaded."
-  },
   splash: {
     logo: "Logo",
     logo_alt: "Commute logo, to be designed",

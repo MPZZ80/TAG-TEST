@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 20:00
+date: 2026-11-30 20:17
 method: synthesis
 status: draft
 grade: n/a
@@ -141,7 +141,6 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<scenario-switch>` | The configurator, in a bar of its own at the top of every page: the scenario (nothing set up, on time, late, cancelled), where the commuter is on the trip followed today (before the trip, leg 1 to 4, after the trip) whether it is a travel day, whether the phone has a signal, and the view: mobile (the page inside a phone frame of 390 × 844 px, under the configurator bar) or desktop (the page at full width, the configurator hidden behind a gear top right that appears on hover or focus and drops the bar down; Marco, 2026-11-29), or app (`?view=app`: the pages alone, with no configurator and no frame, for testing on a real phone; Marco, 2026-11-30); for testing, not part of the product | `scenarios`, `config`, `profile.trips` | choosing a value, which reloads the page with it in the address | every specification |
 | `<screen-index>` | For review only, not a page of the product: the list of the screens built, each with its page and specifications, on the starting point of the prototype | `screens` | opening a screen | SPEC-01 |
 | `<setup-flow>` | The initial set-up, step by step (below): the steps at the top, one card per step, Back, Skip, Next, and at the end what was set and "Go to Today"; holds `<mode-picker>` and `<way-results>` (SPEC-08) in the trip step and `<trip-repeat>` | `profile` once set up, `ways.search`, `places`; the address: `step`, `way` | the steps, Back, Skip, Next; "way-choose" | SPEC-01 and every specification that leads to it |
-| `<store-listing>` | For the prototype only, not a page of the product: the product as it would appear in a phone's app store (icon, name, a line, "About"), with "Get", a simulated installation, then "Open"; a generic store, with no store's own name or look | `ui_text.store` | "Get", "Open" | SPEC-01 |
 | `<splash-screen>` | The logo while the product opens (a placeholder until the logo is designed) and its name; after a moment the welcome, or at once with "Continue" | `ui_text.splash` | "Continue" | SPEC-01 |
 | `<account-entry>` | Log in or create an account: the welcome with the two choices; logging in (email, password) opens Today; registering (first name, last name, email, password of at least 8 characters, terms accepted) leads to a way to pay, saved or skipped, then to the set-up | `profile.account`, `ui_text.account` | the two choices, "Log in", "Create account", "Skip, add it later" | SPEC-01 |
 | `<payment-method>` | A way to pay: a card (holder, number, expiry, security code, prefilled with fake data) or PayPal (a fake login); with `show-held`, the ways to pay already held | `payments`, `profile.account` | choosing card or PayPal, "Save the card", "Log in with PayPal" (shown, not kept) | SPEC-01 |
@@ -213,9 +212,8 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 ## Account and first opening
 
-How the commuter gets the product and enters it the first time, designed as a flow. Asked by Marco on 2026-11-30, for the final prototype; no story asks for an account, so the flow is kept to the usual steps, without complications. Used by: the start page and the initial set-up.
+How the commuter enters the product the first time, from the splash, designed as a flow. Asked by Marco on 2026-11-30, for the final prototype; no story asks for an account, so the flow is kept to the usual steps, without complications. Used by: the start page and the initial set-up.
 
-- **Getting the product,** for the prototype only: a fake app store page (`<store-listing>`): the product's icon, name and a line about it, "Get", a moment of installation, then "Open". A generic store, with no store's own name or look.
 - **The splash** (PG-19, `<splash-screen>`): at every opening, the logo, still to be designed (a placeholder stands in), and the name; after a moment the welcome, or at once with "Continue".
 - **Log in or register** (PG-20, `<account-entry>`), while no one is logged in:
   1. **The welcome:** one line saying what the product does, "Create an account" and "Log in".
