@@ -4,6 +4,9 @@ One HTML file per screen; `index.html` is the entry point. Each file loads the s
 
 | File | Screen | Page | Specification |
 | --- | --- | --- | --- |
+| `store.html` | A fake app store page, for the prototype only: icon, name, "Get", a simulated installation, "Open" | — | SPEC-01 (Account and first opening) |
+| `splash.html` | The splash: a placeholder logo and the name, then the welcome | PG-19 Splash | SPEC-01 |
+| `welcome.html` | Log in or create an account; after registering, a way to pay (fake card or PayPal) or skip, then the set-up | PG-20 Log in or register | SPEC-01 |
 | `index.html` | The starting point: a notification from the app; opening it lands on the Run page. Below, all screens for review | — | SPEC-02 (the message) |
 | `today.html` | The start page: the trip followed today divided into legs (each name opens the leg on Run), with state, platforms, change and arrival at the door (the news of a late or cancelled run on its own leg, leading to its alternatives), and the other trips; on a day with no travel, "Your next trip" with its day and planned runs; with nothing set up, the invitation to set up the first trip | PG-01 Today | SPEC-04, SPEC-01 (start page) |
 | `run.html` | One leg: the real state of its run with its stops and, when it fails, its alternatives; or its means and time; `?trip=` and `?leg=` (or `?run=`) choose the leg | PG-02 Run | SPEC-02; SPEC-05 (when the run is cancelled, its alternatives are the ways out, with the last way) |

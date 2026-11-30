@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:53
+date: 2026-11-30 20:00
 method: synthesis
 status: draft
 grade: n/a
@@ -141,6 +141,10 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<scenario-switch>` | The configurator, in a bar of its own at the top of every page: the scenario (nothing set up, on time, late, cancelled), where the commuter is on the trip followed today (before the trip, leg 1 to 4, after the trip) whether it is a travel day, whether the phone has a signal, and the view: mobile (the page inside a phone frame of 390 × 844 px, under the configurator bar) or desktop (the page at full width, the configurator hidden behind a gear top right that appears on hover or focus and drops the bar down; Marco, 2026-11-29), or app (`?view=app`: the pages alone, with no configurator and no frame, for testing on a real phone; Marco, 2026-11-30); for testing, not part of the product | `scenarios`, `config`, `profile.trips` | choosing a value, which reloads the page with it in the address | every specification |
 | `<screen-index>` | For review only, not a page of the product: the list of the screens built, each with its page and specifications, on the starting point of the prototype | `screens` | opening a screen | SPEC-01 |
 | `<setup-flow>` | The initial set-up, step by step (below): the steps at the top, one card per step, Back, Skip, Next, and at the end what was set and "Go to Today"; holds `<mode-picker>` and `<way-results>` (SPEC-08) in the trip step and `<trip-repeat>` | `profile` once set up, `ways.search`, `places`; the address: `step`, `way` | the steps, Back, Skip, Next; "way-choose" | SPEC-01 and every specification that leads to it |
+| `<store-listing>` | For the prototype only, not a page of the product: the product as it would appear in a phone's app store (icon, name, a line, "About"), with "Get", a simulated installation, then "Open"; a generic store, with no store's own name or look | `ui_text.store` | "Get", "Open" | SPEC-01 |
+| `<splash-screen>` | The logo while the product opens (a placeholder until the logo is designed) and its name; after a moment the welcome, or at once with "Continue" | `ui_text.splash` | "Continue" | SPEC-01 |
+| `<account-entry>` | Log in or create an account: the welcome with the two choices; logging in (email, password) opens Today; registering (first name, last name, email, password of at least 8 characters, terms accepted) leads to a way to pay, saved or skipped, then to the set-up | `profile.account`, `ui_text.account` | the two choices, "Log in", "Create account", "Skip, add it later" | SPEC-01 |
+| `<payment-method>` | A way to pay: a card (holder, number, expiry, security code, prefilled with fake data) or PayPal (a fake login); with `show-held`, the ways to pay already held | `payments`, `profile.account` | choosing card or PayPal, "Save the card", "Log in with PayPal" (shown, not kept) | SPEC-01 |
 | `<trip-repeat>` | How often a trip is made: just once (a day), on set days (the weekdays, "Every weekday" in one tap), some days a week, some days a month (how many) | `repeat` of a trip of `profile.trips` | the choices; gives what is chosen | SPEC-01, SPEC-17 |
 | `<app-bar>` | The green band at the top, always visible, with the mock day; in the mobile view it opens with the phone's status bar (time, notch, signal, Wi-Fi, battery: iPhone 12–14, safe area 47pt), a zone the product does not use; in the desktop view the hour goes beside the day | `clock`, the hour of the scenario | none | every specification |
 | `<tab-bar>` | The navigation (Information architecture, below) as a bar always at the bottom, an icon and a label per section, the section of the page open marked (also on the pages reached from it); in the mobile view, under it, the phone's home indicator (134 × 5pt in a safe area of 34pt) | `ui_text.nav` | none: plain links | every specification |
@@ -154,7 +158,8 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 | Dataset | What it holds | Fields | Used by |
 | --- | --- | --- | --- |
-| `profile` | What the commuter set up (Initial set-up, below) | `persona`, `doors[{id, name, place}]`, `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}]`, `own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg}`, `needs{step_free}`, `channels[]`, `position` | every specification |
+| `profile` | What the commuter set up (Initial set-up, below) | `persona`, `account{first_name, last_name, email}`, `doors[{id, name, place}]`, `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}]`, `own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg}`, `needs{step_free}`, `channels[]`, `position` | every specification |
+| `payments` | The ways to pay of the commuter, entered at registration or in the set-up; fake, nothing is charged | `[{id, kind (card, paypal), name, first}]` | SPEC-01 |
 | `runs` | The runs of the commuter's trips, planned, their real state in each scenario as facts, and the other ways to make each leg | `service`, `operator`, `from`, `to`, `dep`, `arr`, `platform_dep`, `usual_platform`, `platform_arr`, `usual_delay{minutes, runs}`, `approach[]`, `stops[{name, time, lat, lon}]`, `alternatives[{id, mode, service, operator, from, to, dep, arr, door_arrival, ticket_valid, cost, source, note, fullness, fullness_level, fullness_source, legs_after[], route[]}]`, `by_scenario.<key>{state, delay, exp_dep, exp_arr, platform, platform_may_change, position, reason, facts[]}` | SPEC-02 to SPEC-07, SPEC-09, SPEC-14 |
 | `connections` | The change on the usual trip and its state in each scenario | `station`, `from_run`, `to_run`, `walk_minutes`, `board_where`, `by_scenario.<key>{state, margin, next_dep, door_arrival, warn_at}` | SPEC-04, SPEC-07, SPEC-09 |
 | `ways` | The ways from door to door for a search, and, for the ways out when the trip breaks, the run they replace and the last way | `search{from, to, day, when, time, back_after, ways[]}` (`when`: leave after or arrive by), `ways_out{run, last_way}` (the ways out are the alternatives of that run in `runs`) | SPEC-05, SPEC-08, SPEC-10 |
@@ -175,7 +180,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 ## Information architecture
 
-**A proposal:** the project has no information architecture of its own, so the pages below are proposed from the stories, for Marco to decide. PG-16 Trips was added on 2026-11-18 at Marco's request. PG-18 Ways found was added on 2026-11-29 at Marco's request: the results of a search on a page of their own. The start page and the initial set-up are pages of it. Stories: all 24. Used by: every specification.
+**A proposal:** the project has no information architecture of its own, so the pages below are proposed from the stories, for Marco to decide. PG-16 Trips was added on 2026-11-18 at Marco's request. PG-18 Ways found was added on 2026-11-29 at Marco's request: the results of a search on a page of their own. PG-19 Splash and PG-20 Log in or register were added on 2026-11-30 at Marco's request (Account and first opening). The start page and the initial set-up are pages of it. Stories: all 24. Used by: every specification.
 
 - **Navigation:** a tab bar always at the bottom, in this order: Today, Trips, Tickets, Alerts (Marco, 2026-11-30). On a day with no travel, Today is called Next trip (SPEC-04). Ways and Set-up are not in it: they are reached from Trips, Set-up to add a trip or change the doors, own rules, needs and channels, Ways to change a trip ([SPEC-17](SPEC-17_trips.md)). Every other page is reached from a page or from a message.
 - **Messages outside the product** lead to the page of the behaviour that sent them (for example a cancellation leads to the Run page of the leg that broke, with its alternatives).
@@ -200,15 +205,31 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-15 | **Set-up** | The initial set-up, step by step, and later where each element is changed or deleted: doors, trip, how often, own rules, needs, channels, position | Today at the first opening; "Doors, rules and channels" on Trips; every "Set it up" link; "Add a trip" on Trips (the trip step); "Save to your trips" on Way detail (the step How often) | [SPEC-01](SPEC-01_foundation.md) the whole page (Initial set-up); [SPEC-08](SPEC-08_every-way-door-to-door.md) the means and the ways found in the trip step |
 | PG-16 | **Trips** | The commuter's trips door to door, as a free list, and the one followed today | The navigation; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) the whole page |
 | PG-18 | **Ways found** | The ways found by a search, one compact row each, the best for the commuter first | "Search" on Ways; "Search" on Today when nothing is set up | [SPEC-08](SPEC-08_every-way-door-to-door.md) the whole page (Marco, 2026-11-29) |
+| PG-19 | **Splash** | The logo while the product opens | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
+| PG-20 | **Log in or register** | The welcome: log in, or create an account and add a way to pay, before the set-up; not shown again once logged in | The splash, while no one is logged in | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
 | PG-17 | **Alternative** | One way to replace a leg that is late or cancelled: its details, a sketch of its route, the trip as it would become, and the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) the whole page |
 
 - **Pages, not layout:** the order above is the order of importance; where each part sits on the page is left to the design, except that on Today the trip of the day comes first, with nothing in front of it (F-11, F-24).
+
+## Account and first opening
+
+How the commuter gets the product and enters it the first time, designed as a flow. Asked by Marco on 2026-11-30, for the final prototype; no story asks for an account, so the flow is kept to the usual steps, without complications. Used by: the start page and the initial set-up.
+
+- **Getting the product,** for the prototype only: a fake app store page (`<store-listing>`): the product's icon, name and a line about it, "Get", a moment of installation, then "Open". A generic store, with no store's own name or look.
+- **The splash** (PG-19, `<splash-screen>`): at every opening, the logo, still to be designed (a placeholder stands in), and the name; after a moment the welcome, or at once with "Continue".
+- **Log in or register** (PG-20, `<account-entry>`), while no one is logged in:
+  1. **The welcome:** one line saying what the product does, "Create an account" and "Log in".
+  2. **Log in:** email and password; then Today, set up as the commuter left it.
+  3. **Create an account:** first name, last name, email, a password of at least 8 characters, and the terms of use and privacy notice accepted; a missing or wrong field is said, and nothing goes on until it is right.
+  4. **A way to pay** (`<payment-method>`): a credit or debit card, or PayPal, with fake data (a test card number, a fake PayPal login), saved, or skipped with "Skip, add it later"; it can be added later in the set-up (step Payment). Nothing is charged.
+  5. **Then the initial set-up,** from its first step: favourite addresses, then the trips (below).
+- **Data:** the account in `profile.account`; the ways to pay in `payments`. What is typed is shown, not kept; logging in opens the mock commuter.
 
 ## Start page
 
 What the product opens on, designed as a flow: page **Today** (PG-01) of the information architecture. Stories: F-11 ("open on my usual trip … without searching"), F-24 ("shown at once, with nothing in front of it"), F-03. Used by: SPEC-04, and every specification it leads to.
 
-- **At the first opening, nothing set up** (scenario `none`): one line saying what the product does, and two ways on: "Set up your first trip" (`<first-trip-cta>`), which opens the initial set-up at its first step, and, above it, the search of the Ways page ([SPEC-08](SPEC-08_every-way-door-to-door.md)) under "Plan a trip": two addresses typed with suggestions, a day, leave after or arrive by; the means of transport, all included; "Search" opens the ways found on their own page, Ways found (PG-18), without any set-up (Marco, 2026-11-22 and 2026-11-29). Nothing else is asked first.
+- **At the first opening,** after the splash and the account (Account and first opening, above), **nothing set up** (scenario `none`): one line saying what the product does, and two ways on: "Set up your first trip" (`<first-trip-cta>`), which opens the initial set-up at its first step, and, above it, the search of the Ways page ([SPEC-08](SPEC-08_every-way-door-to-door.md)) under "Plan a trip": two addresses typed with suggestions, a day, leave after or arrive by; the means of transport, all included; "Search" opens the ways found on their own page, Ways found (PG-18), without any set-up (Marco, 2026-11-22 and 2026-11-29). Nothing else is asked first.
 - **Once the set-up is done:** the trip of the day comes first, with nothing in front of it: on a travel day, the usual trip with its state, platforms and change ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); on a day that is not a travel day, the next travel day and its trip. No advertising, no message in front of it; the news that a run is late or cancelled sits on its own leg, not above the trip, and leads to that leg (Marco, 2026-11-21); the messages themselves are on the lock screen.
 - **Components:** the start page has no component of its own: it is made of `<today-trip>` ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)) and `<trip-list>` once set up, and of `<way-search>` ([SPEC-08](SPEC-08_every-way-door-to-door.md)) and `<first-trip-cta>` when nothing is set up.
 - **From the start page:** each run of the trip opens its real state ([SPEC-02](SPEC-02_real-state-of-the-run.md)); the change opens the connection ahead ([SPEC-07](SPEC-07_the-connection-ahead.md)); a broken trip opens the ways out ([SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md)); the tab bar at the bottom leads to the trips ([SPEC-17](SPEC-17_trips.md)), and from there to the ways door to door ([SPEC-08](SPEC-08_every-way-door-to-door.md)) and the set-up, the tickets ([SPEC-10](SPEC-10_tickets-that-work-when-needed.md)) and the alerts ([SPEC-03](SPEC-03_alerts-on-the-usual-trip.md)).
@@ -251,6 +272,7 @@ Concepts and families are references only: the flow comes from the stories.
   5. **Needs on the way** that change how a trip can be made, such as step-free access (F-20).
   6. **Channels** on which news may reach the commuter when the product is closed.
   7. **Position:** whether the commuter's position may be used.
+  8. **Payment:** a way to pay, if it was skipped at registration, or another one, with the ways already held (`<payment-method>`, Account and first opening). Marco, 2026-11-30.
 - **What can be skipped:** every step. A skipped element is missing, not assumed, and the behaviours that need it show `<missing-setup>`:
 
 | Element | Without it |

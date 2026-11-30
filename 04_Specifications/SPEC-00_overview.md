@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:53
+date: 2026-11-30 20:00
 method: synthesis
 status: draft
 grade: n/a
@@ -11,7 +11,7 @@ related: [Spec_instructions.md, SPEC-01_foundation.md, SPEC-02_real-state-of-the
 
 # Specifications: Overview
 
-24 user stories, all with the same weight: the chosen concept is not followed for now. They are covered by 17 specifications: the foundation, which also designs the architecture, the information architecture (18 pages, proposed), the start page and the initial set-up, and 16 behaviours. No story is left out. Written with [Spec_instructions.md](Spec_instructions.md), for a frontend-only prototype made of web components, with all data from mock datasets in `data/`.
+24 user stories, all with the same weight: the chosen concept is not followed for now. They are covered by 17 specifications: the foundation, which also designs the architecture, the information architecture (20 pages, proposed), the start page and the initial set-up, and 16 behaviours. No story is left out. Written with [Spec_instructions.md](Spec_instructions.md), for a frontend-only prototype made of web components, with all data from mock datasets in `data/`.
 
 Read [SPEC-01_foundation.md](SPEC-01_foundation.md) first: its Architecture names the shared components and datasets, its Start page and Initial set-up are where the commuter begins and enters what every other behaviour relies on. Then open only the specification you need.
 
@@ -95,6 +95,10 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<scenario-switch>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `<screen-index>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) (for review only) |
 | `<setup-flow>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md) |
+| `<store-listing>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) (for the prototype only) |
+| `<splash-screen>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<account-entry>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<payment-method>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<trip-repeat>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `<source-gap>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | `<leg-alternatives>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
@@ -155,6 +159,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `config` | [SPEC-01](SPEC-01_foundation.md) | every specification (for review only) |
 | `screens` | [SPEC-01](SPEC-01_foundation.md) | every specification (for review only) |
 | `places` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-01](SPEC-01_foundation.md) |
+| `payments` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `map_features` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | `clock` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `ui_text` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
@@ -191,6 +196,8 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-15 **Set-up** | The initial set-up, step by step, and later where each element is changed or deleted: doors, trip, how often, own rules, needs, channels, position | Today at the first opening; "Doors, rules and channels" on Trips; every "Set it up" link; "Add a trip" on Trips; "Save to your trips" on Way detail | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-17](SPEC-17_trips.md) |
 | PG-16 **Trips** | The commuter's trips door to door, as a free list, and the one followed today | The navigation; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) |
 | PG-18 **Ways found** | The ways found by a search, one compact row each, the best for the commuter first | "Search" on Ways or on Today when nothing is set up | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
+| PG-19 **Splash** | The logo while the product opens | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) |
+| PG-20 **Log in or register** | The welcome: log in, or create an account and add a way to pay, before the set-up | The splash, while no one is logged in | [SPEC-01](SPEC-01_foundation.md) |
 | PG-17 **Alternative** | One way to replace a leg that is late or cancelled: details, a sketch of its route, the trip as it would become, the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 
 ## User stories and specifications

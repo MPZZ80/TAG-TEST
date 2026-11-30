@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:33
+date: 2026-11-30 20:00
 method: synthesis
 status: draft
 grade: n/a
@@ -53,7 +53,7 @@ Lets the commuter buy a way as one journey, hold their tickets, move a ticket to
   3. Show a valid ticket in one step, also with no signal.
   4. Let the commuter move a ticket to another run or day where its conditions allow, up to departure, and show what moving costs before they confirm.
   5. Change nothing on a ticket without the commuter's yes.
-  6. Set aside on 2026-11-30 (Marco): more than one way to pay, added and chosen by the commuter (from his note on the moodboard image 1Jelbi-Payment, 2026-11-23). Buying does not interest the prototype for now; not built.
+  6. Set aside on 2026-11-30 (Marco): choosing among more than one way to pay when booking (from his note on the moodboard image 1Jelbi-Payment, 2026-11-23); buying does not interest the prototype for now. The ways to pay themselves are entered at registration or in the set-up ([SPEC-01](SPEC-01_foundation.md), Account and first opening).
 - **States:** Ticket: `held` → `used` or `moved` or `expired`.
 - **The user receives:** Inside the product: the tickets held and what each covers.
 - **Depends on:** Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))

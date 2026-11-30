@@ -5,13 +5,13 @@
  *   "Save to your trips" on Way detail (step repeat, with the way), and every "Set it up" link
  * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found;
  *   the address: ?step= (doors, trip, repeat, rules, needs, channels, position, done) and ?way= (a way saved as a trip)
- * Holds: <mode-picker>, <way-results choose>, <trip-repeat>
+ * Holds: <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
  * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
 (function () {
   const P = Proto, S = P.T.setup, W = P.T.ways;
-  const STEPS = ["doors", "trip", "repeat", "rules", "needs", "channels", "position", "done"];
+  const STEPS = ["doors", "trip", "repeat", "rules", "needs", "channels", "position", "payment", "done"];
 
   // <setup-flow>: the initial set-up, one step at a time, every step skippable (SPEC-01, Initial set-up).
   class SetupFlow extends HTMLElement {
@@ -168,6 +168,15 @@
           body.appendChild(P.el("p", "meta", S.position_hint));
           return function () { state.position = i.checked; };
         },
+        // A way to pay, if it was skipped at registration, or another one (SPEC-01, Account and first opening).
+        payment: function () {
+          body.appendChild(P.el("p", "", S.payment_intro));
+          const pm = document.createElement("payment-method");
+          pm.setAttribute("show-held", "");
+          pm.addEventListener("payment-add", function (e) { state.payment = e.detail.name; });
+          body.appendChild(pm);
+          return function () {};
+        },
         done: function () {
           body.appendChild(P.el("p", "", S.done_intro));
           const r = state.rules;
@@ -178,7 +187,8 @@
             [S.own_rules, r.min_change !== "" || r.max_changes !== "" ? [r.min_change && r.min_change + " min", r.margin && "+" + r.margin + " min", r.max_changes !== "" && r.max_changes + " max"].filter(Boolean).join(" · ") : ""],
             [S.needs, state.step_free ? S.step_free : ""],
             [S.channels, state.channels.join(", ")],
-            [S.position, state.position ? S.set : ""]
+            [S.position, state.position ? S.set : ""],
+            [S.steps.payment, state.payment || (set ? DATA.payments.map(function (m) { return m.name; }).join(", ") : "")]
           ];
           const dl = body.appendChild(P.el("dl", "summary"));
           rows.forEach(function (x) {

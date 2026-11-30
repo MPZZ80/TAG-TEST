@@ -3,7 +3,7 @@
  * What it holds: the commuter's set-up (SPEC-01): doors, trips and how often each is made, own rules,
  *   needs on the way, channels, consent to use position. Every screen reads it, so all screens agree.
  * Used by: setup.html and every other screen
- * Fields: persona, doors[{id, name, place}], trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}],
+ * Fields: persona, account{first_name, last_name, email}, doors[{id, name, place}], trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage, route[{name, lat, lon}]}]}],
  *   own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg},
  *   needs{step_free}, channels[], position
  * Source: mock
@@ -12,6 +12,8 @@
 window.DATA = window.DATA || {};
 DATA.profile = {
   persona: "The Verona–Milan commuter",
+  // the account of the mock commuter, entered at registration (SPEC-01, Account and first opening); an invented person
+  account: { first_name: "Alex", last_name: "Bianchi", email: "alex.bianchi@example.com" },
   doors: [
     // the places of the doors are entered in the set-up; these are mock
     { id: "home",   name: "Home",   place: "Verona, San Massimo" },
