@@ -41,6 +41,7 @@
       const less = row.appendChild(P.el("button", "", K.less_sign));
       less.setAttribute("aria-label", K.less);
       const count = row.appendChild(P.el("strong"));
+      count.setAttribute("aria-live", "polite"); // the new count is read out after − or + (WCAG 4.1.3)
       const more = row.appendChild(P.el("button", "", K.more_sign));
       more.setAttribute("aria-label", K.more);
       card.appendChild(P.el("p", "meta", K.correct_hint));

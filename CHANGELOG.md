@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 01:18
+
+- **Files:** `05_Prototype/Accessibility_report.md`, `05_Prototype/css/style.css`, `05_Prototype/components/way-search.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/components/claim-conditions.js`, `05_Prototype/components/sources-dialog.js`, `05_Prototype/components/ticket-show.js`, `05_Prototype/components/fare-advice.js`
+- **Change:** Second WCAG 2.2 AA pass on what changed since the first (A11Y-24 to A11Y-35): the compact rows with radios of the set-up no longer scroll sideways (`label.way-row` grid `auto minmax(0, 1fr)`); a link in `.actions` is 44px tall; chip focus ring 3px; the countdown of the stops wraps at 200% text; the time field of Ways has a name; focus kept on the new step of the set-up and on the message after deleting a trip; Follow, Rename and Delete described by the trip title; the modal dialogs named by their title; the count of fare advice announced. Report updated with two new doubts (the moving cursor of the stops, cut segment names at 320px). No text, flow or visible behaviour changed, so no specification was touched.
+- **Why:** The main agent asked for an accessibility check of the pages and components added or changed since the last pass; changes made by the accessibility agent.
+
 ## 2026-11-30 01:13
 
 - **Files:** `05_Prototype/components/mode-picker.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`

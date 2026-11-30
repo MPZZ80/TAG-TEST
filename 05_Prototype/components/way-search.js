@@ -54,6 +54,7 @@
       const when = field(W.time, select(Object.keys(W.when).map(function (k) { return [k, W.when[k]]; }), P.params.get("when") || q.when));
       const time = P.el("input");
       time.type = "time";
+      time.setAttribute("aria-label", W.time); // the label around both names only the select (WCAG 4.1.2)
       time.value = P.params.get("time") || q.time;
       when.parentNode.appendChild(document.createTextNode(" "));
       when.parentNode.appendChild(time);

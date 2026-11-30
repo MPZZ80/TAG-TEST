@@ -163,6 +163,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
 app-bar :focus-visible { outline-color: var(--colour-brand-text); }
 .phone :focus-visible { outline-color: var(--colour-phone-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.actions > a { display: inline-flex; align-items: center; min-height: var(--target); } /* a link beside the buttons, as tall as they are (WCAG 2.5.8) */
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
@@ -267,7 +268,7 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
 .way-rows { list-style: none; margin: var(--space-2) 0; padding: 0; }
 .way-rows li { border-bottom: 1px solid var(--colour-line); }
 .way-row { display: block; padding: var(--space-2) 0; color: inherit; text-decoration: none; }
-label.way-row { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-items: center; }
+label.way-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); align-items: center; }
 label.way-row > :not(input) { grid-column: 2; }
 .way-row way-strip { margin: 0 0 var(--space-1); }
 .way-row .key { min-height: 1.75rem; font-size: var(--size-caption); }
@@ -283,7 +284,7 @@ legend { font-weight: 600; padding: 0; }
   font-size: var(--size-small); cursor: pointer; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip:has(input:checked) { background: var(--colour-accent); color: var(--colour-surface); }
-.chip:has(input:focus-visible) { outline: 2px solid var(--colour-text); outline-offset: 2px; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--colour-text); outline-offset: 2px; }
 .chip-note { font-size: var(--size-caption); }
 /* The three groups of means as checkboxes, each with a filter button that opens its means in a modal (Marco, 2026-11-30). */
 .mode-group-row { display: flex; align-items: center; gap: var(--space-1); min-height: var(--target); }
@@ -420,7 +421,7 @@ polyline { fill: none; }
 .stop-track .stop-mine { font-weight: 700; }
 .stop-track .stop-passed { color: var(--colour-muted); }
 .stop-delay { color: var(--colour-bad); font-weight: 600; }
-.stop-time { white-space: nowrap; }
+.stop-time > :not(.stop-countdown) { white-space: nowrap; } /* each time whole, the countdown free to wrap at 200% text (WCAG 1.4.4) */
 .stop-countdown { color: var(--colour-muted); font-weight: 600; }
 .stop-cursor { position: absolute; z-index: 2; left: calc(1.575rem - 3rem - 0.5rem); width: 1rem; height: 1rem; margin-top: -0.5rem; border-radius: 50%; background: var(--leg-colour, var(--colour-accent)); border: 2px solid var(--colour-surface); box-shadow: var(--shadow-float); transition: top 0.6s linear; }
 @media (prefers-reduced-motion: reduce) { .stop-cursor { transition: none; } .stop-box summary::after { transition: none; } }

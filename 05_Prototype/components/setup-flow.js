@@ -190,7 +190,7 @@
       };
 
       let read = function () {};
-      function go(n) {
+      function go(n, moved) {
         read();
         step = n;
         body.textContent = ""; nav.textContent = ""; bar.textContent = "";
@@ -198,15 +198,17 @@
           const b = nav.appendChild(P.el("li")).appendChild(P.el("button", "", S.steps[k]));
           b.type = "button";
           if (i === step) b.setAttribute("aria-current", "step");
-          b.addEventListener("click", function () { go(i); });
+          b.addEventListener("click", function () { go(i, true); });
         });
         counter.textContent = P.fill(S.step_of, { n: step + 1, total: STEPS.length });
-        body.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
+        const head = body.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
+        head.tabIndex = -1;
+        if (moved) head.focus(); // the button pressed is redrawn: focus goes to the new step, not lost (WCAG 2.4.3)
         read = draw[STEPS[step]]();
-        if (step > 0) button(S.back, "", function () { go(step - 1); });
+        if (step > 0) button(S.back, "", function () { go(step - 1, true); });
         if (STEPS[step] === "done") { bar.appendChild(P.link("today.html", S.finish)).classList.add("button"); return; }
-        button(S.skip, "", function () { read = function () {}; go(step + 1); }); // a skipped step stays as it was: missing, not assumed
-        button(S.next, "button", function () { go(step + 1); });
+        button(S.skip, "", function () { read = function () {}; go(step + 1, true); }); // a skipped step stays as it was: missing, not assumed
+        button(S.next, "button", function () { go(step + 1, true); });
       }
       function button(text, cls, fn) {
         const b = bar.appendChild(P.el("button", cls, text));

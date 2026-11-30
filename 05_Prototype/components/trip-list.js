@@ -18,6 +18,7 @@
       if (this.getAttribute("heading")) this.appendChild(P.el("h2", "", this.getAttribute("heading")));
       const note = P.el("p", "meta");
       note.setAttribute("role", "status");
+      note.tabIndex = -1;
       const box = this.appendChild(P.el(manage ? "form" : "div")); // in the page first, so that each <trip-card> draws itself before its controls
       const confirm = manage ? this.appendChild(document.createElement("confirm-choice")) : null;
       const badges = [];
@@ -28,6 +29,7 @@
         box.appendChild(card);
         if (!manage) return;
         const title = card.querySelector("h3"), link = title.querySelector("a");
+        title.id = "trip-title-" + t.id; // each Follow, Rename and Delete names its trip (WCAG 2.4.6)
         // The trip followed today, marked; choosing another moves the mark (rule 2).
         title.appendChild(document.createTextNode(" "));
         const badge = title.appendChild(P.el("span", "badge badge-active", TR.monitored));
@@ -40,6 +42,7 @@
         radio.name = "followed";
         radio.value = t.id;
         radio.checked = !!t.monitored;
+        radio.setAttribute("aria-describedby", title.id);
         radio.addEventListener("change", function () {
           badges.forEach(function (b) { b.hidden = b !== badge; });
           say(P.fill(TR.followed_now, { name: link.textContent }));
@@ -50,6 +53,7 @@
         // Rename: the name in a field, saved on the page (rule 6).
         const rename = controls.appendChild(P.el("button", "", TR.rename));
         rename.type = "button";
+        rename.setAttribute("aria-describedby", title.id);
         const edit = P.el("p", "actions");
         edit.hidden = true;
         const field = edit.appendChild(P.el("label", "", TR.name_label + " ")).appendChild(P.el("input"));
@@ -67,11 +71,13 @@
         // Delete: asked first; a deleted trip leaves the page, and if it was followed, none is (rule 6).
         const del = controls.appendChild(P.el("button", "", TR.delete));
         del.type = "button";
+        del.setAttribute("aria-describedby", title.id);
         del.addEventListener("click", function () {
           confirm.ask(P.fill(TR.delete_q, { name: link.textContent }), TR.delete_text, function () {
             const was = radio.checked;
             card.remove();
             say(was ? TR.deleted + " " + TR.none_followed : TR.deleted);
+            note.focus(); // the button pressed is gone: focus goes to the message, not lost (WCAG 2.4.3)
           });
         });
         card.appendChild(controls);

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:43
+date: 2026-11-30 01:15
 method: review
 status: draft
 grade: n/a
@@ -13,12 +13,15 @@ related: [Prototype_Instructions.md, Style.md]
 
 A WCAG 2.2 level AA pass on the prototype in `05_Prototype/`, run on 2026-11-29 after Marco said that in the mobile view the elements look too small for the size of the phone. Fixes were made in `css/style.css` only, through its tokens and shared rules. Where a fix would change the look of `06_Design/Style.md` beyond making things larger, it was left open and listed under "Doubts for Marco".
 
+A second pass ran on 2026-11-30 on what was added or changed after the first (commits `72f58eb` to `8437281`) and on the pages named for it: Set-up, Ways found, Ways, Claims (with its modal), Tickets (fare advice), Trips (follow, rename, delete), Today (the stops of the leg in progress) and Way detail (way facts, way actions, tolls). Its findings are A11Y-24 to A11Y-35. This time a few components were changed as well as the stylesheet, where their own markup caused the problem (names of controls, dialogs, focus).
+
 ## Scope
 
 - **Standard:** WCAG 2.2 level AA, with the targets of the accessibility agent (`.claude/agents/accessibility.md`): body text at least 17px, secondary text at least 14px, nothing below 12px, touch targets at least 44 × 44px for every primary control (24 × 24px is the AA floor), contrast 4.5:1 for text and 3:1 for large text and non-text, reflow at 320px, a visible focus ring.
 - **Reference screen:** the mobile view (`?view=mobile`), a phone frame of 390 × 844 CSS px. Also checked at a 320px wide screen in the mobile and desktop views, and in the desktop view at 1280px.
 - **Screens (all 15 in `data/screens.js`):** index, lockscreen, today, run, connection, ways, results, setup, way, tickets, claims, station, alternative, trips, alerts.
 - **Scenarios:** `scenario=on_time`, `late`, `cancelled`, `none`; `day=off`; `signal=off`; `scenario=late&at=leg-2`. Every scenario at 390px; `on_time` and `late` at 320px and in the desktop view.
+- **Second pass (2026-11-30):** `setup.html` (steps doors, trip, repeat, rules, done), `results.html` (also `when=arrive_by`), `ways.html`, `claims.html`, `tickets.html`, `trips.html` (also `scenario=none`), `today.html?scenario=late&at=leg-2` and `on_time&at=leg-2`, `way.html?way=W6` and `W5`, at 390px and 320px, in the desktop view at 1280px, and at 200% text; the other screens and scenarios rerun at 390px and 320px for regressions (none found). The means picker (`<mode-picker>`) was being redesigned by Marco during this pass and is left out: it needs its own check after the redesign. `station.html` is no longer built (SPEC-13 paused).
 - **How it was measured:** headless Chrome through the DevTools protocol, with a script run inside each page that lists the computed font size and contrast of every visible text and the box of every link, button, field and summary; keyboard focus by pressing Tab through Today, Set-up, Ways and Run; text zoom at 200% on Today, Ways found, Set-up, Tickets and Run. Contrast uses the WCAG formula. The maps (SVG) and the configurator are left out of the automatic count and were checked by eye.
 
 ## Irregularities
@@ -50,8 +53,22 @@ Severity: **high** blocks or seriously hinders use; **medium** fails AA; **low**
 | A11Y-21 | Today, Tickets, Trips, Connection | Text links on a line of their own ("How long each leg really takes", "Add a trip", "Compensation for late trips", trip names) | 2.5.8 | about 20px high | 24px, or spacing | low | Pass AA by the spacing exception (nothing else within 24px); below the 44px project target | left as they are (Marco, 2026-11-29) |
 | A11Y-22 | Run, at 200% text zoom | Table of the stops (`.stops`) | 1.4.4, 1.4.10 | 109px wider than the frame | no loss of content | low | A data table may scroll sideways (1.4.10 exception); nothing is cut. No change | open |
 | A11Y-23 | Tickets | "Move" button while unavailable | 1.4.3 | 3.3:1 | exempt | — | A disabled control is exempt from 1.4.3. No change | — |
+| A11Y-24 | Set-up, trip step (`<way-results choose>`) | Compact rows with a radio | 1.4.10 | 11px of horizontal scroll at 390px, 81px at 320px (the grid column grew to the width of the strip) | none | high | `label.way-row`: `grid-template-columns: auto 1fr` → `auto minmax(0, 1fr)` | fixed |
+| A11Y-25 | Way detail (`<way-actions>`) | "Save to your trips", a link beside the "Take it today" button | 2.5.8, project target | 129 × 24px | 44px | low | New shared rule `.actions > a { display: inline-flex; align-items: center; min-height: var(--target); }` | fixed |
+| A11Y-26 | Ways (`<way-search>`) | Time field next to "Leave after / Arrive by" | 4.1.2 | no accessible name (the label around both names only the select) | a name | medium | `aria-label` "Time" (the existing text `ways.time`) on the time field | fixed |
+| A11Y-27 | Set-up (`<setup-flow>`) | Next, Back, Skip and the step buttons | 2.4.3 | focus lost to the page after each press (the buttons are drawn again) | focus kept in place | medium | The heading of the new step gets `tabindex=-1` and the focus after a press | fixed |
+| A11Y-28 | Trips (`<trip-list>`) | "Delete", then "Yes" | 2.4.3 | focus lost to the page (the card and its button are removed) | focus kept in place | medium | The message (`role=status`) gets `tabindex=-1` and the focus after a delete | fixed |
+| A11Y-29 | Trips (`<trip-list>`) | "Follow today" radios, "Rename", "Delete" | 2.4.6, 1.3.1 | the same name on every card | tells which trip | low | Each control is described by its trip's title (`aria-describedby`) | fixed |
+| A11Y-30 | Claims (`<claim-conditions>`), Trips and Way detail (`<confirm-choice>`), Run (`<sources-dialog>`), Tickets (`<ticket-show>`) | Modal dialogs | 4.1.2 | no accessible name | the title of the dialog | low | `aria-label` set to the dialog's own title. Escape and the first focus are the browser's (`showModal`), checked. The share sheet of `<share-updates>` has no title and stays without a name | fixed; share sheet open |
+| A11Y-31 | Tickets (`<fare-advice>`) | The count of days between − and + | 4.1.3 | not announced after a press (only the saving is) | announced | low | `aria-live="polite"` on the count. The buttons are 58 × 44px, named "One day less" and "One day more" | fixed |
+| A11Y-32 | Today (`<stop-track>`) at 200% text | "· in 34 mins" after the time of a stop | 1.4.4, 1.4.10 | 14px of horizontal scroll | none | medium | `.stop-time { white-space: nowrap }` → `.stop-time > :not(.stop-countdown) { white-space: nowrap }`: each time stays whole, the countdown wraps | fixed |
+| A11Y-33 | Chips (weekdays and others) | Focus ring | 2.4.7 | 2px, the rest of the page 3px | one ring | low | `.chip:has(input:focus-visible)` outline 2px → 3px | fixed |
+| A11Y-34 | Today (`<stop-track>`) | The cursor that moves along the stops, and the countdowns | 2.2.2 (level A) | starts on its own and moves for more than 5 seconds (one simulated minute every 0.6 s); with reduced motion it still jumps 5 minutes every 2 s, without the slide | a way to pause, or exempt as real-time information | medium | None: see Doubt 11 | needs Marco's decision |
+| A11Y-35 | Ways found, Set-up trip step | Names in the segments of a compact row ("high-speed 970…", "…scooter 3") | 1.4.10 | cut at 320px, a little at 390px | the content still available | low | None: the full legs are in the row's name for screen readers and on Way detail. See Doubt 12 | needs Marco's decision |
 
 Passed without changes: line height of body text 1.4 (1.4.12); state colours always carry a word (1.4.1); `width=device-width, initial-scale=1` on every page, zoom never blocked (1.3.4); muted, accent, warn, bad and line colours on white and on the field colour (4.6–17:1); white on train, coach, underground and car segments (5.1–11.3:1); the hidden gear of the desktop view appears on focus (2.4.11); the other screens at 200% text zoom.
+
+Passed in the second pass without changes: the delay on a stop's name in red, `--colour-bad` on white 4.8:1, and always as text ("+18 min"); the muted countdowns 5.2:1; the later time in `--colour-warn` 5.4:1; chips on (white on green) 5.1:1, off 15.5:1; badges 4.6–5.1:1; the dots of the stops on the line of the leg (train red on white 7.1:1); the chevron summary of the stops 44px high, the cursor hidden from screen readers; the radios of the compact rows named "Choose: <way>", sold-out ways disabled; the steps of the set-up mark the current one with `aria-current="step"`; status messages with `role=status` on Trips, Way detail, Tickets and the set-up trip step; transitions off under `prefers-reduced-motion`; "File claim" still does nothing, as Marco asked.
 
 ## Changes made
 
@@ -83,6 +100,22 @@ All in `05_Prototype/css/style.css`.
 | `@media (max-width: 440px) .device` (new) | — | no frame: `width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible` |
 | `.phone-open a` | inline | `inline-flex; align-items: center; min-height: var(--target)` |
 
+Second pass (2026-11-30):
+
+| File | Rule or markup | Old | New |
+| --- | --- | --- | --- |
+| `css/style.css` | `label.way-row` | `grid-template-columns: auto 1fr` | `auto minmax(0, 1fr)` |
+| `css/style.css` | `.actions > a` (new) | — | `display: inline-flex; align-items: center; min-height: var(--target)` |
+| `css/style.css` | `.chip:has(input:focus-visible)` | `outline: 2px` | `outline: 3px` |
+| `css/style.css` | `.stop-time` | `white-space: nowrap` on the whole | `nowrap` on each time, not on the countdown |
+| `components/way-search.js` | time field | no name | `aria-label` from `ways.time` |
+| `components/setup-flow.js` | `go()` | — | the step heading takes the focus after a press |
+| `components/trip-list.js` | controls of a card, message | — | `aria-describedby` to the trip title; the message takes the focus after a delete |
+| `components/confirm-choice.js`, `claim-conditions.js`, `sources-dialog.js`, `ticket-show.js` | `<dialog>` | no name | `aria-label` from the dialog's title |
+| `components/fare-advice.js` | count of days | — | `aria-live="polite"` |
+
+No text, flow or visible behaviour changed, so no specification needed an update (AGENTS rule 53).
+
 The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototype") still show the old sizes and need the same update when Marco accepts them.
 
 ## Doubts for Marco
@@ -97,6 +130,9 @@ The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototyp
 8. **The phone frame on a narrow screen, applied.** Below 440px wide the frame is dropped and the page fills the screen, since a phone already is the frame. Option: keep the frame and scale it down. Recommendation: keep as done.
 9. **Map labels (A11Y-20), closed.** The labels in the map drawings render at about 10–11px. Enlarging them in the stylesheet clips "Verona Porta Nuova" at the right edge of the map, so the fix belongs to the map components (room or placement of the labels), which this pass did not touch. Recommendation: move or shorten the labels in the map drawing, then raise `.stop-label` to 11 units. **Decided: fix the labels (Marco, 2026-11-29); applied at 13 units with placement in the components, see A11Y-20.**
 10. **Text links on a line of their own (A11Y-21), closed.** They are about 20px high: they pass AA by spacing, not the 44px target of the project. Making them 44px rows would spread the cards and lists out. Recommendation: leave them, as links in text. **Decided: left (Marco, 2026-11-29).**
+
+11. **The moving cursor of the stops (A11Y-34), open.** It starts by itself and keeps moving while the page is open. In the product it would follow the real vehicle, which counts as real-time information and is exempt from 2.2.2; in the prototype it is sped up, so it moves visibly for up to a minute. Options: (a) keep it, as a simulation of real time; (b) under `prefers-reduced-motion` keep the cursor still at the hour of the scenario, so nothing moves on its own; (c) add a pause control. Recommendation: (b), a few lines in `<stop-track>`, nothing changes for the others.
+12. **Cut names in the compact rows (A11Y-35), open.** On a narrow phone the segment names are cut with an ellipsis, as the compact rows were asked to stay on one strip. Options: (a) leave them, since the full legs are in the row's name and on Way detail; (b) show only the means icon or a short name in a segment when it does not fit; (c) let the strip wrap onto two lines. Recommendation: (a) for now; (b) when icons for the means exist.
 
 ## Connections
 

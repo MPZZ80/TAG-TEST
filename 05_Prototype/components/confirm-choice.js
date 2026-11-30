@@ -18,6 +18,7 @@
       const d = this.dialog;
       d.textContent = "";
       d.appendChild(P.el("h2", "", title));
+      d.setAttribute("aria-label", title); // the dialog is announced by its title (WCAG 4.1.2)
       d.appendChild(P.el("p", "", text));
       const yes = P.el("button", "button", T.common.yes);
       yes.type = "button";

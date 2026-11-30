@@ -16,6 +16,7 @@
       button.type = "button";
       const d = P.el("dialog", "modal");
       d.appendChild(P.el("h2", "", t.title));
+      d.setAttribute("aria-label", t.title); // the dialog is announced by its title (WCAG 4.1.2)
       d.appendChild(P.el("p", "", t.covers));
       d.appendChild(P.el("p", "ticket-code", t.code));
       d.appendChild(P.el("p", "state-on-time", K.valid_now));

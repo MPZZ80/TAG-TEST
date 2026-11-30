@@ -19,6 +19,7 @@
       const d = this.dialog;
       d.textContent = "";
       d.appendChild(P.el("h2", "", P.fill(C.conditions_title, { operator: op.name })));
+      d.setAttribute("aria-label", d.firstChild.textContent); // the dialog is announced by its title (WCAG 4.1.2)
       d.appendChild(P.el("p", "", P.fill(C.conditions_trip, { run: t.run, date: t.date, n: t.delay, share: share })));
       d.appendChild(P.el("h3", "", C.rules));
       const rules = d.appendChild(P.el("ul"));

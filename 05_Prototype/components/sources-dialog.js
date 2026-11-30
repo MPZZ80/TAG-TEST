@@ -17,6 +17,7 @@
       const d = this.dialog;
       d.textContent = "";
       d.appendChild(P.el("h2", "", R.sources_title));
+      d.setAttribute("aria-label", R.sources_title); // the dialog is announced by its title (WCAG 4.1.2)
       const gap = document.createElement("source-gap");
       gap.setAttribute("run", run);
       d.appendChild(gap);
