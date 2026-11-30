@@ -29,7 +29,9 @@
       const first = set ? pr.trips[0] : null;
       // What the flow starts from: the mock profile once set up, nothing before; a way saved arrives as a new trip.
       const state = {
-        doors: set ? pr.doors.map(function (d) { return { name: d.name, place: d.place }; }) : [{ name: "Home", place: "" }, { name: "", place: "" }],
+        // Nothing set up: three suggested names, to inspire; each kept, renamed, or left with no address (Marco, 2026-11-30).
+        doors: set ? pr.doors.map(function (d) { return { name: d.name, place: d.place }; })
+          : S.door_suggestions.map(function (n) { return { name: n, place: "", suggested: true }; }),
         from: set ? P.doorName(first.from) : "", to: set ? P.doorName(first.to) : "",
         way: saved || (set ? DATA.ways.search.ways.find(function (w) { return w.id === DATA.timing.way; }) : null),
         name: saved ? "" : set ? first.name : "",
@@ -85,7 +87,7 @@
           const rows = body.appendChild(P.el("div"));
           const fields = [];
           function row(d) {
-            const p = rows.appendChild(P.el("p", "door-row"));
+            const p = rows.appendChild(P.el("p", "door-row" + (d.suggested ? " door-suggested" : "")));
             const n = p.appendChild(P.el("label", "", S.door_name + " ")).appendChild(P.el("input"));
             n.value = d.name;
             n.placeholder = S.door_placeholder.split(":")[0];
@@ -96,9 +98,11 @@
           const add = body.appendChild(P.el("button", "", S.add_door));
           add.type = "button";
           add.addEventListener("click", function () { row({ name: "", place: "" }); });
+          body.appendChild(P.el("p", "meta", S.doors_one));
+          // Only the rows with an address are kept: one is enough; a suggestion left empty is not saved.
           return function () {
-            state.doors = fields.map(function (f) { return { name: f[0].value.trim(), place: f[1].value.trim() }; })
-              .filter(function (d) { return d.name || d.place; });
+            state.doors = fields.map(function (f) { return { name: f[0].value.trim() || f[1].value.trim(), place: f[1].value.trim() }; })
+              .filter(function (d) { return d.place; });
           };
         },
         trip: function () {

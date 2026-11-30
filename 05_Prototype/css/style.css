@@ -549,3 +549,6 @@ phone-keyboard[hidden] { display: none; }
 .profile-head a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; }
 .profile-values { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
 .profile-values li { padding: var(--space-1) 0; }
+
+/* A suggested favourite address (Home, Office, School) until its address is typed: dashed, to be confirmed or changed. */
+.door-suggested { border-left: 3px dashed var(--colour-line); padding-left: var(--space-2); }
