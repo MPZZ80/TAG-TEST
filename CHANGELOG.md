@@ -17,6 +17,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Why:** Marco's request to change the structure of the cards in Trips (title, icons of the results, one Edit button, a button to activate a trip not scheduled); reason not stated.
 - **Do not:** reintroduce Rename, Change and Delete as separate controls on the trip card.
 
+## 2026-12-01 00:10
+
+- **Files:** `06_Design/02_Style_Comparison/header-colours-competitors.html`, `06_Design/02_Style_Comparison/header-colours-apps.md`, `06_Design/02_Style_Comparison/README.md`, `.gitignore`
+- **Change:** File created: a page with the prototype's Trips page in four candidate headers next to three App Store screenshots of each of nine official mobility apps (screenshots in `competitors/`, ignored by Git). `header-colours-apps.md` gets a column on what the screenshots show (most headers white; BVG and NS yellow, SBB red, DB dark) and a revised conclusion. README rows added.
+- **Why:** "Famim vedere il comparison anche con le schermate dei competitor"; reason not stated. The screenshots are kept out of Git, like the other downloaded sources, on the agent's initiative: they are copyrighted.
+
 ## 2026-11-30 23:50
 
 - **Files:** `06_Design/02_Style_Comparison/header-colours-apps.md`, `06_Design/02_Style_Comparison/README.md`
