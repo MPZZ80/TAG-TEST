@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 22:59
+
+- **Files:** `05_Prototype/assets/icons/compare.html`, `05_Prototype/assets/icons/README.md`
+- **Change:** The comparison page shows the AIGA icons Marco added from the Noun Project (`aiga/noun-…`) in their types, and gets back the rows Waiting / stop, Arrows, Stairs / lift / exit, Food / coffee, Toilets, and Public transport in general. README: what the two copies in `aiga/` are.
+- **Why:** Marco: "Ho aggiunto delle icone ad AIGA, aggiorna il file compare".
+
 ## 2026-11-30 22:56
 
 - **Files:** `05_Prototype/assets/icons/` (folders `material-symbols/`, `mdi/`, `fontawesome/`, `phosphor/` with their SVGs and licences; more SVGs in `aiga/`; `compare.html`, `README.md`), `05_Prototype/assets/README.md`

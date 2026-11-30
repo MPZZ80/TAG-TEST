@@ -14,6 +14,6 @@ Free icon sets chosen for being close to the Isotype style of Otto Neurath and G
 
 - `compare.html`: open it in a browser to compare the seven sets by type, from bus, train and parking to the modern ones (e-scooter, charging, QR code, contactless, smartphone, notifications), with a search by name across all sets at the bottom.
 - The first three are the classic sets; the last four are modern sets in a similar solid style, added for the icons the classic sets lack.
-- `aiga/` is incomplete: Wikimedia limited the download; Marco is completing it himself.
+- `aiga/` holds two copies of the set: the files from Wikimedia Commons (`aiga_…`, `20_…`) and the ones Marco added from the Noun Project AIGA collection (`noun-…`), which fill the gaps (waiting room, ship, toilets, upstairs and downstairs, the arrows).
 - Search the folders by file name; do not open the SVGs one by one.
 - Not downloaded: the Gerd Arntz Web Archive (gerdarntz.org), the closest to Neurath's own pictograms, is under copyright and its terms could not be checked.
