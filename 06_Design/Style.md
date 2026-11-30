@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:15
+date: 2026-11-30 23:24
 method: synthesis
 status: draft
 grade: n/a
@@ -248,7 +248,7 @@ Built on 2026-11-30 so that Marco can compare them before choosing (his answer: 
 | --- | --- | --- |
 | Reference for the look | Transit; the manual adds its signs | The manual; Transit stays only for the patterns (map with a card, timeline, legs) |
 | Band at the top | Green, dark text | Black, white text, as the signs |
-| Page title | Text, 1.75rem, 500 | A station sign: white on black across the width, a thin white line near the top; on a page with no way back it meets the band, with only the thin white line between them |
+| Page title | Text, 1.75rem, 500 | A station sign: white on black across the width, a thin white line near the top; on a page with no way back it meets the band, with only the thin white line between them. While the page scrolls it stays under the band and gets smaller (1.125rem), meeting the band |
 | Cards | White, soft shadow, rounded, a black band 0.375rem at the top (the sign plate) | Flat, a thin grey outline, a black band 0.5rem at the top, square corners |
 | Weights | Titles and links 500; line discs 600 | Everything 500 |
 | Line badges | Discs | Discs |

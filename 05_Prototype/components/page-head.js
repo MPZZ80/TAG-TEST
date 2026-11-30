@@ -4,7 +4,7 @@
  * Used by: every screen of the product, at the top of the page
  * Reads: `.head` set before the element is added: {back: [file, label, extra], title, intro, badge: [state, label],
  *   notes: [[class, text], …]}; every text comes from the data through the screen's script
- * Reacts to: the back link (plain link)
+ * Reacts to: the back link (plain link); the scroll of the page: the title stays under the band and gets smaller
  */
 (function () {
   const P = Proto;
@@ -26,6 +26,19 @@
       if (h.intro) this.appendChild(P.el("p", "muted", h.intro));
       if (h.badge) this.appendChild(P.el("p")).appendChild(P.el("span", "badge badge-" + h.badge[0], h.badge[1]));
       (h.notes || []).forEach(function (n) { if (n[1]) this.appendChild(P.el("p", n[0], n[1])); }, this);
+      // The title does not scroll away: it stays under the band and gets smaller, with its sign (Marco, 2026-11-30).
+      const h1 = this.querySelector("h1");
+      if (!h1) return;
+      const fit = function () {
+        const bar = document.querySelector("app-bar");
+        const under = bar ? bar.getBoundingClientRect().bottom : 0;
+        const scroller = h1.closest(".device") || document.scrollingElement; // the phone frame in the mobile view
+        h1.style.top = (bar ? bar.offsetHeight : 0) + "px";
+        h1.classList.toggle("is-small", scroller.scrollTop > 0 && h1.getBoundingClientRect().top <= under + 1);
+      };
+      document.addEventListener("scroll", fit, true); // capture: the scroll of the phone frame does not bubble
+      addEventListener("resize", fit);
+      requestAnimationFrame(fit);
     }
   }
 

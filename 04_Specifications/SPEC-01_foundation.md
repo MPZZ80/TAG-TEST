@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 22:55
+date: 2026-11-30 23:24
 method: synthesis
 status: draft
 grade: n/a
@@ -148,7 +148,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<app-bar>` | The green band at the top, always visible: on the left the product's mark, a placeholder for the logo and the name; the mock day; on the right the profile icon, leading to Profile (PG-21) (Marco, 2026-11-30); in the mobile view it opens with the phone's status bar (time, notch, signal, Wi-Fi, battery: iPhone 12–14, safe area 47pt), a zone the product does not use; in the desktop view the hour goes beside the day | `clock`, the hour of the scenario | the profile icon, a link | every specification |
 | `<profile-summary>` | On Profile (PG-21): everything entered at registration and in the set-up, one card each: account, preferences, getting around, doors, own rules, channels, position, payment; "Change" on each card opens the set-up at that step; before the set-up only the account, the rest marked missing | `profile`, `payments`, `modes` | "Change" | SPEC-01 |
 | `<tab-bar>` | The navigation (Information architecture, below) as a bar always at the bottom, an icon and a label per section, the section of the page open marked (also on the pages reached from it); in the mobile view, under it, the phone's home indicator (134 × 5pt in a safe area of 34pt) | `ui_text.nav` | none: plain links | every specification |
-| `<page-head>` | The head of a page: the way back, the title, the line under it, a state badge and the notes of the whole page | what the specification passes | the way back | every specification |
+| `<page-head>` | The head of a page: the way back, the title, the line under it, a state badge and the notes of the whole page; while the page scrolls, the title stays under the band and gets smaller | what the specification passes | the way back | every specification |
 | `<lock-phone>` | The fake phone of the lock screen, holding `<message-preview>`; the way back to the app is "Open the app" or a tap on one of the messages (Marco, 2026-11-30) | `clock` | "Open the app", tapping a message | the specifications that use `<message-preview>` |
 | `<trip-list>` | The trips as `<trip-card>`s; on Trips, also the mark of the trip followed today and the choice to move it, rename in a field, delete asked first (shown, not kept) | `profile.trips`, `profile.doors` | "Follow today", rename, delete | SPEC-04, SPEC-17 |
 | `<way-strip>` | A way as one row of segments, each in the colour of its means | the legs of one way of `ways.search.ways[]` | none | SPEC-08 (in each row of `<way-results>`, on the time axis) |

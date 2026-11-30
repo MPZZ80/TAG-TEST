@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:24
+
+- **Files:** `05_Prototype/components/page-head.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The page title (the black sign) no longer scrolls away: it sticks under the green band and gets smaller (1.125rem, thinner padding, meeting the band) once the page scrolls; `<page-head>` is `display: contents` so the title sticks within the whole page. Style.md "Page title" row and the `<page-head>` row of SPEC-01 updated.
+- **Why:** "fai in modo che quando la pagina scrolla il titolo non sparisca ma diventi più piccolo e di conseguenza la fascia che lo contiene diventi più piccola"; reason not stated.
+
 ## 2026-11-30 23:15
 
 - **Files:** `05_Prototype/css/style.css`, `06_Design/Style.md`

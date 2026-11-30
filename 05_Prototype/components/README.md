@@ -50,7 +50,7 @@ The web components of the prototype, one file per component, named after its tag
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |
 | `app-bar.js` | `<app-bar>`: the green band at the top, always visible: logo placeholder and name, the mock day, the profile icon to Profile; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Today, Trips, Tickets, Alerts, with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |
-| `page-head.js` | `<page-head>`: the way back (its arrow apart, drawn as the NYCTA arrow), the title, the line under it, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
+| `page-head.js` | `<page-head>`: the way back (its arrow apart, drawn as the NYCTA arrow), the title (it stays under the band and gets smaller while the page scrolls), the line under it, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
 | `profile-summary.js` | `<profile-summary>`: on Profile, one card per element entered at registration and in the set-up, each with "Change" to its step | SPEC-01 | SPEC-01 |
 | `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, the trip followed today, rename and delete (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |
