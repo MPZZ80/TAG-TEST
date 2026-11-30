@@ -62,7 +62,7 @@ scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setu
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
 alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
-app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone, place-field { display: block; }
+app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone, place-field, profile-summary { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
 
 body {
@@ -107,6 +107,14 @@ a:hover { text-decoration: underline; }
 app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand); color: var(--colour-text); }
 .app-bar { padding-top: var(--space-1); padding-bottom: var(--space-2); }
 .app-bar .meta { color: var(--colour-text); margin: 0; }
+/* The band: the product's mark (logo placeholder and name), the mock day, the profile icon (Marco, 2026-11-30). */
+.app-bar { display: flex; align-items: center; gap: var(--space-2); }
+.app-brand { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 700; color: var(--colour-brand-text); }
+.app-logo { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.5rem; border: 2px dashed currentColor; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
+.app-day { flex: 1; text-align: center; font-size: var(--size-small); }
+.app-profile { display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border-radius: 50%; background: var(--colour-surface); color: var(--colour-text); box-shadow: var(--shadow-float); }
+.app-profile svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.app-profile[aria-current] { outline: 2px solid var(--colour-brand-text); outline-offset: 2px; }
 /* The phone's status bar, iPhone 12–14 (390 × 844 pt): safe area 47pt at the top, the notch in the middle (about
    162 × 34pt, Apple publishes the safe area, not the notch), the time in the left ear, the icons in the right one. */
 .status-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 47px; padding: 0 1.75rem 0 2.25rem; font-size: 1.0625rem; font-weight: 600; }
@@ -533,3 +541,11 @@ phone-keyboard[hidden] { display: none; }
 .kb-space { flex: 1 1 auto; background: #fff; }
 .kb-row:last-child .kb-key:last-child { flex: 0 1 88px; background: var(--colour-accent); color: #fff; }
 .kb-upper .kb-key:not(.kb-wide) { text-transform: uppercase; }
+
+/* The Profile page: one card per element of the registration and the set-up, "Change" on the right of its title. */
+.profile-card { margin: 0 0 var(--space-2); }
+.profile-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.profile-head h2 { margin: 0; font-size: var(--size-card-title); }
+.profile-head a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; }
+.profile-values { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.profile-values li { padding: var(--space-1) 0; }

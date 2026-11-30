@@ -88,10 +88,6 @@
       });
       if (!manage) return;
       this.appendChild(note);
-      // A new trip through the set-up; the rest of the set-up (doors, own rules, needs, channels, position) from here too.
-      const more = this.appendChild(P.el("p", "actions"));
-      more.appendChild(P.link("setup.html", TR.add, { step: "trip" }));
-      more.appendChild(P.link("setup.html", TR.setup));
     }
   }
 

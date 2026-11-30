@@ -15,6 +15,9 @@
     main.appendChild(cta);
     return;
   }
+  // "Add a trip" first, at the top (Marco, 2026-11-30); doors, rules and channels are on the Profile page.
+  const add = main.appendChild(P.el("p", "actions"));
+  add.appendChild(P.link("setup.html", P.T.trips.add, { step: "trip" })).classList.add("button");
   const list = document.createElement("trip-list");
   list.setAttribute("manage", "");
   main.appendChild(list);

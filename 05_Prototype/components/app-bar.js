@@ -2,8 +2,9 @@
  * Component: <app-bar>
  * Defined in: SPEC-01 (Information architecture)
  * Used by: every screen of the product, at the top, under the configurator (common.js, Proto.shell)
- * Reads: `DATA.clock`, the hour of the scenario, the view set in the configurator
- * Reacts to: none; it stays on top while the page scrolls
+ * Reads: `DATA.clock`, the hour of the scenario, the view set in the configurator; holds the logo placeholder, the name
+ *   and the link to the Profile page (PG-21)
+ * Reacts to: the profile icon, a link to profile.html; it stays on top while the page scrolls
  */
 (function () {
   const P = Proto, T = P.T;
@@ -26,8 +27,20 @@
         status.appendChild(P.el("span", "status-notch"));
         status.appendChild(P.el("span", "status-icons")).innerHTML = ICONS;
       }
+      // The product's mark on the left (a placeholder until the logo is designed), the mock day, and the profile on the
+      // right, where everything entered at registration is found (Marco, 2026-11-30).
       const bar = this.appendChild(P.el("header", "app-bar"));
-      bar.appendChild(P.el("p", "meta", P.view === "mobile" ? c.weekday + " " + c.date : P.fill(T.common.clock, { weekday: c.weekday, date: c.date, now: P.scenario.now })));
+      const brand = bar.appendChild(P.el("p", "app-brand"));
+      const logo = brand.appendChild(P.el("span", "app-logo", T.splash.logo));
+      logo.setAttribute("role", "img");
+      logo.setAttribute("aria-label", T.splash.logo_alt);
+      brand.appendChild(P.el("span", "app-name", T.splash.name));
+      bar.appendChild(P.el("p", "meta app-day", P.view === "mobile" ? c.weekday + " " + c.date : P.fill(T.common.clock, { weekday: c.weekday, date: c.date, now: P.scenario.now })));
+      const me = bar.appendChild(P.link("profile.html", ""));
+      me.classList.add("app-profile");
+      me.setAttribute("aria-label", T.profile.title);
+      if (/profile\.html/.test(location.pathname)) me.setAttribute("aria-current", "page");
+      me.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
     }
   }
 

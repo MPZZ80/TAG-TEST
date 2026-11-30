@@ -48,9 +48,10 @@ The web components of the prototype, one file per component, named after its tag
 | `first-trip-cta.js` | `<first-trip-cta>`: the invitation to set up the first trip, leading to the set-up | SPEC-01 | SPEC-01, SPEC-02, SPEC-17 |
 | `setup-flow.js` | `<setup-flow>`: the initial set-up step by step: preferences for long and short legs, getting around, doors, trip, how often, own rules, channels, position, payment, done | SPEC-01 | SPEC-01, SPEC-17 |
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |
-| `app-bar.js` | `<app-bar>`: the green band at the top with the mock day, always visible; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
+| `app-bar.js` | `<app-bar>`: the green band at the top, always visible: logo placeholder and name, the mock day, the profile icon to Profile; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Today, Trips, Tickets, Alerts, with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |
 | `page-head.js` | `<page-head>`: the way back, the title, the line under it, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
+| `profile-summary.js` | `<profile-summary>`: on Profile, one card per element entered at registration and in the set-up, each with "Change" to its step | SPEC-01 | SPEC-01 |
 | `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, the trip followed today, rename and delete (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |
 | `sources-dialog.js` | `<sources-dialog>`: the dialog with what each source says, opened from the info button of `<run-card>` | SPEC-02 | SPEC-02 |

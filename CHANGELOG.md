@@ -10,6 +10,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Change:** In the interface, "Doors" is now "Favourite addresses": the set-up step, its title and the intro of the trip step ("Between two of your favourite addresses"). SPEC-01 Initial set-up step 3 renamed accordingly; "doors" stays the specifications' term for the two ends of a trip, and the data keep `doors`. While making this change the agent's script emptied `ui_text.js` for a moment; it was restored from the last commit with only this change.
 - **Why:** Marco: "invece di doors mettiamo gli indirizzi preferiti, che è più parlante".
 
+## 2026-11-30 20:54
+
+- **Files:** `05_Prototype/components/app-bar.js`, `05_Prototype/components/profile-summary.js` (created), `05_Prototype/html/profile.html` (created), `05_Prototype/js/profile.js` (created), `05_Prototype/components/trip-list.js`, `05_Prototype/js/trips.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** The band at the top gets a logo placeholder and the name on the left and a profile icon on the right, leading to a new Profile page (PG-21, `<profile-summary>`): account, preferences, getting around, doors, own rules, channels, position, payment, each with "Change" to its set-up step. On Trips, "Add a trip" moves to the top and "Doors, rules and channels" is removed.
+- **Why:** Marco: "Spostiamo ADD trip in alto e togli Doors, rules and channels lo metteremo nella sezione profilo. Anzi inseriamo nell'header un placeholder per logo più nome e a destra l'icona per andare al profilo dove troveremo tutte le cose che inseriremo durante la registrazione."
+
 ## 2026-11-30 20:52
 
 - **Files:** `05_Prototype/components/place-field.js` (created), `05_Prototype/components/phone-keyboard.js` (created), `05_Prototype/data/places.js`, `05_Prototype/components/way-search.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/ways.html`, `05_Prototype/html/today.html`, `05_Prototype/html/setup.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-00_overview.md`

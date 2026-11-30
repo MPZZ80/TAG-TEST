@@ -269,7 +269,6 @@ DATA.ui_text = {
     open: "See its runs",
     add: "Add a trip",
     change: "Change",
-    setup: "Doors, rules and channels",
     rename: "Rename",
     delete: "Delete",
     not_kept: "In this prototype what you change is not kept: the trips come from the mock data.",
@@ -284,6 +283,17 @@ DATA.ui_text = {
     deleted: "Deleted. In this prototype it is not kept: the trips come back when you open the page again.",
     none_followed: "No trip is followed today until you choose one: Today will say so.",
     followed_now: "{name} is now followed today. In this prototype it is not kept."
+  },
+  profile: {
+    title: "Profile",
+    intro: "What you entered when you registered and set up the product. Change any of it here.",
+    account: "Account",
+    long: "Long legs", short: "Short legs",
+    rules: "Change at least {change} min · {margin} min kept at the door · at most {max} changes",
+    position_on: "The product may use your position",
+    position_off: "Not used",
+    change: "Change",
+    not_kept: "In this prototype what you change is not kept: the profile comes from the mock data."
   },
   splash: {
     logo: "Logo",
