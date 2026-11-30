@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:39
+date: 2026-11-30 19:33
 method: synthesis
 status: draft
 grade: n/a
@@ -78,7 +78,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
   - `<share-updates>`: defined in [SPEC-06](SPEC-06_those-waiting-are-told.md); reused, in the box of the arrival (rule 10).
   - `<way-search>`: defined in [SPEC-08](SPEC-08_every-way-door-to-door.md); reused under "Plan a trip" when nothing is set up.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, when nothing is set up.
-  - `<lock-trip-card>`: the card of the leg under way on the lock screen (rule 12): means and line, the leading fact, the bar of progress, arrival and minutes left; reads `profile.trips` (the trip followed today), `runs.<id>.stops`, `config.at`, `clock`; reacts to a tap, which opens the leg on Run.
+  - `<lock-trip-card>`: the card of the leg under way on the lock screen (rule 12): means and line, the leading fact, the bar of progress, arrival and minutes left; reads `profile.trips` (the trip followed today), `runs.<id>.stops` and their expected times, `connections` (when the leg leads to the change, the leading fact is the stops left before it, SPEC-07 rule 6), the hour of the scenario and `config.at`; on a leg with no run, "About N min to <end>"; built on 2026-11-30, `clock`; reacts to a tap, which opens the leg on Run.
 - **Datasets:**
   - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, legs[{mode, from, to, run, minutes, stage}]}]` (the trip followed today), `days`, `doors`.
   - `runs` (defined in the foundation): state, expected times and platforms of each run of the trip.

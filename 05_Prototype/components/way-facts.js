@@ -20,7 +20,7 @@
         minutes: h ? P.fill(P.T.run.alt_duration, { h: h, m: m }) : P.fill(P.T.run.alt_duration_min, { m: m }) })));
       this.appendChild(P.el("p", "", w.price ? P.fill(W.price, w) : W.price_unknown)); // unknown is said so (rule 5)
       // The road a driven way takes and the tolls or stickers it needs, by the price (SPEC-15 rule 3).
-      if (w.tolls !== undefined) this.appendChild(P.el("p", "way-toll", P.fill(W.road, w) + " · " + (w.tolls === null ? W.toll_unknown
+      if (w.tolls !== undefined) this.appendChild(P.el("p", "way-toll", P.fill(W.road, { road: w.road }) + " · " + (w.tolls === null ? W.toll_unknown
         : w.tolls.length ? w.tolls.map(function (t) { return P.fill(W.toll, t); }).join("; ") : W.no_toll)));
       if (w.searched) this.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
       this.appendChild(P.el("p", "meta", P.fill(W.operators, w)));

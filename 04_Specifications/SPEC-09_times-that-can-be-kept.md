@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:42
+date: 2026-11-30 19:33
 method: synthesis
 status: draft
 grade: n/a
@@ -69,8 +69,8 @@ Times every leg and connection of a planned trip at the length it really takes: 
   - `<change-tightness>` (named `<tightness>` in the first version: a web component needs a hyphen in its name): how tight the change is against the commuter's own rule, on paper and with the incoming run as late as usual; when it falls short, the planner counts on the next connection that keeps the rule; reads `connections` (station, the two runs), `runs` (times, `usual_delay`), `profile.own_rules`; no events: the plan is timed from the schedule and the record, not from today's state.
   - `<usual-delay>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
   - `<way-strip>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, inside `<way-summary>`.
-  - `<way-summary>`: the card floating over the map (rule 6): departure, `<way-strip>`, arrival at the door, total time; pulled up, the legs of `<leg-timing>`; reads one way of `ways.search.ways[]` and `timing`; reacts to being pulled up or down.
-  - `<route-map>`: defined in [SPEC-02](SPEC-02_real-state-of-the-run.md); reused, the map of the whole way behind the card.
+  - `<way-summary>`: the card floating over the bottom of the map (rule 6): a handle "Show the legs", departure → arrival at the door and total time, `<way-strip>`; pulled up with the handle, the legs one by one with the time each starts and its length, and the waits between them; reads one way of `ways.search.ways[]` (`legs[].minutes`, `wait_before`); reacts to the handle. For the usual trip, `<leg-timing>` and the rest follow under the map.
+  - `<route-map>`: defined in [SPEC-02](SPEC-02_real-state-of-the-run.md); reused, the map of the whole way behind the card, from `ways.search.ways[].route` (approximate points, each with the means to the next).
 - **Datasets:**
   - `timing` (defined here): `trip`, `way` (the trip followed today and the way of `ways` that is the same), `legs[{label, stage, planned, real, source, note}]`, `works{text, minutes, from}`, `arrival{planned, expected, works}`. Real times are recorded for this trip only; another way shows that none are recorded yet.
   - `connections` (defined in the foundation): `station`, `from_run`, `to_run`.

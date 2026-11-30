@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-23 21:42
+date: 2026-11-30 19:33
 method: synthesis
 status: draft
 grade: n/a
@@ -53,7 +53,7 @@ Tells the commuter, before they reach a change, whether the connection still hol
   3. When it is lost, give the next connection that holds and the new arrival at the door.
   4. When the run before the change is cancelled, there is no change to watch: the commuter is sent to the ways out of that leg (SPEC-05).
   5. Once the commuter is past the change, it is shown as behind them.
-  6. While the commuter rides the leg that leads to the change, count the stops left before it; shown on the Connection page and on the card of the leg on the lock screen ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md) rule 12) (Marco's note on the moodboard image transit-live-activity, 2026-11-23: "quante fermate mancano al prossimo cambio").
+  6. While the commuter rides the leg that leads to the change, count the stops left before it; shown on the Connection page and on the card of the leg on the lock screen ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md) rule 12) (Marco's note on the moodboard image transit-live-activity, 2026-11-23: "quante fermate mancano al prossimo cambio"). On the Connection page: "2 stops before the change at Milano Centrale", while the configurator puts the commuter on that leg.
   - **Asking the connection to wait** (rules 4 and 5 of the first version, story F-22): Set aside on 2026-11-22 (Marco): a train waiting for its passengers is not realistic; it could make sense if the product were the railway's, so it is not built for now. Only the information on the next connection is kept ([OQ-18](01_Open_Questions/OQ-18_asking-a-connection-to-wait.md)).
 - **States:** Connection: holds → at risk → lost; `planned` on a day with no travel.
 - **The user receives:** A message on the chosen channel, on the lock screen in the prototype, when the connection changes state; inside the product, the Connection page.

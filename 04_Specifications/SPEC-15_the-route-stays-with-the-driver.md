@@ -63,7 +63,7 @@ When the commuter drives, asks them before the route is changed, and warns them 
   - `<way-results>` and `<way-facts>`: defined in [SPEC-08](SPEC-08_every-way-door-to-door.md); they show, for a way with `tolls`, "By <road> · <toll>: <what it needs>, <cost>", or "No tolls", or "Tolls unknown".
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the spoken question on the lock screen.
 - **Datasets:**
-  - `ways` (defined in the foundation): for a way the commuter drives, `route` (the road) and `tolls[{road, needs, cost}]`; `[]` no tolls, `null` unknown. Mock: the car the whole way by the A4, toll € 13 paid at the exit; the car to Verona Porta Nuova by city roads, no tolls.
+  - `ways` (defined in the foundation): for a way the commuter drives, `road` and `tolls[{road, needs, cost}]`; `[]` no tolls, `null` unknown. Mock: the car the whole way by the A4, toll € 13 paid at the exit; the car to Verona Porta Nuova by city roads, no tolls.
   - `notifications` (defined in the foundation): `drive.any[]`, the spoken question, leading to Today.
 - **Simulated events:**
   - A queue ahead: the lock screen shows the spoken question of `notifications.drive` as text with its channel; the answer is not simulated, and with no answer the route is kept. How it is heard while driving is [technology choice open] ([OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md)).

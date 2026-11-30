@@ -4,7 +4,7 @@
  * Used by: SPEC-08, on the Results page; SPEC-01, in the trip step of the set-up (attribute `choose`)
  * Reads: `DATA.ways.search` (the ways), `DATA.profile.own_rules.max_changes` once set up; the search in `.query`
  *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-strip>;
- *   for a way the commuter drives, its road and tolls by the price (SPEC-15)
+ *   for a way the commuter drives, its road and tolls by the price (SPEC-15); every strip on one time axis (rule 10)
  * Reacts to: tapping a way, which opens its detail (way.html); with `choose`, tapping selects it and sends "way-choose"
  *   with the way. Attribute `chosen`: the id of the way selected at the start
  */
@@ -12,6 +12,7 @@
   const P = Proto, W = P.T.ways;
 
   function min(t) { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  function hhmm(v) { return String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); }
   // The tolls or stickers of a way driven by the commuter: listed, none, or unknown (SPEC-15 rule 3).
   function tollText(w) {
     if (w.tolls === null) return W.toll_unknown;
@@ -67,6 +68,16 @@
         this.appendChild(P.el("p", "meta", P.fill(why, { time: q.time, changes: changes(top), max: max })));
       } else this.appendChild(P.el("p", "notice", W.best_none));
 
+      // One time axis for every row: from the earliest departure to the latest arrival at the door (rule 10).
+      const t0 = Math.min.apply(null, ways.map(function (w) { return min(w.dep); }));
+      const t1 = Math.max.apply(null, ways.map(function (w) { return min(w.arr_door); }));
+      const span = (t1 - t0) || 1;
+      if (ways.length) {
+        const axis = this.appendChild(P.el("p", "way-axis"));
+        axis.setAttribute("aria-hidden", "true");
+        axis.appendChild(P.el("span", "", hhmm(t0)));
+        axis.appendChild(P.el("span", "", hhmm(t1)));
+      }
       const list = this.appendChild(P.el("ul", "way-rows"));
       // The best first, then the order of the search.
       (top ? [top].concat(ways.filter(function (w) { return w !== top; })) : ways).forEach(function (w) {
@@ -87,15 +98,18 @@
           row.classList.add("way-row");
           row.setAttribute("aria-label", w.label);
         }
+        const lane = row.appendChild(P.el("div", "way-lane"));
         const strip = document.createElement("way-strip");
         strip.legs = w.legs;
-        row.appendChild(strip);
+        strip.style.marginLeft = ((min(w.dep) - t0) / span * 100) + "%";
+        strip.style.width = (w.minutes / span * 100) + "%";
+        lane.appendChild(strip);
         const line = row.appendChild(P.el("p", "way-line", P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown })));
         if (w === top) line.appendChild(P.el("span", "badge badge-active", W.best));
         if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
         else if (q.when === "arrive_by" && min(w.arr_door) > min(q.time)) line.appendChild(P.el("span", "badge", P.fill(W.late, q)));
         // The road a driven way takes and its tolls or stickers, by the price (SPEC-15).
-        if (w.tolls !== undefined) row.appendChild(P.el("p", "meta way-toll", P.fill(W.road, w) + " · " + tollText(w)));
+        if (w.tolls !== undefined) row.appendChild(P.el("p", "meta way-toll", P.fill(W.road, { road: w.road }) + " · " + tollText(w)));
         if (w.searched) row.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
       });
       const hidden = all.length - ways.length;

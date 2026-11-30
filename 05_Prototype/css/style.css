@@ -60,7 +60,7 @@
 /* Custom elements are inline by default; the components hold blocks, so they are blocks too. Add each new component here. */
 scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setup, source-gap,
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
-alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, stop-track, trip-repeat, setup-flow, fare-advice,
+alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
 app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
@@ -284,6 +284,12 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
 label.way-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); align-items: center; }
 label.way-row > :not(input) { grid-column: 2; }
 .way-row way-strip { margin: 0 0 var(--space-1); }
+/* The time axis of the ways found: each strip starts at its departure and is as long as the way takes (SPEC-08 rule 10). */
+.way-lane { width: 100%; }
+.way-lane way-strip { gap: 1px; }
+.way-lane .key { min-width: 0; padding: var(--space-1) 3px; justify-content: flex-start; display: block; line-height: 1.75rem; }
+.key-wait { background: var(--colour-wait); min-height: 0; padding: 0; }
+.way-axis { display: flex; justify-content: space-between; margin: var(--space-2) 0 0; font-size: var(--size-caption); color: var(--colour-muted); }
 .way-row .key { min-height: 1.75rem; font-size: var(--size-caption); }
 .way-line { margin: 0; font-size: var(--size-small); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .way-row .meta { margin: var(--space-1) 0 0; }
@@ -340,6 +346,17 @@ route-map svg, leg-map svg { display: block; width: 100%; height: auto; backgrou
 .map-stage > leg-map svg { order: 1; border-radius: 0; } /* the notes of the map above it, so that the card can cover its bottom */
 .map-stage > leg-map > p { padding: 0 var(--space-3); }
 .map-stage > leg-map + .card { position: relative; margin-top: calc(-1 * var(--space-5)); }
+/* Way detail: the map of the way first, the summary card floating over its bottom; pulled up, the legs (SPEC-09 rule 6). */
+.map-stage > route-map { display: flex; flex-direction: column; margin: var(--space-3) calc(-1 * var(--space-3)) 0; }
+.map-stage > route-map svg { order: 1; border-radius: 0; }
+.map-stage > route-map > p { padding: 0 var(--space-3); }
+.map-stage > route-map + .card { position: relative; margin-top: calc(-1 * var(--space-5)); }
+.way-summary-handle { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); width: 100%; min-height: var(--target); background: none; box-shadow: none; padding: 0; color: var(--colour-accent); font-weight: 600; }
+.way-summary-grip { width: 2.5rem; height: 0.3rem; border-radius: var(--radius-pill); background: var(--colour-line); }
+.way-summary-times { font-weight: 700; margin: var(--space-1) 0; }
+.way-summary-legs { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.way-summary-legs li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+.way-summary-legs .key { flex: none; }
 
 /* The map of a leg: the route in colour, the alternatives in grey until one is tapped, the vehicle live. */
 polyline { fill: none; }
@@ -441,3 +458,13 @@ polyline { fill: none; }
 .stop-countdown { color: var(--colour-muted); font-weight: 600; }
 .stop-cursor { position: absolute; z-index: 2; left: calc(1.575rem - 3rem - 0.5rem); width: 1rem; height: 1rem; margin-top: -0.5rem; border-radius: 50%; background: var(--leg-colour, var(--colour-accent)); border: 2px solid var(--colour-surface); box-shadow: var(--shadow-float); transition: top 0.6s linear; }
 @media (prefers-reduced-motion: reduce) { .stop-cursor { transition: none; } .stop-box summary::after { transition: none; } }
+
+/* The card of the leg under way on the lock screen (SPEC-04 rule 12): means and line, the leading fact, a bar of progress. */
+.lock-card { display: block; margin: var(--space-2) 0; padding: var(--space-3); border-radius: var(--radius); background: var(--colour-phone-card); color: var(--colour-text); text-decoration: none; }
+.lock-card-head { margin: 0 0 var(--space-1); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.lock-card-head .key { flex: none; }
+.lock-card-fact { margin: 0 0 var(--space-2); font-size: var(--size-title); font-weight: 700; line-height: 1.2; }
+.lock-card-bar { display: block; height: 0.5rem; border-radius: var(--radius-pill); background: var(--colour-line); overflow: hidden; }
+.lock-card-bar > span { display: block; height: 100%; background: var(--colour-accent); }
+.lock-card-meta { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); }
+.connection-stops { font-weight: 700; }

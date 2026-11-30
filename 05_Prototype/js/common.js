@@ -176,6 +176,26 @@
     return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.n;
   }
 
+  // Where the commuter is on a leg with a run, at the hour of the scenario: the stops from boarding to the end of the leg
+  // with their expected times, the stops still ahead, the minutes left and the share of the leg done (SPEC-04 rule 12,
+  // SPEC-07 rule 6). Null when the leg has no run with stops, or the run is cancelled.
+  function legRide(leg) {
+    const s = leg && leg.run && runState(leg.run);
+    if (!s || !s.run.stops || s.state === "cancelled") return null;
+    const m = function (t) { const x = /(\d{1,2}):(\d{2})/.exec(t || ""); return x ? Number(x[1]) * 60 + Number(x[2]) : null; };
+    const all = s.run.stops, near = function (a, b) { return a === b || b.indexOf(a) === 0 || a.indexOf(b) === 0; };
+    const i0 = Math.max(0, all.findIndex(function (x) { return near(x.name, leg.from); }));
+    let i1 = all.findIndex(function (x) { return near(x.name, leg.to); });
+    if (i1 < 0) i1 = all.length - 1;
+    const shift = s.facts && s.facts.length ? m(s.exp_dep) - m(s.run.dep) : 0;
+    const stops = all.slice(i0, i1 + 1).map(function (x) { return { name: x.name, time: m(x.time) + shift }; });
+    const now = m(scenario.now), dep = stops[0].time, arr = stops[stops.length - 1].time;
+    return { run: s.run, state: s, stops: stops, now: now,
+      ahead: stops.slice(1).filter(function (x) { return x.time > now; }).length,
+      left: Math.max(0, arr - now), arr: arr,
+      done: Math.max(0, Math.min(1, (now - dep) / ((arr - dep) || 1))) };
+  }
+
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
@@ -183,5 +203,5 @@
     configBar: configBar, head: head, fill: fill, el: el, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
-    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays };
+    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide };
 })();

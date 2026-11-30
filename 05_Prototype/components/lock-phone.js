@@ -2,7 +2,7 @@
  * Component: <lock-phone>
  * Defined in: SPEC-01 (Architecture: the messages outside the product)
  * Used by: the lock screen (lockscreen.html)
- * Reads: the hour of the scenario, `DATA.clock`; holds <message-preview>
+ * Reads: the hour of the scenario, `DATA.clock`; holds <lock-trip-card> and <message-preview>
  * Reacts to: "Open the app" (plain link to Today)
  */
 (function () {
@@ -16,6 +16,7 @@
       const phone = this.appendChild(P.el("div", "phone"));
       phone.appendChild(P.el("p", "phone-time", P.scenario.now));
       phone.appendChild(P.el("p", "phone-date", DATA.clock.weekday + " " + DATA.clock.date));
+      phone.appendChild(document.createElement("lock-trip-card")); // the leg under way, first (SPEC-04 rule 12)
       phone.appendChild(document.createElement("message-preview"));
       phone.appendChild(P.el("p", "phone-open")).appendChild(P.link("today.html", L.open_app));
     }

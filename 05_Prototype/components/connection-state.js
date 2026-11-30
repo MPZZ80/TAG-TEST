@@ -3,7 +3,7 @@
  * Defined in: SPEC-07 (Architecture), used only there
  * Used by: SPEC-07, on the Connection page
  * Reads: `DATA.connections`, `DATA.runs` (the incoming run as it is now, the connecting run), `DATA.profile.own_rules`,
- *   the hour of the scenario, where the configurator puts the commuter
+ *   the hour of the scenario, where the configurator puts the commuter (on the leg to the change: the stops left, `Proto.legRide`)
  * Reacts to: the scenario and the place changing (the page reloads with them)
  */
 (function () {
@@ -34,6 +34,11 @@
       this.appendChild(P.el("p", P.stateClass(LOOK[state] || "planned"),
         passed ? C.passed : (T.states.connection[state] || C.planned)));
 
+      // While the commuter rides the leg that leads to the change: the stops left before it (rule 6).
+      if (P.travelDay && P.at === "leg-" + n) {
+        const ride = P.legRide(trip.legs[n - 1]);
+        if (ride) this.appendChild(P.el("p", "connection-stops", P.fill(C.stops_left, { n: ride.ahead, station: k.station })));
+      }
       const list = P.el("ul", "list");
       function row(label, value, meta) {
         const li = P.el("li");

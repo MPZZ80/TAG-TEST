@@ -272,7 +272,13 @@ DATA.ui_text = {
     intro: "The messages that reach you when the app is closed, as on a phone's lock screen. Tap one to open its page.",
     app: "Commute",
     open_app: "Open the app",
-    none: "No notifications."
+    none: "No notifications.",
+    card_to: "to {to}",
+    card_get_off: "Get off in {n} stops, at {stop}",
+    card_change: "Change in {n} stops, at {stop}",
+    card_progress: "Progress along the leg",
+    card_arrival: "Arrives {arr} · {n} min left",
+    card_own: "About {n} min to {to}"
   },
   start: {
     title: "Notifications",
@@ -309,6 +315,7 @@ DATA.ui_text = {
   },
   connection: {
     title: "The connection ahead",
+    stops_left: "{n} stops before the change at {station}.",
     intro: "Before you reach the change: does the connection still hold, and if not, which one does.",
     at: "Change at {station}",
     arrives: "You arrive",
@@ -363,7 +370,7 @@ DATA.ui_text = {
     toll: "{road}: {needs}, {cost}",
     no_toll: "No tolls",
     toll_unknown: "Tolls unknown",
-    road: "By {route}",
+    road: "By {road}",
     not_kept: "In this prototype only the time and leave or arrive are used: the places and the day come from the mock data.",
     count: "{n} ways, {order}.",
     order: { leave_after: "the earliest departure first", arrive_by: "the closest arrival to {time} first" },
@@ -391,6 +398,11 @@ DATA.ui_text = {
     title: "Times that can be kept",
     intro: "Each part of the trip at the length it really takes, with your own change time.",
     back: "Back to the ways",
+    show_legs: "Show the legs",
+    hide_legs: "Hide the legs",
+    summary: "{dep} → {arr} at the door · {minutes}",
+    wait: "Wait {n} min",
+    leg_at: "from {at}, {n} min",
     legs: "Each part, planned and real",
     col_leg: "Part", col_planned: "Planned", col_real: "Real", col_source: "Source",
     min: "{n} min",

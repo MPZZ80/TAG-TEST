@@ -2,7 +2,7 @@
  * Script: way (page PG-06, Way detail). Shows SPEC-09, the way at the length each part really takes, and how tight
  * its change is; and SPEC-10, booking the way as one journey.
  * The way: ?way=ID of ways.js, or ?trip=ID for a trip of the commuter (the usual trip on Today).
- * Uses the components <page-head>, <way-strip>, <way-facts>, <way-actions>, <works-note>, <leg-timing>, <change-tightness>, <usual-delay> and <way-booking>.
+ * Uses the components <page-head>, <route-map> and <way-summary> (with <way-strip>), <way-facts>, <way-actions>, <works-note>, <leg-timing>, <change-tightness>, <usual-delay> and <way-booking>.
  */
 (function () {
   const P = Proto, TM = P.T.timing, t = DATA.timing;
@@ -19,10 +19,15 @@
     intro: TM.intro,
     notes: real ? [] : [["notice", TM.none]] // for another way, the planned times and a note
   });
+  // The way on a map, with a card floating over it: departure, the strip, arrival, total time; pulled up, the legs (rule 6).
   if (way) {
-    const strip = document.createElement("way-strip");
-    strip.legs = way.legs;
-    main.appendChild(strip);
+    const stage = main.appendChild(P.el("section", "map-stage"));
+    const map = document.createElement("route-map");
+    map.route = way.route;
+    stage.appendChild(map);
+    const card = document.createElement("way-summary");
+    card.way = way;
+    stage.appendChild(card);
   }
   // A way found, not a trip of the commuter: take it today, or save it among the trips (SPEC-08).
   if (way && !tripId) {

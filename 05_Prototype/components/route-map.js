@@ -1,8 +1,9 @@
 /*
  * Component: <route-map>
- * Defined in: SPEC-02 (Architecture), used only there
- * Used by: SPEC-02, on the page of an alternative
- * Reads: the route of one alternative, `DATA.runs[run].alternatives[].route` (approximate points)
+ * Defined in: SPEC-02 (Architecture)
+ * Used by: SPEC-02, on the page of an alternative; SPEC-09, under the floating card of Way detail (rule 6)
+ * Reads: the route of one alternative, `DATA.runs[run].alternatives[].route` (approximate points), or a route set
+ *   on `.route` before the element is added (a way of `DATA.ways`)
  * Reacts to: none
  */
 (function () {
@@ -20,8 +21,8 @@
     connectedCallback() {
       const r = DATA.runs[this.getAttribute("run")];
       const alt = r && r.alternatives.find(function (a) { return a.id === this.getAttribute("alt"); }, this);
-      if (!alt || !alt.route) return;
-      const pts = alt.route, W = 320, pad = 28;
+      const pts = this.route || (alt && alt.route), W = 320, pad = 28;
+      if (!pts) return;
       const lons = pts.map(function (p) { return p.lon; }), lats = pts.map(function (p) { return p.lat; });
       const minX = Math.min.apply(null, lons), maxX = Math.max.apply(null, lons);
       const minY = Math.min.apply(null, lats), maxY = Math.max.apply(null, lats);
