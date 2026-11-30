@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 21:51
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/css/nycta.css`, `05_Prototype/Accessibility_report.md`
+- **Change:** Accessibility pass on the new font and the two looks (rule 54): long words and the tab bar wrap at 200% text instead of widening the page (A11Y-47); in the NYCTA look the tabs of Ways found lose the black box of the buttons (Doubt 21, closed by the agent who set the box).
+- **Why:** AGENTS.md instruction 54, after changes to the style; the box on the tabs was a side effect of the agent's own button rule.
+
 ## 2026-11-30 21:44
 
 - **Files:** `06_Design/Style.md`, `06_Design/02_Style_Comparison/` (created: README.md and seven screenshots), `05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf` and `OFL.txt` (created), `05_Prototype/css/style.css`, `05_Prototype/css/nycta-accents.css` (created), `05_Prototype/css/nycta.css` (created), `05_Prototype/css/README.md`, `05_Prototype/components/page-head.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/README.md`, `05_Prototype/js/common.js`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`, `.gitignore`

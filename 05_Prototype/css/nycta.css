@@ -41,6 +41,7 @@ page-head h1 {
 }
 
 /* Tabs and the tab bar: black for what is open. */
+.way-tab { border: 0; border-bottom: 3px solid transparent; } /* tabs, not buttons: no black box (Doubt 21) */
 .way-tab[aria-selected="true"] { color: #000000; border-bottom-color: #000000; }
 .tab-bar a[aria-current] { color: #000000; }
 tab-bar { border-top: 2px solid #000000; }

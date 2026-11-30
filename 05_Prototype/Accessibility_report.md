@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 21:04
+date: 2026-11-30 21:51
 method: review
 status: draft
 grade: n/a
@@ -18,6 +18,8 @@ A second pass ran on 2026-11-30 on what was added or changed after the first (co
 A third pass ran on 2026-11-30 evening on the new chain of legs (`<way-chain>`: means icons, operator marks from `data/operators.js`, line badges in the line's colour, minutes as `<sub>`), the restyled rows of `<way-results>` (Ways found, and the set-up trip step with radios), `<way-summary>` on Way detail and the CSS block "The ways found, one row each". Pages: `results.html` (`scenario=on_time`, `none`, `when=arrive_by&time=08:30`), `setup.html?step=trip` (`scenario=none`, `on_time`), `way.html?way=W1`, `W5`, `W6`, at 390px and 320px, at 320px with 200% text, and in the desktop view at 1280px. Its findings are A11Y-36 to A11Y-38. It was rerun the same evening on the long time axis that Marco asked for (`.way-axis`, a focusable region that scrolls sideways at 0.3125rem a minute, every row's `.way-lane` scrolled with it, the notes in `.way-note`): `results.html` (`scenario=on_time`, `when=arrive_by&time=08:30`) and `setup.html?step=trip` (`scenario=none`, which shows no ways before the search, and `scenario=on_time`), at 390px, 320px, 320px with 200% text and 1280px, with keyboard checks: Tab order, arrow keys on the axis, the focus ring. Finding A11Y-39.
 
 A fourth pass ran on 2026-11-30 on what was added after it (commits `159cdd9` to `8ba1ce9`): the place field with its suggestions (`<place-field>`) on `ways.html` and `setup.html?step=doors` and `step=trip`; the drawn phone keyboard (`<phone-keyboard>`); the band with the logo placeholder, the name, the day and the profile icon (`<app-bar>`) on every page; `profile.html` (`<profile-summary>`, `scenario=on_time` and `none`); the tabs of `<way-results>` on `results.html` and in the set-up trip step after "Find the ways". Each page at 390px, 320px, 320px with 200% text and 1280px, with `today.html` and `ways.html` checked for the band. Keyboard: Tab order, the arrow keys, Enter and Escape in the place field, and the arrow keys on the tabs. Findings A11Y-40 to A11Y-46.
+
+A fifth pass ran on 2026-11-30 on the NYCTA restyle (commit `256083d`): the Schibsted Grotesk typeface, the NYCTA route colours with their `--colour-on-<means>` text colours, the line badges as discs, and the two looks layered on `style.css` (`?theme=accents`, `css/nycta-accents.css`, the default; `?theme=nycta`, `css/nycta.css`), compared with `?theme=transit`. Pages: `today.html`, `results.html`, `way.html?way=W1`, `profile.html`, `setup.html?step=trip` (after "Find the ways") and `trips.html`, all with `scenario=on_time`, in the three looks, at 390px, 320px, 320px with 200% text and 1280px. Focus checked by pressing Tab on Today, Trips and Profile in each look. Finding A11Y-47.
 
 ## Scope
 
@@ -80,6 +82,7 @@ Severity: **high** blocks or seriously hinders use; **medium** fails AA; **low**
 | A11Y-44 | Profile (`<app-bar>`) | The profile icon on its own page: the mark of the current page (`outline: 2px`) also overrode the focus ring | 2.4.7 | focusing it changed nothing | a visible change on focus | medium | `.app-profile:focus-visible { outline: 3px solid var(--colour-brand-text); outline-offset: 5px }` after the mark of the current page | fixed (see Doubt 18) |
 | A11Y-45 | Every page (`<app-bar>`) | The text "Logo" of the logo placeholder (`.app-logo`, 0.5625rem) | Project target (nothing below 12px) | 9px, opacity 0.8 | 12px, or exempt as a logotype | low | None: a placeholder for the logo, named by `role=img` and `aria-label`; a logotype is exempt from contrast. See Doubt 17 | needs Marco's decision |
 | A11Y-46 | Every page (`<app-bar>`), at 320px with 200% text | The sticky band | 2.4.11, 1.4.10 | 230px high on a 700px screen: a third of the screen always covered while scrolling; the place field (scroll margin 224px) stops 6px under it | the content not obscured | low | None yet. See Doubt 19 | needs Marco's decision |
+| A11Y-47 | Today (a leg's title), every page (`<tab-bar>`), Set-up trip step (`<way-chain>`), in all three looks | Long words at 320px with 200% text, wider in Schibsted Grotesk than in the rounded face before | 1.4.4, 1.4.10 | the page 18–23px wider on Today ("Underground" in "Leg 3 of 4 · transfer · Underground"), 3px on every page from the tab bar ("Tickets", "Alerts"), 3px on the set-up trip step (a leg "italo AV" of the chain) | none | medium | `main, .tab-bar { overflow-wrap: break-word }`, `.tab-bar li { min-width: 0 }` and `.chain-leg { flex-wrap: wrap }`: a word longer than its line breaks, and the line badge goes under the operator's mark. Nothing changes at 100% text | fixed |
 
 Passed without changes: line height of body text 1.4 (1.4.12); state colours always carry a word (1.4.1); `width=device-width, initial-scale=1` on every page, zoom never blocked (1.3.4); muted, accent, warn, bad and line colours on white and on the field colour (4.6–17:1); white on train, coach, underground and car segments (5.1–11.3:1); the hidden gear of the desktop view appears on focus (2.4.11); the other screens at 200% text zoom.
 
@@ -90,6 +93,8 @@ Passed in the third pass without changes: white on the line badges 4.6–8.1:1 (
 Passed in the rerun on the long axis: the axis is one tab stop, named "Time axis: scroll sideways …" (`role=region`), with the 3px focus ring visible; the arrow keys scroll it about 20px a press, and every strip follows; the ticks in `--colour-muted` 5.2:1, 14px; the road and "Searched in" notes are still read after the row's name; the page does not scroll sideways at 390px, 320px, 320px with 200% text or 1280px. Only the axis and the strips scroll sideways, which is allowed for two-dimensional content (1.4.10). End and Home do not move the axis (Chrome uses them for vertical scrolling), so it is arrow keys only.
 
 Passed in the fourth pass without changes: the place field is a `combobox` with `aria-expanded`, `aria-controls` and `aria-activedescendant`; ArrowDown opens it and moves through the suggestions, ArrowUp back, Escape closes the list; the options are 44px high or more; the source line of OpenStreetMap 14px, muted 5.2:1. The drawn keyboard is `aria-hidden` and made of plain spans: nothing in it takes the focus, so it traps nothing; the computer's keyboard keeps working, and the keys stay under the suggestions at 390px (keys from 636px, list to 509px). At 320px the last 16px of the list can go under the keys; the list scrolls, which is allowed (only partly covered). The band: the profile icon is 44 × 44px with the name "Profile" and `aria-current=page` on its page, the day 15px 7.2:1 on the green; Profile: each "Change" link 59 × 44px, named "Change: <section>" (the visible word first, 2.5.3); the tabs: `role=tablist`, `tab`, `tabpanel` with `aria-controls` and `aria-labelledby`, one tab stop (roving `tabindex`), the left and right arrows move and select, round at the ends, Tab goes on to the axis; each tab 75px high, 93px wide at 320px, unselected text `--colour-muted` 5.2:1, selected `--colour-accent` 5.1:1 with a 3px line under it. The link of a leg on Today scrolls 7px at 200% text: it is outside this pass (A11Y-21).
+
+Passed in the fifth pass without changes, in all three looks: no text below 14px except the logo placeholder (A11Y-45); no text contrast failure (the audit's 1:1 on the back arrow is its transparent "←", left for reading without CSS: the arrow itself is a mask in `--colour-text`, 19 × 19px, 17:1 on white, and the link is named "← Change the search"); Schibsted Grotesk has an x-height of 0.527 em, against 0.513 for the system face and 0.523 for Helvetica, so the same sizes read at least as large; the discs 32 × 32px, 14px, white on the line colours of the data 4.6–8.1:1 (not interactive, so no target size applies; the row around them is the target); the route colours of the manual on segments with their `--colour-on-` text 4.9–14.4:1, as the tokens state; in the NYCTA look, white on the black band and on the station-sign title 21:1, the profile icon's focus ring white 3px, 5px out over the black band, the black buttons with the dark ring 2px outside them over white, the links black and underlined in `main` (1.4.1); in the default look the back link is in the text colour with no underline, a link on a line of its own with its arrow, not a link inside text, so 1.4.1 does not apply. The stops table of Way detail still scrolls at 200% text (A11Y-22).
 
 ## Changes made
 
@@ -157,6 +162,14 @@ Fourth pass (2026-11-30):
 | `css/style.css` | `.profile-card` | — | `overflow-wrap: anywhere` |
 | `components/place-field.js` | `pick()` and Enter | always `input.blur()` | with Enter the focus stays, the drawn keyboard goes down |
 
+Fifth pass (2026-11-30):
+
+| File | Rule or markup | Old | New |
+| --- | --- | --- | --- |
+| `css/style.css` | `main, .tab-bar` (new rule) | — | `overflow-wrap: break-word` |
+| `css/style.css` | `.tab-bar li` | `flex: 1` | `flex: 1; min-width: 0` |
+| `css/style.css` | `.chain-leg` | no wrap | `flex-wrap: wrap` |
+
 No text, flow or visible behaviour changed, so no specification needed an update (AGENTS rule 53).
 
 The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototype") still show the old sizes and need the same update when Marco accepts them.
@@ -184,6 +197,7 @@ The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototyp
 18. **The profile icon on its own page (A11Y-44), applied.** It keeps its 2px ring as the mark of the current page; focused, the ring is now 3px and further out (5px). The difference is visible but small. Option: mark the current page in another way (for example a green fill of the icon) and let the focus ring be the only ring. Recommendation: keep, unless the two rings look alike to you.
 19. **The sticky band with large text (A11Y-46), open.** At 200% text on a 320px phone the band wraps onto three lines, 230px high, and stays at the top while scrolling: a third of the screen. Options: (a) leave it; (b) let the band scroll away when the text is large (`position: static` in a container query in rem, like A11Y-36); (c) hide the day in the band with large text. Recommendation: (b), a few lines of CSS.
 20. **Small points of the place field and the tabs, can be left.** The star before a favourite is read as "black star" by some screen readers; a tab with no way shows "—" as its time, read as "dash"; the tabs do not answer Home and End (optional in the ARIA pattern). Recommendation: leave them for now.
+21. **The tabs in the NYCTA look, closed (2026-11-30).** Fixed: `.way-tab { border: 0; border-bottom: 3px solid transparent }` in `nycta.css`, since the box was a side effect of the button rule, not a choice. What was found: The general rule of that look (`button { border: 2px solid #000 }`) gives each tab of Ways found a black box, so the three tabs look like three buttons; the open one is told by its black text and the black line under it, the others by grey text. It passes (a word and a line, not colour alone), but the open tab is less evident than in the other looks. Option: in `nycta.css`, `.way-tab { border: 0; border-bottom: 3px solid transparent }` to keep the tab look. Recommendation: that one line, if you choose the NYCTA look.
 
 ## Connections
 
