@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 21:42
+date: 2026-11-30 22:50
 method: synthesis
 status: draft
 grade: n/a
@@ -12,6 +12,8 @@ related: [Style_instructions.md, SPEC-01_foundation.md, Prototype_Instructions.m
 # Style
 
 The base of the design library of the prototype: the look, the tokens and the components, taken from the nine images Marco selected in [01_Moodboard/Selected_Style/](01_Moodboard/Selected_Style/) and from his note on each, following [Style_instructions.md](Style_instructions.md). Pages are those of the information architecture of [SPEC-01](../04_Specifications/SPEC-01_foundation.md#information-architecture).
+
+**Decided on 2026-11-30 (Marco): look B, the NYCTA look, is the default** ("usiamo lo stile B come default"). Where this file describes the Transit look (the green band, soft cards, pills), look B overrides it as set out in "Two looks to compare".
 
 **Revised on 2026-11-30 (Marco), after the NYCTA manual:** Marco added the New York City Transit Authority Graphics Standards Manual (Massimo Vignelli and Bob Noorda, Unimark, 1970) to the moodboard, in [01_Moodboard/NYCTransit/](01_Moodboard/NYCTransit/), and asked to take inspiration from it. Decided with Marco: the typeface becomes **Schibsted Grotesk**, the free face closest to the manual's Standard Medium ("sono molto interessato ad usare quel font"); the means take the **route colours of the manual**, with accessibility checks; and two looks are built to be compared before choosing, **A, NYCTA on Transit** and **B, the NYCTA look** ("Two looks to compare" below), switched in the configurator of the prototype. Screenshots side by side are in [02_Style_Comparison/](02_Style_Comparison/).
 
@@ -237,7 +239,7 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 
 ## Two looks to compare
 
-Built on 2026-11-30 so that Marco can compare them before choosing (his answer: "Sono curioso di vedere le prime due alternative a confronto"). Both use the font and the colours above; they are stylesheets layered on `05_Prototype/css/style.css` and chosen in the configurator, "Look" (`?theme=`): **Transit** (style.css alone), **NYCTA on Transit** (`nycta-accents.css`, the default while Marco compares) and **NYCTA** (`nycta.css`). Screenshots of five pages side by side: [02_Style_Comparison/](02_Style_Comparison/).
+Built on 2026-11-30 so that Marco can compare them before choosing (his answer: "Sono curioso di vedere le prime due alternative a confronto"). Both use the font and the colours above; they are stylesheets layered on `05_Prototype/css/style.css` and chosen in the configurator, "Look" (`?theme=`): **Transit** (style.css alone), **NYCTA on Transit** (`nycta-accents.css`) and **NYCTA** (`nycta.css`, the default since Marco chose it on 2026-11-30). Screenshots of five pages side by side: [02_Style_Comparison/](02_Style_Comparison/).
 
 | | A · NYCTA on Transit (`nycta-accents.css`) | B · The NYCTA look (`nycta.css`) |
 | --- | --- | --- |
@@ -318,7 +320,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 8. **Segments to scale and icons.** Since 2026-11-30 the legs have their minutes and the chain of a way draws the means icons (walk, train, underground, tram, bus and coach, car, scooter); the segments of the time axis still show words, not icons.
 9. **Operator marks** are drawn tiles in colours estimated by eye, not the operators' logos; whether to use real logos (trademarks) is left to Marco.
 
-10. **A or B.** Marco compares the two looks ("Two looks to compare") and chooses; until then A is the default of the prototype.
+10. **A or B.** Decided 2026-11-30: Marco chose **B, the NYCTA look**, as the default ("usiamo lo stile B come default"); A and Transit stay in the configurator for comparison.
 11. **The manual's grey** (page 57) and the light blue are not used yet; the bike has light blue as a proposal.
 
 ## Connections

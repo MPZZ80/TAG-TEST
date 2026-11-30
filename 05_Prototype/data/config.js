@@ -7,7 +7,7 @@
  * Used by: every screen (through common.js)
  * Fields: scenario, at, day, signal, theme, view
  * Source: mock
- * Updated: 2026-11-29
+ * Updated: 2026-11-30
  */
 window.DATA = window.DATA || {};
 DATA.config = {
@@ -15,6 +15,6 @@ DATA.config = {
   "at": "before",        // where the commuter is on the trip followed today: "before" (still at home), "leg-1" … "leg-4", "after"
   "day": "travel",       // "travel" (a travel day, clock.js) or "off" (a day with no travel: the next trip is shown)
   "signal": "on",        // "on" or "off": with no signal, tickets still show; buying and moving wait (SPEC-10)
-  "theme": "accents",    // the look: "transit" (style.css alone), "accents" (NYCTA on Transit) or "nycta" (the NYCTA look); Marco compares them (2026-11-30)
+  "theme": "nycta",      // the look: "nycta" (the NYCTA look, chosen by Marco on 2026-11-30), "accents" (NYCTA on Transit) or "transit" (style.css alone)
   "view": "mobile"       // "mobile" (the page in a phone frame under the configurator), "desktop" (full width, configurator behind a gear top right) or "app" (the page alone, for a real phone)
 };

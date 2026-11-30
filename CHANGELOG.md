@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 22:50
+
+- **Files:** `05_Prototype/data/config.js`, `06_Design/Style.md`, `05_Prototype/css/README.md`
+- **Change:** Look B, the NYCTA look (`nycta.css`), becomes the default of the prototype; Style.md records the decision (open question 10 closed); A and Transit stay in the configurator.
+- **Why:** Marco: "usiamo lo stile B come default".
+
 ## 2026-11-30 21:51
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/css/nycta.css`, `05_Prototype/Accessibility_report.md`
