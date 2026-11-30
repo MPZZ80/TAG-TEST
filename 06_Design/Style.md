@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:53
+date: 2026-11-30 20:03
 method: synthesis
 status: draft
 grade: n/a
@@ -146,7 +146,7 @@ A field floating at the top of the map: magnifier, "Where to?", the two addresse
 
 ### Timeline of ways `<way-results>`
 
-**Revised on 2026-11-30 (Marco), after Google Maps:** each way is a row in two columns. Left, the total time in `--size-display` 600, the hours over the minutes ("2h" / "3m", the minutes at `--size-card-title`), and under it the price (`--size-small`, `--colour-muted`). Right: departure – arrival (`--size-text` 600, tabular) with the state badges; the chain of the way (`<way-chain>`, below); under the chain, the way on the shared time axis as described next, smaller (segments 1.5rem high), so the ways can be compared. Rows are divided by `--colour-line`.
+**Revised on 2026-11-30 (Marco), after Google Maps:** each way is a row in two columns. Left, the total time in `--size-display` 600, the hours over the minutes ("2h" / "3m", the minutes at `--size-card-title`), and under it the price (`--size-small`, `--colour-muted`). Right: departure – arrival (`--size-text` 600, tabular) with the state badges; the chain of the way (`<way-chain>`, below); under the chain, across the whole row, the way on the shared time axis as described next, so the ways can be compared. **The axis is long** (Marco, 2026-11-30, after transit-itinerary, left): a fixed scale of `0.3125rem` a minute (5 px at 100% text), wider than the screen, scrolled sideways with no scrollbar shown; the axis (times every half hour) and every row's strip scroll together; segments 2.25rem high; a dotted `--colour-line` lead-in up to the departure. Rows are divided by `--colour-line`.
 
 The results laid out on a shared time axis: times along the top (`--size-caption`, `--colour-muted`); each way is a row of segments starting at its departure and as long as its duration. Walking is a `--colour-walk` segment with a walking icon; waiting a `--colour-wait` segment with a clock; a ride a segment in the line colour with its line badge, the badge text white or black by contrast. Under the row, left: "Go in 3 min" (`--size-text`, 600, the minutes in `--colour-ok` with the live icon when live); right: the duration (`--colour-muted`). Ways that start later are indented by their start time, with a dotted lead-in. At the end, "Find more trips" (a `--colour-field` row) and, under "Other options", walking or car alone.
 - **States:** live / scheduled time; late (the minutes in `--colour-warn`); cancelled (the row struck through, `--colour-bad` label); tight connection (`--colour-warn-fill` mark at the change).

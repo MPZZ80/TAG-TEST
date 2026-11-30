@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:58
+date: 2026-11-30 20:06
 method: review
 status: draft
 grade: n/a
@@ -15,7 +15,7 @@ A WCAG 2.2 level AA pass on the prototype in `05_Prototype/`, run on 2026-11-29 
 
 A second pass ran on 2026-11-30 on what was added or changed after the first (commits `72f58eb` to `8437281`) and on the pages named for it: Set-up, Ways found, Ways, Claims (with its modal), Tickets (fare advice), Trips (follow, rename, delete), Today (the stops of the leg in progress) and Way detail (way facts, way actions, tolls). Its findings are A11Y-24 to A11Y-35. This time a few components were changed as well as the stylesheet, where their own markup caused the problem (names of controls, dialogs, focus).
 
-A third pass ran on 2026-11-30 evening on the new chain of legs (`<way-chain>`: means icons, operator marks from `data/operators.js`, line badges in the line's colour, minutes as `<sub>`), the restyled rows of `<way-results>` (Ways found, and the set-up trip step with radios), `<way-summary>` on Way detail and the CSS block "The ways found, one row each". Pages: `results.html` (`scenario=on_time`, `none`, `when=arrive_by&time=08:30`), `setup.html?step=trip` (`scenario=none`, `on_time`), `way.html?way=W1`, `W5`, `W6`, at 390px and 320px, at 320px with 200% text, and in the desktop view at 1280px. Its findings are A11Y-36 to A11Y-38.
+A third pass ran on 2026-11-30 evening on the new chain of legs (`<way-chain>`: means icons, operator marks from `data/operators.js`, line badges in the line's colour, minutes as `<sub>`), the restyled rows of `<way-results>` (Ways found, and the set-up trip step with radios), `<way-summary>` on Way detail and the CSS block "The ways found, one row each". Pages: `results.html` (`scenario=on_time`, `none`, `when=arrive_by&time=08:30`), `setup.html?step=trip` (`scenario=none`, `on_time`), `way.html?way=W1`, `W5`, `W6`, at 390px and 320px, at 320px with 200% text, and in the desktop view at 1280px. Its findings are A11Y-36 to A11Y-38. It was rerun the same evening on the long time axis that Marco asked for (`.way-axis`, a focusable region that scrolls sideways at 0.3125rem a minute, every row's `.way-lane` scrolled with it, the notes in `.way-note`): `results.html` (`scenario=on_time`, `when=arrive_by&time=08:30`) and `setup.html?step=trip` (`scenario=none`, which shows no ways before the search, and `scenario=on_time`), at 390px, 320px, 320px with 200% text and 1280px, with keyboard checks: Tab order, arrow keys on the axis, the focus ring. Finding A11Y-39.
 
 ## Scope
 
@@ -70,12 +70,15 @@ Severity: **high** blocks or seriously hinders use; **medium** fails AA; **low**
 | A11Y-36 | Ways found, Set-up trip step (`<way-results>`) | The rows at 200% text: the left column of time and price (4.75rem) leaves the chain and the axis no room | 1.4.4, 1.4.10 | 84px of horizontal scroll on Ways found, 164px on the set-up trip step, at 320px | none | medium | `way-results { container-type: inline-size }` and `@container (max-width: 15rem)`: time and price go on one line above the rest, the axis starts at the left. In rem, so at 100% text no width from 320px is affected (checked: 390px and 320px unchanged) | fixed |
 | A11Y-37 | Ways found, Set-up trip step (`<way-results>`) | The row's name (`aria-label` on the link, on the radio) replaces its content | 1.3.1, 4.1.2 | "Best for you", "Arrives after …", "Sold out", the operators and lines of the chain, the road and tolls, "Searched in …" not read | the same information as on screen | medium | The column of the row (`.way-main`) gets an id and the link or radio `aria-describedby` to it: read after the name. The time strip stays hidden | fixed |
 | A11Y-38 | `<way-chain>` | The minutes of a leg with no line ("15" by the car, "5" by the walk) | 1.3.1 | shown with no unit; the car's minutes are not in the chain's name ("Car 6 km") | understandable | low | None: the name says the leg, and the length is in the row's name and on Way detail. See Doubt 13 | needs Marco's decision |
+| A11Y-39 | Ways found, Set-up trip step (`<way-results>`) | The strip of each row (`.way-lane`), a sideways scroller inside `aria-hidden` | 2.4.3, 4.1.2 | Chrome makes every scroller a tab stop: 7 extra tab stops with no name and nothing to read, one per row | none | medium | `lane.tabIndex = -1` in `way-results.js`: the strips leave the tab order and still scroll by touch, and with the axis | fixed |
 
 Passed without changes: line height of body text 1.4 (1.4.12); state colours always carry a word (1.4.1); `width=device-width, initial-scale=1` on every page, zoom never blocked (1.3.4); muted, accent, warn, bad and line colours on white and on the field colour (4.6–17:1); white on train, coach, underground and car segments (5.1–11.3:1); the hidden gear of the desktop view appears on focus (2.4.11); the other screens at 200% text zoom.
 
 Passed in the second pass without changes: the delay on a stop's name in red, `--colour-bad` on white 4.8:1, and always as text ("+18 min"); the muted countdowns 5.2:1; the later time in `--colour-warn` 5.4:1; chips on (white on green) 5.1:1, off 15.5:1; badges 4.6–5.1:1; the dots of the stops on the line of the leg (train red on white 7.1:1); the chevron summary of the stops 44px high, the cursor hidden from screen readers; the radios of the compact rows named "Choose: <way>", sold-out ways disabled; the steps of the set-up mark the current one with `aria-current="step"`; status messages with `role=status` on Trips, Way detail, Tickets and the set-up trip step; transitions off under `prefers-reduced-motion`; "File claim" still does nothing, as Marco asked.
 
 Passed in the third pass without changes: white on the line badges 4.6–8.1:1 (`#c8102e` 5.9, `#1a6e3a` 6.3, `#9b1b30` 8.1, `#1a7f3c` 5.1, `#295f84` 6.9, `#b35f0b` 4.6); the means icons in `--colour-text` 17:1; the "›" between legs in `--colour-muted` 5.2:1; the operator marks are logotypes (exempt from 1.4.3); badges 15px, marks and minutes 14px, nothing below 14px; the rows are 187–254px high links or labels, the whole row is the target; focus ring on the row link and on the radio; `<way-chain>` `role=img` with the legs and operators as its name; the handle of `<way-summary>` 44px high with `aria-expanded`; no horizontal scroll at 390px, 320px or 1280px. The stops table of Way detail scrolls at 200% text (A11Y-22, unchanged).
+
+Passed in the rerun on the long axis: the axis is one tab stop, named "Time axis: scroll sideways …" (`role=region`), with the 3px focus ring visible; the arrow keys scroll it about 20px a press, and every strip follows; the ticks in `--colour-muted` 5.2:1, 14px; the road and "Searched in" notes are still read after the row's name; the page does not scroll sideways at 390px, 320px, 320px with 200% text or 1280px. Only the axis and the strips scroll sideways, which is allowed for two-dimensional content (1.4.10). End and Home do not move the axis (Chrome uses them for vertical scrolling), so it is arrow keys only.
 
 ## Changes made
 
@@ -128,6 +131,7 @@ Third pass (2026-11-30):
 | `css/style.css` | `way-results` | — | `container-type: inline-size` |
 | `css/style.css` | `@container (max-width: 15rem)` (new), after `way-results[choose] .way-axis` | — | one column: `.way-time` in a row, `.way-fare` no top margin, `.way-axis` no left margin; with a radio, the radio spans two rows |
 | `components/way-results.js` | `.way-main` of each row | — | `id` `way-row-<id>` or `way-choose-<id>`; `aria-describedby` on the link or the radio |
+| `components/way-results.js` | `.way-lane` of each row | a tab stop (Chrome) | `tabIndex = -1` |
 
 No text, flow or visible behaviour changed, so no specification needed an update (AGENTS rule 53).
 
@@ -151,6 +155,7 @@ The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototyp
 13. **Minutes with no unit in the chain (A11Y-38), open.** By a leg with no line the chain shows its minutes as a small number ("15" by the car, "5" by the walk), as in Google Maps; the chain's spoken name reads the leg's text ("Car 6 km"), which for the car leaves out its 15 minutes. Options: (a) leave it, as the reference does; (b) add the minutes to the chain's name ("Car 6 km, 15 min"); (c) also show "min" by the number. Recommendation: (b), a few characters in `<way-chain>`, nothing changes on screen. Not applied: it changes what is read.
 14. **What a row reads (A11Y-37), applied.** The row keeps its short name and now reads its column as a description after it, so the times are said twice ("07:20 → 09:23 …" in the name, "07:20 – 09:23" in the description). Options: keep; or drop the `aria-label` so that the row reads only what is on screen. Recommendation: keep, the name stays short for a quick scan.
 15. **The "›" at the end of a line, cosmetic.** When the chain wraps, a "›" can be left at the end of a line. Not a failure; can be left.
+16. **The hidden scrollbars of the time axis, open.** The axis and the strips have no scrollbar, as in Transit. On a phone they scroll with a swipe, and by keyboard with the arrow keys on the axis. With a mouse that has no sideways wheel, only Shift with the wheel scrolls them, and nothing shows that more times lie to the right except a tick cut at the edge. Options: (a) leave it, since the mobile view is the target; (b) show a thin scrollbar under the axis only, in the desktop view; (c) add small ‹ › buttons beside the axis. Recommendation: (b), a few lines of CSS. Also: the dotted lead-in before a strip is in `--colour-line` (1.2:1 on white). It is decoration, since the departure time is written in the row, so it was left.
 
 ## Connections
 

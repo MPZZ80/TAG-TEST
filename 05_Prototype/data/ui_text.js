@@ -419,6 +419,7 @@ DATA.ui_text = {
     row: "{dep} → {arr} · {minutes} · {fare}",
     row_times: "{dep} – {arr}",
     dur_h: "{h}h", dur_m: "{m}m",
+    axis: "Time axis: scroll sideways to see the later times of every way",
     searched: "Searched in {service}: {found} found; this one {pick}.",
     choose: "Choose",
     fare_unknown: "price unknown",

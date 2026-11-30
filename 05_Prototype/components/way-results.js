@@ -4,12 +4,13 @@
  * Used by: SPEC-08, on the Results page; SPEC-01, in the trip step of the set-up (attribute `choose`)
  * Reads: `DATA.ways.search` (the ways), `DATA.profile.own_rules.max_changes` once set up; the search in `.query`
  *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-chain> and <way-strip>;
- *   for a way the commuter drives, its road and tolls by the price (SPEC-15); every strip on one time axis (rule 10)
+ *   for a way the commuter drives, its road and tolls by the price (SPEC-15); every strip on one long time axis that scrolls sideways, all rows together (rule 10)
  * Reacts to: tapping a way, which opens its detail (way.html); with `choose`, tapping selects it and sends "way-choose"
  *   with the way. Attribute `chosen`: the id of the way selected at the start
  */
 (function () {
   const P = Proto, W = P.T.ways;
+  const SCALE = 0.3125; // rem per minute on the time axis: 5px a minute at 100% text
 
   function min(t) { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
   function hhmm(v) { return String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); }
@@ -72,11 +73,28 @@
       const t0 = Math.min.apply(null, ways.map(function (w) { return min(w.dep); }));
       const t1 = Math.max.apply(null, ways.map(function (w) { return min(w.arr_door); }));
       const span = (t1 - t0) || 1;
+      // The axis is long, at a fixed scale, and scrolls sideways; every row's strip scrolls with it, as in Transit
+      // (Marco, 2026-11-30). In rem, so it grows with the text.
+      const rem = function (minutes) { return (minutes * SCALE) + "rem"; };
+      const scrollers = [];
+      function scroller(node) {
+        scrollers.push(node);
+        node.addEventListener("scroll", function () {
+          scrollers.forEach(function (o) { if (o !== node && o.scrollLeft !== node.scrollLeft) o.scrollLeft = node.scrollLeft; });
+        }, { passive: true });
+        return node;
+      }
       if (ways.length) {
-        const axis = this.appendChild(P.el("p", "way-axis"));
-        axis.setAttribute("aria-hidden", "true");
-        axis.appendChild(P.el("span", "", hhmm(t0)));
-        axis.appendChild(P.el("span", "", hhmm(t1)));
+        const axis = scroller(this.appendChild(P.el("div", "way-axis")));
+        axis.tabIndex = 0;
+        axis.setAttribute("role", "region");
+        axis.setAttribute("aria-label", W.axis);
+        const ticks = axis.appendChild(P.el("div", "way-track"));
+        ticks.style.width = rem(span);
+        // A time every half hour, from the first after the earliest departure.
+        for (let t = Math.ceil(t0 / 30) * 30; t <= t1; t += 30) {
+          ticks.appendChild(P.el("span", "way-tick", hhmm(t))).style.left = rem(t - t0);
+        }
       }
       const list = this.appendChild(P.el("ul", "way-rows"));
       // The best first, then the order of the search.
@@ -117,16 +135,29 @@
         const chain = document.createElement("way-chain");
         chain.legs = w.legs;
         main.appendChild(chain);
-        const lane = main.appendChild(P.el("div", "way-lane"));
+        // The strip across the whole row, on the long axis, a dotted lead-in up to its departure.
+        const lane = scroller(row.appendChild(P.el("div", "way-lane")));
         lane.setAttribute("aria-hidden", "true");
+        lane.tabIndex = -1; // a scroller is a tab stop by default; this one is hidden and moved by the axis (A11Y-39)
+        const track = lane.appendChild(P.el("div", "way-track"));
+        track.style.width = rem(span);
+        track.style.setProperty("--lead", rem(min(w.dep) - t0));
         const strip = document.createElement("way-strip");
         strip.legs = w.legs;
-        strip.style.marginLeft = ((min(w.dep) - t0) / span * 100) + "%";
-        strip.style.width = (w.minutes / span * 100) + "%";
-        lane.appendChild(strip);
+        strip.style.marginLeft = rem(min(w.dep) - t0);
+        strip.style.width = rem(w.minutes);
+        track.appendChild(strip);
         // The road a driven way takes and its tolls or stickers, by the price (SPEC-15).
-        if (w.tolls !== undefined) main.appendChild(P.el("p", "meta way-toll", P.fill(W.road, { road: w.road }) + " · " + tollText(w)));
-        if (w.searched) main.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
+        // Under the strip, in the right column; read with the row too (A11Y-37).
+        const notes = [];
+        if (w.tolls !== undefined) notes.push(P.fill(W.road, { road: w.road }) + " · " + tollText(w));
+        if (w.searched) notes.push(P.fill(W.searched, w.searched));
+        notes.forEach(function (text, i) {
+          const note = row.appendChild(P.el("p", "meta way-note", text));
+          note.id = main.id + "-note" + i;
+          const target = choose ? row.querySelector("input") : row;
+          target.setAttribute("aria-describedby", target.getAttribute("aria-describedby") + " " + note.id);
+        });
       });
       const hidden = all.length - ways.length;
       if (hidden) this.appendChild(P.el("p", "meta", P.fill(W.hidden, { n: hidden })));
