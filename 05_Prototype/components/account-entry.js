@@ -4,7 +4,8 @@
  * Used by: SPEC-01, on the welcome page (welcome.html), after the splash
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>
  * Reacts to: "Create an account" and "Log in"; the registration form (first name, last name, email, password, terms),
- *   then the way to pay, saved or skipped, then the set-up (setup.html, nothing set up); logging in opens Today with the
+ *   then the position (Allow, or Not now and once more what is lost), the channels for news, the way to pay, saved or
+ *   skipped, then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
  *   mock commuter. What is typed is shown, not kept
  */
 (function () {
@@ -65,9 +66,32 @@
           const why = missing ? A.missing : !/.+@.+\..+/.test(fields[2].value) ? A.email_invalid
             : fields[3].value.length < 8 ? A.password_hint : !ok.checked ? A.terms_needed : "";
           if (why) { e.hidden = false; e.textContent = why; return; }
-          pay(fields[0].value.trim(), fields[1].value.trim());
+          position(fields[0].value.trim(), fields[1].value.trim());
         });
         button(A.back, "", welcome);
+      }
+      // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
+      function position(name, surname) {
+        step(A.position_title, A.position_text);
+        button(A.allow, "button", function () { notify(name, surname, true); });
+        button(A.not_now, "", function () {
+          step(A.position_why_title, A.position_why_text);
+          card.appendChild(P.el("p", "meta", A.position_why_more));
+          button(A.allow, "button", function () { notify(name, surname, true); });
+          button(A.continue_without, "", function () { notify(name, surname, false); });
+        });
+      }
+      // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
+      function notify(name, surname, on) {
+        step(A.notify_title, A.notify_text);
+        if (on) card.appendChild(P.el("p", "meta", A.position_on));
+        P.T.setup.channel_list.forEach(function (c) {
+          const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
+          const i = l.appendChild(P.el("input")); i.type = "checkbox"; i.value = c;
+          l.appendChild(document.createTextNode(" " + c));
+        });
+        card.appendChild(P.el("p", "meta", A.notify_none));
+        button(A.next, "button", function () { pay(name, surname); });
       }
       // After registering: a way to pay, now or later (Marco, 2026-11-30); then the set-up from its first step.
       function pay(name, surname) {
@@ -75,7 +99,7 @@
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", name + " " + surname);
         card.appendChild(pm);
-        const next = P.href("setup.html", { scenario: "none", step: "doors" });
+        const next = P.href("setup.html", { scenario: "none", from: "account" });
         pm.addEventListener("payment-add", function () {
           const go = card.appendChild(P.el("p")).appendChild(P.el("a", "button", A.continue_setup));
           go.href = next;

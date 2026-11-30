@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 20:40
+
+- **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`, `05_Prototype/components/lock-phone.js`, `05_Prototype/data/README.md`, `05_Prototype/data/ui_text.js`, `Prototype/components/account-entry.js`, `Prototype/components/setup-flow.js`, `Prototype/components/way-results.js`, `Prototype/data/profile.js`, `Prototype/data/ui_text.js`, `Specifications/SPEC-01_foundation.md`
+- **Change:** Registration steps agreed with Marco: after the details, the position (what it is for; after "Not now", once, what is lost, with "Allow" or "Continue without"), then the channels for news, then a way to pay or skip, then the set-up (`?from=account`, without channels, position and payment). Set-up: two new first steps, Preferences (means preferred for long legs and for short legs, on one screen) and Getting around (needs, not conditions, for anyone, optional: step-free, no stairs, no escalators, more time to change, least walking), replacing Needs; own rules stay in the set-up. "Best for you" now prefers a way matching the preferences. `profile.needs` now holds `access[]`, and `profile.preferences` is new. SPEC-01 (Account and first opening steps 4-7, Initial set-up steps 1-9, the skip table, `<setup-flow>`), SPEC-08 rule 12, SPEC-00 dependency updated.
+- **Why:** Marco: "va bene l'ordine, notifiche nella registrazione, configuriamo le regole nel setup … chiediamo anche se ha delle disabilità motorie, ma nella maniera più inclusiva possibile … nel setup chiediamo cosa preferiamo nei tratti lunghi e corti in una schermata in modo che poi i risultati siano correlati"; on the position: a message inviting to share it, explaining what cannot be done without it.
+
 ## 2026-11-30 20:17
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/components/store-listing.js`, `05_Prototype/css/style.css`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/store.html`, `05_Prototype/js/README.md`, `05_Prototype/js/store.js`

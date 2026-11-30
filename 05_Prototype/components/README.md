@@ -26,7 +26,7 @@ The web components of the prototype, one file per component, named after its tag
 | `lock-trip-card.js` | `<lock-trip-card>`: on the lock screen, the card of the leg under way: means and line, the stops left to get off or to the change, a bar of progress, arrival and minutes left | SPEC-04 | SPEC-04, SPEC-07 |
 | `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way, with `<way-chain>`; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
 | `splash-screen.js` | `<splash-screen>`: the placeholder logo while the product opens | SPEC-01 | SPEC-01 |
-| `account-entry.js` | `<account-entry>`: log in, or register and then a way to pay or skip, then the set-up | SPEC-01 | SPEC-01 |
+| `account-entry.js` | `<account-entry>`: log in, or register, then the position (with what is lost if not now), the channels, a way to pay or skip, then the set-up | SPEC-01 | SPEC-01 |
 | `payment-method.js` | `<payment-method>`: a way to pay, a fake card or a fake PayPal login | SPEC-01 | SPEC-01 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
@@ -46,7 +46,7 @@ The web components of the prototype, one file per component, named after its tag
 | `announced-list.js` | `<announced-list>`: works and strikes announced for coming travel days, and when the commuter is told | SPEC-03 | SPEC-03 |
 | `share-updates.js` | `<share-updates>`: "Share updates" with the share icon: the trip's link handed to the phone's share sheet, or a sheet of the prototype's own that sends nothing | SPEC-06 | SPEC-06, on Today (SPEC-04) and every leg of Run (SPEC-02, SPEC-05) |
 | `first-trip-cta.js` | `<first-trip-cta>`: the invitation to set up the first trip, leading to the set-up | SPEC-01 | SPEC-01, SPEC-02, SPEC-17 |
-| `setup-flow.js` | `<setup-flow>`: the initial set-up step by step: doors, trip (means, search, one way picked), how often, own rules, needs, channels, position, done | SPEC-01 | SPEC-01, SPEC-17 |
+| `setup-flow.js` | `<setup-flow>`: the initial set-up step by step: preferences for long and short legs, getting around, doors, trip, how often, own rules, channels, position, payment, done | SPEC-01 | SPEC-01, SPEC-17 |
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |
 | `app-bar.js` | `<app-bar>`: the green band at the top with the mock day, always visible; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Today, Trips, Tickets, Alerts, with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |

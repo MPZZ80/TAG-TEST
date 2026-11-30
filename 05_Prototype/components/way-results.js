@@ -19,6 +19,16 @@
     if (w.tolls === null) return W.toll_unknown;
     return w.tolls.length ? w.tolls.map(function (t) { return P.fill(W.toll, t); }).join("; ") : W.no_toll;
   }
+  // Whether a way matches the means the commuter prefers: its longest leg by a means preferred for long legs, the others
+  // by means preferred for either (SPEC-01, Initial set-up, Preferences). Walking always fits.
+  function matches(w) {
+    const pr = P.scenario.setup && DATA.profile.preferences;
+    if (!pr) return false;
+    const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
+    let k = 0;
+    rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });
+    return w.modes.every(function (m, i) { return i === k ? pr.long.indexOf(m) !== -1 : pr.short.indexOf(m) !== -1 || pr.long.indexOf(m) !== -1; });
+  }
   function changes(w) { return Math.max(0, w.modes.length - 1); }
   function duration(m) {
     const h = Math.floor(m / 60);
@@ -45,7 +55,8 @@
     const fit = ways.filter(function (w) {
       return !w.sold_out && w.modes.join() !== "car" && (q.when !== "arrive_by" || min(w.arr_door) <= min(q.time)) && (max == null || changes(w) <= max);
     });
-    return fit.sort(function (a, b) { return a.minutes - b.minutes; })[0] || null;
+    // Those matching the commuter's preferences first, then the shortest.
+    return fit.sort(function (a, b) { return (matches(b) - matches(a)) || (a.minutes - b.minutes); })[0] || null;
   }
 
   // <way-results>: every way found, one row each: length and price, times, the chain of means, the strip; the best marked.
@@ -66,7 +77,7 @@
       if (!ways.length) { this.appendChild(P.el("p", "muted", W.none)); }
       else if (top) {
         const why = max == null ? W.best_why_none : q.when === "arrive_by" ? W.best_why : W.best_why_after;
-        this.appendChild(P.el("p", "meta", P.fill(why, { time: q.time, changes: changes(top), max: max })));
+        this.appendChild(P.el("p", "meta", P.fill(why, { time: q.time, changes: changes(top), max: max }) + (matches(top) ? " " + W.best_prefs : "")));
       } else this.appendChild(P.el("p", "notice", W.best_none));
 
       // One time axis for every row: from the earliest departure to the latest arrival at the door (rule 10).

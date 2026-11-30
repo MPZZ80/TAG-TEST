@@ -3,15 +3,23 @@
  * Defined in: SPEC-01 (Initial set-up), used only there
  * Used by: SPEC-01, the Set-up page (PG-15); reached from Today at the first opening, "Add a trip" on Trips (step trip),
  *   "Save to your trips" on Way detail (step repeat, with the way), and every "Set it up" link
- * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found;
- *   the address: ?step= (doors, trip, repeat, rules, needs, channels, position, done) and ?way= (a way saved as a trip)
+ * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found; `DATA.modes`;
+ *   the address: ?step= (prefs, access, doors, trip, repeat, rules, channels, position, payment, done), ?way= (a way saved as a
+ *   trip) and ?from=account (coming from the registration: channels, position and payment left out, as just asked)
  * Holds: <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
  * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
 (function () {
   const P = Proto, S = P.T.setup, W = P.T.ways;
-  const STEPS = ["doors", "trip", "repeat", "rules", "needs", "channels", "position", "payment", "done"];
+  // Coming from the registration (?from=account), the channels, the position and the way to pay were just asked there.
+  const ALL = ["prefs", "access", "doors", "trip", "repeat", "rules", "channels", "position", "payment", "done"];
+  const STEPS = P.params.get("from") === "account" ? ALL.filter(function (k) { return ["channels", "position", "payment"].indexOf(k) === -1; }) : ALL;
+  // The means offered for the long legs, between cities, and for the short ones, in a city (Marco, 2026-11-30).
+  const LONG = ["high_speed", "regional", "coach", "car", "ridesharing"];
+  const SHORT = ["car", "bike", "e_scooter", "bus", "tram", "underground", "taxi", "carsharing"];
+  const ACCESS = ["step_free", "no_stairs", "no_escalators", "more_time", "least_walking"];
+  function modeName(id) { let n = id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
 
   // <setup-flow>: the initial set-up, one step at a time, every step skippable (SPEC-01, Initial set-up).
   class SetupFlow extends HTMLElement {
@@ -28,12 +36,13 @@
         exclude: [],
         repeat: saved ? null : set ? first.repeat : null,
         rules: set ? pr.own_rules : { min_change: "", per_station: [], margin: "", max_changes: "", own_leg: "" },
-        step_free: set ? pr.needs.step_free : false,
+        prefs: set ? { long: pr.preferences.long.slice(), short: pr.preferences.short.slice() } : { long: [], short: [] },
+        access: set ? pr.needs.access.slice() : [],
         channels: set ? pr.channels.slice() : [],
         position: set ? pr.position : false,
         skipped: {}
       };
-      let step = Math.max(0, STEPS.indexOf(P.params.get("step") || "doors"));
+      let step = Math.max(0, STEPS.indexOf(P.params.get("step") || STEPS[0]));
 
       const nav = this.appendChild(P.el("ol", "steps"));
       const counter = this.appendChild(P.el("p", "meta"));
@@ -153,10 +162,42 @@
               per_station: f.station.value ? [{ station: f.station.value, minutes: f.minutes.value }] : [] };
           };
         },
-        needs: function () {
-          body.appendChild(P.el("p", "", S.needs_intro));
-          const i = check(S.step_free, state.step_free);
-          return function () { state.step_free = i.checked; };
+        // What the commuter prefers for the long legs and for the short ones, on one screen; the ways found follow it.
+        prefs: function () {
+          body.appendChild(P.el("p", "", S.prefs_intro));
+          function group(title, hint, ids, chosen) {
+            const box = body.appendChild(P.el("fieldset"));
+            box.appendChild(P.el("legend", "", title));
+            box.appendChild(P.el("p", "meta", hint));
+            const chips = box.appendChild(P.el("div", "chips"));
+            return ids.map(function (id) {
+              const l = chips.appendChild(P.el("label", "chip"));
+              const i = l.appendChild(P.el("input"));
+              i.type = "checkbox"; i.value = id; i.checked = chosen.indexOf(id) !== -1;
+              l.appendChild(P.el("span", "", modeName(id)));
+              return i;
+            });
+          }
+          const long = group(S.prefs_long, S.prefs_long_hint, LONG, state.prefs.long);
+          const short = group(S.prefs_short, S.prefs_short_hint, SHORT, state.prefs.short);
+          body.appendChild(P.el("p", "meta", S.prefs_note));
+          function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+          return function () { state.prefs = { long: on(long), short: on(short) }; };
+        },
+        // What makes some routes harder: needs, not conditions; for anyone, optional, changed at any time.
+        access: function () {
+          body.appendChild(P.el("p", "", S.access_intro));
+          const box = body.appendChild(P.el("fieldset"));
+          box.appendChild(P.el("legend", "", S.access_legend));
+          const boxes = ACCESS.map(function (k) {
+            const l = box.appendChild(P.el("p")).appendChild(P.el("label"));
+            const i = l.appendChild(P.el("input"));
+            i.type = "checkbox"; i.value = k; i.checked = state.access.indexOf(k) !== -1;
+            l.appendChild(document.createTextNode(" " + S.access_options[k]));
+            return i;
+          });
+          body.appendChild(P.el("p", "meta", S.access_privacy));
+          return function () { state.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); };
         },
         channels: function () {
           body.appendChild(P.el("p", "", S.channels_intro));
@@ -185,7 +226,8 @@
             [S.usual_trip, state.way ? (state.name || state.way.label) : ""],
             [S.steps.repeat, state.repeat && (state.repeat.kind !== "days" || state.repeat.days.length) ? P.repeatText(state.repeat) : ""],
             [S.own_rules, r.min_change !== "" || r.max_changes !== "" ? [r.min_change && r.min_change + " min", r.margin && "+" + r.margin + " min", r.max_changes !== "" && r.max_changes + " max"].filter(Boolean).join(" · ") : ""],
-            [S.needs, state.step_free ? S.step_free : ""],
+            [S.steps.prefs, state.prefs.long.length || state.prefs.short.length ? P.fill(S.prefs_summary, { long: state.prefs.long.map(modeName).join(", ") || "—", short: state.prefs.short.map(modeName).join(", ") || "—" }) : ""],
+            [S.steps.access, state.access.map(function (k) { return S.access_options[k]; }).join("; ")],
             [S.channels, state.channels.join(", ")],
             [S.position, state.position ? S.set : ""],
             [S.steps.payment, state.payment || (set ? DATA.payments.map(function (m) { return m.name; }).join(", ") : "")]
