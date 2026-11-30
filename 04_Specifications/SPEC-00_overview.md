@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 01:20
+date: 2026-11-30 18:44
 method: synthesis
 status: draft
 grade: n/a
@@ -15,6 +15,8 @@ related: [Spec_instructions.md, SPEC-01_foundation.md, SPEC-02_real-state-of-the
 
 Read [SPEC-01_foundation.md](SPEC-01_foundation.md) first: its Architecture names the shared components and datasets, its Start page and Initial set-up are where the commuter begins and enters what every other behaviour relies on. Then open only the specification you need.
 
+
+**Final completeness check, 2026-11-30.** Every story has a specification; every element under "Depends on" is provided; every reference link opens; every [not traced] or [technology choice open] item has its open question. SPEC-13 and SPEC-16 are paused, not built. Specified but not yet built in the prototype, for Marco to decide: the card of the leg under way on the lock screen (SPEC-04 rule 12, `<lock-trip-card>`); the stops left before the change on Connection and on that card (SPEC-07 rule 6); the ways found on one time axis (SPEC-08 rule 10); the map with the floating card on Way detail (SPEC-09 rule 6, `<way-summary>`); the ways to pay (SPEC-10 rule 6, `<payment-methods>`, `payments`). Components used by two specifications but defined in one of them instead of the foundation: `<way-results>`, `<mode-picker>` and `modes` (SPEC-08, used by the set-up), `<way-search>` (SPEC-08, on Today), `<share-updates>` (SPEC-06), `<route-map>` (SPEC-02, for SPEC-09).
 ## Map of the references
 
 | ID | What it is | File |
@@ -74,7 +76,7 @@ One row per element that a specification needs and another provides.
 | A way chosen to continue | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) | [SPEC-06](SPEC-06_those-waiting-are-told.md) |
 | State of a connection | [SPEC-07](SPEC-07_the-connection-ahead.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md) |
 | A way chosen for today | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
-| Ways between two places | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-17](SPEC-17_trips.md) |
+| Ways between two places | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-17](SPEC-17_trips.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | Timing of legs and connections | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | Tickets held | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 
@@ -91,7 +93,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<missing-setup>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `<message-preview>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `<scenario-switch>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
-| `<start-page>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<screen-index>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) (for review only) |
 | `<setup-flow>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md) |
 | `<trip-repeat>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `<source-gap>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
@@ -106,7 +108,6 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<alert-log>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<announced-list>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<today-trip>` | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
-| `<ways-out>` | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) |
 | `<share-updates>` | [SPEC-06](SPEC-06_those-waiting-are-told.md) | [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) |
 | `<connection-state>` | [SPEC-07](SPEC-07_the-connection-ahead.md) | [SPEC-07](SPEC-07_the-connection-ahead.md) |
 | `<way-search>` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
@@ -121,10 +122,10 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<fare-advice>` | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `<claim-list>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | `<claim-conditions>` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
-| `<station-state>` | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
+| `<station-state>` (paused, with SPEC-13) | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
 | `<stop-track>` | [SPEC-14](SPEC-14_stop-approaching.md) | [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
-| `<session-card>` | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
-| `<return-zones>` | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
+| `<session-card>` (paused, with SPEC-16) | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
+| `<return-zones>` (paused, with SPEC-16) | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `<app-bar>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md), [SPEC-17](SPEC-17_trips.md) |
 | `<tab-bar>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md), [SPEC-17](SPEC-17_trips.md) |
 | `<page-head>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md), [SPEC-17](SPEC-17_trips.md) |
@@ -150,6 +151,10 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `leg_events` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `notifications` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `scenarios` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
+| `config` | [SPEC-01](SPEC-01_foundation.md) | every specification (for review only) |
+| `screens` | [SPEC-01](SPEC-01_foundation.md) | every specification (for review only) |
+| `places` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-01](SPEC-01_foundation.md) |
+| `map_features` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | `clock` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `ui_text` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md), [SPEC-16](SPEC-16_sessions-still-running.md) |
 | `alerts` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
@@ -159,9 +164,9 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `fares` | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) | [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `modes` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-01](SPEC-01_foundation.md) |
 | `claims` | [SPEC-12](SPEC-12_compensation-from-the-trip.md) | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
-| `stations` | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
+| `stations` (paused, with SPEC-13) | [SPEC-13](SPEC-13_the-station-ahead.md) | [SPEC-13](SPEC-13_the-station-ahead.md) |
 | `stop` | [SPEC-14](SPEC-14_stop-approaching.md) | [SPEC-14](SPEC-14_stop-approaching.md) |
-| `sessions` | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
+| `sessions` (paused, with SPEC-16) | [SPEC-16](SPEC-16_sessions-still-running.md) | [SPEC-16](SPEC-16_sessions-still-running.md) |
 
 ## Pages
 
@@ -174,7 +179,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-03 **Connection** | Whether the change ahead still holds, and the next one that does (asking the connection to wait set aside on 2026-11-22) | The change on Today; a message about the connection | [SPEC-07](SPEC-07_the-connection-ahead.md) |
 | PG-04 **Ways out** | The ways that still reach the door when the trip breaks | The broken trip on Today; a message that the trip is broken | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md) |
 | PG-05 **Ways** | The search for every way door to door: two places, a day and time, the means of transport | "Change" on a trip of Trips; "Change the search" on Ways found | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
-| PG-06 **Way detail** | One way, leg by leg, at the length each really takes, with its stations and its ticket | A way on Ways; the usual trip on Today | [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
+| PG-06 **Way detail** | One way, leg by leg, at the length each really takes, with its stations and its ticket | A way on Ways found; the usual trip on Today | [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | PG-07 **Tickets** | The tickets held: show, move, enter one bought elsewhere; which fare fits the days travelled | The navigation; a ticket on Ways out or Way detail | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | PG-08 **Claims** | The past trips with a delay, what may be owed, and, where the operator's conditions are met, the conditions and the way to the operator's website | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | PG-09 **Station** (paused, with SPEC-13) | The state of a station at the hour the commuter will be there: parking, bike places, staff, light, lifts | A station line on Today or Way detail; a message about a facility | [SPEC-13](SPEC-13_the-station-ahead.md) |

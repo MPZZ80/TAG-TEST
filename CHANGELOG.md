@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 18:45
+
+- **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Final completeness check of the specifications (Spec_instructions section 2, step 5, and AGENTS 53). Fixed: SPEC-01 and SPEC-00 no longer list a `<start-page>` component (the start page is made of `<today-trip>`, `<trip-list>`, `<way-search>`, `<first-trip-cta>`, now said in the Start page); SPEC-00 drops the stale `<ways-out>` row, marks the components and datasets of SPEC-13 and SPEC-16 as paused, adds `<screen-index>`, `config`, `screens`, `places`, `map_features`, and SPEC-15 as a user of "Ways between two places"; SPEC-01 adds `<screen-index>` and `screens`; Way detail is reached from a way on Ways found. SPEC-00 records the result of the check, with the rules specified but not built and the shared components defined outside the foundation.
+- **Why:** Marco: "fai il controllo finale di completezza delle spec".
+
 ## 2026-11-30 10:44
 
 - **Files:** `04_Specifications/SPEC-14_stop-approaching.md`, `05_Prototype/Accessibility_report.md`, `05_Prototype/components/stop-track.js`
