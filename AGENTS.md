@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-11-23 21:46
+date: 2026-12-01 00:12
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -150,6 +150,7 @@ This section is the running list of the standing instructions Marco gives during
 | 53 | 2026-11-23 | Every instruction Marco gives while refining the prototype is carried into the specifications in the same change: edit the specifications it touches (rules, pages, components, datasets, acceptance criteria, SPEC-00), so that at the end the specifications match the pages and features of the prototype exactly. | So that at the end the specifications match the prototype exactly |
 | 54 | 2026-11-29 | The prototype is accessible at least at WCAG 2.2 level AA on the screen it is designed for, the mobile view (390 × 844 CSS px, default): font sizes, size of touch targets in pixels, contrast, reflow, focus. A dedicated accessibility agent, `.claude/agents/accessibility.md`, holds the numbers, checks and fixes the prototype, and writes the irregularities and the actions to resolve them in `05_Prototype/Accessibility_report.md`, leaving the doubts to Marco; run it after changes to the style or the components. | Marco found the elements too small for the mobile size |
 | 55 | 2026-11-30 | The icons of the prototype are Pictogrammers Material Design Icons, in `05_Prototype/assets/icons/mdi/`. The other sets compared (AIGA/DOT, Maki, Temaki, Material Symbols, Font Awesome, Phosphor) stay outside the repository. | Marco chose it among seven free sets close to the Isotype style; the others only took up space |
+| 56 | 2026-12-01 | Write commit messages with the Conventional Commits types: `<type>(<optional scope>): <description>` in English, with type `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`; for example `feat(prototype): edit trip page` or `docs(specs): SPEC-17 rule 6`. Applies to the commits of 49. | Not stated |
 
 ### Language
 
