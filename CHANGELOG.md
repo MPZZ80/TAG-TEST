@@ -17,6 +17,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Why:** Marco's request to change the structure of the cards in Trips (title, icons of the results, one Edit button, a button to activate a trip not scheduled); reason not stated.
 - **Do not:** reintroduce Rename, Change and Delete as separate controls on the trip card.
 
+## 2026-12-01 00:40
+
+- **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** Two rows added to the header comparison: steps from warm black `#2d2926` to aubergine `#4a1942` (`#34252d`, `#3c2134`, `#431d3b`, white 14.2 to 14.5:1), and white bands with a black, warm black or aubergine sign, plus an all-white header; screenshots retaken, README updated.
+- **Why:** "Aggiungi una riga in cui vediamo una serie di varianti tra Aubergine e Warm Black", then "e voglio vedere anche una versione bianca"; reason not stated.
+
 ## 2026-12-01 00:25
 
 - **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-competitors.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`

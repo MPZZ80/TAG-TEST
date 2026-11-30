@@ -37,11 +37,27 @@
     // Not in the NYCTA palette: asked by Marco on 2026-12-01
     ["Aubergine", "#4a1942", "#ffffff", "13.9:1"],
     ["Aubergine-indigo", "#3f2a5c", "#ffffff", "12.4:1"],
-    ["Indigo", "#312e81", "#ffffff", "11.4:1"]
+    ["Indigo", "#312e81", "#ffffff", "11.4:1"],
+    // A row of steps from warm black to aubergine, mixed in sRGB (Marco, 2026-12-01)
+    "From warm black to aubergine",
+    ["Warm black", "#2d2926", "#ffffff", "14.4:1"],
+    ["25% aubergine", "#34252d", "#ffffff", "14.5:1"],
+    ["50% aubergine", "#3c2134", "#ffffff", "14.4:1"],
+    ["75% aubergine", "#431d3b", "#ffffff", "14.2:1"],
+    ["Aubergine", "#4a1942", "#ffffff", "13.9:1"],
+    // White, as most official apps (header-colours-apps.md); asked by Marco on 2026-12-01
+    "White",
+    ["White band, black sign", "#ffffff", "#1c1c1e", "17.0:1", "#000000"],
+    ["White band, warm black sign", "#ffffff", "#1c1c1e", "17.0:1", "#2d2926"],
+    ["White band, aubergine sign", "#ffffff", "#1c1c1e", "17.0:1", "#4a1942"],
+    ["All white", "#ffffff", "#1c1c1e", "17.0:1"]
   ];
   const page = new URLSearchParams(location.search).get("page") || "today.html";
   const grid = document.getElementById("grid");
-  variants.forEach(([name, bg, fg, ratio, sign]) => {
+  variants.forEach(v => {
+    // A string starts a new row with its heading
+    if (typeof v === "string") { grid.insertAdjacentHTML("beforeend", `<h2 style="grid-column: 1 / -1; margin: 8px 0 0; font-size: 18px;">${v}</h2>`); return; }
+    const [name, bg, fg, ratio, sign] = v;
     const fig = document.createElement("figure");
     fig.innerHTML = `<figcaption><b>${name}</b>${bg} · text ${fg} ${ratio}</figcaption>`;
     const frame = document.createElement("iframe");
@@ -54,7 +70,9 @@
         app-bar, .status-bar { background: ${bg} !important; color: ${fg} !important; }
         .app-bar .meta, .app-brand { color: ${fg} !important; }
         page-head h1 { background: ${s}; color: ${sign ? "#ffffff" : fg}; box-shadow: inset 0 0.375rem 0 ${s}, inset 0 0.5rem 0 #ffffff; }
-        main > page-head:first-child > h1:first-child, page-head h1.is-small { box-shadow: inset 0 2px 0 #ffffff; }`;
+        main > page-head:first-child > h1:first-child, page-head h1.is-small { box-shadow: inset 0 2px 0 #ffffff; }
+        ${bg === "#ffffff" ? `app-bar { border-bottom: 1px solid #d0d0d0; } .app-profile { border: 2px solid #1c1c1e; }` : ""}
+        ${bg === "#ffffff" && !sign ? `page-head h1 { border-bottom: 2px solid #000000; }` : ""}`;
       frame.contentDocument.head.appendChild(css);
     };
     fig.appendChild(frame);
