@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 20:55
+
+- **Files:** `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** In the interface, "Doors" is now "Favourite addresses": the set-up step, its title and the intro of the trip step ("Between two of your favourite addresses"). SPEC-01 Initial set-up step 3 renamed accordingly; "doors" stays the specifications' term for the two ends of a trip, and the data keep `doors`. While making this change the agent's script emptied `ui_text.js` for a moment; it was restored from the last commit with only this change.
+- **Why:** Marco: "invece di doors mettiamo gli indirizzi preferiti, che è più parlante".
+
 ## 2026-11-30 20:52
 
 - **Files:** `05_Prototype/components/place-field.js` (created), `05_Prototype/components/phone-keyboard.js` (created), `05_Prototype/data/places.js`, `05_Prototype/components/way-search.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/ways.html`, `05_Prototype/html/today.html`, `05_Prototype/html/setup.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-00_overview.md`
