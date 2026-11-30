@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 10:44
+
+- **Files:** `04_Specifications/SPEC-14_stop-approaching.md`, `05_Prototype/Accessibility_report.md`, `05_Prototype/components/stop-track.js`
+- **Change:** Marco's answers to the two doubts of the second accessibility pass. Doubt 11 (A11Y-34): with reduced motion asked, the cursor and the countdowns of `<stop-track>` stay still at the hour of the scenario instead of jumping. Doubt 12 (A11Y-35): the cut names in the compact rows are left as they are, until icons for the means exist. SPEC-14 simulated event and the accessibility report updated.
+- **Why:** Marco: "b per il cursore, a per i nomi tagliati".
+
 ## 2026-11-30 01:20
 
 - **Files:** `05_Prototype/components/app-bar.js`, `05_Prototype/components/tab-bar.js` (created), `05_Prototype/components/trip-list.js`, `05_Prototype/js/common.js`, `05_Prototype/js/ways.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, the 12 product screens in `05_Prototype/html/`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-17_trips.md`, `06_Design/Style.md`

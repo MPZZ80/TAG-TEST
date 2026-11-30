@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 00:09
+date: 2026-11-30 10:44
 method: synthesis
 status: draft
 grade: n/a
@@ -67,7 +67,7 @@ Tells the commuter when their stop is approaching, so they can travel without wa
   - `runs` (defined in the foundation): the run the commuter is on, its stops, its delay.
   - `notifications` (defined in the foundation): `stop.any[]`, leading to Today.
 - **Simulated events:**
-  - The vehicle moving: the cursor and the countdown move from the hour of the scenario to the stop, one simulated minute at a time (slower, by bigger steps, when the device asks for reduced motion).
+  - The vehicle moving: the cursor and the countdown move from the hour of the scenario to the stop, one simulated minute at a time; when the device asks for reduced motion, they stay still at the hour of the scenario (Marco, 2026-11-30, WCAG 2.2.2).
   - Where the commuter is: the configurator; with the commuter on leg 2, the train leg shows its stops; in the scenario late, each with +18 min.
   - The message: the lock screen shows the warning of `notifications.stop`. How it reaches a commuter who is asleep is [technology choice open].
 

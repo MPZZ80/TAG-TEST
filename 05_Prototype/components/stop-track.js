@@ -63,12 +63,14 @@
       requestAnimationFrame(place);
       box.addEventListener("toggle", place); // the rows have a place on the page only once opened
       // shortcut: the cursor moves by simulated minutes on a timer, not from the real position of the vehicle (OQ-01)
-      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // With reduced motion asked, nothing moves on its own: the cursor stays at the hour of the scenario (WCAG 2.2.2;
+      // Marco, 2026-11-30, Doubt 11 of the accessibility report).
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const timer = setInterval(function () {
         if (!this.isConnected || now >= times[times.length - 1]) { clearInterval(timer); return; }
-        now = Math.min(now + (still ? 5 : 1), times[times.length - 1]);
+        now = Math.min(now + 1, times[times.length - 1]);
         place();
-      }.bind(this), still ? 2000 : 600);
+      }.bind(this), 600);
     }
   }
 
