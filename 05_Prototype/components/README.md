@@ -4,7 +4,7 @@ The web components of the prototype, one file per component, named after its tag
 
 | File | Component | Defined in | Used by |
 | --- | --- | --- | --- |
-| `scenario-switch.js` | `<scenario-switch>`: the configurator, in a bar at the top: scenario, where the commuter is (before, leg 1 to 4, after), travel day or not, signal, mobile or desktop view (phone frame, or a hidden gear top right on desktop), and the link to the lock screen; for testing | SPEC-01 | every screen |
+| `scenario-switch.js` | `<scenario-switch>`: the configurator, in a bar at the top: the look (Transit, NYCTA on Transit, NYCTA), scenario, where the commuter is (before, leg 1 to 4, after), travel day or not, signal, mobile or desktop view (phone frame, or a hidden gear top right on desktop), and the link to the lock screen; for testing | SPEC-01 | every screen |
 | `fact-line.js` | `<fact-line>`: one fact with its source, time and status | SPEC-01 | SPEC-02, SPEC-04, SPEC-12, SPEC-13 |
 | `run-card.js` | `<run-card>`: one run, its state first with an information button when sources disagree, "Why" only for a problem, the facts under "Details" | SPEC-01 | SPEC-02, SPEC-04, SPEC-07 |
 | `usual-delay.js` | `<usual-delay>`: how late a run usually is | SPEC-01 | SPEC-02, SPEC-09 |
@@ -50,7 +50,7 @@ The web components of the prototype, one file per component, named after its tag
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |
 | `app-bar.js` | `<app-bar>`: the green band at the top, always visible: logo placeholder and name, the mock day, the profile icon to Profile; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Today, Trips, Tickets, Alerts, with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |
-| `page-head.js` | `<page-head>`: the way back, the title, the line under it, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
+| `page-head.js` | `<page-head>`: the way back (its arrow apart, drawn by the NYCTA looks), the title, the line under it, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
 | `profile-summary.js` | `<profile-summary>`: on Profile, one card per element entered at registration and in the set-up, each with "Change" to its step | SPEC-01 | SPEC-01 |
 | `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, the trip followed today, rename and delete (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |

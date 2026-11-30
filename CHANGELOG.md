@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 21:44
+
+- **Files:** `06_Design/Style.md`, `06_Design/02_Style_Comparison/` (created: README.md and seven screenshots), `05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf` and `OFL.txt` (created), `05_Prototype/css/style.css`, `05_Prototype/css/nycta-accents.css` (created), `05_Prototype/css/nycta.css` (created), `05_Prototype/css/README.md`, `05_Prototype/components/page-head.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/README.md`, `05_Prototype/js/common.js`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`, `.gitignore`
+- **Change:** Style.md revised after the NYCTA Graphics Standards Manual: source row, two principles (point of decision, one typeface), Schibsted Grotesk as the typeface (the free face closest to Standard Medium, bundled, OFL), the NYCTA route colours for the means with a text colour each for 4.5:1, line badges as discs, the heavy arrow, and two looks to compare, A (NYCTA on Transit) and B (the NYCTA look), as stylesheets chosen in the configurator ("Look", `?theme=`). Tabular figures dropped (Schibsted widens the colon). Text copies of the two NYCTA PDFs made next to them, kept out of Git.
+- **Why:** Marco: "Modifica il file Style.md prendendo ispirazione dai nuovi contenuti che ho preso da NYCTransit"; "crea dei file md, sono molto interessato ad usare quel font, trova il più simile gratuito su internet"; he wants to see the two alternatives compared, chose Schibsted Grotesk and the NYCTA palette with accessibility checks, and asked to apply it to the prototype.
+
 ## 2026-11-30 21:04
 
 - **Files:** `05_Prototype/components/place-field.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`

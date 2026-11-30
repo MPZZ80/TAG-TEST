@@ -4,9 +4,19 @@
  * Every colour, font, size and spacing is a custom property below; change values, not markup.
  * White page, white cards with a soft shadow, a green band at the top, white pill buttons, segments in the colour
  * of each line, legs on a coloured line with hollow rings, walking on a dotted line.
+ * Revised 2026-11-30 after the NYCTA Graphics Standards Manual (Marco): the typeface (Schibsted Grotesk, the free face
+ * closest to its Standard Medium, bundled in ../assets/fonts, OFL) and the route colours of the manual for the means.
+ * The two looks Marco compares are layered on this file: nycta-accents.css (NYCTA on Transit) and nycta.css (the NYCTA
+ * look), chosen in the configurator (?theme=).
  */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../assets/fonts/SchibstedGrotesk[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
 :root {
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --size-display: 1.875rem;
   --size-title: 1.5rem;
   --size-card-title: 1.3125rem;
@@ -36,17 +46,28 @@
   --colour-accent: #0b7f3f;
   --colour-ok: #0b7f3f;
   --colour-warn: #9a5b00;
-  --colour-warn-fill: #e3b32a;
+  --colour-warn-fill: #f2a900; /* NYCTA PMS 130 yellow; dark text on it 8.5:1 */
   --colour-bad: #e41103;
   --colour-message: #fff6d6;
   --colour-wait: #e2e2e2;
   --colour-walk: #e2e2e2;
-  --colour-train: #b0122c;
-  --colour-coach: #295f84;
-  --colour-underground: #1a7f3c;
-  --colour-car: #3a3a3c;
-  --colour-tram: #b35f0b;
-  --colour-scooter: #238277;
+  /* The means in the route colours of the NYCTA manual (PMS swatches, approximate hex), each with the text colour that
+     keeps 4.5:1 on it (Marco, 2026-11-30: "NYCTA palette but make accessibility checks"). A line's own colour from the
+     data comes first; these are the fallback. */
+  --colour-train: #e4002b;       /* PMS 185 red: white 4.9:1 */
+  --colour-on-train: #ffffff;
+  --colour-coach: #005eb8;       /* PMS 300 blue: white 6.4:1 */
+  --colour-on-coach: #ffffff;
+  --colour-underground: #00b140; /* PMS 354 green: dark 6.0:1 (white only 2.9:1) */
+  --colour-on-underground: #1c1c1e;
+  --colour-car: #2d2926;         /* PMS black: white 14.4:1 */
+  --colour-on-car: #ffffff;
+  --colour-tram: #ff6720;        /* PMS 165 orange: dark 5.8:1 */
+  --colour-on-tram: #1c1c1e;
+  --colour-scooter: #db3eb1;     /* PMS 239 magenta: black 6.3:1 (white 3.9:1, dark grey 4.3:1) */
+  --colour-on-scooter: #000000;
+  --colour-bike: #00a9ce;        /* PMS 312 light blue: dark 6.1:1 */
+  --colour-on-bike: #1c1c1e;
   --colour-phone: #1c1c1e;
   --colour-phone-text: #ffffff;
   --colour-phone-card: rgba(255, 255, 255, 0.94);
@@ -71,7 +92,7 @@ body {
   font-size: var(--size-text);
   font-weight: 500;
   line-height: 1.4;
-  font-variant-numeric: tabular-nums; /* times and minutes line up in columns */
+  /* No tabular figures: in Schibsted Grotesk they make the colon and the period as wide as a digit ("09 : 30"). */
   color: var(--colour-text);
   background: var(--colour-page);
 }
@@ -228,7 +249,7 @@ summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color
 }
 .notification:hover { text-decoration: none; }
 
-.back { display: inline-flex; align-items: center; min-height: var(--target); margin-top: var(--space-2); }
+.back { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--target); margin-top: var(--space-2); }
 
 /* The legs of the trip of the day, as on the right screen of the reference: a ride in a white card, with a line in
    the colour of its means and hollow rings; walking between the cards on a dotted grey line. */
@@ -280,12 +301,12 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
   background: var(--colour-walk); color: var(--colour-text); font-size: var(--size-small); font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.key-train { background: var(--colour-train); color: var(--colour-surface); }
-.key-coach, .key-bus { background: var(--colour-coach); color: var(--colour-surface); }
-.key-underground { background: var(--colour-underground); color: var(--colour-surface); }
-.key-car { background: var(--colour-car); color: var(--colour-surface); }
-.key-tram { background: var(--colour-tram); color: var(--colour-surface); }
-.key-scooter { background: var(--colour-scooter); color: var(--colour-surface); }
+.key-train { background: var(--colour-train); color: var(--colour-on-train); }
+.key-coach, .key-bus { background: var(--colour-coach); color: var(--colour-on-coach); }
+.key-underground { background: var(--colour-underground); color: var(--colour-on-underground); }
+.key-car { background: var(--colour-car); color: var(--colour-on-car); }
+.key-tram { background: var(--colour-tram); color: var(--colour-on-tram); }
+.key-scooter { background: var(--colour-scooter); color: var(--colour-on-scooter); }
 
 /* The ways found, one row each, as in the results of Google Maps (Marco, 2026-11-30): left, the time the way takes,
    large, with the price under it; right, the times, the chain of means; under both, the way on the long shared time axis. */
@@ -294,19 +315,19 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
 .way-row { --way-time: 4.75rem; display: grid; grid-template-columns: var(--way-time) minmax(0, 1fr); column-gap: var(--space-3); align-items: start; padding: var(--space-3) 0; color: inherit; text-decoration: none; }
 label.way-row { grid-template-columns: auto var(--way-time) minmax(0, 1fr); column-gap: var(--space-2); }
 label.way-row input { align-self: center; }
-.way-time { margin: 0; display: flex; flex-direction: column; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.way-time { margin: 0; display: flex; flex-direction: column; line-height: 1.1; }
 .way-h { font-size: var(--size-display); font-weight: 600; }
 .way-m { font-size: var(--size-card-title); font-weight: 600; }
 .way-fare { margin-top: var(--space-2); font-size: var(--size-small); color: var(--colour-muted); }
 .way-main { min-width: 0; }
-.way-line { margin: 0; font-size: var(--size-text); font-weight: 600; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.way-line { margin: 0; font-size: var(--size-text); font-weight: 600; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .way-row .meta { margin: var(--space-1) 0 0; }
 /* The chain of means: icon, the operator's mark, the line badge; walking and legs with no line with their minutes. */
 way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-2) 0; }
 .chain-leg { display: inline-flex; align-items: center; gap: 3px; }
 .chain-icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .chain-mark { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 4px; justify-content: center; border-radius: 0.375rem; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); font-size: var(--size-caption); font-weight: 800; letter-spacing: -0.02em; }
-.chain-line { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 var(--space-2); justify-content: center; border-radius: 0.375rem; color: var(--colour-surface); font-size: var(--size-small); font-weight: 700; }
+.chain-line { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 var(--space-2); justify-content: center; border-radius: 0.375rem; font-size: var(--size-small); font-weight: 700; }
 .chain-min { font-size: var(--size-caption); font-weight: 600; vertical-align: baseline; align-self: flex-end; }
 .chain-sep { color: var(--colour-muted); font-size: var(--size-text); }
 /* The time axis of the ways found: long, at a fixed scale, scrolled sideways with every row (SPEC-08 rule 10; Transit,
@@ -322,7 +343,7 @@ way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spac
 .key-wait { background: var(--colour-wait); min-height: 0; padding: 0; }
 .way-lane .key-wait { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; color: var(--colour-text); }
 .wait-icon { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.way-axis { margin: var(--space-2) 0 0; font-size: var(--size-caption); color: var(--colour-muted); font-variant-numeric: tabular-nums; }
+.way-axis { margin: var(--space-2) 0 0; font-size: var(--size-caption); color: var(--colour-muted); }
 .way-axis .way-track { height: 1.5rem; }
 .way-tick { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .way-tick:first-child { transform: none; }
@@ -561,4 +582,4 @@ phone-keyboard[hidden] { display: none; }
 .way-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-3) 0 var(--space-2); border-bottom: 1px solid var(--colour-line); }
 .way-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: var(--target); padding: var(--space-2) var(--space-1); background: none; box-shadow: none; border-radius: 0; border-bottom: 3px solid transparent; color: var(--colour-muted); font-size: var(--size-small); font-weight: 600; line-height: 1.2; text-align: center; }
 .way-tab[aria-selected="true"] { color: var(--colour-accent); border-bottom-color: var(--colour-accent); }
-.way-tab-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.way-tab-time { font-weight: 700; }

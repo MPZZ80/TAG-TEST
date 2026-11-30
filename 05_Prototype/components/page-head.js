@@ -14,8 +14,12 @@
     connectedCallback() {
       const h = this.head || {};
       if (h.back) {
-        const back = P.link(h.back[0], "← " + h.back[1], h.back[2]);
+        // The arrow on its own, so that a style can draw it (the heavy arrow of the NYCTA manual in nycta-accents.css).
+        const back = P.link(h.back[0], h.back[1], h.back[2]);
         back.classList.add("back");
+        const arrow = P.el("span", "back-arrow", "←");
+        arrow.setAttribute("aria-hidden", "true");
+        back.insertBefore(arrow, back.firstChild);
         this.appendChild(back);
       }
       if (h.title) this.appendChild(P.el("h1", "", h.title));

@@ -34,6 +34,8 @@ DATA.ui_text = {
     view: "View",
     view_mobile: "Mobile",
     view_desktop: "Desktop",
+    theme: "Look",
+    themes: { transit: "Transit", accents: "NYCTA on Transit", nycta: "NYCTA" },
     yes: "Yes",
     no: "No",
     money: "€ {n}"

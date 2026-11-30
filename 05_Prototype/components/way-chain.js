@@ -53,7 +53,9 @@
         }
         if (l.line) {
           const badge = item.appendChild(P.el("span", "chain-line key-" + l.mode, l.line));
-          if (l.colour) badge.style.background = l.colour;
+          // The line's own colour from the data, with white text (every line colour of the data keeps 4.5:1 on it);
+          // without one, the colour of its means and the text colour that goes with it (style.css).
+          if (l.colour) { badge.style.background = l.colour; badge.style.color = "#ffffff"; }
         } else if (l.minutes) item.appendChild(P.el("sub", "chain-min", String(l.minutes)));
       }, this);
     }
