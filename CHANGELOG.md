@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 20:57
+
+- **Files:** `05_Prototype/components/way-results.js`, `05_Prototype/html/results.html`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `06_Design/Style.md`
+- **Change:** The ways found are in three tabs, the groups of means (public transport by the main leg, cars by the main leg, bikes and scooters by any leg), each with the time of its fastest way not sold out; public transport opens first; in each tab the best first, then the ways matching the commuter's preferences, then the rest, sold out last. SPEC-08 rule 16 added.
+- **Why:** Marco: "come google ho i risultati automatici in una categoria, ma poi posso cambiare di default metterei mezzi pubblici e per i tratti corti userei i mezzi di trasporto più comodi... secondo le configurazione prese nella registrazione"; the categories are the three groups of means defined the day before.
+
 ## 2026-11-30 20:56
 
 - **Files:** `05_Prototype/components/setup-flow.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

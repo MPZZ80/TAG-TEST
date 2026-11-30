@@ -460,6 +460,8 @@ DATA.ui_text = {
     row_times: "{dep} – {arr}",
     dur_h: "{h}h", dur_m: "{m}m",
     wait_min: "{n}′",
+    tabs: "Ways found by means of transport",
+    none_tab: "No way of this kind for this search. The other tabs have the ways found.",
     axis: "Time axis: scroll sideways to see the later times of every way",
     searched: "Searched in {service}: {found} found; this one {pick}.",
     choose: "Choose",

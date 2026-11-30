@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 20:49
+date: 2026-11-30 20:57
 method: synthesis
 status: draft
 grade: n/a
@@ -145,6 +145,8 @@ A field floating at the top of the map: magnifier, "Where to?", the two addresse
 - **Source:** 1Jelbi-Home. The round coloured icons of Jelbi are not taken; the chips follow Principle 1.
 
 ### Timeline of ways `<way-results>`
+
+**Tabs** (Marco, 2026-11-30, after Google Maps): over the axis, three tabs, one per group of means (public transport, cars, bikes and scooters), each with its name and the time of its fastest way (`--size-small`, 600, the time 700); the open tab in `--colour-accent` with a 3px underline, the others `--colour-muted`; at least 44px high.
 
 **Revised on 2026-11-30 (Marco), after Google Maps:** each way is a row in two columns. Left, the total time in `--size-display` 600, the hours over the minutes ("2h" / "3m", the minutes at `--size-card-title`), and under it the price (`--size-small`, `--colour-muted`). Right: departure – arrival (`--size-text` 600, tabular) with the state badges; the chain of the way (`<way-chain>`, below); under the chain, across the whole row, the way on the shared time axis as described next, so the ways can be compared. **The axis is long** (Marco, 2026-11-30, after transit-itinerary, left): a fixed scale of `0.3125rem` a minute (5 px at 100% text), wider than the screen, scrolled sideways with no scrollbar shown; the axis (times every half hour) and every row's strip scroll together; segments 2.25rem high; a dotted `--colour-line` lead-in up to the departure; a wait is a `--colour-wait` segment with a 16px clock icon and its minutes ("10′"), cut when the segment is too narrow. Rows are divided by `--colour-line`.
 

@@ -552,3 +552,9 @@ phone-keyboard[hidden] { display: none; }
 
 /* A suggested favourite address (Home, Office, School) until its address is typed: dashed, to be confirmed or changed. */
 .door-suggested { border-left: 3px dashed var(--colour-line); padding-left: var(--space-2); }
+
+/* The tabs of the ways found, one per group of means, each with the time of its fastest way (Google Maps; Marco, 2026-11-30). */
+.way-tabs { display: flex; gap: var(--space-1); margin: var(--space-3) 0 var(--space-2); border-bottom: 1px solid var(--colour-line); }
+.way-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: var(--target); padding: var(--space-2) var(--space-1); background: none; box-shadow: none; border-radius: 0; border-bottom: 3px solid transparent; color: var(--colour-muted); font-size: var(--size-small); font-weight: 600; line-height: 1.2; text-align: center; }
+.way-tab[aria-selected="true"] { color: var(--colour-accent); border-bottom-color: var(--colour-accent); }
+.way-tab-time { font-variant-numeric: tabular-nums; font-weight: 700; }
