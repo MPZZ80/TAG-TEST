@@ -57,7 +57,10 @@
       bar.appendChild(where);
       bar.appendChild(choice(C.day, "day", days, P.travelDay ? "travel" : "off"));
       bar.appendChild(choice(C.signal, "signal", [{ value: "on", label: C.signal_on }, { value: "off", label: C.signal_off }], P.signal ? "on" : "off"));
-      bar.appendChild(P.link("lockscreen.html", C.lock));
+      // The lock screen remembers the page it was opened from, for its way back.
+      const here = location.pathname.split("/").pop();
+      const from = here === "lockscreen.html" ? new URLSearchParams(location.search).get("from") : here + location.search;
+      bar.appendChild(P.link("lockscreen.html", C.lock, from ? { from: from } : {}));
     }
   }
 

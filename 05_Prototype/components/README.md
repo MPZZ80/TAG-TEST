@@ -60,7 +60,7 @@ The web components of the prototype, one file per component, named after its tag
 | `way-results.js` | `<way-results>`: the ways found, one row each as in Google Maps (total time large with the price under it, times, `<way-chain>`, the strip on the time axis), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
 | `ticket-list.js` | `<ticket-list>`: the tickets held, the way to book, adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |
-| `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>` | SPEC-01 | the lock screen |
+| `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>`, with the way back to the app | SPEC-01 | the lock screen |
 
 - The screens' scripts only place components and pass them what they need; every part of a page is a component (2026-11-23).
 - Only the components of the screens built so far are here; the others are described in the specifications (`../../04_Specifications/`, section "Architecture") and are added when their screen is built.
