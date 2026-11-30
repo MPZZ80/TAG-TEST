@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 20:52
+
+- **Files:** `05_Prototype/components/place-field.js` (created), `05_Prototype/components/phone-keyboard.js` (created), `05_Prototype/data/places.js`, `05_Prototype/components/way-search.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/ways.html`, `05_Prototype/html/today.html`, `05_Prototype/html/setup.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-00_overview.md`
+- **Change:** From and To as in Google Maps: new `<place-field>` (From starts at "Your position"; focused, the position and the favourite places first; typing, the real places that match), used in the search and in the set-up's Doors and Trip steps (the Trip step no longer picks between doors only). `places.js` now holds 9,944 real places of Milan, Verona, Brescia and Como from OpenStreetMap (ODbL, credited under the suggestions). New `<phone-keyboard>`, a drawn keyboard at the bottom of the phone frame while a field has the focus.
+- **Why:** Marco: "quando facciamo setup facciamolo come google: con un campo From e uno To. Il campo From è di default la posizione corrente … le prime scelte sono le destinazioni preferite … digitando escono gli indirizzi veri … (scarica un database gratuito) … quando si digita esce la tastiera di sistema"; in the set-up and in the search; OpenStreetMap and a simulated keyboard chosen by Marco.
+
 ## 2026-11-30 20:49
 
 - **Files:** `05_Prototype/components/way-strip.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `06_Design/Style.md`

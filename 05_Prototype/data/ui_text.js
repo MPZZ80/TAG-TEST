@@ -411,6 +411,14 @@ DATA.ui_text = {
     warned: "You were told at {time}, on the lock screen.",
     will_warn: "You will be told at {time}, before the change."
   },
+  place: {
+    hint: "Search for a place or an address",
+    position: "Your position",
+    none: "No place found. Check the spelling, or type a street and the city.",
+    credit: "Places © OpenStreetMap contributors",
+    kinds: { street: "Street", station: "Station", "bus station": "Bus station", area: "Area", place: "Place" },
+    space: "space", go: "search"
+  },
   ways: {
     title: "Every way door to door",
     intro: "Plan a trip door to door: the places, the time and the means. The ways found open on their own page.",

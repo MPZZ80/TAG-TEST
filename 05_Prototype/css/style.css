@@ -62,7 +62,7 @@ scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setu
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
 alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
-app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
+app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone, place-field { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
 
 body {
@@ -509,3 +509,27 @@ polyline { fill: none; }
 .splash h1 { margin: 0; }
 .splash-continue { display: inline-flex; align-items: center; min-height: var(--target); }
 .payment-kind { margin-top: var(--space-2); }
+
+/* A place typed as in a map app: the field, then the suggestions under it, the favourites first (Marco, 2026-11-30). */
+place-field { position: relative; display: block; margin: var(--space-3) 0; }
+.place-label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+.place-input { width: 100%; box-sizing: border-box; min-height: var(--target); }
+.place-box { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; margin-top: var(--space-1); background: var(--colour-surface); border-radius: var(--radius); box-shadow: var(--shadow-float); overflow: hidden; }
+.place-list { list-style: none; margin: 0; padding: var(--space-1) 0; max-height: 16rem; overflow-y: auto; }
+.place-option { display: flex; flex-direction: column; justify-content: center; min-height: var(--target); padding: var(--space-1) var(--space-3); cursor: pointer; }
+.place-option:hover, .place-option[aria-selected="true"] { background: var(--colour-field); }
+.place-name { font-weight: 600; }
+.place-sub, .place-none { font-size: var(--size-small); color: var(--colour-muted); }
+.place-none { padding: var(--space-2) var(--space-3); }
+.place-position .place-name { color: var(--colour-accent); }
+.place-credit { margin: 0; padding: var(--space-1) var(--space-3) var(--space-2); font-size: var(--size-caption); color: var(--colour-muted); border-top: 1px solid var(--colour-line); }
+
+/* The phone's keyboard, drawn at the bottom of the frame of the mobile view while a field has the focus (prototype only). */
+phone-keyboard { position: sticky; bottom: 0; z-index: 40; display: block; padding: 6px 3px 30px; background: #d1d3d9; font-family: system-ui, sans-serif; user-select: none; }
+phone-keyboard[hidden] { display: none; }
+.kb-row { display: flex; justify-content: center; gap: 6px; margin: 0 0 11px; }
+.kb-key { flex: 0 1 32px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #898a8d; font-size: 22px; color: #000; cursor: pointer; }
+.kb-wide { flex: 0 1 44px; background: #abb0ba; font-size: 16px; }
+.kb-space { flex: 1 1 auto; background: #fff; }
+.kb-row:last-child .kb-key:last-child { flex: 0 1 88px; background: var(--colour-accent); color: #fff; }
+.kb-upper .kb-key:not(.kb-wide) { text-transform: uppercase; }

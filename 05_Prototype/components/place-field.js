@@ -1,0 +1,121 @@
+/*
+ * Component: <place-field>
+ * Defined in: SPEC-01 (Architecture)
+ * Used by: SPEC-01 (the set-up: the places of the doors, From and To of a trip), SPEC-08 (<way-search>), SPEC-17 (a new trip)
+ * Reads: `DATA.profile.doors` once set up (the favourite places), `DATA.places` (real places from OpenStreetMap), the
+ *   consent to use position (`DATA.profile.position`, before the set-up asked only as a suggestion)
+ * Reacts to: focus, which opens the suggestions: "Your position" (attribute `position`), then the favourite places;
+ *   typing, which shows the favourites and the real places that match; the arrow keys, Enter and Escape; tapping a
+ *   suggestion, which fills the field and sends "change". Attributes: `label`, `value`, `position` (the field starts at
+ *   the commuter's position, as the From of a map app), `nofavourites` (the field where a favourite is named);
+ *   the property `.favourites` [{name, place}] in place of the doors of the profile (the doors just typed in the set-up)
+ *   In the mobile view, focusing it brings up the simulated keyboard (<phone-keyboard>).
+ */
+(function () {
+  const P = Proto;
+  let count = 0;
+
+  // Without accents and case, so that "porta garibaldi" finds "Porta Garibaldi" and "citta" finds "Città".
+  function plain(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+
+  // <place-field>: a place typed as in the search of a map app (Marco, 2026-11-30).
+  class PlaceField extends HTMLElement {
+    connectedCallback() {
+      if (this.input) return;
+      const self = this, T = P.T.place, id = "place-" + (++count);
+      const favs = this.favourites || (P.scenario.setup && !this.hasAttribute("nofavourites") ? DATA.profile.doors : []);
+      const label = this.appendChild(P.el("label", "place-label", this.getAttribute("label") || ""));
+      label.htmlFor = id + "-input";
+      const input = this.appendChild(P.el("input", "place-input"));
+      input.id = id + "-input";
+      input.type = "text";
+      input.autocomplete = "off";
+      input.enterKeyHint = "search";
+      input.placeholder = T.hint;
+      input.setAttribute("role", "combobox");
+      input.setAttribute("aria-autocomplete", "list");
+      input.setAttribute("aria-expanded", "false");
+      input.setAttribute("aria-controls", id + "-list");
+      input.value = this.hasAttribute("value") ? this.getAttribute("value") : this.hasAttribute("position") ? T.position : "";
+      const box = this.appendChild(P.el("div", "place-box"));
+      box.hidden = true;
+      const list = box.appendChild(P.el("ul", "place-list"));
+      list.id = id + "-list";
+      list.setAttribute("role", "listbox");
+      list.setAttribute("aria-label", this.getAttribute("label") || T.hint);
+      box.appendChild(P.el("p", "place-credit", T.credit));
+      this.input = input;
+      let items = [], active = -1;
+
+      // What to suggest: with nothing typed, the position and the favourites; typing, the favourites and the real
+      // places whose name has a word starting with what is typed, the stations and places before the streets.
+      function suggestions(all) {
+        const q = all ? "" : plain(input.value.trim());
+        const typed = q && q !== plain(T.position);
+        const out = [];
+        if (self.hasAttribute("position") && !typed) out.push({ kind: "position", text: T.position });
+        favs.forEach(function (d) {
+          if (!typed || plain(d.name + " " + d.place).indexOf(q) !== -1) out.push({ kind: "favourite", text: d.name, sub: d.place });
+        });
+        if (typed && q.length >= 2) {
+          const words = new RegExp("(^|[\\s'(-])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+          for (let i = 0; i < DATA.places.length && out.length < 8; i++) {
+            const p = DATA.places[i];
+            if (words.test(plain(p[0]))) out.push({ kind: p[2], text: p[0] + ", " + p[1], sub: T.kinds[p[2]] + " · " + p[1] });
+          }
+        }
+        return out;
+      }
+      function draw(all) {
+        items = suggestions(all === true);
+        active = -1;
+        list.textContent = "";
+        items.forEach(function (s, i) {
+          const li = list.appendChild(P.el("li", "place-option place-" + s.kind.replace(" ", "-")));
+          li.id = id + "-opt" + i;
+          li.setAttribute("role", "option");
+          li.appendChild(P.el("span", "place-name", s.kind === "favourite" ? "★ " + s.text : s.text));
+          if (s.sub) li.appendChild(P.el("span", "place-sub", s.sub));
+          // mousedown, not click: the field keeps the focus, and the keyboard stays up until a place is chosen
+          li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(i); });
+        });
+        if (!items.length && input.value.trim().length >= 2) list.appendChild(P.el("li", "place-none", T.none));
+        open(true);
+      }
+      function open(on) {
+        box.hidden = !on;
+        input.setAttribute("aria-expanded", String(on));
+        if (!on) input.removeAttribute("aria-activedescendant");
+      }
+      function mark(i) {
+        active = i;
+        Array.prototype.forEach.call(list.children, function (li, k) { li.setAttribute("aria-selected", String(k === i)); });
+        if (i >= 0) { input.setAttribute("aria-activedescendant", id + "-opt" + i); list.children[i].scrollIntoView({ block: "nearest" }); }
+      }
+      function pick(i) {
+        input.value = items[i].text;
+        open(false);
+        input.blur();
+        self.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { value: input.value, kind: items[i].kind } }));
+      }
+      input.addEventListener("focus", function () {
+        // Focusing shows every choice, the position and the favourites, the text selected so typing replaces it.
+        input.select();
+        draw(true);
+        if (P.view === "mobile" && P.keyboard) P.keyboard(input, true);
+      });
+      input.addEventListener("input", function () { draw(); });
+      input.addEventListener("blur", function () { open(false); if (P.view === "mobile" && P.keyboard) P.keyboard(input, false); });
+      input.addEventListener("keydown", function (e) {
+        if (box.hidden && e.key === "ArrowDown") { draw(); return; }
+        if (e.key === "ArrowDown" && items.length) { e.preventDefault(); mark((active + 1) % items.length); }
+        else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); mark((active - 1 + items.length) % items.length); }
+        else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(active); }
+        else if (e.key === "Escape") open(false);
+      });
+    }
+    get value() { return this.input ? this.input.value : this.getAttribute("value") || ""; }
+  }
+
+  customElements.define("place-field", PlaceField);
+})();

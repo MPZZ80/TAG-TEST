@@ -6,7 +6,7 @@
  * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found; `DATA.modes`;
  *   the address: ?step= (prefs, access, doors, trip, repeat, rules, channels, position, payment, done), ?way= (a way saved as a
  *   trip) and ?from=account (coming from the registration: channels, position and payment left out, as just asked)
- * Holds: <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
+ * Holds: <place-field> (the places of the doors, From and To), <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
  * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
@@ -67,28 +67,29 @@
         body.appendChild(P.el("p")).appendChild(l);
         return i;
       }
-      function placesList() {
-        const list = body.appendChild(P.el("datalist"));
-        list.id = "setup-places";
-        DATA.places.forEach(function (a) { const o = P.el("option"); o.value = a; list.appendChild(o); });
-        return list.id;
+      // A place typed as in a map app, with real places as suggestions (<place-field>; Marco, 2026-11-30).
+      function placeField(parent, label, value, opts) {
+        const f = P.el("place-field");
+        f.setAttribute("label", label);
+        if (value) f.setAttribute("value", value);
+        if (opts && opts.position) f.setAttribute("position", "");
+        if (opts && opts.favourites) f.favourites = opts.favourites; else f.setAttribute("nofavourites", "");
+        parent.appendChild(f);
+        return f;
       }
 
       // Each step draws itself into the card and returns a function that reads it back into the state.
       const draw = {
         doors: function () {
           body.appendChild(P.el("p", "", S.doors_intro));
-          const id = placesList(), rows = body.appendChild(P.el("div"));
+          const rows = body.appendChild(P.el("div"));
           const fields = [];
           function row(d) {
             const p = rows.appendChild(P.el("p", "door-row"));
             const n = p.appendChild(P.el("label", "", S.door_name + " ")).appendChild(P.el("input"));
             n.value = d.name;
             n.placeholder = S.door_placeholder.split(":")[0];
-            const a = p.appendChild(P.el("label", "", S.door_place + " ")).appendChild(P.el("input"));
-            a.value = d.place;
-            a.placeholder = W.place_hint;
-            a.setAttribute("list", id);
+            const a = placeField(p, S.door_place, d.place);
             fields.push([n, a]);
           }
           state.doors.forEach(row);
@@ -102,14 +103,10 @@
         },
         trip: function () {
           body.appendChild(P.el("p", "", S.trip_intro));
-          const names = state.doors.map(function (d) { return d.name; }).filter(Boolean);
-          function door(label, value) {
-            const s = P.el("select");
-            [""].concat(names).forEach(function (n) { const o = P.el("option", "", n); o.value = n; o.selected = n === value; s.appendChild(o); });
-            body.appendChild(P.el("p")).appendChild(P.el("label", "", label + " ")).appendChild(s);
-            return s;
-          }
-          const from = door(W.from, state.from), to = door(W.to, state.to);
+          // From and To as in a map app: From starts at the position; the doors typed in the step before come first.
+          const favs = state.doors.filter(function (d) { return d.name; });
+          const from = placeField(body, W.from, state.from, { position: true, favourites: favs });
+          const to = placeField(body, W.to, state.to, { favourites: favs });
           const modes = document.createElement("mode-picker");
           modes.setAttribute("exclude", state.exclude.join(","));
           body.appendChild(modes);

@@ -2,9 +2,9 @@
  * Component: <way-search>
  * Defined in: SPEC-08 (Architecture), used only there
  * Used by: SPEC-08, on the Ways page and on Today when nothing is set up
- * Reads: `DATA.ways.search{from, to, day, when, time}`, `DATA.profile.doors` (the favourite addresses), `DATA.places`,
+ * Reads: `DATA.ways.search{from, to, day, when, time}`; holds <place-field> for From (at the position) and To,
  *   the search in the address (?from=&to=&when=&time=&exclude=) when it comes back from the ways found; holds <mode-picker>
- * Reacts to: typing in From and To, which suggests addresses, the favourite ones first; "Search", which opens the
+ * Reacts to: "Search", which opens the
  *   ways found on their own page (results.html) with the search. Attribute `heading`: a title over the search
  */
 (function () {
@@ -28,27 +28,17 @@
         options.forEach(function (o) { const opt = P.el("option", "", o[1]); opt.value = o[0]; opt.selected = o[0] === value; s.appendChild(opt); });
         return s;
       }
-      // The suggestions: the favourite addresses first (none before the set-up), then the addresses of the search.
-      const list = P.el("datalist");
-      list.id = "way-places";
-      (P.scenario.setup ? DATA.profile.doors : []).forEach(function (d) {
-        const o = P.el("option");
-        o.value = d.name;
-        o.label = P.fill(W.favourite, d);
-        list.appendChild(o);
-      });
-      DATA.places.forEach(function (a) { const o = P.el("option"); o.value = a; list.appendChild(o); });
-      form.appendChild(list);
-      function place(label, value) {
-        const i = P.el("input");
-        i.setAttribute("list", list.id);
-        i.autocomplete = "off";
-        i.placeholder = W.place_hint;
-        i.value = value;
-        return field(label, i);
+      // From and To as in a map app: From starts at the commuter's position; focusing a field shows the favourite places
+      // first, typing shows the real places (<place-field>; Marco, 2026-11-30).
+      function place(label, value, here) {
+        const f = P.el("place-field");
+        f.setAttribute("label", label);
+        if (value) f.setAttribute("value", value);
+        if (here) f.setAttribute("position", "");
+        form.appendChild(f);
+        return f;
       }
-      const start = P.scenario.setup ? { from: P.doorName(q.from), to: P.doorName(q.to) } : { from: "", to: "" };
-      const from = place(W.from, P.params.get("from") || start.from), to = place(W.to, P.params.get("to") || start.to);
+      const from = place(W.from, P.params.get("from"), true), to = place(W.to, P.params.get("to") || (P.scenario.setup ? P.doorName(q.to) : ""));
       const day = field(W.day, P.el("input"));
       day.value = q.day;
       const when = field(W.time, select(Object.keys(W.when).map(function (k) { return [k, W.when[k]]; }), P.params.get("when") || q.when));
