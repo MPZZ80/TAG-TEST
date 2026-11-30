@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 21:01
+
+- **Files:** `05_Prototype/components/lock-phone.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "← Back to the app" removed from the lock screen, with the `?from=` of the configurator's link and the text `lock.back`. The way back to the app is "Open the app" or a tap on one of the messages. SPEC-01 rows of `<lock-phone>` and `<scenario-switch>` updated.
+- **Why:** Marco: "Elimina … Back to app che effettivamente poteva bastare il tasto open app, oppure cliccare su uno dei banner".
+- **Do not:** add a separate back link to the lock screen; "Open the app" and the messages are enough.
+
 ## 2026-11-30 20:57
 
 - **Files:** `05_Prototype/components/way-results.js`, `05_Prototype/html/results.html`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `06_Design/Style.md`

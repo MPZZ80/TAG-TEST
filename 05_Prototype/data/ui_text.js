@@ -355,7 +355,6 @@ DATA.ui_text = {
     intro: "The messages that reach you when the app is closed, as on a phone's lock screen. Tap one to open its page.",
     app: "Commute",
     open_app: "Open the app",
-    back: "Back to the app",
     none: "No notifications.",
     card_to: "to {to}",
     card_get_off: "Get off in {n} stops, at {stop}",
