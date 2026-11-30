@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Architecture)
  * Used by: every screen, in a bar of its own at the top of the page (common.js)
  * Reads: `DATA.scenarios`, `DATA.config`, the trip followed today (`DATA.profile.trips`) for its legs
- * Reacts to: choosing a scenario, where the commuter is, the day, the signal, the view or the look (?theme=), which reloads the page with `?scenario=`, `?at=`,
+ * Reacts to: choosing a scenario, where the commuter is, the day, the signal, or the view, which reloads the page with `?scenario=`, `?at=`,
  *   `?day=`, `?signal=`, `?view=`;
  *   the link to the lock screen, where the messages outside the product are
  */
@@ -51,8 +51,6 @@
       const at = [{ value: "before", label: C.at_before }].concat(legs, [{ value: "after", label: C.at_after }]);
       const days = [{ value: "travel", label: C.day_travel }, { value: "off", label: C.day_off }];
       bar.appendChild(choice(C.view, "view", [{ value: "mobile", label: C.view_mobile }, { value: "desktop", label: C.view_desktop }], P.view));
-      // The look, to compare the two variants of the NYCTA manual with the Transit one (Marco, 2026-11-30).
-      bar.appendChild(choice(C.theme, "theme", Object.keys(C.themes).map(function (k) { return { value: k, label: C.themes[k] }; }), P.theme));
       bar.appendChild(choice(C.scenario, "scenario", scenarios, P.scenarioKey));
       const where = choice(C.at, "at", at, P.at);
       where.querySelector("select").disabled = !P.travelDay; // on a day with no travel the commuter is not on a trip

@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 22:55
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/css/nycta.css` (deleted), `05_Prototype/css/nycta-accents.css` (deleted), `05_Prototype/js/common.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/page-head.js`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/README.md`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `06_Design/02_Style_Comparison/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The NYCTA look merged into `style.css` (tokens at `:root` with its values, its rules in a block at the end); the two variant stylesheets and the configurator's "Look" removed. The pages look the same as with look B (checked pixel by pixel on four pages: only the configurator bar differs). Style.md principles, colours, shape and buttons rewritten for it.
+- **Why:** Marco: "sì, fondi lo stile B nella base".
+- **Do not:** bring back the choice of look or the Transit and "NYCTA on Transit" stylesheets; the comparison is over.
+
 ## 2026-11-30 22:50
 
 - **Files:** `05_Prototype/data/config.js`, `06_Design/Style.md`, `05_Prototype/css/README.md`

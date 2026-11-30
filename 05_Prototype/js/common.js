@@ -11,15 +11,6 @@
   const at = params.get("at") || DATA.config.at;
   const travelDay = (params.get("day") || DATA.config.day) !== "off";
   const signal = (params.get("signal") || DATA.config.signal) !== "off";
-  // The look: the Transit style alone, or one of the two variants after the NYCTA manual layered on it (Marco, 2026-11-30).
-  const THEMES = { transit: null, accents: "nycta-accents.css", nycta: "nycta.css" };
-  const theme = (params.get("theme") || DATA.config.theme) in THEMES ? (params.get("theme") || DATA.config.theme) : "transit";
-  if (THEMES[theme]) {
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "../css/" + THEMES[theme];
-    document.head.appendChild(css);
-  }
   // "app": the pages alone, with no configurator and no frame, for testing on a real phone.
   const view = ["desktop", "app"].indexOf(params.get("view") || DATA.config.view) !== -1 ? (params.get("view") || DATA.config.view) : "mobile";
   if (!travelDay) Object.assign(DATA.clock, DATA.clock.off_day);
@@ -46,7 +37,7 @@
   function href(file, extra) {
     const q = new URLSearchParams(extra || {});
     q.set("scenario", scenarioKey);
-    ["at", "day", "signal", "view", "theme"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
+    ["at", "day", "signal", "view"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
     if (params.get("choice") && !q.has("choice") && !(extra && extra.nochoice)) q.set("choice", params.get("choice"));
     q.delete("nochoice");
     return file + "?" + q.toString();
@@ -208,7 +199,7 @@
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
-    dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, theme: theme, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
+    dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,

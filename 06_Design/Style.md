@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 22:50
+date: 2026-11-30 22:55
 method: synthesis
 status: draft
 grade: n/a
@@ -13,7 +13,7 @@ related: [Style_instructions.md, SPEC-01_foundation.md, Prototype_Instructions.m
 
 The base of the design library of the prototype: the look, the tokens and the components, taken from the nine images Marco selected in [01_Moodboard/Selected_Style/](01_Moodboard/Selected_Style/) and from his note on each, following [Style_instructions.md](Style_instructions.md). Pages are those of the information architecture of [SPEC-01](../04_Specifications/SPEC-01_foundation.md#information-architecture).
 
-**Decided on 2026-11-30 (Marco): look B, the NYCTA look, is the default** ("usiamo lo stile B come default"). Where this file describes the Transit look (the green band, soft cards, pills), look B overrides it as set out in "Two looks to compare".
+**Decided on 2026-11-30 (Marco): the NYCTA look ("look B") is the style of the prototype** ("usiamo lo stile B come default"), and it is merged into `05_Prototype/css/style.css` ("fondi lo stile B nella base"): there is one stylesheet, and no choice of look in the configurator any more. The values below are those of the NYCTA look; where a component section still describes Transit's soft cards or pills, the NYCTA rules of "The NYCTA look" below apply.
 
 **Revised on 2026-11-30 (Marco), after the NYCTA manual:** Marco added the New York City Transit Authority Graphics Standards Manual (Massimo Vignelli and Bob Noorda, Unimark, 1970) to the moodboard, in [01_Moodboard/NYCTransit/](01_Moodboard/NYCTransit/), and asked to take inspiration from it. Decided with Marco: the typeface becomes **Schibsted Grotesk**, the free face closest to the manual's Standard Medium ("sono molto interessato ad usare quel font"); the means take the **route colours of the manual**, with accessibility checks; and two looks are built to be compared before choosing, **A, NYCTA on Transit** and **B, the NYCTA look** ("Two looks to compare" below), switched in the configurator of the prototype. Screenshots side by side are in [02_Style_Comparison/](02_Style_Comparison/).
 
@@ -53,8 +53,8 @@ Translations, in the same order:
 
 ## Principles
 
-1. **White and soft.** A white page; every block is a white card with large rounded corners and a soft shadow. Colour carries the line, the means and the state; one green for what is live and for the main action. (transit-itinerary)
-2. **A green band on top.** The product's band, in the brand green, holds the day in dark text and stays on top; in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in the accent (Marco, 2026-11-30). (transit-itinerary, left)
+1. **White and flat, black signs.** A white page; every block is a flat panel with a thin grey outline and a black band at its top, as the sign plates of the NYCTA manual; square corners, no shadow. Colour carries the line, the means and the state; black is the main action; green only for what is on time. (NYCTA manual; until 2026-11-30, "white and soft" after transit-itinerary)
+2. **A black band on top.** The product's band is black with white text: the logo placeholder and the name, the day, the profile icon; it stays on top, and in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in black (Marco, 2026-11-30). (NYCTA manual; the green band of transit-itinerary until 2026-11-30)
 3. **The map is always there.** On every page that shows a trip, a way or a leg, the map fills the width behind the content, and a card floats over its bottom; at least its top stays visible. (Traderepublic_1 note; transit-itinerary, centre)
 4. **Time is a length.** Ways and legs are rows of segments: walking and waiting in grey with an icon, rides in the colour of their line with its badge. (transit-itinerary, left)
 5. **The legs on a line.** A ride is a card with a line in its colour and hollow rings at its stops; walking between cards is a dotted grey line with the minutes. (transit-itinerary, right)
@@ -68,16 +68,16 @@ From transit-itinerary (revision of 2026-11-23).
 
 | Token | Value | Use | Source |
 | --- | --- | --- | --- |
-| `--colour-brand` | `#84b817` | The band at the top | transit-itinerary, left (header) |
-| `--colour-brand-field` | `#77a514` | Fields and pills on the band | transit-itinerary, left (station fields) |
-| `--colour-brand-text` | `#1c1c1e` | Text on the band: dark, since white on the green is 2.4:1 (WCAG AA, Marco 2026-11-29) | transit-itinerary, left; changed for contrast |
+| `--colour-brand` | `#000000` | The band at the top | NYCTA manual (was `#84b817`, transit-itinerary) |
+| `--colour-brand-field` | `#2d2926` | Fields on the band | NYCTA PMS black (was `#77a514`) |
+| `--colour-brand-text` | `#ffffff` | Text on the band, 21:1 | NYCTA (was `#1c1c1e` on the green, A11Y-18) |
 | `--colour-text` | `#1c1c1e` | Text, titles, icons | transit-itinerary |
 | `--colour-muted` | `#6d6d72` | Secondary text: durations, section labels, captions | transit-itinerary ("25 min", "OTHER OPTIONS") |
 | `--colour-page` | `#ffffff` | Page background | transit-itinerary |
 | `--colour-surface` | `#ffffff` | Cards, pills, round buttons | transit-itinerary |
-| `--colour-field` | `#f4f4f6` | Fields, rows like "Find more trips", pills of state | transit-itinerary ("Find more trips") |
+| `--colour-field` | `#f2f2f2` | Fields, rows like "Find more trips", pills of state | NYCTA look (was `#f4f4f6`) |
 | `--colour-line` | `#ececee` | Dividers between rows | transit-itinerary |
-| `--colour-accent` | `#0b7f3f` | Live times, links, the primary button, the selected item | transit-itinerary ("now", "Every 4 minutes", `#17ac53`), darkened for text |
+| `--colour-accent` | `#000000` | Links (underlined), the primary button, the selected item | NYCTA look (was the green `#0b7f3f`, which stays as `--colour-ok`) |
 | `--colour-ok` | `#0b7f3f` | On time | as the accent |
 | `--colour-warn` | `#9a5b00` | Late, tight connection: text | proposal |
 | `--colour-warn-fill` | `#f2a900` | Late, tight connection: fills; dark text on it 8.5:1 | NYCTA PMS 130 yellow (was `#e3b32a`, transit-itinerary) |
@@ -122,8 +122,8 @@ From transit-itinerary (revision of 2026-11-23).
 
 ## Shape and elevation
 
-- **Radius:** `--radius` 1rem for cards, sheets and dialogs; `--radius-small` 0.1875rem for the segments of a way; `--radius-pill` for buttons, navigation and state pills; fields 0.625rem.
-- **Elevation:** `--shadow-float: 0 2px 12px rgba(0, 0, 0, 0.1)` on every card, pill button and round button, as in the reference; no borders.
+- **Radius:** `--radius` 0.125rem for panels and dialogs, `--radius-pill` 0.25rem for buttons and pills, `--radius-small` 0 for the segments of a way; the line discs are circles. (NYCTA look; before: 1rem, 999px, 0.1875rem)
+- **Elevation:** none: `--shadow-float: none`; panels are told apart by a 1px `#d0d0d0` outline and the 0.5rem black band at the top. (NYCTA look; before: a soft shadow on every card)
 - **Lines:** rows inside a card divided by 1px `--colour-line`; legs drawn with a 3px line, hollow rings of 3px, dotted for walking.
 
 ## Icons
@@ -231,13 +231,15 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 
 ### Buttons
 
-- **Primary:** `--colour-accent` fill, white text 600, pill, at least 44px high.
-- **Secondary:** white pill with `--shadow-float` ("Leave now").
-- **Round:** white circle with `--shadow-float`, icon only (close in `--colour-bad`, refresh, position).
-- **Navigation:** pills on the band: `--colour-brand-field` with white text; the page open is a white pill with dark text.
+- **Primary:** black fill, white text, 500, 0.25rem corners, at least 44px high.
+- **Secondary:** white with a 2px black outline.
+- **Round:** white circle, icon only, no shadow (the profile icon on the band).
+- **Navigation:** the tab bar at the bottom, the section open in black, a 2px black line above it.
 - **Source:** transit-itinerary.
 
-## Two looks to compare
+## Two looks to compare (decided)
+
+**Merged on 2026-11-30:** Marco chose B; its rules are now in `05_Prototype/css/style.css` (block "The NYCTA look") and `nycta-accents.css`, `nycta.css` and the configurator's "Look" are gone. The comparison below is kept as the record of the choice, with the screenshots in [02_Style_Comparison/](02_Style_Comparison/).
 
 Built on 2026-11-30 so that Marco can compare them before choosing (his answer: "Sono curioso di vedere le prime due alternative a confronto"). Both use the font and the colours above; they are stylesheets layered on `05_Prototype/css/style.css` and chosen in the configurator, "Look" (`?theme=`): **Transit** (style.css alone), **NYCTA on Transit** (`nycta-accents.css`) and **NYCTA** (`nycta.css`, the default since Marco chose it on 2026-11-30). Screenshots of five pages side by side: [02_Style_Comparison/](02_Style_Comparison/).
 
@@ -272,21 +274,21 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
-  --radius-small: 0.1875rem;
-  --radius: 1rem;
-  --radius-pill: 999px;
-  --shadow-float: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --radius-small: 0;
+  --radius: 0.125rem;
+  --radius-pill: 0.25rem;
+  --shadow-float: none;
   --max-width: 40rem;
-  --colour-brand: #84b817;
-  --colour-brand-field: #77a514;
-  --colour-brand-text: #1c1c1e;
+  --colour-brand: #000000;
+  --colour-brand-field: #2d2926;
+  --colour-brand-text: #ffffff;
   --colour-text: #1c1c1e;
   --colour-muted: #6d6d72;
   --colour-page: #ffffff;
   --colour-surface: #ffffff;
-  --colour-field: #f4f4f6;
+  --colour-field: #f2f2f2;
   --colour-line: #ececee;
-  --colour-accent: #0b7f3f;
+  --colour-accent: #000000;
   --colour-ok: #0b7f3f;
   --colour-warn: #9a5b00;
   --colour-warn-fill: #f2a900;
@@ -320,7 +322,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 8. **Segments to scale and icons.** Since 2026-11-30 the legs have their minutes and the chain of a way draws the means icons (walk, train, underground, tram, bus and coach, car, scooter); the segments of the time axis still show words, not icons.
 9. **Operator marks** are drawn tiles in colours estimated by eye, not the operators' logos; whether to use real logos (trademarks) is left to Marco.
 
-10. **A or B.** Decided 2026-11-30: Marco chose **B, the NYCTA look**, as the default ("usiamo lo stile B come default"); A and Transit stay in the configurator for comparison.
+10. **A or B.** Decided 2026-11-30: Marco chose **B, the NYCTA look**, and had it merged into the base stylesheet; the other looks are no longer in the prototype.
 11. **The manual's grey** (page 57) and the light blue are not used yet; the bike has light blue as a proposal.
 
 ## Connections

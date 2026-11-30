@@ -6,8 +6,9 @@
  * of each line, legs on a coloured line with hollow rings, walking on a dotted line.
  * Revised 2026-11-30 after the NYCTA Graphics Standards Manual (Marco): the typeface (Schibsted Grotesk, the free face
  * closest to its Standard Medium, bundled in ../assets/fonts, OFL) and the route colours of the manual for the means.
- * The two looks Marco compares are layered on this file: nycta-accents.css (NYCTA on Transit) and nycta.css (the NYCTA
- * look), chosen in the configurator (?theme=).
+ * The NYCTA look, chosen by Marco over "NYCTA on Transit" and Transit, is merged into this file (2026-11-30): black band,
+ * station-sign titles, flat square panels with the black band at the top, black buttons, line discs, the heavy arrow,
+ * one weight. Its rules are in the block "The NYCTA look" at the end; the tokens below carry its values.
  */
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -29,21 +30,21 @@
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
-  --radius-small: 0.1875rem;
-  --radius: 1rem;
-  --radius-pill: 999px;
-  --shadow-float: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --radius-small: 0;
+  --radius: 0.125rem;
+  --radius-pill: 0.25rem;
+  --shadow-float: none; /* flat panels, as the signs of the NYCTA manual */
   --max-width: 40rem;
-  --colour-brand: #84b817;
-  --colour-brand-field: #77a514;
-  --colour-brand-text: #1c1c1e; /* dark on the green band: white was 2.4:1 (A11Y-18, Marco 2026-11-29) */
+  --colour-brand: #000000;      /* the band at the top: black, as the signs (was the green #84b817 of Transit) */
+  --colour-brand-field: #2d2926;
+  --colour-brand-text: #ffffff; /* white on black 21:1 */
   --colour-text: #1c1c1e;
   --colour-muted: #6d6d72;
   --colour-page: #ffffff;
   --colour-surface: #ffffff;
-  --colour-field: #f4f4f6;
+  --colour-field: #f2f2f2;
   --colour-line: #ececee;
-  --colour-accent: #0b7f3f;
+  --colour-accent: #000000;     /* links, the main button, the selected item: black; green stays for "on time" (--colour-ok) */
   --colour-ok: #0b7f3f;
   --colour-warn: #9a5b00;
   --colour-warn-fill: #f2a900; /* NYCTA PMS 130 yellow; dark text on it 8.5:1 */
@@ -585,3 +586,58 @@ phone-keyboard[hidden] { display: none; }
 .way-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: var(--target); padding: var(--space-2) var(--space-1); background: none; box-shadow: none; border-radius: 0; border-bottom: 3px solid transparent; color: var(--colour-muted); font-size: var(--size-small); font-weight: 600; line-height: 1.2; text-align: center; }
 .way-tab[aria-selected="true"] { color: var(--colour-accent); border-bottom-color: var(--colour-accent); }
 .way-tab-time { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   The NYCTA look (06_Design/Style.md; the NYCTA Graphics Standards Manual, 1970), merged here on 2026-11-30.
+   It overrides the Transit rules above where they differ.
+   --------------------------------------------------------------------------------------------------------------- */
+
+/* One weight: Standard Medium. Titles differ by size only. */
+h1, h2, h3, h4, .card h2, .modal h2, today-trip > h2, .way-h, .way-m, .way-line, a, button, .button, .badge, .state, legend, .place-name {
+  font-weight: 500;
+}
+h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
+
+/* The page title as a station sign: white on black, a thin white line near the top, across the width. */
+page-head h1 {
+  background: #000000; color: #ffffff; margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3));
+  padding: 1rem var(--space-3) 0.75rem; box-shadow: inset 0 0.375rem 0 #000000, inset 0 0.5rem 0 #ffffff;
+}
+
+/* Panels: flat, a thin outline, the black band at the top (the sign plate of the manual). */
+.card { border: 1px solid #d0d0d0; border-top: 0.5rem solid #000000; border-radius: var(--radius); }
+
+/* Buttons: the main one black, the others outlined in black; square. */
+button { border: 2px solid #000000; background: #ffffff; }
+.button { border: 2px solid #000000; }
+.steps button[aria-current], .chip:has(input:checked) { background: #000000; color: #ffffff; }
+
+/* The band: black, white text; the logo placeholder in white. */
+.app-bar .meta, .app-brand { color: #ffffff; }
+.status-bar { background: #000000; color: #ffffff; }
+.app-profile { box-shadow: none; }
+.app-profile:focus-visible { outline-color: #ffffff; }
+
+/* Tabs and the tab bar: black for what is open. */
+.way-tab { border: 0; border-bottom: 3px solid transparent; } /* tabs, not buttons: no black box (Doubt 21) */
+.way-tab[aria-selected="true"] { color: #000000; border-bottom-color: #000000; }
+.tab-bar a[aria-current] { color: #000000; }
+tab-bar { border-top: 2px solid #000000; }
+
+/* Links are black like the text and of the same weight: underlined, so they are told apart (WCAG 1.4.1). */
+main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* The lines as discs (route symbols): a circle in the line's colour, the letter or number in the middle. */
+.chain-line {
+  width: 2rem; min-width: 2rem; height: 2rem; padding: 0; border-radius: 50%;
+  font-size: var(--size-caption); font-weight: 600; letter-spacing: -0.02em;
+}
+
+/* The heavy arrow of the manual: a thick shaft and a 45-degree head, drawn in the text colour of the link. */
+.back-arrow {
+  display: inline-block; width: 1.1em; height: 1.1em; color: transparent; overflow: hidden; /* the "←" stays for no-CSS reading */
+  background: var(--colour-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3 1 12l9 9h4.5l-7-7H23v-4H7.5l7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3 1 12l9 9h4.5l-7-7H23v-4H7.5l7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.back { color: var(--colour-text); }
