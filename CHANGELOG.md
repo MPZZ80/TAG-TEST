@@ -11,6 +11,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Why:** Marco's request to change the structure of the cards in Trips (title, icons of the results, one Edit button, a button to activate a trip not scheduled); reason not stated.
 - **Do not:** reintroduce Rename, Change and Delete as separate controls on the trip card.
 
+## 2026-11-30 23:50
+
+- **Files:** `06_Design/02_Style_Comparison/header-colours-apps.md`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** File created: the header and brand colours of nine official city mobility apps against the NYCTA colours of the header comparison, with sources and what is checked; README row added.
+- **Why:** "Facciamo un check coi colori delle maggiori app ufficiali di mobilità delle varie città", then "yes do it" to adding it next to the comparison; reason not stated.
+
 ## 2026-11-30 23:36
 
 - **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`
