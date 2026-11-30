@@ -10,6 +10,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Change:** Style.md revised after the NYCTA Graphics Standards Manual: source row, two principles (point of decision, one typeface), Schibsted Grotesk as the typeface (the free face closest to Standard Medium, bundled, OFL), the NYCTA route colours for the means with a text colour each for 4.5:1, line badges as discs, the heavy arrow, and two looks to compare, A (NYCTA on Transit) and B (the NYCTA look), as stylesheets chosen in the configurator ("Look", `?theme=`). Tabular figures dropped (Schibsted widens the colon). Text copies of the two NYCTA PDFs made next to them, kept out of Git.
 - **Why:** Marco: "Modifica il file Style.md prendendo ispirazione dai nuovi contenuti che ho preso da NYCTransit"; "crea dei file md, sono molto interessato ad usare quel font, trova il più simile gratuito su internet"; he wants to see the two alternatives compared, chose Schibsted Grotesk and the NYCTA palette with accessibility checks, and asked to apply it to the prototype.
 
+## 2026-11-30 21:29
+
+- **Files:** `05_Prototype/assets/icons/` (folders `aiga/`, `maki/`, `temaki/` with their SVGs and licences, `README.md`, `compare.html`), `05_Prototype/assets/README.md`, `05_Prototype/README.md`
+- **Change:** Added three free icon sets close to the Isotype style of Otto Neurath, one SVG per icon: AIGA/DOT Symbol Signs (public domain), Mapbox Maki and Temaki (CC0). A page, `compare.html`, compares them by type. Not used in the pages yet.
+- **Why:** Marco: "Trovami dei set di icone gratuiti il più possibile simili allo stile di otto neurath e poi caricali in una cartella icons con dentro i singoli SVG"; reason not stated.
+
 ## 2026-11-30 21:04
 
 - **Files:** `05_Prototype/components/place-field.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`
