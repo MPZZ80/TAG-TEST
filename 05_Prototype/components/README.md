@@ -39,7 +39,7 @@ The web components of the prototype, one file per component, named after its tag
 | `run-stops.js` | `<run-stops>`: the stops of a run, with planned and expected times | SPEC-02 | SPEC-02 |
 | `route-map.js` | `<route-map>`: a sketch of a route from approximate points: an alternative, or a whole way on Way detail | SPEC-02 | SPEC-02, SPEC-09 |
 | `confirm-choice.js` | `<confirm-choice>`: asks yes or no before anything changes | SPEC-01 | SPEC-02, later SPEC-05, SPEC-10, SPEC-15 |
-| `trip-card.js` | `<trip-card>`: one trip door to door, leading to its runs | SPEC-01 | SPEC-02, SPEC-17 |
+| `trip-card.js` | `<trip-card>`: one trip door to door, its legs as a `<way-chain>`, leading to its runs | SPEC-01 | SPEC-02, SPEC-17 |
 | `alert-settings.js` | `<alert-settings>`: the kinds of event and the moments of a travel day, each with a switch | SPEC-03 | SPEC-03 |
 | `alert-log.js` | `<alert-log>`: the alerts sent today, with time, text and source; nothing outside the days of travel | SPEC-03 | SPEC-03 |
 | `connection-state.js` | `<connection-state>`: the change ahead, its state, the margin against the commuter's own rule, the next connection that holds | SPEC-07 | SPEC-07 |
@@ -52,14 +52,14 @@ The web components of the prototype, one file per component, named after its tag
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Today, Trips, Tickets, Alerts, with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |
 | `page-head.js` | `<page-head>`: the way back (its arrow apart, drawn as the NYCTA arrow), the title (it stays under the band and gets smaller while the page scrolls), the line under it with the page's action beside it as a small button, a state badge and the notes of the whole page | SPEC-01 | every screen of the product |
 | `profile-summary.js` | `<profile-summary>`: on Profile, one card per element entered at registration and in the set-up, each with "Change" to its step | SPEC-01 | SPEC-01 |
-| `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, the trip followed today, rename and delete (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
+| `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, "Edit" by each name, the trip followed today and "Follow today" on the others (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |
 | `sources-dialog.js` | `<sources-dialog>`: the dialog with what each source says, opened from the info button of `<run-card>` | SPEC-02 | SPEC-02 |
 | `alternative-detail.js` | `<alternative-detail>`: an alternative's details, its route, the trip with it, the arrival at the door, "Choose this way" | SPEC-02 | SPEC-02 |
 | `way-strip.js` | `<way-strip>`: a way as one row of segments, each as long as its leg, the waits in grey with a clock and their minutes | SPEC-01 | SPEC-08 (on the time axis of the ways found, under `<way-chain>`) |
 | `place-field.js` | `<place-field>`: a place typed as in Google Maps: "Your position" and the favourites first when focused, the real places of `data/places.js` (OpenStreetMap) as one types, with the keyboard in the mobile view | SPEC-01 | SPEC-01 (set-up), SPEC-08 (`<way-search>`), SPEC-17 |
 | `phone-keyboard.js` | `<phone-keyboard>`: the phone's keyboard drawn at the bottom of the frame of the mobile view while a field has the focus; also `Proto.keyboard` | SPEC-01 | through `<place-field>` |
-| `way-chain.js` | `<way-chain>`: a way as a chain of its legs, as in Google Maps: means icon, operator mark (`data/operators.js`), line badge in the line's colour, the minutes of a leg with no line, "›" between legs | SPEC-01 | SPEC-08 (each row of `<way-results>`), SPEC-09 (`<way-summary>`) |
+| `way-chain.js` | `<way-chain>`: a way as a chain of its legs, as in Google Maps: means icon, operator mark (`data/operators.js`), line badge in the line's colour, the minutes of a leg with no line, "›" between legs | SPEC-01 | SPEC-08 (each row of `<way-results>`), SPEC-09 (`<way-summary>`), SPEC-17 (`<trip-card>`) |
 | `way-results.js` | `<way-results>`: the ways found in three tabs by group of means (public transport first, each with its fastest time), one row each as in Google Maps (total time large with the price under it, times, `<way-chain>`, the strip on the time axis), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
 | `ticket-list.js` | `<ticket-list>`: the tickets held, the way to book, adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |

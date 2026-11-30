@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:27
+date: 2026-11-30 23:46
 method: synthesis
 status: draft
 grade: n/a
@@ -234,7 +234,8 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 
 - **Primary:** black fill, white text, 500, 0.25rem corners, at least 44px high.
 - **Secondary:** white with a 2px black outline.
-- **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus).
+- **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus) and for "Follow today" on a trip not followed.
+- **Extra-small:** smaller than the small one, 28px high, text at 0.875rem, an icon at 1rem; its touch area stays 44px high. Secondary (white, black outline) for "Edit", with a pencil, beside the name of a trip.
 - **Round:** white circle, icon only, no shadow (the profile icon on the band).
 - **Navigation:** the tab bar at the bottom, the section open in black, a 2px black line above it.
 - **Source:** transit-itinerary.

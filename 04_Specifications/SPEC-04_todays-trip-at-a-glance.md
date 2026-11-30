@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 19:33
+date: 2026-11-30 23:46
 method: synthesis
 status: draft
 grade: n/a
@@ -110,7 +110,7 @@ The detail of the run (SPEC-02); planning other ways (SPEC-08).
 - **Given** the platform differs from the usual one **when** the view is shown **then** it is marked as changed.
 - **Given** the commuter at Verona Porta Nuova, having driven there **when** they open Today **then** leg 1 is completed, leg 2 (the train) is in progress, legs 3 and 4 are to do.
 - **Given** the train arrives at Milano Centrale **when** the commuter's position reaches it **then** leg 2 is completed and leg 3 (the underground) is in progress.
-- **Given** the trip Home to Milan apartment **when** the commuter opens Today **then** four sections follow one another: "Leg 1 of 4 · first mile · Car", "Leg 2 of 4 · main leg · Train", "Leg 3 of 4 · transfer · Underground", "Leg 4 of 4 · last mile · On foot", and the other trips are listed under it.
+- **Given** the trip Verona to Milan apartment **when** the commuter opens Today **then** four sections follow one another: "Leg 1 of 4 · first mile · Car", "Leg 2 of 4 · main leg · Train", "Leg 3 of 4 · transfer · Underground", "Leg 4 of 4 · last mile · On foot", and the other trips are listed under it.
 - **Given** an announcement to make **when** the commuter opens the product **then** it is not shown before the trip information.
 - **Given** a trip followed today with the 7:45 **when** the commuter opens the product **then** the 7:45 is the run of the trip, with no step to confirm it, and it stays so when it is late until the commuter chooses an alternative.
 - **Given** a Saturday, not a travel day, with travel days Tuesday and Wednesday **when** the commuter opens the product **then** the page is called "Next trip" and shows "Tuesday 24 Nov, in 3 days" and the trip with its planned runs.

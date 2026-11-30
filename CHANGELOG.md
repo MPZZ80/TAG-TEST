@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:46
+
+- **Files:** `05_Prototype/components/trip-card.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/data/profile.js`, `05_Prototype/data/leg_events.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/common.js`, `05_Prototype/css/style.css`, `05_Prototype/html/trips.html`, `05_Prototype/html/today.html`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `06_Design/Style.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** Trip cards restructured: trip T1 renamed "Verona to Milan apartment"; the line of doors and legs replaced by the `<way-chain>` of the results (operator and line added to the profile's legs); Rename, Change and Delete removed and replaced by "Edit" (new extra-small secondary button `.button-xs`, pencil icon) beside the name, leading to Ways with the trip's doors; the "Follow today" radio replaced by a small "Follow today" button on every trip not followed. Unused texts removed; SPEC-17 rules 1, 2, 6, acceptance criteria and components, SPEC-01, SPEC-00 and Style.md (Buttons: Extra-small) updated.
+- **Why:** Marco's request to change the structure of the cards in Trips (title, icons of the results, one Edit button, a button to activate a trip not scheduled); reason not stated.
+- **Do not:** reintroduce Rename, Change and Delete as separate controls on the trip card.
+
 ## 2026-11-30 23:36
 
 - **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`

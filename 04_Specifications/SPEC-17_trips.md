@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:27
+date: 2026-11-30 23:46
 method: synthesis
 status: draft
 grade: n/a
@@ -47,12 +47,12 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
 - **Starts when:** The commuter opens Trips from the navigation, or from the invitation to set up the first trip.
 - **Needs to know:** The trips the commuter entered: the first one in the initial set-up, the others added here; the doors from the initial set-up.
 - **Rules:**
-  1. Show every trip of the list with its name, the doors at both ends, its legs in order and how often it is made ("Made on Tuesday, Wednesday", "Made 1 day a month").
-  2. Let the commuter choose the trip to follow today; one trip is followed at a time, marked "Followed today" by its name, and choosing another moves the mark to it.
+  1. Show every trip of the list with its name, its legs in order as the chain of means of the ways found (the means icon, the operator's mark, the line badge, the minutes of a leg with no line; [SPEC-08](SPEC-08_every-way-door-to-door.md), Marco, 2026-11-30) and how often it is made ("Made on Tuesday, Wednesday", "Made 1 day a month").
+  2. Let the commuter choose the trip to follow today; one trip is followed at a time, marked "Followed today" by its name; every other trip has a "Follow today" button, which moves the mark to it (Marco, 2026-11-30).
   3. The trip followed today is the trip of the day for [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), and the trip [SPEC-02](SPEC-02_real-state-of-the-run.md) shows first.
   4. Each trip leads to its runs on the Run page ([SPEC-02](SPEC-02_real-state-of-the-run.md)).
   5. "Add a trip", a small button with a plus beside the line under the title of Trips (Marco, 2026-11-30), opens the trip step of the initial set-up (From and To as in Google Maps, the means, the ways found, one picked), then How often; "Save to your trips" on a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md) opens How often directly (Marco, 2026-11-29).
-  6. A trip can be changed, renamed or deleted at any time: "Change" opens the search of Ways ([SPEC-08](SPEC-08_every-way-door-to-door.md)) with the two doors of the trip, to find another way and save it (Marco, 2026-11-30); "Rename" opens its name in a field, with Save and Cancel; "Delete" asks first, then the trip leaves the list; a deleted trip is no longer followed or shown anywhere, and if it was followed, none is until the commuter chooses one.
+  6. A trip can be changed at any time: "Edit", an extra-small button with a pencil beside the name of the trip, opens the search of Ways ([SPEC-08](SPEC-08_every-way-door-to-door.md)) with the two doors of the trip, to find another way and save it. Rename and Delete were removed from the card (Marco, 2026-11-30).
   7. Each trip says how often it is made: just once, on set weekdays, some days a week or some days a month, asked when it is entered ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3; Marco, 2026-11-29). The weekdays of the trip followed are the days of travel of the alerts and of Today; how often it is made, the days of the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)) ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
 - **States:** A trip is `followed today` or not.
 - **The user receives:** Inside the product: the list of trips, which one is followed today, and the way to add, rename and delete them.
@@ -63,11 +63,11 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Trips** (PG-16): the whole page; **Today** (PG-01): the other trips, as a section under the trip of the day.
 - **Components:**
-  - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` (name, doors, legs, how often) with the mark "Followed today", the choice "Follow today", "Rename" (a field with Save and Cancel), "Change" (to Ways, with the trip's doors) and "Delete" (asked first with `<confirm-choice>`), and "Add a trip", a small button with a plus beside the line under the title (`<page-head>`, its action), leading to the trip step of the set-up; the doors, rules and channels are on Profile (PG-21, [SPEC-01](SPEC-01_foundation.md)), no longer on Trips (Marco, 2026-11-30).
-  - `<confirm-choice>`: defined in the foundation; reused, before a trip is deleted.
+  - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` (name, the chain of its legs in `<way-chain>`, how often) with "Edit" by the name (an extra-small secondary button with a pencil, to Ways with the trip's doors) and the mark "Followed today" or, on the other trips, the small button "Follow today", and "Add a trip", a small button with a plus beside the line under the title (`<page-head>`, its action), leading to the trip step of the set-up; the doors, rules and channels are on Profile (PG-21, [SPEC-01](SPEC-01_foundation.md)), no longer on Trips (Marco, 2026-11-30).
+  - `<way-chain>`: defined in the foundation; reused, the legs of each trip as in the ways found.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when nothing is set up, leading to the set-up.
 - **Datasets:**
-  - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, minutes, stage}]}]`, `doors`.
+  - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, operator, line, colour, minutes, stage}]}]`, `doors`; `operators`, for the marks.
 - **Simulated events:** None: what the commuter changes is shown, not kept; the trips come from `profile.trips`.
 
 ## When things go wrong
@@ -83,11 +83,9 @@ The real state of the runs ([SPEC-02](SPEC-02_real-state-of-the-run.md)); the tr
 
 ## Acceptance criteria
 
-- **Given** the Verona–Milan commuter with the trips Home to Milan apartment, Office to home, Home to the client in Brescia and Home to Munich **when** they open Trips **then** the four are listed with their doors, legs and how often each is made, and Home to Milan apartment is marked "Followed today".
-- **Given** the list of trips **when** the commuter chooses Office to home to follow **then** the mark moves to it, and Home to Milan apartment is no longer followed.
-- **Given** a trip **when** the commuter presses "Change" **then** the search of Ways opens with the two doors of the trip.
-- **Given** "Rename" **when** the commuter saves a new name **then** the trip shows it.
-- **Given** the trip followed today **when** the commuter deletes it and says yes **then** it leaves the list, and they are told no trip is followed until they choose one.
+- **Given** the Verona–Milan commuter with the trips Verona to Milan apartment, Office to home, Home to the client in Brescia and Home to Munich **when** they open Trips **then** the four are listed with the chain of their legs and how often each is made, and Verona to Milan apartment is marked "Followed today", with no "Follow today" button.
+- **Given** the list of trips **when** the commuter presses "Follow today" on Office to home **then** the mark moves to it, Verona to Milan apartment is no longer followed and gets the button.
+- **Given** a trip **when** the commuter presses "Edit" by its name **then** the search of Ways opens with the two doors of the trip.
 - **Given** a trip **when** the commuter opens it **then** its runs are shown on the Run page.
 - **Given** no trip set up **when** the commuter opens Trips **then** they see the invitation to set up the first trip.
 

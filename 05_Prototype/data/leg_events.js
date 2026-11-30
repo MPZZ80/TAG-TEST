@@ -10,7 +10,7 @@
  */
 window.DATA = window.DATA || {};
 DATA.leg_events = {
-  // leg 1 of Home to Milan apartment: car, Home to Verona Porta Nuova
+  // leg 1 of Verona to Milan apartment: car, Home to Verona Porta Nuova
   "T1-1": {
     by_scenario: {
       none: [], on_time: [], cancelled: [],
@@ -18,7 +18,7 @@ DATA.leg_events = {
                detour: "Through Corso Porta Nuova saves 4 minutes", source: "Traffic service", time: "07:32", status: "reported", at: { lat: 45.4320, lon: 10.9700 } }]
     }
   },
-  // leg 4 of Home to Milan apartment: on foot, Loreto to the Milan apartment
+  // leg 4 of Verona to Milan apartment: on foot, Loreto to the Milan apartment
   "T1-4": {
     by_scenario: {
       none: [],

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 20:54
+date: 2026-11-30 23:46
 method: synthesis
 status: draft
 grade: n/a
@@ -139,7 +139,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<way-strip>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<place-field>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-17](SPEC-17_trips.md) |
 | `<phone-keyboard>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
-| `<way-chain>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
+| `<way-chain>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-17](SPEC-17_trips.md) (in `<trip-card>`) |
 | `<leg-card>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | `<sources-dialog>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | `<alternative-detail>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
@@ -186,7 +186,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-02 **Run** | One leg of a trip: the real state of its run with its stops, or its means and time; the alternatives when it fails | The name of a leg on Today, a trip on Trips, a way; a message about a run (the starting point of the prototype) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 | PG-03 **Connection** | Whether the change ahead still holds, and the next one that does (asking the connection to wait set aside on 2026-11-22) | The change on Today; a message about the connection | [SPEC-07](SPEC-07_the-connection-ahead.md) |
 | PG-04 **Ways out** | The ways that still reach the door when the trip breaks | The broken trip on Today; a message that the trip is broken | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md) |
-| PG-05 **Ways** | The search for every way door to door: two places, a day and time, the means of transport | "Change" on a trip of Trips; "Change the search" on Ways found | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
+| PG-05 **Ways** | The search for every way door to door: two places, a day and time, the means of transport | "Edit" on a trip of Trips; "Change the search" on Ways found | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | PG-06 **Way detail** | One way, leg by leg, at the length each really takes, with its stations and its ticket | A way on Ways found; the usual trip on Today | [SPEC-09](SPEC-09_times-that-can-be-kept.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | PG-07 **Tickets** | The tickets held: show, move, enter one bought elsewhere; which fare fits the days travelled | The navigation; a ticket on Ways out or Way detail | [SPEC-10](SPEC-10_tickets-that-work-when-needed.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md) |
 | PG-08 **Claims** | The past trips with a delay, what may be owed, and, where the operator's conditions are met, the conditions and the way to the operator's website | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) |

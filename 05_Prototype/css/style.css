@@ -223,6 +223,16 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
 .button-small { position: relative; min-height: 2rem; padding: var(--space-1) var(--space-3); font-size: var(--size-small); }
 .button-small::after { content: ""; position: absolute; left: 0; right: 0; top: calc((2rem - var(--target)) / 2); bottom: calc((2rem - var(--target)) / 2); }
 .button-small svg { flex: none; width: 1.125rem; height: 1.125rem; fill: currentColor; }
+/* The extra-small button, smaller than the small one: 28px high, caption text; its touch area still 44px high. */
+.button-xs { position: relative; min-height: 1.75rem; padding: 0 var(--space-2); font-size: var(--size-caption); gap: var(--space-1); }
+.button-xs::after { content: ""; position: absolute; left: 0; right: 0; top: calc((1.75rem - var(--target)) / 2); bottom: calc((1.75rem - var(--target)) / 2); }
+.button-xs svg { flex: none; width: 1rem; height: 1rem; fill: currentColor; }
+.button.button-secondary { background: var(--colour-surface); color: var(--colour-text); }
+/* A trip on Trips: its name and "Edit" on one row; "Follow today" under it, when the trip is not followed. */
+.trip-head { display: flex; align-items: flex-start; gap: var(--space-2); }
+.trip-head > h3 { flex: 1; }
+trip-card way-chain { margin: var(--space-1) 0; }
+trip-card > .button-small { margin-top: var(--space-2); }
 /* The line under the title with the page's action beside it. */
 .head-row { display: flex; align-items: center; gap: var(--space-3); }
 .head-row > p { flex: 1; margin: 0; }
