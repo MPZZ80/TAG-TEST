@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 22:56
+
+- **Files:** `05_Prototype/assets/icons/` (folders `material-symbols/`, `mdi/`, `fontawesome/`, `phosphor/` with their SVGs and licences; more SVGs in `aiga/`; `compare.html`, `README.md`), `05_Prototype/assets/README.md`
+- **Change:** Added four modern, free, solid icon sets in a style close to the Isotype ones (Material Symbols Sharp Fill, Material Design Icons, Font Awesome Free Solid, Phosphor Fill), only the filled variants. `compare.html` now compares the seven sets by type, with modern types (e-scooter, charging, QR code, contactless, smartphone, notifications, connections) and a search by name in place of the full galleries. The background download of the AIGA icons was stopped.
+- **Why:** Marco: "te le scarico io le icone di Aiga, trovami dei set simili ma più moderni lo stile mi piace ma mancano delle icone che sono usate molto adesso".
+
 ## 2026-11-30 22:55
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/css/nycta.css` (deleted), `05_Prototype/css/nycta-accents.css` (deleted), `05_Prototype/js/common.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/page-head.js`, `05_Prototype/data/config.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/README.md`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `06_Design/02_Style_Comparison/README.md`, `04_Specifications/SPEC-01_foundation.md`
