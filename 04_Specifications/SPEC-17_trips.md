@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 20:54
+date: 2026-11-30 23:27
 method: synthesis
 status: draft
 grade: n/a
@@ -51,7 +51,7 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
   2. Let the commuter choose the trip to follow today; one trip is followed at a time, marked "Followed today" by its name, and choosing another moves the mark to it.
   3. The trip followed today is the trip of the day for [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), and the trip [SPEC-02](SPEC-02_real-state-of-the-run.md) shows first.
   4. Each trip leads to its runs on the Run page ([SPEC-02](SPEC-02_real-state-of-the-run.md)).
-  5. "Add a trip", at the top of Trips (Marco, 2026-11-30), opens the trip step of the initial set-up (From and To as in Google Maps, the means, the ways found, one picked), then How often; "Save to your trips" on a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md) opens How often directly (Marco, 2026-11-29).
+  5. "Add a trip", a small button with a plus beside the line under the title of Trips (Marco, 2026-11-30), opens the trip step of the initial set-up (From and To as in Google Maps, the means, the ways found, one picked), then How often; "Save to your trips" on a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md) opens How often directly (Marco, 2026-11-29).
   6. A trip can be changed, renamed or deleted at any time: "Change" opens the search of Ways ([SPEC-08](SPEC-08_every-way-door-to-door.md)) with the two doors of the trip, to find another way and save it (Marco, 2026-11-30); "Rename" opens its name in a field, with Save and Cancel; "Delete" asks first, then the trip leaves the list; a deleted trip is no longer followed or shown anywhere, and if it was followed, none is until the commuter chooses one.
   7. Each trip says how often it is made: just once, on set weekdays, some days a week or some days a month, asked when it is entered ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3; Marco, 2026-11-29). The weekdays of the trip followed are the days of travel of the alerts and of Today; how often it is made, the days of the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)) ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
 - **States:** A trip is `followed today` or not.
@@ -63,7 +63,7 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Trips** (PG-16): the whole page; **Today** (PG-01): the other trips, as a section under the trip of the day.
 - **Components:**
-  - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` (name, doors, legs, how often) with the mark "Followed today", the choice "Follow today", "Rename" (a field with Save and Cancel), "Change" (to Ways, with the trip's doors) and "Delete" (asked first with `<confirm-choice>`), and "Add a trip" at the top of the page, leading to the trip step of the set-up; the doors, rules and channels are on Profile (PG-21, [SPEC-01](SPEC-01_foundation.md)), no longer on Trips (Marco, 2026-11-30).
+  - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` (name, doors, legs, how often) with the mark "Followed today", the choice "Follow today", "Rename" (a field with Save and Cancel), "Change" (to Ways, with the trip's doors) and "Delete" (asked first with `<confirm-choice>`), and "Add a trip", a small button with a plus beside the line under the title (`<page-head>`, its action), leading to the trip step of the set-up; the doors, rules and channels are on Profile (PG-21, [SPEC-01](SPEC-01_foundation.md)), no longer on Trips (Marco, 2026-11-30).
   - `<confirm-choice>`: defined in the foundation; reused, before a trip is deleted.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when nothing is set up, leading to the set-up.
 - **Datasets:**

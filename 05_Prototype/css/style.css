@@ -219,6 +219,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
 }
 .button:hover { text-decoration: none; }
+/* The small button: 32px high, smaller text, the icon at text size; its touch area still 44px high (WCAG 2.5.8). */
+.button-small { position: relative; min-height: 2rem; padding: var(--space-1) var(--space-3); font-size: var(--size-small); }
+.button-small::after { content: ""; position: absolute; left: 0; right: 0; top: calc((2rem - var(--target)) / 2); bottom: calc((2rem - var(--target)) / 2); }
+.button-small svg { flex: none; width: 1.125rem; height: 1.125rem; fill: currentColor; }
+/* The line under the title with the page's action beside it. */
+.head-row { display: flex; align-items: center; gap: var(--space-3); }
+.head-row > p { flex: 1; margin: 0; }
+.head-row > .button { flex: none; }
 .cta { text-align: left; }
 .cta .button { margin-top: var(--space-2); }
 .share { background: var(--colour-surface); color: var(--colour-text); }

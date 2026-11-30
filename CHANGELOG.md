@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:27
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/js/common.js`, `05_Prototype/components/page-head.js`, `05_Prototype/js/trips.js`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** New small button variant `.button-small` (32px high, smaller text, icon at text size, touch area kept at 44px); `plus` icon added to `Proto.icon`; `<page-head>` takes an `action` shown as a small button beside the line under the title; "Add a trip" on Trips moved there, with a plus, out of its own row. Style.md (Buttons: Small), SPEC-01 (`<page-head>`) and SPEC-17 (rule 5 and the component list) updated.
+- **Why:** "Crea una variante più piccola dei bottoni. Poi assegnala al bottone Add trip (aggiungi una icona + dentro al bottone). e poi Sposta il bottone Add trip di fianco alla scritta \"your trips door to ...\""; reason not stated.
+
 ## 2026-11-30 23:24
 
 - **Files:** `05_Prototype/components/page-head.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`

@@ -2,8 +2,8 @@
  * Component: <page-head>
  * Defined in: SPEC-01 (Architecture)
  * Used by: every screen of the product, at the top of the page
- * Reads: `.head` set before the element is added: {back: [file, label, extra], title, intro, badge: [state, label],
- *   notes: [[class, text], …]}; every text comes from the data through the screen's script
+ * Reads: `.head` set before the element is added: {back: [file, label, extra], title, intro, action: [file, label, extra,
+ *   icon], badge: [state, label], notes: [[class, text], …]}; every text comes from the data through the screen's script
  * Reacts to: the back link (plain link); the scroll of the page: the title stays under the band and gets smaller
  */
 (function () {
@@ -23,7 +23,14 @@
         this.appendChild(back);
       }
       if (h.title) this.appendChild(P.el("h1", "", h.title));
-      if (h.intro) this.appendChild(P.el("p", "muted", h.intro));
+      // The line under the title, with the page's one action beside it as a small button (Marco, 2026-11-30).
+      const row = h.action ? this.appendChild(P.el("div", "head-row")) : this;
+      if (h.intro) row.appendChild(P.el("p", "muted", h.intro));
+      if (h.action) {
+        const act = row.appendChild(P.link(h.action[0], h.action[1], h.action[2]));
+        act.className = "button button-small";
+        if (h.action[3]) act.insertAdjacentHTML("afterbegin", P.icon(h.action[3]));
+      }
       if (h.badge) this.appendChild(P.el("p")).appendChild(P.el("span", "badge badge-" + h.badge[0], h.badge[1]));
       (h.notes || []).forEach(function (n) { if (n[1]) this.appendChild(P.el("p", n[0], n[1])); }, this);
       // The title does not scroll away: it stays under the band and gets smaller, with its sign (Marco, 2026-11-30).

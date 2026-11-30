@@ -8,16 +8,15 @@
 
   P.shell();
   const main = document.querySelector("main");
-  P.head(main, { title: TR.title, intro: P.scenario.setup ? TR.intro : null });
+  // "Add a trip" beside the line under the title, as a small button with a plus (Marco, 2026-11-30); doors, rules and
+  // channels are on the Profile page.
+  P.head(main, { title: TR.title, intro: P.scenario.setup ? TR.intro : null, action: P.scenario.setup ? ["setup.html", TR.add, { step: "trip" }, "plus"] : null });
 
   if (!P.scenario.setup) {
     const cta = document.createElement("first-trip-cta");
     main.appendChild(cta);
     return;
   }
-  // "Add a trip" first, at the top (Marco, 2026-11-30); doors, rules and channels are on the Profile page.
-  const add = main.appendChild(P.el("p", "actions"));
-  add.appendChild(P.link("setup.html", P.T.trips.add, { step: "trip" })).classList.add("button");
   const list = document.createElement("trip-list");
   list.setAttribute("manage", "");
   main.appendChild(list);
