@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:04
+
+- **Files:** `05_Prototype/assets/icons/` (folders `aiga/`, `maki/`, `temaki/`, `material-symbols/`, `fontawesome/`, `phosphor/` and `compare.html` removed; `README.md` rewritten), `05_Prototype/assets/README.md`, `05_Prototype/README.md`, `AGENTS.md`
+- **Change:** Pictogrammers Material Design Icons (`icons/mdi/`) kept as the icon set of the prototype. The other six sets and the comparison page moved out of the repository to Marco's `Documents/Icons` folder (with a copy of `mdi/` so the page still works there). AGENTS.md log entry 55.
+- **Why:** Marco: "Scelgo pictogrammers, sposta gli altri set di icone da un'altra parte in una cartella Icons dentro Documenti, che occupano solo spazio".
+- **Do not:** add the other icon sets back to the repository.
+
 ## 2026-11-30 22:59
 
 - **Files:** `05_Prototype/assets/icons/compare.html`, `05_Prototype/assets/icons/README.md`
