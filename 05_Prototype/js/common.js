@@ -1,6 +1,6 @@
 /*
  * Script: common, loaded by every screen after the data files.
- * Shows: the shared parts of SPEC-01 (Architecture): the configurator (<scenario-switch>) and the app bar with navigation (<app-bar>),
+ * Shows: the shared parts of SPEC-01 (Architecture): the configurator (<scenario-switch>) the app bar (<app-bar>) and the tab bar (<tab-bar>),
  *   and the helpers the web components in ../components/ use (Proto). Loaded before the components.
  */
 (function () {
@@ -52,12 +52,13 @@
 
   function stateClass(state) { return "state state-" + String(state).replace(/\s+/g, "-"); }
 
-  // The configurator, in a bar of its own at the top, then the app bar: product, mock clock, navigation
-  // (SPEC-01, Information architecture), in <app-bar>.
+  // The configurator, in a bar of its own at the top, then the app bar with the mock day (and the phone's status bar),
+  // and the tab bar with the sections at the bottom (SPEC-01, Information architecture), in <app-bar> and <tab-bar>.
   function shell() {
     configBar();
     const page = document.querySelector(".device") || document.body;
     page.insertBefore(document.createElement("app-bar"), page.querySelector("main"));
+    page.insertBefore(document.createElement("tab-bar"), page.querySelector("main").nextSibling);
   }
 
   // The head of a page, <page-head>: way back, title, intro, notes (see the component).

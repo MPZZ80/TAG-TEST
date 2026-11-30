@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 01:20
+
+- **Files:** `05_Prototype/components/app-bar.js`, `05_Prototype/components/tab-bar.js` (created), `05_Prototype/components/trip-list.js`, `05_Prototype/js/common.js`, `05_Prototype/js/ways.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, the 12 product screens in `05_Prototype/html/`, `05_Prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-17_trips.md`, `06_Design/Style.md`
+- **Change:** The navigation pills at the top replaced by `<tab-bar>`, always at the bottom: Today (Next trip), Trips, Tickets, Alerts, with icons. Ways and Set-up are no longer in the navigation: Trips gets "Change" on each trip (Ways with its two doors) and "Doors, rules and channels" (Set-up) beside "Add a trip"; Ways gets a way back to Trips. "Commute prototype" removed; `<app-bar>` is the sticky green band with the day, in dark text, and in the mobile view the phone's status bar (iPhone 12–14: 47pt safe area, notch, time, icons) above it and the home indicator (134 × 5pt in 34pt) under the tab bar. SPEC-01 Navigation, components and pages, SPEC-00, SPEC-08 and SPEC-17 updated to match.
+- **Why:** Marco: a bottom bar always sticky in place of the buttons; "Ways e setup sono troppe", so both are reached from Trips; a realistic phone header with the official measures, the date always shown, and the system bar at the bottom. Reason for the bottom bar not stated.
+- **Do not:** put Ways or Set-up back in the navigation, or the product name in the band.
+
 ## 2026-11-30 01:18
 
 - **Files:** `05_Prototype/Accessibility_report.md`, `05_Prototype/css/style.css`, `05_Prototype/components/way-search.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/components/claim-conditions.js`, `05_Prototype/components/sources-dialog.js`, `05_Prototype/components/ticket-show.js`, `05_Prototype/components/fare-advice.js`

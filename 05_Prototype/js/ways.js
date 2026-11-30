@@ -9,6 +9,6 @@
 
   P.shell();
   const main = document.querySelector("main");
-  P.head(main, { title: W.title, intro: W.intro });
+  P.head(main, { back: ["trips.html", P.T.trips.title], title: W.title, intro: W.intro }); // Ways is reached from Trips
   main.appendChild(document.createElement("way-search"));
 })();

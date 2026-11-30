@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:43
+date: 2026-11-30 01:20
 method: synthesis
 status: draft
 grade: n/a
@@ -46,7 +46,7 @@ Translations, in the same order:
 ## Principles
 
 1. **White and soft.** A white page; every block is a white card with large rounded corners and a soft shadow. Colour carries the line, the means and the state; one green for what is live and for the main action. (transit-itinerary)
-2. **A green band on top.** The product's band, in the brand green, holds the places and the navigation, as the header with the two stations on the left screen. (transit-itinerary, left)
+2. **A green band on top.** The product's band, in the brand green, holds the day in dark text and stays on top; in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in the accent (Marco, 2026-11-30). (transit-itinerary, left)
 3. **The map is always there.** On every page that shows a trip, a way or a leg, the map fills the width behind the content, and a card floats over its bottom; at least its top stays visible. (Traderepublic_1 note; transit-itinerary, centre)
 4. **Time is a length.** Ways and legs are rows of segments: walking and waiting in grey with an icon, rides in the colour of their line with its badge. (transit-itinerary, left)
 5. **The legs on a line.** A ride is a card with a line in its colour and hollow rings at its stops; walking between cards is a dotted grey line with the minutes. (transit-itinerary, right)

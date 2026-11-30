@@ -3,14 +3,15 @@
  * What it holds: every interface text of the prototype: titles, labels, buttons, messages, state names.
  *   {name} is filled by the scripts. Another language is another version of this file.
  * Used by: every screen
- * Fields: common, nav[{file, label}], weekdays[], channel_options[], modes, states, one object per screen
+ * Fields: common, nav[{file, label, label_off, also[]}], weekdays[], channel_options[], modes, states, one object per screen
  * Source: mock
- * Updated: 2026-11-21
+ * Updated: 2026-11-30
  */
 window.DATA = window.DATA || {};
 DATA.ui_text = {
   common: {
-    product: "Commute prototype",
+    product: "Commute",
+    sections: "Sections",
     fact_meta: "{source} · {time} · {status}",
     missing: "Missing: {what}.",
     set_it_up: "Set it up",
@@ -37,13 +38,12 @@ DATA.ui_text = {
     no: "No",
     money: "€ {n}"
   },
+  // the tab bar; label_off: on a day with no travel; also: the pages reached from the section, which keep it marked
   nav: [
-    { file: "today.html", label: "Today", label_off: "Next trip" }, // label_off: on a day with no travel
-    { file: "trips.html", label: "Trips" },
-    { file: "ways.html", label: "Ways" },
-    { file: "tickets.html", label: "Tickets" },
-    { file: "alerts.html", label: "Alerts" },
-    { file: "setup.html", label: "Set-up" }
+    { file: "today.html", label: "Today", label_off: "Next trip", also: ["run.html", "connection.html", "alternative.html"] },
+    { file: "trips.html", label: "Trips", also: ["ways.html", "results.html", "way.html", "setup.html"] },
+    { file: "tickets.html", label: "Tickets", also: ["claims.html"] },
+    { file: "alerts.html", label: "Alerts" }
   ],
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   channel_options: ["Notification on the phone", "Text message", "Spoken, while driving"],
@@ -250,6 +250,8 @@ DATA.ui_text = {
     monitored: "Followed today",
     open: "See its runs",
     add: "Add a trip",
+    change: "Change",
+    setup: "Doors, rules and channels",
     rename: "Rename",
     delete: "Delete",
     not_kept: "In this prototype what you change is not kept: the trips come from the mock data.",

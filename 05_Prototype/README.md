@@ -7,7 +7,7 @@ The frontend-only prototype of the product: interface, flows and interactions, i
 | `instructions/` | The rules for building the prototype. Read `Prototype_Instructions.md` first |
 | `data/` | The mock datasets and the interface texts, kept from the first draft |
 | `html/` | One file per screen: `index.html`, `today.html` (SPEC-04), `run.html` and `alternative.html` (SPEC-02), `trips.html` (SPEC-17), `alerts.html` (SPEC-03), `connection.html` (SPEC-07), `ways.html` and `results.html` (SPEC-08), `setup.html` (SPEC-01), `way.html` (SPEC-09, SPEC-10), `tickets.html` (SPEC-10, SPEC-11), `claims.html` (SPEC-12), `lockscreen.html` (the messages) so far |
-| `js/` | One script per screen, plus `common.js` with the app bar and the shared helpers |
+| `js/` | One script per screen, plus `common.js` with the app bar, the tab bar and the shared helpers |
 | `components/` | The web components, one file per component |
 | `css/` | `style.css`, the style of `06_Design/Style.md` |
 | `assets/` | Images, icons and fonts; empty for now |

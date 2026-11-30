@@ -3,7 +3,8 @@
  * Defined in: SPEC-17 (Architecture)
  * Used by: SPEC-04 (the other trips, under the trip of the day), SPEC-17 (the Trips page, with `manage`)
  * Reads: `DATA.profile.trips`; attributes `heading` (a title over the list), `exclude` (a trip left out), `manage`
- * Reacts to: with `manage`, choosing the trip followed today (its mark moves), "Rename" (the name in a field), "Delete"
+ * Reacts to: with `manage`, choosing the trip followed today (its mark moves), "Rename" (the name in a field), "Change" (the trip's doors
+ *   in the search of Ways), "Delete"
  *   (asked first with <confirm-choice>, then the trip leaves the page); all shown, not kept
  */
 (function () {
@@ -68,6 +69,8 @@
           edit.hidden = true; controls.hidden = false; rename.focus();
           say(TR.renamed);
         });
+        // Change: the trip's two doors in the search of Ways, to find another way and save it (Marco, 2026-11-30).
+        controls.appendChild(P.link("ways.html", TR.change, { from: P.doorName(t.from), to: P.doorName(t.to) })).setAttribute("aria-describedby", title.id);
         // Delete: asked first; a deleted trip leaves the page, and if it was followed, none is (rule 6).
         const del = controls.appendChild(P.el("button", "", TR.delete));
         del.type = "button";
@@ -85,7 +88,10 @@
       });
       if (!manage) return;
       this.appendChild(note);
-      this.appendChild(P.el("p")).appendChild(P.link("setup.html", TR.add, { step: "trip" }));
+      // A new trip through the set-up; the rest of the set-up (doors, own rules, needs, channels, position) from here too.
+      const more = this.appendChild(P.el("p", "actions"));
+      more.appendChild(P.link("setup.html", TR.add, { step: "trip" }));
+      more.appendChild(P.link("setup.html", TR.setup));
     }
   }
 

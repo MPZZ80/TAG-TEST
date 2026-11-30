@@ -62,7 +62,7 @@ scenario-switch, fact-line, run-card, usual-delay, message-preview, missing-setu
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
 alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
-app-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
+app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
 
 body {
@@ -77,6 +77,9 @@ body {
 }
 
 main, .app-bar { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3); }
+/* The page in a column, so that the tab bar sits at the bottom even when the page is short. */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
 p { margin: var(--space-1) 0; }
 
 /* Type: one rounded sans serif, medium for text, semibold for titles and labels. */
@@ -100,18 +103,29 @@ a:hover { text-decoration: underline; }
 
 .muted, .meta { color: var(--colour-muted); font-size: var(--size-small); }
 
-/* App bar: the green band at the top, with the product, the clock and the navigation as pills on it. */
-app-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
-.app-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; }
-.app-bar > div > a { color: var(--colour-brand-text); font-weight: 600; font-size: 1.125rem; }
-.app-bar .meta { color: var(--colour-brand-text); }
-.app-bar nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.app-bar nav a, .app-bar .not-built {
-  display: inline-flex; align-items: center; min-height: var(--target); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
-  background: var(--colour-brand-field); color: var(--colour-brand-text); font-weight: 500;
+/* App bar: the green band at the top with the day, in dark text (8.5:1 on the green), always on top. */
+app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand); color: var(--colour-text); }
+.app-bar { padding-top: var(--space-1); padding-bottom: var(--space-2); }
+.app-bar .meta { color: var(--colour-text); margin: 0; }
+/* The phone's status bar, iPhone 12–14 (390 × 844 pt): safe area 47pt at the top, the notch in the middle (about
+   162 × 34pt, Apple publishes the safe area, not the notch), the time in the left ear, the icons in the right one. */
+.status-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 47px; padding: 0 1.75rem 0 2.25rem; font-size: 1.0625rem; font-weight: 600; }
+.status-notch { position: absolute; top: 0; left: 50%; width: 162px; height: 34px; transform: translateX(-50%); background: #1a1a1a; border-radius: 0 0 20px 20px; }
+.status-icons svg { display: block; fill: currentColor; }
+/* Tab bar: the sections, always at the bottom; white, a line above, the section open in the accent. */
+tab-bar { position: sticky; bottom: 0; z-index: 10; background: var(--colour-surface); border-top: 1px solid var(--colour-line); }
+.tab-bar ul { display: flex; max-width: var(--max-width); margin: 0 auto; padding: 0; list-style: none; }
+.tab-bar li { flex: 1; }
+.tab-bar a, .tab-bar .not-built {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 3.5rem;
+  color: var(--colour-muted); font-size: var(--size-caption); font-weight: 500;
 }
-.app-bar nav a[aria-current="page"] { background: var(--colour-surface); color: var(--colour-text); box-shadow: var(--shadow-float); }
-.app-bar .not-built { opacity: 0.75; }
+.tab-bar svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tab-bar a:hover { text-decoration: none; }
+.tab-bar a[aria-current] { color: var(--colour-accent); font-weight: 600; }
+/* The phone's home indicator, iPhone: 134 × 5pt, 8pt from the bottom, in a safe area of 34pt. */
+.home-indicator { position: relative; height: 34px; }
+.home-indicator::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 3px; background: var(--colour-text); }
 
 /* Card: white, rounded, with a soft shadow, as every block of the reference. */
 .card {
@@ -160,7 +174,6 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--t
 input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; }
 /* One focus ring for every control: dark on the white page, white on the band and on the phone (WCAG 2.4.7). */
 :focus-visible, input[type="time"]:focus { outline: 3px solid var(--colour-text); outline-offset: 2px; }
-app-bar :focus-visible { outline-color: var(--colour-brand-text); }
 .phone :focus-visible { outline-color: var(--colour-phone-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
 .actions > a { display: inline-flex; align-items: center; min-height: var(--target); } /* a link beside the buttons, as tall as they are (WCAG 2.5.8) */
@@ -386,10 +399,13 @@ polyline { fill: none; }
 .config-bar select { padding: var(--space-1) var(--space-2); background: var(--colour-surface); }
 
 /* Mobile view: the page in a phone frame, 390 × 844 CSS px (the common size of today's phones), a thick line for the body. */
-.device { box-sizing: content-box; width: 390px; height: 844px; margin: var(--space-4) auto; border: 12px solid #1a1a1a; border-radius: 52px; overflow: auto; background: var(--colour-page); }
+.device { display: flex; flex-direction: column; box-sizing: content-box; width: 390px; height: 844px; margin: var(--space-4) auto; border: 12px solid #1a1a1a; border-radius: 52px; overflow: auto; background: var(--colour-page); }
 .device .phone { max-width: none; min-height: 100%; margin: 0; border-radius: 0; box-sizing: border-box; }
 /* On a screen narrower than the frame (a real phone, 320px included) the frame goes and the page takes the screen (WCAG 1.4.10). */
-@media (max-width: 440px) { .device { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; } }
+@media (max-width: 440px) {
+  .device { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; }
+  .status-bar, .home-indicator { display: none; } /* a real phone draws its own */
+}
 
 /* Desktop view: the configurator behind a gear top right, invisible until the pointer or the focus gets there. */
 .config-float { position: fixed; top: var(--space-2); right: var(--space-2); z-index: 100; }
