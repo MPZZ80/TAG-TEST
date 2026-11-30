@@ -29,7 +29,10 @@
     ["Now · black", "#000000", "#ffffff", "#000000"],
     ["PMS Black (warm)", "#2d2926", "#ffffff", "#2d2926"],
     ["PMS 300 blue", "#005eb8", "#ffffff", "#005eb8"],
-    ["Blue band, black sign", "#005eb8", "#ffffff", "#000000"]
+    ["Blue band, black sign", "#005eb8", "#ffffff", "#000000"],
+    ["Aubergine", "#4a1942", "#ffffff", "#4a1942"],
+    ["Aubergine-indigo", "#3f2a5c", "#ffffff", "#3f2a5c"],
+    ["Indigo", "#312e81", "#ffffff", "#312e81"]
   ];
   // Apps: [file prefix, city · app, brand colour as listed in header-colours-apps.md]
   const apps = [
@@ -47,6 +50,7 @@
   const row = (label) => { const r = document.createElement("div"); r.className = "row"; r.innerHTML = `<div class="label">${label}</div>`; rows.appendChild(r); return r; };
 
   const r0 = row("<b>Prototype</b>Trips, candidate headers");
+  r0.style.gridTemplateColumns = `170px repeat(${ours.length}, 260px)`;
   ours.forEach(([name, bg, fg, sign]) => {
     const box = document.createElement("div"); box.className = "frame";
     const f = document.createElement("iframe"); f.src = "../../05_Prototype/html/trips.html?view=app";

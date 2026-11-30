@@ -17,6 +17,12 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Why:** Marco's request to change the structure of the cards in Trips (title, icons of the results, one Edit button, a button to activate a trip not scheduled); reason not stated.
 - **Do not:** reintroduce Rename, Change and Delete as separate controls on the trip card.
 
+## 2026-12-01 00:25
+
+- **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-competitors.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** Three header variants outside the NYCTA palette added to both comparisons: aubergine `#4a1942` (white 13.9:1), aubergine-indigo `#3f2a5c` (12.4:1), indigo `#312e81` (11.4:1); screenshots retaken, README rows updated.
+- **Why:** "Aggiungi una versione più melanzana/Indigo"; reason not stated.
+
 ## 2026-12-01 00:10
 
 - **Files:** `06_Design/02_Style_Comparison/header-colours-competitors.html`, `06_Design/02_Style_Comparison/header-colours-apps.md`, `06_Design/02_Style_Comparison/README.md`, `.gitignore`
