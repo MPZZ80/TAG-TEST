@@ -222,6 +222,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
 .cta { text-align: left; }
 .cta .button { margin-top: var(--space-2); }
 .share { background: var(--colour-surface); color: var(--colour-text); }
+.share svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; } /* the icon at text size; with no size the SVG grew to 51px (A11Y-48) */
 .share-apps { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 details { margin-top: var(--space-2); }

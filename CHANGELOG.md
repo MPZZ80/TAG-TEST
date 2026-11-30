@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:09
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`
+- **Change:** New rule `.share svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor }`: the share icon had no size after the switch to Pictogrammers and grew to 51px. Accessibility report: sixth pass on the new icons (contrast, targets, `aria-hidden`, names, focus), finding A11Y-48, Doubt 22.
+- **Why:** The main agent asked for a WCAG 2.2 AA check of the icons changed in commit `262cae6`; Marco's standing rule 54 (accessibility after changes to the style or the components).
+
 ## 2026-11-30 23:07
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/app-bar.js`, `tab-bar.js`, `way-chain.js`, `way-strip.js`, `share-updates.js`, `mode-picker.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `06_Design/Style.md`
