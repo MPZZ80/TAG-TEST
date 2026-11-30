@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 18:46
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/data/config.js`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
+- **Change:** New view `?view=app`: the pages alone, with no configurator and no phone frame, kept from page to page. The prototype was published as a private artifact that opens Today in this view, to test on a phone.
+- **Why:** Marco: "crea un link che posso mandarmi per testarlo su mobile, in cui non vedo la parte di configurazione ma vedo direttamente la schermata".
+
 ## 2026-11-30 18:45
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`

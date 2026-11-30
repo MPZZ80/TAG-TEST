@@ -11,7 +11,8 @@
   const at = params.get("at") || DATA.config.at;
   const travelDay = (params.get("day") || DATA.config.day) !== "off";
   const signal = (params.get("signal") || DATA.config.signal) !== "off";
-  const view = (params.get("view") || DATA.config.view) === "desktop" ? "desktop" : "mobile";
+  // "app": the pages alone, with no configurator and no frame, for testing on a real phone.
+  const view = ["desktop", "app"].indexOf(params.get("view") || DATA.config.view) !== -1 ? (params.get("view") || DATA.config.view) : "mobile";
   if (!travelDay) Object.assign(DATA.clock, DATA.clock.off_day);
   // On a day with no travel the next trip has no live facts yet: its runs show as planned, from the on-time data.
   const dataKey = travelDay ? scenarioKey : "on_time";
@@ -71,6 +72,7 @@
   // The configurator alone, at the very top: every screen has it, the lock screen without the app bar.
   // In the mobile view the page goes inside a phone frame (.device) under the configurator; called before the page is drawn.
   function configBar() {
+    if (view === "app") return;
     if (view === "mobile") {
       const device = el("div", "device");
       while (document.body.firstChild) device.appendChild(document.body.firstChild);
