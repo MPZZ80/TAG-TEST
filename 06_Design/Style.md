@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:46
+date: 2026-12-01 00:55
 method: synthesis
 status: draft
 grade: n/a
@@ -14,6 +14,8 @@ related: [Style_instructions.md, SPEC-01_foundation.md, Prototype_Instructions.m
 The base of the design library of the prototype: the look, the tokens and the components, taken from the nine images Marco selected in [01_Moodboard/Selected_Style/](01_Moodboard/Selected_Style/) and from his note on each, following [Style_instructions.md](Style_instructions.md). Pages are those of the information architecture of [SPEC-01](../04_Specifications/SPEC-01_foundation.md#information-architecture).
 
 **Decided on 2026-11-30 (Marco): the NYCTA look ("look B") is the style of the prototype** ("usiamo lo stile B come default"), and it is merged into `05_Prototype/css/style.css` ("fondi lo stile B nella base"): there is one stylesheet, and no choice of look in the configurator any more. The values below are those of the NYCTA look; where a component section still describes Transit's soft cards or pills, the NYCTA rules of "The NYCTA look" below apply.
+
+**Revised on 2026-12-01 (Marco): the header is white** ("facciamolo bianco": let's make it white). The black of the band and of the title sign was too gloomy ("il nero dell'header è troppo cupo"); after comparing the colours of the NYCTA manual, aubergine, indigo, the official mobility apps (most keep the header white) and white versions in [02_Style_Comparison/](02_Style_Comparison/), Marco chose the all-white header. The temperature of the white is to be tried another time (Open questions).
 
 **Revised on 2026-11-30 (Marco), after the NYCTA manual:** Marco added the New York City Transit Authority Graphics Standards Manual (Massimo Vignelli and Bob Noorda, Unimark, 1970) to the moodboard, in [01_Moodboard/NYCTransit/](01_Moodboard/NYCTransit/), and asked to take inspiration from it. Decided with Marco: the typeface becomes **Schibsted Grotesk**, the free face closest to the manual's Standard Medium ("sono molto interessato ad usare quel font"); the means take the **route colours of the manual**, with accessibility checks; and two looks are built to be compared before choosing, **A, NYCTA on Transit** and **B, the NYCTA look** ("Two looks to compare" below), switched in the configurator of the prototype. Screenshots side by side are in [02_Style_Comparison/](02_Style_Comparison/).
 
@@ -54,7 +56,7 @@ Translations, in the same order:
 ## Principles
 
 1. **White and flat, black signs.** A white page; every block is a flat panel with a thin grey outline and a black band at its top, as the sign plates of the NYCTA manual; square corners, no shadow. Colour carries the line, the means and the state; black is the main action; green only for what is on time. (NYCTA manual; until 2026-11-30, "white and soft" after transit-itinerary)
-2. **A black band on top.** The product's band is black with white text: the logo placeholder and the name, the day, the profile icon; it stays on top, and in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in black (Marco, 2026-11-30). (NYCTA manual; the green band of transit-itinerary until 2026-11-30)
+2. **A white band on top.** The product's band is white with dark text and a thin grey line under it (Marco, 2026-12-01; black until then): the logo placeholder and the name, the day, the profile icon, outlined; it stays on top, and in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in black (Marco, 2026-11-30). (NYCTA manual; the green band of transit-itinerary until 2026-11-30)
 3. **The map is always there.** On every page that shows a trip, a way or a leg, the map fills the width behind the content, and a card floats over its bottom; at least its top stays visible. (Traderepublic_1 note; transit-itinerary, centre)
 4. **Time is a length.** Ways and legs are rows of segments: walking and waiting in grey with an icon, rides in the colour of their line with its badge. (transit-itinerary, left)
 5. **The legs on a line.** A ride is a card with a line in its colour and hollow rings at its stops; walking between cards is a dotted grey line with the minutes. (transit-itinerary, right)
@@ -68,9 +70,9 @@ From transit-itinerary (revision of 2026-11-23).
 
 | Token | Value | Use | Source |
 | --- | --- | --- | --- |
-| `--colour-brand` | `#000000` | The band at the top | NYCTA manual (was `#84b817`, transit-itinerary) |
-| `--colour-brand-field` | `#2d2926` | Fields on the band | NYCTA PMS black (was `#77a514`) |
-| `--colour-brand-text` | `#ffffff` | Text on the band, 21:1 | NYCTA (was `#1c1c1e` on the green, A11Y-18) |
+| `--colour-brand` | `#ffffff` | The band at the top, with a 1px `#d0d0d0` line under it | Marco, 2026-12-01 (was `#000000`, NYCTA manual; before `#84b817`, transit-itinerary) |
+| `--colour-brand-field` | `#f2f2f2` | Fields on the band | as `--colour-field` (was `#2d2926`) |
+| `--colour-brand-text` | `#1c1c1e` | Text on the band, 17:1 | Marco, 2026-12-01 (was `#ffffff` on the black) |
 | `--colour-text` | `#1c1c1e` | Text, titles, icons | transit-itinerary |
 | `--colour-muted` | `#6d6d72` | Secondary text: durations, section labels, captions | transit-itinerary ("25 min", "OTHER OPTIONS") |
 | `--colour-page` | `#ffffff` | Page background | transit-itinerary |
@@ -98,7 +100,7 @@ From transit-itinerary (revision of 2026-11-23).
 
 **The line comes first.** A leg takes the colour of its line from the data; the `--colour-<means>` tokens are only the fallback.
 
-**Contrast** (WCAG ratio): text on white 17.0; text on field 15.5; muted on white 5.1; muted on field 4.7; accent on white 5.1; accent on field 4.6; warn on white 5.4; bad on white 4.8; text on warn-fill 8.7; text on walk 13.1; white on train 7.1, coach 6.9, underground 5.1, car 11.3. **White on the brand band is 2.4, and on its fields 2.9: below 4.5**, as in the reference (Open questions).
+**Contrast** (WCAG ratio): text on white 17.0; text on field 15.5; muted on white 5.1; muted on field 4.7; accent on white 5.1; accent on field 4.6; warn on white 5.4; bad on white 4.8; text on warn-fill 8.7; text on walk 13.1; white on train 7.1, coach 6.9, underground 5.1, car 11.3. Text on the white band 17.0, as on the page; on its fields 15.5.
 
 ## Typography
 
@@ -249,8 +251,8 @@ Built on 2026-11-30 so that Marco can compare them before choosing (his answer: 
 | | A · NYCTA on Transit (`nycta-accents.css`) | B · The NYCTA look (`nycta.css`) |
 | --- | --- | --- |
 | Reference for the look | Transit; the manual adds its signs | The manual; Transit stays only for the patterns (map with a card, timeline, legs) |
-| Band at the top | Green, dark text | Black, white text, as the signs |
-| Page title | Text, 1.75rem, 500 | A station sign: white on black across the width, a thin white line near the top; on a page with no way back it meets the band, with only the thin white line between them. While the page scrolls it stays under the band and gets smaller (1.125rem), meeting the band |
+| Band at the top | Green, dark text | Black, white text, as the signs (white with dark text since 2026-12-01) |
+| Page title | Text, 1.75rem, 500 | Since 2026-12-01: dark on white across the width, closed by a 2px black line, meeting the band, smaller while the page scrolls. Until then a station sign: white on black across the width, a thin white line near the top; on a page with no way back it meets the band, with only the thin white line between them. While the page scrolls it stays under the band and gets smaller (1.125rem), meeting the band |
 | Cards | White, soft shadow, rounded, a black band 0.375rem at the top (the sign plate) | Flat, a thin grey outline, a black band 0.5rem at the top, square corners |
 | Weights | Titles and links 500; line discs 600 | Everything 500 |
 | Line badges | Discs | Discs |
@@ -327,6 +329,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 
 10. **A or B.** Decided 2026-11-30: Marco chose **B, the NYCTA look**, and had it merged into the base stylesheet; the other looks are no longer in the prototype.
 11. **The manual's grey** (page 57) and the light blue are not used yet; the bike has light blue as a proposal.
+12. **The temperature of the white** of the header (Marco, 2026-12-01: "poi ci metteremo un'altra volta a sperimentare con le temperature del bianco"): pure `#ffffff` for now; warmer and cooler whites to be compared another time.
 
 ## Connections
 

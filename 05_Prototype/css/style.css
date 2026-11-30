@@ -35,9 +35,9 @@
   --radius-pill: 0.25rem;
   --shadow-float: none; /* flat panels, as the signs of the NYCTA manual */
   --max-width: 40rem;
-  --colour-brand: #000000;      /* the band at the top: black, as the signs (was the green #84b817 of Transit) */
-  --colour-brand-field: #2d2926;
-  --colour-brand-text: #ffffff; /* white on black 21:1 */
+  --colour-brand: #ffffff;      /* the band at the top: white (Marco, 2026-12-01; was black, as the signs, and before the green #84b817 of Transit) */
+  --colour-brand-field: #f2f2f2;
+  --colour-brand-text: #1c1c1e; /* dark on white 17:1 */
   --colour-text: #1c1c1e;
   --colour-muted: #6d6d72;
   --colour-page: #ffffff;
@@ -125,7 +125,7 @@ a:hover { text-decoration: underline; }
 
 .muted, .meta { color: var(--colour-muted); font-size: var(--size-small); }
 
-/* App bar: the green band at the top with the day, in dark text (8.5:1 on the green), always on top. */
+/* App bar: the band at the top with the day, in dark text (white since 2026-12-01, see the end of the file), always on top. */
 app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand); color: var(--colour-text); }
 .app-bar { padding-top: var(--space-1); padding-bottom: var(--space-2); }
 .app-bar .meta { color: var(--colour-text); margin: 0; }
@@ -621,18 +621,19 @@ h1, h2, h3, h4, .card h2, .modal h2, today-trip > h2, .way-h, .way-m, .way-line,
 }
 h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
 
-/* The page title as a station sign: white on black, a thin white line near the top, across the width. */
+/* The page title across the width: dark on white, closed by a black line under it (Marco, 2026-12-01: the header white;
+   it was a station sign, white on black). */
 page-head h1 {
-  background: #000000; color: #ffffff; margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3));
-  padding: 1rem var(--space-3) 0.75rem; box-shadow: inset 0 0.375rem 0 #000000, inset 0 0.5rem 0 #ffffff;
+  background: #ffffff; color: var(--colour-text); margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3));
+  padding: 1rem var(--space-3) 0.75rem; border-bottom: 2px solid #000000;
 }
-/* With no way back above it, the sign meets the band: no white strip in between, only the thin white line (Marco, 2026-11-30). */
-main > page-head:first-child > h1:first-child { margin-top: calc(-1 * var(--space-3)); box-shadow: inset 0 2px 0 #ffffff; }
+/* With no way back above it, the title meets the band, with no strip in between (Marco, 2026-11-30). */
+main > page-head:first-child > h1:first-child { margin-top: calc(-1 * var(--space-3)); }
 /* The sign stays under the band while the page scrolls, and gets smaller, meeting the band (Marco, 2026-11-30). The head
    lets the title stick within the whole page, not only within the head. `top` is the height of the band, set by <page-head>. */
 page-head { display: contents; }
 page-head h1 { position: sticky; z-index: 9; transition: font-size 0.2s, padding 0.2s; }
-page-head h1.is-small { font-size: 1.125rem; padding-top: 0.5rem; padding-bottom: 0.375rem; box-shadow: inset 0 2px 0 #ffffff; }
+page-head h1.is-small { font-size: 1.125rem; padding-top: 0.5rem; padding-bottom: 0.375rem; }
 @media (prefers-reduced-motion: reduce) { page-head h1 { transition: none; } }
 
 /* Panels: flat, a thin outline, the black band at the top (the sign plate of the manual). */
@@ -643,11 +644,11 @@ button { border: 2px solid #000000; background: #ffffff; }
 .button { border: 2px solid #000000; }
 .steps button[aria-current], .chip:has(input:checked) { background: #000000; color: #ffffff; }
 
-/* The band: black, white text; the logo placeholder in white. */
-.app-bar .meta, .app-brand { color: #ffffff; }
-.status-bar { background: #000000; color: #ffffff; }
-.app-profile { box-shadow: none; }
-.app-profile:focus-visible { outline-color: #ffffff; }
+/* The band: white, dark text, a thin grey line under it; the profile icon outlined, or it would vanish on the white (Marco, 2026-12-01). */
+app-bar { border-bottom: 1px solid #d0d0d0; }
+.app-bar .meta, .app-brand { color: var(--colour-brand-text); }
+.status-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
+.app-profile { box-shadow: none; border: 2px solid var(--colour-brand-text); }
 
 /* Tabs and the tab bar: black for what is open. */
 .way-tab { border: 0; border-bottom: 3px solid transparent; } /* tabs, not buttons: no black box (Doubt 21) */

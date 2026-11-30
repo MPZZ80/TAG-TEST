@@ -12,7 +12,7 @@
   // The icons of the phone's status bar: signal, Wi-Fi, battery.
   const ICONS = P.icon("signal-cellular-3") + P.icon("wifi") + P.icon("battery-80");
 
-  // <app-bar>: the green band at the top with the mock day. In the mobile view it opens with the phone's status bar
+  // <app-bar>: the white band at the top with the mock day. In the mobile view it opens with the phone's status bar
   // (time, notch, icons), a zone the product does not use; in the desktop view the hour goes beside the day.
   class AppBar extends HTMLElement {
     connectedCallback() {
