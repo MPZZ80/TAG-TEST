@@ -9,11 +9,8 @@
 (function () {
   const P = Proto, T = P.T;
 
-  // The icons of the phone's status bar, drawn: signal, Wi-Fi, battery.
-  const ICONS = '<svg viewBox="0 0 70 14" width="70" height="14" aria-hidden="true">' +
-    '<rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/>' +
-    '<path d="M24 5a10 10 0 0 1 14 0l-1.6 1.6a7.6 7.6 0 0 0-10.8 0zM27.2 8.2a5.5 5.5 0 0 1 7.6 0L31 12z"/>' +
-    '<rect x="44" y="1" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><rect x="46" y="3" width="15" height="8" rx="2"/><rect x="67" y="5" width="2" height="4" rx="1" opacity="0.5"/></svg>';
+  // The icons of the phone's status bar: signal, Wi-Fi, battery.
+  const ICONS = P.icon("signal-cellular-3") + P.icon("wifi") + P.icon("battery-80");
 
   // <app-bar>: the green band at the top with the mock day. In the mobile view it opens with the phone's status bar
   // (time, notch, icons), a zone the product does not use; in the desktop view the hour goes beside the day.
@@ -40,7 +37,7 @@
       me.classList.add("app-profile");
       me.setAttribute("aria-label", T.profile.title);
       if (/profile\.html/.test(location.pathname)) me.setAttribute("aria-current", "page");
-      me.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+      me.innerHTML = P.icon("account-circle");
     }
   }
 

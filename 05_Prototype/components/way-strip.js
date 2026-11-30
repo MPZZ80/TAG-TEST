@@ -7,7 +7,7 @@
  */
 (function () {
   const P = Proto;
-  const CLOCK = '<svg viewBox="0 0 24 24" class="wait-icon" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  const CLOCK = P.icon("clock-time-four", "wait-icon");
 
   // <way-strip>: the way as one row of segments, one per leg in the colour of its means, each as long as the leg takes,
   // the waits between legs in grey, with a clock and their minutes (06_Design/Style.md, timeline; SPEC-08 rule 10). Legs with no minutes share the row.

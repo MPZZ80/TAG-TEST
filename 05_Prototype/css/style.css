@@ -135,7 +135,7 @@ app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand)
 .app-logo { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.5rem; border: 2px dashed currentColor; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
 .app-day { flex: 1; text-align: center; font-size: var(--size-small); }
 .app-profile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border-radius: 50%; background: var(--colour-surface); color: var(--colour-text); box-shadow: var(--shadow-float); }
-.app-profile svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.app-profile svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
 .app-profile[aria-current] { outline: 2px solid var(--colour-brand-text); outline-offset: 2px; }
 /* The focus must look different from the mark of the current page (WCAG 2.4.7, A11Y-44). */
 .app-profile:focus-visible { outline: 3px solid var(--colour-brand-text); outline-offset: 5px; }
@@ -143,7 +143,8 @@ app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand)
    162 × 34pt, Apple publishes the safe area, not the notch), the time in the left ear, the icons in the right one. */
 .status-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 47px; padding: 0 1.75rem 0 2.25rem; font-size: 1.0625rem; font-weight: 600; }
 .status-notch { position: absolute; top: 0; left: 50%; width: 162px; height: 34px; transform: translateX(-50%); background: #1a1a1a; border-radius: 0 0 20px 20px; }
-.status-icons svg { display: block; fill: currentColor; }
+.status-icons { display: flex; gap: 4px; }
+.status-icons svg { display: block; width: 18px; height: 18px; fill: currentColor; }
 /* Tab bar: the sections, always at the bottom; white, a line above, the section open in the accent. */
 tab-bar { position: sticky; bottom: 0; z-index: 10; background: var(--colour-surface); border-top: 1px solid var(--colour-line); }
 .tab-bar ul { display: flex; max-width: var(--max-width); margin: 0 auto; padding: 0; list-style: none; }
@@ -154,7 +155,7 @@ main, .tab-bar { overflow-wrap: break-word; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 3.5rem;
   color: var(--colour-muted); font-size: var(--size-caption); font-weight: 500;
 }
-.tab-bar svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tab-bar svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .tab-bar a:hover { text-decoration: none; }
 .tab-bar a[aria-current] { color: var(--colour-accent); font-weight: 600; }
 /* The phone's home indicator, iPhone: 134 × 5pt, 8pt from the bottom, in a safe area of 34pt. */
@@ -328,7 +329,7 @@ label.way-row input { align-self: center; }
 /* The chain of means: icon, the operator's mark, the line badge; walking and legs with no line with their minutes. */
 way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-2) 0; }
 .chain-leg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-.chain-icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.chain-icon { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .chain-mark { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 4px; justify-content: center; border-radius: 0.375rem; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); font-size: var(--size-caption); font-weight: 800; letter-spacing: -0.02em; }
 .chain-line { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 var(--space-2); justify-content: center; border-radius: 0.375rem; font-size: var(--size-small); font-weight: 700; }
 .chain-min { font-size: var(--size-caption); font-weight: 600; vertical-align: baseline; align-self: flex-end; }
@@ -345,7 +346,7 @@ way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spac
 .way-lane .key { min-width: 0; min-height: 2.25rem; padding: 0 var(--space-2); justify-content: flex-start; display: block; line-height: 2.25rem; font-size: var(--size-caption); }
 .key-wait { background: var(--colour-wait); min-height: 0; padding: 0; }
 .way-lane .key-wait { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; color: var(--colour-text); }
-.wait-icon { flex: none; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.wait-icon { flex: none; width: 1rem; height: 1rem; fill: currentColor; }
 .way-axis { margin: var(--space-2) 0 0; font-size: var(--size-caption); color: var(--colour-muted); }
 .way-axis .way-track { height: 1.5rem; }
 .way-tick { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
@@ -377,7 +378,7 @@ legend { font-weight: 600; padding: 0; }
 .mode-group-row { display: flex; align-items: center; gap: var(--space-1); min-height: var(--target); }
 .mode-group-label { font-weight: 600; }
 .mode-filter { display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: var(--target); padding: 0; border-radius: var(--radius-pill); }
-.mode-filter svg { width: 1.375rem; height: 1.375rem; fill: var(--colour-surface); stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mode-filter svg { width: 1.375rem; height: 1.375rem; fill: currentColor; }
 .mode-option { min-height: var(--target); }
 .repeat-kind { display: flex; margin: var(--space-2) 0; }
 .repeat-part { margin: 0 0 var(--space-2) var(--space-4); }
@@ -633,11 +634,11 @@ main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underl
   font-size: var(--size-caption); font-weight: 600; letter-spacing: -0.02em;
 }
 
-/* The heavy arrow of the manual: a thick shaft and a 45-degree head, drawn in the text colour of the link. */
+/* The heavy arrow: arrow-left-bold of Pictogrammers (assets/icons/mdi/), close to the arrow of the NYCTA manual, drawn in the text colour of the link. */
 .back-arrow {
   display: inline-block; width: 1.1em; height: 1.1em; color: transparent; overflow: hidden; /* the "←" stays for no-CSS reading */
   background: var(--colour-text);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3 1 12l9 9h4.5l-7-7H23v-4H7.5l7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3 1 12l9 9h4.5l-7-7H23v-4H7.5l7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,9V15H12V19.84L4.16,12L12,4.16V9H20Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,9V15H12V19.84L4.16,12L12,4.16V9H20Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .back { color: var(--colour-text); }

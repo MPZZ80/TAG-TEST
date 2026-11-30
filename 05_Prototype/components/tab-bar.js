@@ -8,13 +8,8 @@
 (function () {
   const P = Proto, T = P.T;
 
-  // One drawn icon per section, 24 × 24, in the colour of the label.
-  const ICONS = {
-    "today.html": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    "trips.html": '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/>',
-    "tickets.html": '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/>',
-    "alerts.html": '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'
-  };
+  // One icon per section, 24 × 24, in the colour of the label.
+  const ICONS = { "today.html": "calendar-today", "trips.html": "map-marker-path", "tickets.html": "ticket-confirmation", "alerts.html": "bell" };
 
   // <tab-bar>: the sections of the product, always at the bottom; in the mobile view, under it, the phone's home indicator.
   class TabBar extends HTMLElement {
@@ -25,7 +20,7 @@
       const ul = nav.appendChild(P.el("ul"));
       T.nav.forEach(function (n) {
         const a = P.link(n.file, "");
-        a.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' + (ICONS[n.file] || "") + "</svg>";
+        a.innerHTML = P.icon(ICONS[n.file]);
         a.appendChild(P.el("span", "", (!P.travelDay && n.label_off) || n.label));
         // The page of the section itself, or a page reached from it (the section stays marked).
         if (n.file === here) a.setAttribute("aria-current", "page");

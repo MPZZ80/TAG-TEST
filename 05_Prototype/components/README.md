@@ -65,5 +65,7 @@ The web components of the prototype, one file per component, named after its tag
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |
 | `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>` | SPEC-01 | the lock screen |
 
+- Every icon is a Pictogrammers Material Design Icon drawn by `Proto.icon(name)` of `../js/common.js` (`06_Design/Style.md`, Icons); a component never draws its own.
+
 - The screens' scripts only place components and pass them what they need; every part of a page is a component (2026-11-23).
 - Only the components of the screens built so far are here; the others are described in the specifications (`../../04_Specifications/`, section "Architecture") and are added when their screen is built.

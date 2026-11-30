@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:07
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/app-bar.js`, `tab-bar.js`, `way-chain.js`, `way-strip.js`, `share-updates.js`, `mode-picker.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `06_Design/Style.md`
+- **Change:** Every hand-drawn icon of the prototype replaced by Pictogrammers Material Design Icons: the means of the way chain (a lift now has the car icon instead of walking), the four tabs, profile, share, filter, the waiting clock, the phone's status bar, and the back arrow (`arrow-left-bold`, still a CSS mask). One helper, `Proto.icon(name)` in `common.js`, holds the paths; the icon rules of `style.css` go from stroked to filled. Style.md, Icons, rewritten with the list of icons in use.
+- **Why:** Marco: "sostituisci le icone dappertutto", after choosing Pictogrammers.
+
 ## 2026-11-30 23:04
 
 - **Files:** `05_Prototype/assets/icons/` (folders `aiga/`, `maki/`, `temaki/`, `material-symbols/`, `fontawesome/`, `phosphor/` and `compare.html` removed; `README.md` rewritten), `05_Prototype/assets/README.md`, `05_Prototype/README.md`, `AGENTS.md`

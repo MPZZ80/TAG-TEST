@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 22:55
+date: 2026-11-30 23:07
 method: synthesis
 status: draft
 grade: n/a
@@ -128,7 +128,8 @@ From transit-itinerary (revision of 2026-11-23).
 
 ## Icons
 
-- Line icons, 1.75px stroke, 20px in rows and 24px on their own, in `--colour-text`; filled only inside a line badge or on a coloured segment. (Jelbi tab bar, transit walking and clock icons)
+- Pictogrammers Material Design Icons (`05_Prototype/assets/icons/mdi/`, Apache 2.0), filled, chosen by Marco on 2026-11-30 among seven free sets close to the Isotype style (AGENTS.md 55). 24px on their own and in the tab bar, 16px inside the waiting segment, in `--colour-text` (or the colour of the label). Drawn by `Proto.icon(name)` in `05_Prototype/js/common.js`, which holds the path of each icon used.
+- In use: `walk`, `train`, `subway-variant` (underground), `tram`, `bus` (bus and coach), `car` (car and lift), `scooter-electric`; `calendar-today`, `map-marker-path`, `ticket-confirmation`, `bell` (the tabs); `account-circle` (profile), `share-variant`, `tune-variant` (filter), `clock-time-four` (waiting), `arrow-left-bold` (back, as a CSS mask); `signal-cellular-3`, `wifi`, `battery-80` (the phone's status bar).
 - One icon per means: walk, train, coach, underground, car, bicycle, shared scooter; plus clock (waiting), change (arrows), live signal (the small arcs next to a live time), close, position, swap.
 
 ## Motion
@@ -168,7 +169,7 @@ The results laid out on a shared time axis: times along the top (`--size-caption
 
 ### Chain of a way `<way-chain>`
 
-The way as a chain of its legs, as Google Maps shows it (Marco, 2026-11-30): for each leg the means icon (24 px, `--colour-text`, line icons of "Icons"), the operator's mark, then the line badge; "›" in `--colour-muted` between legs; a leg with no line (walking, a car, a scooter) shows its minutes small by the icon. The chain wraps onto a second line when it does not fit.
+The way as a chain of its legs, as Google Maps shows it (Marco, 2026-11-30): for each leg the means icon (24 px, `--colour-text`, the icons of "Icons"), the operator's mark, then the line badge; "›" in `--colour-muted` between legs; a leg with no line (walking, a car, a scooter) shows its minutes small by the icon. The chain wraps onto a second line when it does not fit.
 - **Operator mark:** a tile 1.75rem high, radius 0.375rem, a short text (`--size-caption`, 800) in the operator's colours from `data/operators.js`, with a faint inner outline so a white mark shows on white. Drawn in place of the real logo; a real logo from a client takes its place.
 - **Line badge:** as `<line-badge>` below, 1.75rem high, radius 0.375rem, white text 700 on the line's colour from the data, the means colour as fallback.
 - **Pages:** Ways found (PG-18) and the set-up, in each row; Way detail (PG-06), in the card over the map.

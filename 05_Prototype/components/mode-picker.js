@@ -8,23 +8,7 @@
  *   with the ids left out. `.excluded` gives the ids left out
  */
 (function () {
-  const P = Proto, W = P.T.ways, NS = "http://www.w3.org/2000/svg";
-
-  // The filter icon of the button beside each group: three sliders.
-  function sliders() {
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
-    [[4, 7, 20, 7, 14], [4, 12, 20, 12, 8], [4, 17, 20, 17, 16]].forEach(function (l) {
-      const line = document.createElementNS(NS, "line");
-      line.setAttribute("x1", l[0]); line.setAttribute("y1", l[1]); line.setAttribute("x2", l[2]); line.setAttribute("y2", l[3]);
-      svg.appendChild(line);
-      const knob = document.createElementNS(NS, "circle");
-      knob.setAttribute("cx", l[4]); knob.setAttribute("cy", l[1]); knob.setAttribute("r", 2.2);
-      svg.appendChild(knob);
-    });
-    return svg;
-  }
+  const P = Proto, W = P.T.ways;
 
   // <mode-picker>: the three groups of means, public transport, cars, bikes and scooters, as checkboxes, all on; the
   // means of a group are chosen one by one in a modal opened by the filter button beside it (SPEC-08 rule 9;
@@ -49,7 +33,7 @@
         filter.setAttribute("aria-label", P.fill(W.modes_filter, { group: g.name }));
         filter.title = P.fill(W.modes_filter, { group: g.name });
         filter.setAttribute("aria-haspopup", "dialog");
-        filter.appendChild(sliders());
+        filter.insertAdjacentHTML("beforeend", P.icon("tune-variant"));
 
         // The modal of the group: its means, each a checkbox, and "Done".
         const dialog = row.appendChild(P.el("dialog", "modal"));

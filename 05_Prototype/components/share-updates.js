@@ -7,9 +7,7 @@
  */
 (function () {
   const P = Proto, S = P.T.share;
-  const ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">' +
-    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
-    '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
+  const ICON = P.icon("share-variant");
 
   // <share-updates>: a link to the trip as it goes, handed to the system share sheet; nothing written for the commuter.
   class ShareUpdates extends HTMLElement {
