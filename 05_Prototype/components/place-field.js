@@ -92,10 +92,12 @@
         Array.prototype.forEach.call(list.children, function (li, k) { li.setAttribute("aria-selected", String(k === i)); });
         if (i >= 0) { input.setAttribute("aria-activedescendant", id + "-opt" + i); list.children[i].scrollIntoView({ block: "nearest" }); }
       }
-      function pick(i) {
+      // Chosen with a tap, the field lets go (the drawn keyboard goes down); chosen with Enter, the focus stays in it (A11Y-41).
+      function pick(i, key) {
         input.value = items[i].text;
         open(false);
-        input.blur();
+        if (!key) input.blur();
+        else if (P.view === "mobile" && P.keyboard) P.keyboard(input, false);
         self.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { value: input.value, kind: items[i].kind } }));
       }
       input.addEventListener("focus", function () {
@@ -110,7 +112,7 @@
         if (box.hidden && e.key === "ArrowDown") { draw(); return; }
         if (e.key === "ArrowDown" && items.length) { e.preventDefault(); mark((active + 1) % items.length); }
         else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); mark((active - 1 + items.length) % items.length); }
-        else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(active); }
+        else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(active, true); }
         else if (e.key === "Escape") open(false);
       });
     }

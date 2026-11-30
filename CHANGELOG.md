@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 21:04
+
+- **Files:** `05_Prototype/components/place-field.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`
+- **Change:** Accessibility pass on today's additions (rule 54): the focused place field stops under the band (A11Y-40); Enter on a suggestion keeps the focus in the field (A11Y-41); the suggestion reached by keyboard is outlined (A11Y-42); the band, the tabs and the Profile cards wrap at 200% text (A11Y-43); the profile icon shows its focus ring on Profile (A11Y-44). Doubts 17–20 left to Marco in the report.
+- **Why:** AGENTS.md instruction 54, after changes to the components and the style; the agent's own fixes.
+
 ## 2026-11-30 21:01
 
 - **Files:** `05_Prototype/components/lock-phone.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
