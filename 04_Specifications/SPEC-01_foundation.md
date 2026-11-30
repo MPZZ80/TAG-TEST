@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 18:46
+date: 2026-11-30 19:53
 method: synthesis
 status: draft
 grade: n/a
@@ -147,7 +147,8 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<page-head>` | The head of a page: the way back, the title, the line under it, a state badge and the notes of the whole page | what the specification passes | the way back | every specification |
 | `<lock-phone>` | The fake phone of the lock screen, holding `<message-preview>` | `clock` | none | the specifications that use `<message-preview>` |
 | `<trip-list>` | The trips as `<trip-card>`s; on Trips, also the mark of the trip followed today and the choice to move it, rename in a field, delete asked first (shown, not kept) | `profile.trips`, `profile.doors` | "Follow today", rename, delete | SPEC-04, SPEC-17 |
-| `<way-strip>` | A way as one row of segments, each in the colour of its means | the legs of one way of `ways.search.ways[]` | none | SPEC-08 (in each row of `<way-results>`, and on Way detail), SPEC-09 |
+| `<way-strip>` | A way as one row of segments, each in the colour of its means | the legs of one way of `ways.search.ways[]` | none | SPEC-08 (in each row of `<way-results>`, on the time axis) |
+| `<way-chain>` | A way as a chain of its legs, as in the results of Google Maps (Marco, 2026-11-30): the means icon, the operator's mark, the line badge in the line's colour, "›" between legs, the minutes by the icon of a leg with no line | the legs of one way of `ways.search.ways[]` (`operator`, `line`, `colour`), `operators` | none | SPEC-08 (in each row of `<way-results>`), SPEC-09 (in `<way-summary>`) |
 
 - **Datasets in `data/`, all mock.** Invented but plausible, consistent with the stories and the evidence, for one commuter, the Verona–Milan commuter, so that every page tells the same story. Real data from a client go into the same datasets with the same fields. The datasets two or more specifications read:
 
@@ -157,6 +158,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `runs` | The runs of the commuter's trips, planned, their real state in each scenario as facts, and the other ways to make each leg | `service`, `operator`, `from`, `to`, `dep`, `arr`, `platform_dep`, `usual_platform`, `platform_arr`, `usual_delay{minutes, runs}`, `approach[]`, `stops[{name, time, lat, lon}]`, `alternatives[{id, mode, service, operator, from, to, dep, arr, door_arrival, ticket_valid, cost, source, note, fullness, fullness_level, fullness_source, legs_after[], route[]}]`, `by_scenario.<key>{state, delay, exp_dep, exp_arr, platform, platform_may_change, position, reason, facts[]}` | SPEC-02 to SPEC-07, SPEC-09, SPEC-14 |
 | `connections` | The change on the usual trip and its state in each scenario | `station`, `from_run`, `to_run`, `walk_minutes`, `board_where`, `by_scenario.<key>{state, margin, next_dep, door_arrival, warn_at}` | SPEC-04, SPEC-07, SPEC-09 |
 | `ways` | The ways from door to door for a search, and, for the ways out when the trip breaks, the run they replace and the last way | `search{from, to, day, when, time, back_after, ways[]}` (`when`: leave after or arrive by), `ways_out{run, last_way}` (the ways out are the alternatives of that run in `runs`) | SPEC-05, SPEC-08, SPEC-10 |
+| `operators` | The operators that run the legs of the ways, each with a mark drawn in its colours in place of the real logo | `{id: {name, mark, bg, fg}}` | SPEC-08, SPEC-09 |
 | `tickets` | The tickets the commuter holds, bought in the product or entered | `[{id, title, covers, seller, entered, state, code, moves[{to, cost}], no_move}]` | SPEC-10, SPEC-12 |
 | `leg_events` | What changes a car or walking leg in each scenario: traffic, accidents, works, closed streets | `<trip>-<leg>.by_scenario.<key>[{kind, text, extra_minutes, detour, source, time, status, at, detour_route}]` | SPEC-02, SPEC-04 |
 | `notifications` | The messages that reach the commuter when the product is closed | `<screen>.<scenario or any>[{channel, text, page}]` (`page`: where the message leads) | the specifications that use `<message-preview>` |

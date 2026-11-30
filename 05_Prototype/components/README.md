@@ -24,7 +24,7 @@ The web components of the prototype, one file per component, named after its tag
 | `claim-conditions.js` | `<claim-conditions>`: the modal with the operator's conditions, the message that the claim is filed on the operator's website, and "File claim" (does nothing) | SPEC-12 | SPEC-12 |
 | `stop-track.js` | `<stop-track>`: on the leg in progress of Today, "N stops to <stop>" with a chevron; the stops on the line of the leg with a moving cursor, delays on the names and the minutes to each | SPEC-14 | SPEC-14, SPEC-04 |
 | `lock-trip-card.js` | `<lock-trip-card>`: on the lock screen, the card of the leg under way: means and line, the stops left to get off or to the change, a bar of progress, arrival and minutes left | SPEC-04 | SPEC-04, SPEC-07 |
-| `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
+| `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way, with `<way-chain>`; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
 | `missing-setup.js` | `<missing-setup>`: what is missing and where it is set up | SPEC-01 | every specification |
@@ -52,8 +52,9 @@ The web components of the prototype, one file per component, named after its tag
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |
 | `sources-dialog.js` | `<sources-dialog>`: the dialog with what each source says, opened from the info button of `<run-card>` | SPEC-02 | SPEC-02 |
 | `alternative-detail.js` | `<alternative-detail>`: an alternative's details, its route, the trip with it, the arrival at the door, "Choose this way" | SPEC-02 | SPEC-02 |
-| `way-strip.js` | `<way-strip>`: a way as one row of segments, each as long as its leg, the waits in grey | SPEC-01 | SPEC-08 (on the time axis of the ways found), SPEC-09 |
-| `way-results.js` | `<way-results>`: the ways found, one compact row each (strip, times, length, price), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
+| `way-strip.js` | `<way-strip>`: a way as one row of segments, each as long as its leg, the waits in grey | SPEC-01 | SPEC-08 (on the time axis of the ways found, under `<way-chain>`) |
+| `way-chain.js` | `<way-chain>`: a way as a chain of its legs, as in Google Maps: means icon, operator mark (`data/operators.js`), line badge in the line's colour, the minutes of a leg with no line, "›" between legs | SPEC-01 | SPEC-08 (each row of `<way-results>`), SPEC-09 (`<way-summary>`) |
+| `way-results.js` | `<way-results>`: the ways found, one row each as in Google Maps (total time large with the price under it, times, `<way-chain>`, the strip on the time axis), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
 | `ticket-list.js` | `<ticket-list>`: the tickets held, the way to book, adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |
 | `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>` | SPEC-01 | the lock screen |

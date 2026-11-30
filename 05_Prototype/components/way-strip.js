@@ -1,7 +1,7 @@
 /*
  * Component: <way-strip>
  * Defined in: SPEC-08 (Architecture)
- * Used by: SPEC-08 (in each row of <way-results>, on the time axis), SPEC-09 (in <way-summary> on Way detail)
+ * Used by: SPEC-08 (in each row of <way-results>, on the time axis, under <way-chain>)
  * Reads: the legs of a way, `[{mode, text, minutes, wait_before}]`, set on `.legs`
  * Reacts to: none
  */

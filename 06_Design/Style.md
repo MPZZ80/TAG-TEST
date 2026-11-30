@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 01:20
+date: 2026-11-30 19:53
 method: synthesis
 status: draft
 grade: n/a
@@ -12,6 +12,8 @@ related: [Style_instructions.md, SPEC-01_foundation.md, Prototype_Instructions.m
 # Style
 
 The base of the design library of the prototype: the look, the tokens and the components, taken from the nine images Marco selected in [01_Moodboard/Selected_Style/](01_Moodboard/Selected_Style/) and from his note on each, following [Style_instructions.md](Style_instructions.md). Pages are those of the information architecture of [SPEC-01](../04_Specifications/SPEC-01_foundation.md#information-architecture).
+
+**Revised on 2026-11-30 (Marco):** the rows of the ways found follow the public transport results of Google Maps, from two screenshots Marco shared: the total time large with the price under it, the chain of the legs with means icons, operator marks and line badges, the walking minutes between them; the time axis stays under the chain ("Timeline of ways" and "Chain of a way" below). The look (white, green band) does not change; the dark theme of the screenshots is not taken.
 
 **Revised on 2026-11-23 (Marco):** after seeing the prototype, Marco asked to set the style of everything on the three screens of transit-itinerary ("usa questa schermata per impostare lo stile di tutto": "use this screen to set the style of everything"). The look below now comes from those screens; Traderepublic_1 and _2 are no longer the reference for the look, and the patterns taken from the other images stay.
 
@@ -142,12 +144,22 @@ A field floating at the top of the map: magnifier, "Where to?", the two addresse
 - **Pages:** Ways (PG-05); the "Plan a trip" search of Today when nothing is set up (PG-01).
 - **Source:** 1Jelbi-Home. The round coloured icons of Jelbi are not taken; the chips follow Principle 1.
 
-### Timeline of ways `<ways-timeline>`
+### Timeline of ways `<way-results>`
+
+**Revised on 2026-11-30 (Marco), after Google Maps:** each way is a row in two columns. Left, the total time in `--size-display` 600, the hours over the minutes ("2h" / "3m", the minutes at `--size-card-title`), and under it the price (`--size-small`, `--colour-muted`). Right: departure – arrival (`--size-text` 600, tabular) with the state badges; the chain of the way (`<way-chain>`, below); under the chain, the way on the shared time axis as described next, smaller (segments 1.5rem high), so the ways can be compared. Rows are divided by `--colour-line`.
 
 The results laid out on a shared time axis: times along the top (`--size-caption`, `--colour-muted`); each way is a row of segments starting at its departure and as long as its duration. Walking is a `--colour-walk` segment with a walking icon; waiting a `--colour-wait` segment with a clock; a ride a segment in the line colour with its line badge, the badge text white or black by contrast. Under the row, left: "Go in 3 min" (`--size-text`, 600, the minutes in `--colour-ok` with the live icon when live); right: the duration (`--colour-muted`). Ways that start later are indented by their start time, with a dotted lead-in. At the end, "Find more trips" (a `--colour-field` row) and, under "Other options", walking or car alone.
 - **States:** live / scheduled time; late (the minutes in `--colour-warn`); cancelled (the row struck through, `--colour-bad` label); tight connection (`--colour-warn-fill` mark at the change).
 - **Pages:** Ways (PG-05).
 - **Source:** transit-hero, centre; transit-itinerary, left.
+
+### Chain of a way `<way-chain>`
+
+The way as a chain of its legs, as Google Maps shows it (Marco, 2026-11-30): for each leg the means icon (24 px, `--colour-text`, line icons of "Icons"), the operator's mark, then the line badge; "›" in `--colour-muted` between legs; a leg with no line (walking, a car, a scooter) shows its minutes small by the icon. The chain wraps onto a second line when it does not fit.
+- **Operator mark:** a tile 1.75rem high, radius 0.375rem, a short text (`--size-caption`, 800) in the operator's colours from `data/operators.js`, with a faint inner outline so a white mark shows on white. Drawn in place of the real logo; a real logo from a client takes its place.
+- **Line badge:** as `<line-badge>` below, 1.75rem high, radius 0.375rem, white text 700 on the line's colour from the data, the means colour as fallback.
+- **Pages:** Ways found (PG-18) and the set-up, in each row; Way detail (PG-06), in the card over the map.
+- **Source:** Google Maps, public transport results (screenshots shared by Marco, 2026-11-30).
 
 ### Departures by stop `<stop-departures>`
 
@@ -269,7 +281,8 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
 5. **Durations of motion** are proposals.
 6. **Not taken, not mentioned by the notes:** Jelbi's bottom tab bar and the crowding question of transit-live-activity.
 7. **Departures by stop** is placed on Ways and Station; Marco's note says only "the search results", so the place is a proposal.
-8. **Segments to scale and icons.** The ways in the data have no minutes per leg and the prototype has no icon set: the segments share their row by their text, and walking shows its words, not the walking icon.
+8. **Segments to scale and icons.** Since 2026-11-30 the legs have their minutes and the chain of a way draws the means icons (walk, train, underground, tram, bus and coach, car, scooter); the segments of the time axis still show words, not icons.
+9. **Operator marks** are drawn tiles in colours estimated by eye, not the operators' logos; whether to use real logos (trademarks) is left to Marco.
 
 ## Connections
 

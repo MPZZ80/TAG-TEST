@@ -417,6 +417,8 @@ DATA.ui_text = {
     arrival: "Arrival at {door}",
     planned_arrival: "Planned: {time}",
     expected_arrival: "Expected, at real times: {time}",
+    row_times: "{dep} – {arr}",
+    dur_h: "{h}h", dur_m: "{m}m",
     with_works: "{text}, from {from}: +{minutes} min, at {door} around {time}.",
     none: "No real times recorded for this way yet: only the planned times are shown.",
     details: "Real times and booking"

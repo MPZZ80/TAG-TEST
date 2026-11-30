@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 10:44
+date: 2026-11-30 19:58
 method: review
 status: draft
 grade: n/a
@@ -14,6 +14,8 @@ related: [Prototype_Instructions.md, Style.md]
 A WCAG 2.2 level AA pass on the prototype in `05_Prototype/`, run on 2026-11-29 after Marco said that in the mobile view the elements look too small for the size of the phone. Fixes were made in `css/style.css` only, through its tokens and shared rules. Where a fix would change the look of `06_Design/Style.md` beyond making things larger, it was left open and listed under "Doubts for Marco".
 
 A second pass ran on 2026-11-30 on what was added or changed after the first (commits `72f58eb` to `8437281`) and on the pages named for it: Set-up, Ways found, Ways, Claims (with its modal), Tickets (fare advice), Trips (follow, rename, delete), Today (the stops of the leg in progress) and Way detail (way facts, way actions, tolls). Its findings are A11Y-24 to A11Y-35. This time a few components were changed as well as the stylesheet, where their own markup caused the problem (names of controls, dialogs, focus).
+
+A third pass ran on 2026-11-30 evening on the new chain of legs (`<way-chain>`: means icons, operator marks from `data/operators.js`, line badges in the line's colour, minutes as `<sub>`), the restyled rows of `<way-results>` (Ways found, and the set-up trip step with radios), `<way-summary>` on Way detail and the CSS block "The ways found, one row each". Pages: `results.html` (`scenario=on_time`, `none`, `when=arrive_by&time=08:30`), `setup.html?step=trip` (`scenario=none`, `on_time`), `way.html?way=W1`, `W5`, `W6`, at 390px and 320px, at 320px with 200% text, and in the desktop view at 1280px. Its findings are A11Y-36 to A11Y-38.
 
 ## Scope
 
@@ -65,10 +67,15 @@ Severity: **high** blocks or seriously hinders use; **medium** fails AA; **low**
 | A11Y-33 | Chips (weekdays and others) | Focus ring | 2.4.7 | 2px, the rest of the page 3px | one ring | low | `.chip:has(input:focus-visible)` outline 2px → 3px | fixed |
 | A11Y-34 | Today (`<stop-track>`) | The cursor that moves along the stops, and the countdowns | 2.2.2 (level A) | starts on its own and moves for more than 5 seconds (one simulated minute every 0.6 s); with reduced motion it still jumps 5 minutes every 2 s, without the slide | a way to pause, or exempt as real-time information | medium | With reduced motion asked, the cursor and the countdowns stay still at the hour of the scenario (`stop-track.js`) | fixed, Marco's choice (b), 2026-11-30 |
 | A11Y-35 | Ways found, Set-up trip step | Names in the segments of a compact row ("high-speed 970…", "…scooter 3") | 1.4.10 | cut at 320px, a little at 390px | the content still available | low | None: the full legs are in the row's name for screen readers and on Way detail | accepted, Marco's choice (a), 2026-11-30; icons or short names when icons for the means exist |
+| A11Y-36 | Ways found, Set-up trip step (`<way-results>`) | The rows at 200% text: the left column of time and price (4.75rem) leaves the chain and the axis no room | 1.4.4, 1.4.10 | 84px of horizontal scroll on Ways found, 164px on the set-up trip step, at 320px | none | medium | `way-results { container-type: inline-size }` and `@container (max-width: 15rem)`: time and price go on one line above the rest, the axis starts at the left. In rem, so at 100% text no width from 320px is affected (checked: 390px and 320px unchanged) | fixed |
+| A11Y-37 | Ways found, Set-up trip step (`<way-results>`) | The row's name (`aria-label` on the link, on the radio) replaces its content | 1.3.1, 4.1.2 | "Best for you", "Arrives after …", "Sold out", the operators and lines of the chain, the road and tolls, "Searched in …" not read | the same information as on screen | medium | The column of the row (`.way-main`) gets an id and the link or radio `aria-describedby` to it: read after the name. The time strip stays hidden | fixed |
+| A11Y-38 | `<way-chain>` | The minutes of a leg with no line ("15" by the car, "5" by the walk) | 1.3.1 | shown with no unit; the car's minutes are not in the chain's name ("Car 6 km") | understandable | low | None: the name says the leg, and the length is in the row's name and on Way detail. See Doubt 13 | needs Marco's decision |
 
 Passed without changes: line height of body text 1.4 (1.4.12); state colours always carry a word (1.4.1); `width=device-width, initial-scale=1` on every page, zoom never blocked (1.3.4); muted, accent, warn, bad and line colours on white and on the field colour (4.6–17:1); white on train, coach, underground and car segments (5.1–11.3:1); the hidden gear of the desktop view appears on focus (2.4.11); the other screens at 200% text zoom.
 
 Passed in the second pass without changes: the delay on a stop's name in red, `--colour-bad` on white 4.8:1, and always as text ("+18 min"); the muted countdowns 5.2:1; the later time in `--colour-warn` 5.4:1; chips on (white on green) 5.1:1, off 15.5:1; badges 4.6–5.1:1; the dots of the stops on the line of the leg (train red on white 7.1:1); the chevron summary of the stops 44px high, the cursor hidden from screen readers; the radios of the compact rows named "Choose: <way>", sold-out ways disabled; the steps of the set-up mark the current one with `aria-current="step"`; status messages with `role=status` on Trips, Way detail, Tickets and the set-up trip step; transitions off under `prefers-reduced-motion`; "File claim" still does nothing, as Marco asked.
+
+Passed in the third pass without changes: white on the line badges 4.6–8.1:1 (`#c8102e` 5.9, `#1a6e3a` 6.3, `#9b1b30` 8.1, `#1a7f3c` 5.1, `#295f84` 6.9, `#b35f0b` 4.6); the means icons in `--colour-text` 17:1; the "›" between legs in `--colour-muted` 5.2:1; the operator marks are logotypes (exempt from 1.4.3); badges 15px, marks and minutes 14px, nothing below 14px; the rows are 187–254px high links or labels, the whole row is the target; focus ring on the row link and on the radio; `<way-chain>` `role=img` with the legs and operators as its name; the handle of `<way-summary>` 44px high with `aria-expanded`; no horizontal scroll at 390px, 320px or 1280px. The stops table of Way detail scrolls at 200% text (A11Y-22, unchanged).
 
 ## Changes made
 
@@ -114,6 +121,14 @@ Second pass (2026-11-30):
 | `components/confirm-choice.js`, `claim-conditions.js`, `sources-dialog.js`, `ticket-show.js` | `<dialog>` | no name | `aria-label` from the dialog's title |
 | `components/fare-advice.js` | count of days | — | `aria-live="polite"` |
 
+Third pass (2026-11-30):
+
+| File | Rule or markup | Old | New |
+| --- | --- | --- | --- |
+| `css/style.css` | `way-results` | — | `container-type: inline-size` |
+| `css/style.css` | `@container (max-width: 15rem)` (new), after `way-results[choose] .way-axis` | — | one column: `.way-time` in a row, `.way-fare` no top margin, `.way-axis` no left margin; with a radio, the radio spans two rows |
+| `components/way-results.js` | `.way-main` of each row | — | `id` `way-row-<id>` or `way-choose-<id>`; `aria-describedby` on the link or the radio |
+
 No text, flow or visible behaviour changed, so no specification needed an update (AGENTS rule 53).
 
 The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototype") still show the old sizes and need the same update when Marco accepts them.
@@ -133,6 +148,9 @@ The tokens of `06_Design/Style.md` ("Typography" table, "Tokens for the prototyp
 
 11. **The moving cursor of the stops (A11Y-34), decided on 2026-11-30: (b).** It starts by itself and keeps moving while the page is open. In the product it would follow the real vehicle, which counts as real-time information and is exempt from 2.2.2; in the prototype it is sped up, so it moves visibly for up to a minute. Options: (a) keep it, as a simulation of real time; (b) under `prefers-reduced-motion` keep the cursor still at the hour of the scenario, so nothing moves on its own; (c) add a pause control. Recommendation: (b), a few lines in `<stop-track>`, nothing changes for the others.
 12. **Cut names in the compact rows (A11Y-35), decided on 2026-11-30: (a).** On a narrow phone the segment names are cut with an ellipsis, as the compact rows were asked to stay on one strip. Options: (a) leave them, since the full legs are in the row's name and on Way detail; (b) show only the means icon or a short name in a segment when it does not fit; (c) let the strip wrap onto two lines. Recommendation: (a) for now; (b) when icons for the means exist.
+13. **Minutes with no unit in the chain (A11Y-38), open.** By a leg with no line the chain shows its minutes as a small number ("15" by the car, "5" by the walk), as in Google Maps; the chain's spoken name reads the leg's text ("Car 6 km"), which for the car leaves out its 15 minutes. Options: (a) leave it, as the reference does; (b) add the minutes to the chain's name ("Car 6 km, 15 min"); (c) also show "min" by the number. Recommendation: (b), a few characters in `<way-chain>`, nothing changes on screen. Not applied: it changes what is read.
+14. **What a row reads (A11Y-37), applied.** The row keeps its short name and now reads its column as a description after it, so the times are said twice ("07:20 → 09:23 …" in the name, "07:20 – 09:23" in the description). Options: keep; or drop the `aria-label` so that the row reads only what is on screen. Recommendation: keep, the name stays short for a quick scan.
+15. **The "›" at the end of a line, cosmetic.** When the chain wraps, a "›" can be left at the end of a line. Not a failure; can be left.
 
 ## Connections
 

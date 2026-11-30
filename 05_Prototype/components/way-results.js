@@ -3,7 +3,7 @@
  * Defined in: SPEC-08 (Architecture)
  * Used by: SPEC-08, on the Results page; SPEC-01, in the trip step of the set-up (attribute `choose`)
  * Reads: `DATA.ways.search` (the ways), `DATA.profile.own_rules.max_changes` once set up; the search in `.query`
- *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-strip>;
+ *   `{when, time, exclude[]}`, by default from the address (?when=&time=&exclude=) or the dataset; holds <way-chain> and <way-strip>;
  *   for a way the commuter drives, its road and tolls by the price (SPEC-15); every strip on one time axis (rule 10)
  * Reacts to: tapping a way, which opens its detail (way.html); with `choose`, tapping selects it and sends "way-choose"
  *   with the way. Attribute `chosen`: the id of the way selected at the start
@@ -47,7 +47,7 @@
     return fit.sort(function (a, b) { return a.minutes - b.minutes; })[0] || null;
   }
 
-  // <way-results>: every way found, one compact row each: the legs as a strip, times, length, price; the best marked.
+  // <way-results>: every way found, one row each: length and price, times, the chain of means, the strip; the best marked.
   class WayResults extends HTMLElement {
     connectedCallback() {
       const self = this, choose = this.hasAttribute("choose");
@@ -82,6 +82,7 @@
       // The best first, then the order of the search.
       (top ? [top].concat(ways.filter(function (w) { return w !== top; })) : ways).forEach(function (w) {
         const li = list.appendChild(P.el("li"));
+        const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown });
         let row;
         if (choose) {
           row = li.appendChild(P.el("label", "way-row"));
@@ -90,27 +91,42 @@
           radio.name = "way-choice";
           radio.disabled = !!w.sold_out;
           radio.checked = self.getAttribute("chosen") === w.id;
-          radio.setAttribute("aria-label", W.choose + ": " + w.label);
+          radio.setAttribute("aria-label", W.choose + ": " + w.label + ", " + said);
           radio.addEventListener("change", function () { self.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: w } })); });
         } else {
           row = li.appendChild(P.link("way.html", "", { way: w.id, from: P.params.get("from") || "", to: P.params.get("to") || "",
             when: q.when, time: q.time, exclude: q.exclude.join(",") }));
           row.classList.add("way-row");
-          row.setAttribute("aria-label", w.label);
+          row.setAttribute("aria-label", w.label + ", " + said);
         }
-        const lane = row.appendChild(P.el("div", "way-lane"));
+        // Left: the time the way takes, large, and its price under it; right: the times, the chain of means with the
+        // operators and lines, then the way on the shared time axis (Marco, 2026-11-30, from the results of Google Maps).
+        const h = Math.floor(w.minutes / 60), m = w.minutes % 60;
+        const big = row.appendChild(P.el("p", "way-time"));
+        if (h) big.appendChild(P.el("span", "way-h", P.fill(W.dur_h, { h: h })));
+        big.appendChild(P.el("span", h ? "way-m" : "way-h", P.fill(W.dur_m, { m: m })));
+        big.appendChild(P.el("span", "way-fare", w.fare || W.fare_unknown));
+        const main = row.appendChild(P.el("div", "way-main"));
+        // The name of the row says the way, times and price; the badges, operators, lines and road are read after it (A11Y-37).
+        main.id = "way-" + (choose ? "choose-" : "row-") + w.id;
+        (choose ? row.querySelector("input") : row).setAttribute("aria-describedby", main.id);
+        const line = main.appendChild(P.el("p", "way-line", P.fill(W.row_times, { dep: w.dep, arr: w.arr_door })));
+        if (w === top) line.appendChild(P.el("span", "badge badge-active", W.best));
+        if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
+        else if (q.when === "arrive_by" && min(w.arr_door) > min(q.time)) line.appendChild(P.el("span", "badge", P.fill(W.late, q)));
+        const chain = document.createElement("way-chain");
+        chain.legs = w.legs;
+        main.appendChild(chain);
+        const lane = main.appendChild(P.el("div", "way-lane"));
+        lane.setAttribute("aria-hidden", "true");
         const strip = document.createElement("way-strip");
         strip.legs = w.legs;
         strip.style.marginLeft = ((min(w.dep) - t0) / span * 100) + "%";
         strip.style.width = (w.minutes / span * 100) + "%";
         lane.appendChild(strip);
-        const line = row.appendChild(P.el("p", "way-line", P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown })));
-        if (w === top) line.appendChild(P.el("span", "badge badge-active", W.best));
-        if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
-        else if (q.when === "arrive_by" && min(w.arr_door) > min(q.time)) line.appendChild(P.el("span", "badge", P.fill(W.late, q)));
         // The road a driven way takes and its tolls or stickers, by the price (SPEC-15).
-        if (w.tolls !== undefined) row.appendChild(P.el("p", "meta way-toll", P.fill(W.road, { road: w.road }) + " · " + tollText(w)));
-        if (w.searched) row.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
+        if (w.tolls !== undefined) main.appendChild(P.el("p", "meta way-toll", P.fill(W.road, { road: w.road }) + " · " + tollText(w)));
+        if (w.searched) main.appendChild(P.el("p", "meta", P.fill(W.searched, w.searched)));
       });
       const hidden = all.length - ways.length;
       if (hidden) this.appendChild(P.el("p", "meta", P.fill(W.hidden, { n: hidden })));

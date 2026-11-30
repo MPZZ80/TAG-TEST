@@ -277,22 +277,49 @@ way-strip { display: flex; gap: 2px; margin: var(--space-2) 0; }
 .key-tram { background: var(--colour-tram); color: var(--colour-surface); }
 .key-scooter { background: var(--colour-scooter); color: var(--colour-surface); }
 
-/* The ways found, one compact row each: the strip, then times, length and price on one line (Marco, 2026-11-29). */
+/* The ways found, one row each, as in the results of Google Maps (Marco, 2026-11-30): left, the time the way takes,
+   large, with the price under it; right, the times, the chain of means, then the way on the shared time axis. */
 .way-rows { list-style: none; margin: var(--space-2) 0; padding: 0; }
 .way-rows li { border-bottom: 1px solid var(--colour-line); }
-.way-row { display: block; padding: var(--space-2) 0; color: inherit; text-decoration: none; }
-label.way-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); align-items: center; }
-label.way-row > :not(input) { grid-column: 2; }
-.way-row way-strip { margin: 0 0 var(--space-1); }
+.way-row { --way-time: 4.75rem; display: grid; grid-template-columns: var(--way-time) minmax(0, 1fr); column-gap: var(--space-3); align-items: start; padding: var(--space-3) 0; color: inherit; text-decoration: none; }
+label.way-row { grid-template-columns: auto var(--way-time) minmax(0, 1fr); column-gap: var(--space-2); }
+label.way-row input { align-self: center; }
+.way-time { margin: 0; display: flex; flex-direction: column; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.way-h { font-size: var(--size-display); font-weight: 600; }
+.way-m { font-size: var(--size-card-title); font-weight: 600; }
+.way-fare { margin-top: var(--space-2); font-size: var(--size-small); color: var(--colour-muted); }
+.way-main { min-width: 0; }
+.way-line { margin: 0; font-size: var(--size-text); font-weight: 600; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.way-row .meta { margin: var(--space-1) 0 0; }
+/* The chain of means: icon, the operator's mark, the line badge; walking and legs with no line with their minutes. */
+way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-2) 0; }
+.chain-leg { display: inline-flex; align-items: center; gap: 3px; }
+.chain-icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.chain-mark { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 4px; justify-content: center; border-radius: 0.375rem; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); font-size: var(--size-caption); font-weight: 800; letter-spacing: -0.02em; }
+.chain-line { display: inline-flex; align-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 var(--space-2); justify-content: center; border-radius: 0.375rem; color: var(--colour-surface); font-size: var(--size-small); font-weight: 700; }
+.chain-min { font-size: var(--size-caption); font-weight: 600; vertical-align: baseline; align-self: flex-end; }
+.chain-sep { color: var(--colour-muted); font-size: var(--size-text); }
 /* The time axis of the ways found: each strip starts at its departure and is as long as the way takes (SPEC-08 rule 10). */
 .way-lane { width: 100%; }
-.way-lane way-strip { gap: 1px; }
-.way-lane .key { min-width: 0; padding: var(--space-1) 3px; justify-content: flex-start; display: block; line-height: 1.75rem; }
+.way-lane way-strip { gap: 1px; margin: 0; }
+.way-lane .key { min-width: 0; min-height: 1.5rem; padding: 0 3px; justify-content: flex-start; display: block; line-height: 1.5rem; font-size: var(--size-caption); }
 .key-wait { background: var(--colour-wait); min-height: 0; padding: 0; }
-.way-axis { display: flex; justify-content: space-between; margin: var(--space-2) 0 0; font-size: var(--size-caption); color: var(--colour-muted); }
-.way-row .key { min-height: 1.75rem; font-size: var(--size-caption); }
-.way-line { margin: 0; font-size: var(--size-small); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-.way-row .meta { margin: var(--space-1) 0 0; }
+/* The two ends of the axis, over the column of the strips. */
+.way-axis { display: flex; justify-content: space-between; margin: var(--space-2) 0 0 calc(4.75rem + var(--space-3)); font-size: var(--size-caption); color: var(--colour-muted); }
+way-results[choose] .way-axis { margin-left: calc(4.75rem + 1.25rem + 2 * var(--space-2)); }
+/* With large text the left column leaves no room: the time and price go above the rest, on one line (WCAG 1.4.10, A11Y-36).
+   In rem, so it follows the text size; at 100% text no phone from 320px is affected. */
+way-results { container-type: inline-size; }
+@container (max-width: 15rem) {
+  .way-row { grid-template-columns: minmax(0, 1fr); }
+  label.way-row { grid-template-columns: auto minmax(0, 1fr); }
+  label.way-row input { grid-row: span 2; }
+  label.way-row > .way-time, label.way-row > .way-main { grid-column: 2; }
+  .way-time { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+  .way-fare { margin-top: 0; }
+  .way-axis { margin-left: 0; }
+  way-results[choose] .way-axis { margin-left: calc(1.25rem + var(--space-2)); }
+}
 
 /* Chips that can be turned on and off: the means of transport, the weekdays (the filters of a map app). */
 fieldset { border: 0; padding: 0; margin: var(--space-3) 0; }

@@ -1,0 +1,20 @@
+/*
+ * Dataset: operators
+ * What it holds: the operators that run the legs of the ways found, each with a small mark drawn in its brand colours
+ *   (a short text on a tile), in place of the real logo, shown before the line badge of a leg (Marco, 2026-11-30, from
+ *   the results of Google Maps). Real logos from a client replace `mark`, `bg` and `fg` with an image.
+ * Used by: <way-chain> (results.html, setup.html, way.html)
+ * Fields: {id: {name, mark, bg, fg}}; name: what a screen reader says; mark: the short text on the tile; bg, fg: its colours
+ * Source: mock; colours approximate the operators' own, by eye.
+ * Updated: 2026-11-30
+ */
+window.DATA = window.DATA || {};
+DATA.operators = {
+  trenitalia: { name: "Trenitalia", mark: "FS",    bg: "#ffffff", fg: "#c8102e" },
+  italo:      { name: "Italo",      mark: "italo", bg: "#9b1b30", fg: "#ffffff" },
+  atm:        { name: "ATM Milano", mark: "M",     bg: "#e3001b", fg: "#ffffff" },
+  atv:        { name: "ATV Verona", mark: "ATV",   bg: "#004f9f", fg: "#ffffff" },
+  flixbus:    { name: "FlixBus",    mark: "FLIX",  bg: "#73d700", fg: "#1c1c1e" },
+  blablacar:  { name: "BlaBlaCar",  mark: "Bla",   bg: "#054752", fg: "#ffffff" },
+  lime:       { name: "Lime",       mark: "lime",  bg: "#00c43a", fg: "#1c1c1e" }
+};
