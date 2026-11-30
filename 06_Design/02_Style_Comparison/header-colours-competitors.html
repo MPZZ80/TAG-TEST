@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Compare: the header candidates of the prototype next to the App Store screenshots of nine official mobility apps.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/header-colours-competitors.html.
+     The screenshots are in competitors/, kept locally and not in Git (copyright). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Header colours — prototype and official apps</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 20px; color: #6d6d72; }
+  .row { display: grid; grid-template-columns: 170px repeat(4, 260px); gap: 16px; margin-bottom: 20px; align-items: start; }
+  .label b { display: block; font-size: 16px; }
+  .label span { display: inline-block; width: 14px; height: 14px; vertical-align: middle; margin-right: 6px; border: 1px solid #c8c8cc; }
+  img { width: 260px; display: block; border: 1px solid #c8c8cc; }
+  .frame { width: 260px; height: 466px; overflow: hidden; border: 1px solid #c8c8cc; background: #fff; position: relative; }
+  .frame iframe { width: 390px; height: 700px; border: 0; transform: scale(0.6667); transform-origin: 0 0; position: absolute; }
+  .frame small { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; padding: 4px 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Header colours: the prototype and the official apps</h1>
+<p>First row: the prototype's Trips page with the candidate headers. Then three App Store screenshots per app, as published (marketing frames included).</p>
+<div id="rows"></div>
+<script>
+  // Prototype candidates: [name, band, band text, sign]
+  const ours = [
+    ["Now · black", "#000000", "#ffffff", "#000000"],
+    ["PMS Black (warm)", "#2d2926", "#ffffff", "#2d2926"],
+    ["PMS 300 blue", "#005eb8", "#ffffff", "#005eb8"],
+    ["Blue band, black sign", "#005eb8", "#ffffff", "#000000"]
+  ];
+  // Apps: [file prefix, city · app, brand colour as listed in header-colours-apps.md]
+  const apps = [
+    ["tfl", "London · TfL Go", "#0019a8"],
+    ["ratp", "Paris · Bonjour RATP", "#0a0082"],
+    ["mta", "New York · MTA", "#0039a6"],
+    ["bvg", "Berlin · BVG Fahrinfo", "#f0d722"],
+    ["ns", "Netherlands · NS", "#ffc917"],
+    ["wien", "Vienna · WienMobil", "#e2002a"],
+    ["sbb", "Switzerland · SBB Mobile", "#eb0000"],
+    ["db", "Germany · DB Navigator", "#ec0016"],
+    ["atm", "Milan · ATM", "#e5501e"]
+  ];
+  const rows = document.getElementById("rows");
+  const row = (label) => { const r = document.createElement("div"); r.className = "row"; r.innerHTML = `<div class="label">${label}</div>`; rows.appendChild(r); return r; };
+
+  const r0 = row("<b>Prototype</b>Trips, candidate headers");
+  ours.forEach(([name, bg, fg, sign]) => {
+    const box = document.createElement("div"); box.className = "frame";
+    const f = document.createElement("iframe"); f.src = "../../05_Prototype/html/trips.html?view=app";
+    f.onload = () => {
+      const css = f.contentDocument.createElement("style");
+      css.textContent = `
+        :root { --colour-brand: ${bg}; --colour-brand-text: ${fg}; }
+        app-bar, .status-bar { background: ${bg} !important; color: ${fg} !important; }
+        .app-bar .meta, .app-brand { color: ${fg} !important; }
+        page-head h1 { background: ${sign}; color: #ffffff; box-shadow: inset 0 2px 0 #ffffff; }`;
+      f.contentDocument.head.appendChild(css);
+    };
+    box.appendChild(f);
+    box.insertAdjacentHTML("beforeend", `<small>${name}</small>`);
+    r0.appendChild(box);
+  });
+
+  apps.forEach(([id, name, colour]) => {
+    const r = row(`<b>${name}</b><span style="background:${colour}"></span>${colour}`);
+    [1, 2, 3].forEach(n => r.insertAdjacentHTML("beforeend", `<img src="competitors/${id}-${n}.jpg" alt="${name}, App Store screenshot ${n}">`));
+  });
+</script>
+</body>
+</html>

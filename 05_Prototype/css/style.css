@@ -233,6 +233,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent)
 .trip-head > h3 { flex: 1; }
 trip-card way-chain { margin: var(--space-1) 0; }
 trip-card > .button-small { margin-top: var(--space-2); }
+/* Edit trip: the name, the way, how often, Save; Delete at the bottom, apart, under a line. */
+.trip-edit .field { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); }
+.trip-delete { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--colour-line); }
 /* The line under the title with the page's action beside it. */
 .head-row { display: flex; align-items: center; gap: var(--space-3); }
 .head-row > p { flex: 1; margin: 0; }

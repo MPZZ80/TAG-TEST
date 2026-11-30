@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 00:03
+
+- **Files:** `05_Prototype/html/trip.html` (created), `05_Prototype/js/trip.js` (created), `05_Prototype/components/trip-edit.js` (created), `05_Prototype/components/trip-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** New page Edit trip (PG-22, `trip.html?trip=`), built from the new `<trip-edit>`: the name in a field, the way (`<way-chain>`, "Change the way" to Ways with the trip's doors), how often (`<trip-repeat>`), "Save", and "Delete this trip" at the bottom, asked first with `<confirm-choice>`; all shown, not kept. "Edit" on Trips now opens it. SPEC-17 rule 6, acceptance criteria, pages and components; PG-22 and `<trip-edit>` added to SPEC-01 and SPEC-00.
+- **Why:** Marco: Rename and Delete go on a page behind Edit, where the name and the rest of the trip's settings can be changed, with deleting it at the bottom, asked first; reason not stated.
+
 ## 2026-11-30 23:46
 
 - **Files:** `05_Prototype/components/trip-card.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/data/profile.js`, `05_Prototype/data/leg_events.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/common.js`, `05_Prototype/css/style.css`, `05_Prototype/html/trips.html`, `05_Prototype/html/today.html`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `06_Design/Style.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-17_trips.md`

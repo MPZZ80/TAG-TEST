@@ -41,7 +41,7 @@ DATA.ui_text = {
   // the tab bar; label_off: on a day with no travel; also: the pages reached from the section, which keep it marked
   nav: [
     { file: "today.html", label: "Today", label_off: "Next trip", also: ["run.html", "connection.html", "alternative.html"] },
-    { file: "trips.html", label: "Trips", also: ["ways.html", "results.html", "way.html", "setup.html"] },
+    { file: "trips.html", label: "Trips", also: ["ways.html", "results.html", "way.html", "setup.html", "trip.html"] },
     { file: "tickets.html", label: "Tickets", also: ["claims.html"] },
     { file: "alerts.html", label: "Alerts" }
   ],
@@ -273,6 +273,22 @@ DATA.ui_text = {
     legs: "{n} legs",
     made: "Made {repeat}.",
     followed_now: "{name} is now followed today. In this prototype it is not kept."
+  },
+  // the Edit trip page (PG-22, SPEC-17): one trip's name, way and how often; deleting it at the bottom (Marco, 2026-12-01)
+  trip_edit: {
+    title: "Edit trip",
+    back: "Trips",
+    none: "This trip is not in your list.",
+    name_label: "Name of the trip",
+    way: "The way",
+    change_way: "Change the way",
+    save: "Save",
+    saved: "Saved as \"{name}\". In this prototype it is not kept.",
+    delete: "Delete this trip",
+    delete_q: "Delete \"{name}\"?",
+    delete_text: "It is no longer followed or shown anywhere. Nothing changes until you say yes.",
+    deleted: "Deleted. In this prototype it is not kept: the trip comes back when you open Trips again.",
+    none_followed: "No trip is followed today until you choose one: Today will say so."
   },
   profile: {
     title: "Profile",

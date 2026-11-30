@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:46
+date: 2026-12-01 00:03
 method: synthesis
 status: draft
 grade: n/a
@@ -150,6 +150,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | `<tab-bar>` | The navigation (Information architecture, below) as a bar always at the bottom, an icon and a label per section, the section of the page open marked (also on the pages reached from it); in the mobile view, under it, the phone's home indicator (134 × 5pt in a safe area of 34pt) | `ui_text.nav` | none: plain links | every specification |
 | `<page-head>` | The head of a page: the way back, the title, the line under it with the page's one action beside it as a small button, a state badge and the notes of the whole page; while the page scrolls, the title stays under the band and gets smaller | what the specification passes | the way back | every specification |
 | `<lock-phone>` | The fake phone of the lock screen, holding `<message-preview>`; the way back to the app is "Open the app" or a tap on one of the messages (Marco, 2026-11-30) | `clock` | "Open the app", tapping a message | the specifications that use `<message-preview>` |
+| `<trip-edit>` | On Edit trip (PG-22): one trip's name in a field, its way with "Change the way", how often, "Save", and "Delete this trip" at the bottom, asked first (shown, not kept) | one trip of `profile.trips`, `profile.doors`, `operators` | "Save", "Change the way", "Delete this trip" | SPEC-17 |
 | `<trip-list>` | The trips as `<trip-card>`s; on Trips, also "Edit" by the name of each trip, the mark of the trip followed today and "Follow today" on the others (shown, not kept) | `profile.trips`, `profile.doors` | "Edit", "Follow today" | SPEC-04, SPEC-17 |
 | `<way-strip>` | A way as one row of segments, each in the colour of its means | the legs of one way of `ways.search.ways[]` | none | SPEC-08 (in each row of `<way-results>`, on the time axis) |
 | `<place-field>` | A place typed as in Google Maps (Marco, 2026-11-30): a field with a label; focused, "Your position" (with the attribute `position`) and the favourite places first; typing, the real places that match, with their kind and city, "Places © OpenStreetMap contributors" under them; arrow keys, Enter, Escape; in the mobile view it brings up `<phone-keyboard>` | `profile.doors` once set up (or the doors just typed in the set-up), `places` | focus, typing, choosing a place, which sends "change" | SPEC-01 (set-up: doors, trip), SPEC-08 (`<way-search>`), SPEC-17 |
@@ -210,6 +211,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-19 | **Splash** | The logo while the product opens | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
 | PG-20 | **Log in or register** | The welcome: log in, or create an account and add a way to pay, before the set-up; not shown again once logged in | The splash, while no one is logged in | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
 | PG-21 | **Profile** | Everything entered at registration and in the set-up: account, preferences, getting around, doors, own rules, channels, position, payment, each changed in the set-up | The profile icon at the top right of every page (Marco, 2026-11-30) | [SPEC-01](SPEC-01_foundation.md) (`<profile-summary>`) |
+| PG-22 | **Edit trip** | One trip: its name, its way and how often it is made, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) the whole page |
 | PG-17 | **Alternative** | One way to replace a leg that is late or cancelled: its details, a sketch of its route, the trip as it would become, and the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) the whole page |
 
 - **Pages, not layout:** the order above is the order of importance; where each part sits on the page is left to the design, except that on Today the trip of the day comes first, with nothing in front of it (F-11, F-24).

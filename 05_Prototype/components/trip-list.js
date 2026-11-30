@@ -3,7 +3,7 @@
  * Defined in: SPEC-17 (Architecture)
  * Used by: SPEC-04 (the other trips, under the trip of the day), SPEC-17 (the Trips page, with `manage`)
  * Reads: `DATA.profile.trips`; attributes `heading` (a title over the list), `exclude` (a trip left out), `manage`
- * Reacts to: with `manage`, "Edit" by the name of each trip (the trip's doors in the search of Ways), and "Follow today"
+ * Reacts to: with `manage`, "Edit" by the name of each trip (the Edit trip page, PG-22), and "Follow today"
  *   on each trip not followed, which moves the mark "Followed today" to it; shown, not kept
  */
 (function () {
@@ -32,11 +32,11 @@
         // The trip followed today, marked; "Follow today" on the others moves the mark (rule 2).
         title.appendChild(document.createTextNode(" "));
         const badge = title.appendChild(P.el("span", "badge badge-active", TR.monitored));
-        // "Edit" by the name: the trip's two doors in the search of Ways (Marco, 2026-11-30).
+        // "Edit" by the name: the Edit trip page, with its name, way, how often and Delete (Marco, 2026-12-01).
         const head = P.el("div", "trip-head");
         card.insertBefore(head, title);
         head.appendChild(title);
-        const edit = head.appendChild(P.link("ways.html", TR.edit, { from: P.doorName(t.from), to: P.doorName(t.to) }));
+        const edit = head.appendChild(P.link("trip.html", TR.edit, { trip: t.id }));
         edit.className = "button button-xs button-secondary";
         edit.insertAdjacentHTML("afterbegin", P.icon("pencil"));
         edit.setAttribute("aria-describedby", title.id);
