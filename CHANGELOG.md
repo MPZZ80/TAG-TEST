@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:36
+
+- **Files:** `06_Design/02_Style_Comparison/header-colours.html`, `06_Design/02_Style_Comparison/header-colours-today.png`, `06_Design/02_Style_Comparison/header-colours-trips.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** Files created: a comparison of the header (band and title sign) in ten NYCTA manual colours, as a page that recolours the prototype in frames and as screenshots of Today and Trips; README rows added. The prototype is not changed.
+- **Why:** "il nero dell'header è troppo cupo, ma vorrei vedere delle varianti che utilizzano gli altri colori" (the black of the header is too gloomy; Marco wants to see variants with the other colours of the NYCTA guide).
+
 ## 2026-11-30 23:27
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/js/common.js`, `05_Prototype/components/page-head.js`, `05_Prototype/js/trips.js`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`

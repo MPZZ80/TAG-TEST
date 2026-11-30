@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Compare: one page of the prototype with the header (band and title sign) in the colours of the NYCTA manual.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/header-colours.html;
+     add ?page=trips.html to see another page. The override is injected into each frame; the prototype is not changed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Header colours — NYCTA palette</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 20px; color: #6d6d72; }
+  .grid { display: grid; grid-template-columns: repeat(5, 390px); gap: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 6px; font-size: 14px; }
+  figcaption b { display: block; font-size: 16px; }
+  iframe { width: 390px; height: 700px; border: 1px solid #c8c8cc; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<h1>Header colours from the NYCTA manual</h1>
+<p>Band and title sign recoloured; text white or dark, whichever reaches at least 4.5:1. Everything else as in style.css.</p>
+<div class="grid" id="grid"></div>
+<script>
+  // [name, background, text, contrast of the text on it]
+  const variants = [
+    ["Now · black", "#000000", "#ffffff", "21:1"],
+    ["PMS Black (warm)", "#2d2926", "#ffffff", "14.4:1"],
+    ["PMS 300 blue", "#005eb8", "#ffffff", "6.4:1"],
+    ["PMS 185 red", "#e4002b", "#ffffff", "4.9:1"],
+    ["PMS 239 magenta", "#db3eb1", "#000000", "6.3:1"],
+    ["PMS 354 green", "#00b140", "#1c1c1e", "6.0:1"],
+    ["PMS 312 light blue", "#00a9ce", "#1c1c1e", "6.1:1"],
+    ["PMS 165 orange", "#ff6720", "#1c1c1e", "5.8:1"],
+    ["PMS 130 yellow", "#f2a900", "#1c1c1e", "8.5:1"],
+    ["Blue band, black sign", "#005eb8", "#ffffff", "6.4:1", "#000000"]
+  ];
+  const page = new URLSearchParams(location.search).get("page") || "today.html";
+  const grid = document.getElementById("grid");
+  variants.forEach(([name, bg, fg, ratio, sign]) => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<figcaption><b>${name}</b>${bg} · text ${fg} ${ratio}</figcaption>`;
+    const frame = document.createElement("iframe");
+    frame.src = `../../05_Prototype/html/${page}?view=app`;
+    frame.onload = () => {
+      const s = sign || bg;
+      const css = frame.contentDocument.createElement("style");
+      css.textContent = `
+        :root { --colour-brand: ${bg}; --colour-brand-text: ${fg}; }
+        app-bar, .status-bar { background: ${bg} !important; color: ${fg} !important; }
+        .app-bar .meta, .app-brand { color: ${fg} !important; }
+        page-head h1 { background: ${s}; color: ${sign ? "#ffffff" : fg}; box-shadow: inset 0 0.375rem 0 ${s}, inset 0 0.5rem 0 #ffffff; }
+        main > page-head:first-child > h1:first-child, page-head h1.is-small { box-shadow: inset 0 2px 0 #ffffff; }`;
+      frame.contentDocument.head.appendChild(css);
+    };
+    fig.appendChild(frame);
+    grid.appendChild(fig);
+  });
+</script>
+</body>
+</html>
