@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:07
+date: 2026-11-30 23:15
 method: synthesis
 status: draft
 grade: n/a
@@ -189,7 +189,7 @@ A rounded rectangle (`--radius-small`) in the line colour, with the line name in
 
 ### Arrow
 
-The heavy arrow of the NYCTA manual (pages 58 to 60): a thick shaft, a head at 45 degrees, square ends; the way back of every page (`<page-head>`) draws it in looks A and B, in the text colour, with the "←" kept for reading without styles.
+The heavy arrow of the NYCTA manual (pages 58 to 60), drawn with `arrow-left-bold` of Pictogrammers since 2026-11-30 (a thick shaft, a triangular head; see Icons); the way back of every page (`<page-head>`) draws it in looks A and B, in the text colour, with the "←" kept for reading without styles.
 - **Source:** NYCTA manual.
 
 ### Legs of a trip `<trip-legs>`
@@ -248,7 +248,7 @@ Built on 2026-11-30 so that Marco can compare them before choosing (his answer: 
 | --- | --- | --- |
 | Reference for the look | Transit; the manual adds its signs | The manual; Transit stays only for the patterns (map with a card, timeline, legs) |
 | Band at the top | Green, dark text | Black, white text, as the signs |
-| Page title | Text, 1.75rem, 500 | A station sign: white on black across the width, a thin white line near the top |
+| Page title | Text, 1.75rem, 500 | A station sign: white on black across the width, a thin white line near the top; on a page with no way back it meets the band, with only the thin white line between them |
 | Cards | White, soft shadow, rounded, a black band 0.375rem at the top (the sign plate) | Flat, a thin grey outline, a black band 0.5rem at the top, square corners |
 | Weights | Titles and links 500; line discs 600 | Everything 500 |
 | Line badges | Discs | Discs |

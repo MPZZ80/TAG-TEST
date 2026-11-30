@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 23:15
+
+- **Files:** `05_Prototype/css/style.css`, `06_Design/Style.md`
+- **Change:** On a page with no way back (Today, Trips, Tickets, Alerts and the others that open on their title), the black title sign now meets the black band: no white strip between them, only a 2px white line. Pages with a way back are unchanged. Style.md: the Page title row of the looks, and the Arrow section now says the arrow is drawn with Pictogrammers `arrow-left-bold`.
+- **Why:** Marco: "Cambia la parte in alto come in new.png" (two screenshots of Trips, before and after).
+
 ## 2026-11-30 23:09
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`
