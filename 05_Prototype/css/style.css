@@ -285,10 +285,12 @@ legend { font-weight: 600; padding: 0; }
 .chip:has(input:checked) { background: var(--colour-accent); color: var(--colour-surface); }
 .chip:has(input:focus-visible) { outline: 2px solid var(--colour-text); outline-offset: 2px; }
 .chip-note { font-size: var(--size-caption); }
-.chip-group { font-weight: 600; }
-.mode-details { margin: var(--space-1) 0; }
-.mode-details summary { font-size: var(--size-small); }
-.mode-details > .meta { margin: var(--space-1) 0 0; }
+/* The three groups of means as checkboxes, each with a filter button that opens its means in a modal (Marco, 2026-11-30). */
+.mode-group-row { display: flex; align-items: center; gap: var(--space-1); min-height: var(--target); }
+.mode-group-label { font-weight: 600; }
+.mode-filter { display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: var(--target); padding: 0; border-radius: var(--radius-pill); }
+.mode-filter svg { width: 1.375rem; height: 1.375rem; fill: var(--colour-surface); stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mode-option { min-height: var(--target); }
 .repeat-kind { display: flex; margin: var(--space-2) 0; }
 .repeat-part { margin: 0 0 var(--space-2) var(--space-4); }
 

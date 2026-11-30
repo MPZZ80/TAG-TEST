@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-11-30 01:13
+
+- **Files:** `05_Prototype/components/mode-picker.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `05_Prototype/components/README.md`
+- **Change:** `<mode-picker>` redesigned: the three groups of means are checkboxes (partly on, "2 of 3", when some means are left out); beside each name a filter button with a sliders icon opens a modal with the group's means as checkboxes and "Done"; the "details" dropdowns and "Include all" removed. On the search of Ways, of Today when nothing is set up, and in the trip step of the set-up. SPEC-08 rule 9, `<mode-picker>` and an acceptance criterion updated.
+- **Why:** Marco, on "Plan a trip": "nascondi i dropdown dei 3 tag, trasforma i 3 bottoni in 3 checkbox e i singoli elementi delle 3 categorie facciamoli diventare accessibili cliccando una i informativa o … icona filtri che aprono una modale e fanno selezionare o deselezionare i singoli elementi".
+- **Do not:** bring back the "details" dropdowns under the groups.
+
 ## 2026-11-30 00:47
 
 - **Files:** `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`, `05_Prototype/README.md`, `05_Prototype/components/trip-card.js`, `05_Prototype/components/trip-list.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/trips.html`, `05_Prototype/js/common.js`

@@ -9,7 +9,7 @@ The web components of the prototype, one file per component, named after its tag
 | `run-card.js` | `<run-card>`: one run, its state first with an information button when sources disagree, "Why" only for a problem, the facts under "Details" | SPEC-01 | SPEC-02, SPEC-04, SPEC-07 |
 | `usual-delay.js` | `<usual-delay>`: how late a run usually is | SPEC-01 | SPEC-02, SPEC-09 |
 | `way-search.js` | `<way-search>`: two addresses with suggestions (favourites first), the day, leave after or arrive by and the time, the means (`<mode-picker>`); "Search" opens `results.html`; also on Today when nothing is set up | SPEC-08 | SPEC-08 |
-| `mode-picker.js` | `<mode-picker>`: only the three groups of means (public transport, cars, bikes and scooters) as chips, all included; a group tapped is left out, and its details leave out one means at a time | SPEC-08 | SPEC-08, SPEC-01 |
+| `mode-picker.js` | `<mode-picker>`: the three groups of means (public transport, cars, bikes and scooters) as checkboxes, all included; the filter button beside each opens a modal to leave out its means one at a time | SPEC-08 | SPEC-08, SPEC-01 |
 | `way-facts.js` | `<way-facts>`: on Way detail, what the compact row leaves out: times, full price, the road and tolls of a driven way, what was found in another service, who runs it, how full, the way back, the source | SPEC-08 | SPEC-08, SPEC-15 |
 | `way-actions.js` | `<way-actions>`: on Way detail, take the way today (asked first) or save it to the trips (opens the set-up at How often) | SPEC-08 | SPEC-08 |
 | `works-note.js` | `<works-note>`: the arrival at the door, planned, expected at real times and with the works | SPEC-09 | SPEC-09 |
