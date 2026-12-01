@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-02 00:01
+date: 2026-12-02 00:02
 method: synthesis
 status: draft
 grade: n/a
@@ -226,7 +226,7 @@ How the commuter enters the product the first time, from the splash, designed as
   1. **The welcome** is on the splash (above): "Create an account" or "Log in" opens that step; "Back" returns to the splash.
   2. **Log in:** email and the PIN (`<pin-field>`); then Today, set up as the commuter left it.
   - **The registration** goes in five steps, 3 to 7 below, under the title "Create an account" and a stepper: one segment per step, the steps done and the current one three times as thick as the rest; under it, in small type, "Step n / 5" and the name of the step (Your details, Position, Notifications, A way to pay, Your PIN), in place of an introduction. No box around the steps. The button that goes on is "Proceed", filling the width left by "Back", a tertiary button (an arrow and the word) on its left; "Back" is on every step and returns to the one before. The buttons sit at the bottom of the screen; a second choice, such as "Not now", is a full-width secondary button above them (Marco, 2026-12-01).
-  3. **Create an account:** first name, last name, email, and the terms of use and privacy notice accepted; a missing or wrong field is said, and nothing goes on until it is right.
+  3. **Create an account:** first name, last name, email, and the terms of use and privacy notice accepted. A field left empty says so right under it, in small red type, and so does an email not in the form mail@domain, with that form as an example (checked also on leaving the field); nothing goes on until every field is right (Marco, 2026-12-02).
   4. **Position:** what it is for, in plain words: following the trip as it is made (the stop coming, the ways out from where the commuter is, the trip moving on leg by leg) and, shared anonymously, telling other travellers how late a run really is when the operator gives no live data; "Allow" or "Not now". After "Not now", once, what is lost without it, with "Allow" or "Continue without"; it can be turned on later in the set-up, and everything else works without it. Consent stays free: never asked more than twice, never forced. Marco, 2026-11-30.
   5. **Notifications:** the channels on which news may reach the commuter when the app is closed, any or none; with none, only inside the app.
   6. **A way to pay** (`<payment-method>`): a credit or debit card, or PayPal, with fake data (a test card number, a fake PayPal login), saved, or skipped with "Skip, add it later"; it can be added later in the set-up (step Payment). Nothing is charged.

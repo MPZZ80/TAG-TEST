@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:02
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** Log in and registration: the single error message replaced by an error under each field at fault, small and red, the field edge red, tied by `aria-describedby`; all errors at once, focus on the first, each gone when its field changes. The email is checked for the form mail@domain, on Proceed and on leaving the field, with an error that gives the form and an example. Rule in Style.md and AGENTS.md instruction 58; SPEC-01 updated.
+- **Why:** Marco: an empty field shows its error in small red type right under it, and the email is checked, with an error explaining the form mail@domain; reason not stated.
+- **Do not:** go back to one general error message for the whole form.
+
 ## 2026-12-02 00:01
 
 - **Files:** `05_Prototype/components/pin-field.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/Accessibility_report.md`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`

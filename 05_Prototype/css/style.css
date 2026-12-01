@@ -212,6 +212,11 @@ label:has(> input:not([type="checkbox"]):not([type="radio"]), > select):not(.con
 label > input:not([type="checkbox"]):not([type="radio"]), label > select { width: 100%; box-sizing: border-box; }
 .config-bar label > select { width: auto; }
 .fields { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-3) 0; }
+/* The error of a field, right under it (2px), in small red type (Marco, 2026-12-02); red on white 4.8:1 (WCAG 1.4.3). */
+.field-error { margin: 0; font-size: var(--size-caption); color: var(--colour-bad); }
+input[aria-invalid="true"] { border-color: var(--colour-bad); }
+.fields > .field-error { margin-top: calc(2px - var(--space-3)); }
+label.check + .field-error { padding-left: calc(1.25rem + var(--space-2)); } /* under the text of the checkbox */
 /* A checkbox or radio on the left of its text, the text wrapping beside it. */
 label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--target); flex-wrap: nowrap; }
 input[type="checkbox"], input[type="radio"] { flex: none; accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; } /* not squeezed by a long label beside it (A11Y-51) */

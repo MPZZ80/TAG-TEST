@@ -68,14 +68,36 @@
         b.insertBefore(arrow, b.firstChild);
         return b;
       }
-      const error = function () { const e = card.insertBefore(P.el("p", "notice"), card.querySelector(".account-bottom")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
-      // An error: emptied and written again, so that a repeated one is read again; the field at fault marked and focused
-      // (Accessibility report, Doubt 26).
-      function fail(e, text, field) {
-        e.hidden = false; e.textContent = "";
-        setTimeout(function () { e.textContent = text; }, 50);
-        if (field) { if ("invalid" in field) field.invalid = true; else field.setAttribute("aria-invalid", "true"); field.focus(); }
+      // An error goes right under its field, in small red type (Marco, 2026-12-02), tied to the field (aria-describedby,
+      // aria-invalid) so that a screen reader reads it when the field takes the focus; it goes when the field changes.
+      let errors = 0;
+      function control(field) { return field.input || field; }
+      function host(field) { return field.input ? field : field.closest("label"); }
+      function clear(field) {
+        const c = control(field), next = host(field).nextElementSibling;
+        if (next && next.classList.contains("field-error")) next.remove();
+        c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby");
       }
+      function mark(field, text) {
+        clear(field);
+        const c = control(field), p = P.el("p", "field-error", text);
+        p.id = "field-error-" + (++errors);
+        host(field).after(p);
+        c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", p.id);
+        c.addEventListener(c.type === "checkbox" ? "change" : "input", function () { clear(field); }, { once: true });
+      }
+      // checks: [field, error or ""]; every error shown at once, the focus on the first field at fault. True if none.
+      function check(checks) {
+        let first = null;
+        checks.forEach(function (k) { if (k[1]) { mark(k[0], k[1]); first = first || k[0]; } else clear(k[0]); });
+        if (first) { first.focus(); return false; }
+        return true;
+      }
+      // The email: empty, or not in the form mail@domain.
+      const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      function emailError(i) { return !i.value.trim() ? A.field_missing : !EMAIL_OK.test(i.value.trim()) ? A.email_invalid : ""; }
+      // Checked also when the commuter leaves the field, once something is typed.
+      function watchEmail(i) { i.addEventListener("blur", function () { if (i.value.trim() && emailError(i)) mark(i, emailError(i)); }); }
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }
@@ -83,11 +105,10 @@
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
         const code = pin(A.pin, "Tr4in!", "current-password");
-        const e = error();
+        watchEmail(email);
         back(welcome);
         button(A.login, "button", function () {
-          if (!/.+@.+\..+/.test(email.value)) return fail(e, A.email_invalid, email);
-          if (!PIN_OK.test(code.value)) return fail(e, A.pin_invalid, code);
+          if (!check([[email, emailError(email)], [code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
       }
@@ -99,13 +120,12 @@
         const terms = group("fields").appendChild(P.el("label", "check"));
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox";
         terms.appendChild(P.el("span", "", A.terms));
-        const e = error();
+        watchEmail(fields[2]);
         back(welcome);
         button(A.proceed, "button", function () {
-          const missing = fields.find(function (f) { return !f.value.trim(); });
-          if (missing) return fail(e, A.missing, missing);
-          if (!/.+@.+\..+/.test(fields[2].value)) return fail(e, A.email_invalid, fields[2]);
-          if (!ok.checked) return fail(e, A.terms_needed, ok);
+          const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
+          if (!check([[fields[0], filled(fields[0])], [fields[1], filled(fields[1])], [fields[2], emailError(fields[2])],
+            [ok, ok.checked ? "" : A.terms_needed]])) return;
           position(fields[0].value.trim(), fields[1].value.trim());
         });
       }
@@ -152,20 +172,18 @@
         step(A.pin_title, A.pin_intro, 5);
         const code = pin(A.pin);
         if (first) code.value = first;
-        const e = error();
         back(toPay);
         button(A.proceed, "button", function () {
-          if (!PIN_OK.test(code.value)) return fail(e, A.pin_invalid, code);
+          if (!check([[code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
           confirmPin(code.value, toPay);
         });
       }
       function confirmPin(first, toPay) {
         step(A.pin_again_title, A.pin_again_intro, 5);
         const code = pin(A.pin_again);
-        const e = error();
         back(function () { choosePin(first, toPay); });
         button(A.proceed, "button", function () {
-          if (code.value !== first) return fail(e, A.pin_mismatch, code);
+          if (!check([[code, code.value === first ? "" : A.pin_mismatch]])) return;
           location.href = P.href("setup.html", { scenario: "none", from: "account" });
         });
       }

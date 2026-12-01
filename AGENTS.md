@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-01 23:31
+date: 2026-12-02 00:02
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -152,6 +152,7 @@ This section is the running list of the standing instructions Marco gives during
 | 55 | 2026-11-30 | The icons of the prototype are Pictogrammers Material Design Icons, in `05_Prototype/assets/icons/mdi/`. The other sets compared (AIGA/DOT, Maki, Temaki, Material Symbols, Font Awesome, Phosphor) stay outside the repository. | Marco chose it among seven free sets close to the Isotype style; the others only took up space |
 | 56 | 2026-12-01 | Write commit messages with the Conventional Commits types: `<type>(<optional scope>): <description>` in English, with type `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`; for example `feat(prototype): edit trip page` or `docs(specs): SPEC-17 rule 6`. Applies to the commits of 49. | Not stated |
 | 57 | 2026-12-01 | Fields and the other elements of the interface follow the rules of a usual design kit that meets WCAG: the parts of one component sit closer than two components (a label 2px from its field, 16px from one field to the next), every field of a form is the same, a checkbox sits on the left of its text, buttons side by side keep 16px between them with "Back" on the left. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
+| 58 | 2026-12-02 | The error of a field (left empty, or filled wrong) is shown right under that field, in small red type; an email field checks the form mail@domain and its error explains it. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
 
 ### Language
 
