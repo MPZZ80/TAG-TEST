@@ -44,9 +44,10 @@
         return i;
       }
       // A PIN of 6 characters, letters, numbers or symbols, one box each (<pin-field>, Marco, 2026-12-01).
-      function pin(label, value) {
+      function pin(label, value, auto) {
         const f = document.createElement("pin-field");
         f.setAttribute("label", label);
+        f.setAttribute("autocomplete", auto || "new-password");
         if (value) f.value = value;
         return group("fields").appendChild(f);
       }
@@ -68,18 +69,25 @@
         return b;
       }
       const error = function () { const e = card.insertBefore(P.el("p", "notice"), card.querySelector(".account-bottom")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
+      // An error: emptied and written again, so that a repeated one is read again; the field at fault marked and focused
+      // (Accessibility report, Doubt 26).
+      function fail(e, text, field) {
+        e.hidden = false; e.textContent = "";
+        setTimeout(function () { e.textContent = text; }, 50);
+        if (field) { if ("invalid" in field) field.invalid = true; else field.setAttribute("aria-invalid", "true"); field.focus(); }
+      }
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }
       function login() {
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
-        const code = pin(A.pin, "Tr4in!");
+        const code = pin(A.pin, "Tr4in!", "current-password");
         const e = error();
         back(welcome);
         button(A.login, "button", function () {
-          const why = !/.+@.+\..+/.test(email.value) ? A.email_invalid : !PIN_OK.test(code.value) ? A.pin_invalid : "";
-          if (why) { e.hidden = false; e.textContent = why; return; }
+          if (!/.+@.+\..+/.test(email.value)) return fail(e, A.email_invalid, email);
+          if (!PIN_OK.test(code.value)) return fail(e, A.pin_invalid, code);
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
       }
@@ -94,10 +102,10 @@
         const e = error();
         back(welcome);
         button(A.proceed, "button", function () {
-          const missing = fields.some(function (f) { return !f.value.trim(); });
-          const why = missing ? A.missing : !/.+@.+\..+/.test(fields[2].value) ? A.email_invalid
-            : !ok.checked ? A.terms_needed : "";
-          if (why) { e.hidden = false; e.textContent = why; return; }
+          const missing = fields.find(function (f) { return !f.value.trim(); });
+          if (missing) return fail(e, A.missing, missing);
+          if (!/.+@.+\..+/.test(fields[2].value)) return fail(e, A.email_invalid, fields[2]);
+          if (!ok.checked) return fail(e, A.terms_needed, ok);
           position(fields[0].value.trim(), fields[1].value.trim());
         });
       }
@@ -147,7 +155,7 @@
         const e = error();
         back(toPay);
         button(A.proceed, "button", function () {
-          if (!PIN_OK.test(code.value)) { e.hidden = false; e.textContent = A.pin_invalid; return; }
+          if (!PIN_OK.test(code.value)) return fail(e, A.pin_invalid, code);
           confirmPin(code.value, toPay);
         });
       }
@@ -157,7 +165,7 @@
         const e = error();
         back(function () { choosePin(first, toPay); });
         button(A.proceed, "button", function () {
-          if (code.value !== first) { e.hidden = false; e.textContent = A.pin_mismatch; return; }
+          if (code.value !== first) return fail(e, A.pin_mismatch, code);
           location.href = P.href("setup.html", { scenario: "none", from: "account" });
         });
       }

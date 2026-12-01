@@ -331,7 +331,6 @@ DATA.ui_text = {
     step_of: "Step {n} / {total} · {name}",
     first_name: "First name", last_name: "Last name", email: "Email",
     pin: "PIN", pin_again: "PIN again",
-    pin_box: "Character {n} of {total}",
     pin_title: "Choose a PIN",
     pin_intro: "6 characters: letters, numbers or symbols. You will use it to log in.",
     pin_again_title: "Confirm your PIN",

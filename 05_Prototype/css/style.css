@@ -596,11 +596,16 @@ account-entry { flex: 1; display: flex; flex-direction: column; }
 .account .actions { flex-wrap: wrap; } /* Back and Proceed on one row; Proceed goes under Back only when large text does not fit (WCAG 1.4.10, A11Y-50) */
 .account .actions > .button { flex: 1; }
 /* The PIN: six boxes side by side, as wide as the fields together, 8px apart (Marco, 2026-12-01). */
-.pin { margin: 0; padding: 0; border: 0; min-width: 0; }
-.pin legend { padding: 0; margin-bottom: 2px; }
-.pin-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
-/* .pin-boxes: stronger than the field rule, whose padding pushed the boxes over each other at 200% text (A11Y-50). */
-.pin-boxes input.pin-box { width: 100%; min-width: 0; min-height: 3.5rem; padding: 0; text-align: center; font-size: 1.5rem; box-sizing: border-box; }
+/* One password field, invisible, laid over six boxes drawn under it (Doubts 25 and 27); the boxes 8px apart, 4px on a
+   narrow column so that each stays at least 44px wide (Doubt 24). */
+label.pin { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.pin-wrap { position: relative; display: block; container-type: inline-size; }
+.pin-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
+@container (max-width: 300px) { .pin-cells { gap: var(--space-1); } }
+.pin-cell { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; border: 1px solid var(--colour-field-border); border-radius: var(--radius-pill); background: var(--colour-field); font-size: 1.5rem; }
+.pin-wrap:focus-within .pin-cell.is-next { outline: 3px solid var(--colour-text); outline-offset: 2px; } /* where the next character goes (2.4.7) */
+.pin-wrap:has(.pin-input[aria-invalid]) .pin-cell { border-color: var(--colour-bad); }
+.pin-wrap > input.pin-input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; opacity: 0; font-size: 1rem; cursor: text; }
 .account .stepper-label { margin: 0; font-size: var(--size-caption); font-weight: 600; }
 .account h3 { margin-top: var(--space-2); }
 

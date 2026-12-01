@@ -27,7 +27,7 @@ The web components of the prototype, one file per component, named after its tag
 | `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way, with `<way-chain>`; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
 | `splash-screen.js` | `<splash-screen>`: the placeholder logo, the name, the payoff, and "Create an account" and "Log in" at the bottom | SPEC-01 | SPEC-01 |
 | `account-entry.js` | `<account-entry>`: log in, or register in five steps under a stepper, as chosen on the splash: details, position (with what is lost if not now), channels, a way to pay or skip, the PIN chosen and confirmed; then the set-up | SPEC-01 | SPEC-01 |
-| `pin-field.js` | `<pin-field>`: a PIN of 6 characters, one box each, side by side | SPEC-01 | SPEC-01 |
+| `pin-field.js` | `<pin-field>`: a PIN of 6 characters, one password field drawn as six boxes side by side | SPEC-01 | SPEC-01 |
 | `payment-method.js` | `<payment-method>`: a way to pay, a fake card or a fake PayPal login | SPEC-01 | SPEC-01 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
