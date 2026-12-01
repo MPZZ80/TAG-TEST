@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 00:55
+date: 2026-12-01 23:31
 method: synthesis
 status: draft
 grade: n/a
@@ -120,6 +120,7 @@ From transit-itinerary (revision of 2026-11-23).
 
 - Base unit 4 px. Steps: `--space-1` 0.25rem, `--space-2` 0.5rem, `--space-3` 1rem, `--space-4` 1.5rem, `--space-5` 2rem.
 - **Screen margin** `--space-3`; **gap between cards** `--space-2` on the phone, `--space-3` in a grid; **padding inside a card** `--space-3`; **gap between sections** `--space-5`. (transit-itinerary: cards with even gaps on a white page.)
+- **Inside a component and between components** (Marco, 2026-12-01), as in a usual design kit that meets WCAG: the parts of one component sit closer than two components do. A text field has its label above it, 2px from the field; every field of a form is the same, as wide as its column; one field (or checkbox) is 16px (`--space-3`) from the next. A checkbox or radio sits on the left of its text, which wraps beside it. Buttons side by side are 16px apart, and "Back" is on the left of the button that goes on.
 - **Grid:** one column up to `--max-width` (40rem); above it, cards of equal width in two or three columns with the same gutter (Traderepublic_1).
 
 ## Shape and elevation

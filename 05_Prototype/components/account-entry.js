@@ -3,7 +3,8 @@
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>
- * Reacts to: the step chosen on the splash; "Back", which returns to the splash; the registration form (first name, last name, email, password, terms),
+ * Reacts to: the step chosen on the splash; "Back", which returns to the splash; the registration form (first name, last name, email,
+ *   a PIN of 6 digits typed twice, terms),
  *   then the position (Allow, or Not now and once more what is lost), the channels for news, the way to pay, saved or
  *   skipped, then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
  *   mock commuter. What is typed is shown, not kept
@@ -32,14 +33,22 @@
         if (intro) card.appendChild(P.el("p", "muted", intro));
         h.focus();
       }
+      // The last group of fields, or of buttons, on the card, or a new one (16px between components, Style.md).
+      function group(cls) { const last = card.lastElementChild; return last && last.className === cls ? last : card.appendChild(P.el("div", cls)); }
       function input(label, type, value, auto) {
-        const l = card.appendChild(P.el("p")).appendChild(P.el("label", "", label + " "));
+        const l = group("fields").appendChild(P.el("label", "", label));
         const i = l.appendChild(P.el("input"));
         i.type = type; i.value = value || ""; i.required = true;
         if (auto) i.autocomplete = auto;
         return i;
       }
-      function button(text, cls, fn) { const b = card.appendChild(P.el("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
+      // A PIN of 6 digits, in place of a password (Marco, 2026-12-01).
+      function pin(label, value, auto) {
+        const i = input(label, "password", value, auto);
+        i.inputMode = "numeric"; i.maxLength = 6; i.pattern = "[0-9]{6}";
+        return i;
+      }
+      function button(text, cls, fn) { const b = group("actions").appendChild(P.el("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
       const error = function () { const e = card.appendChild(P.el("p", "notice")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
@@ -47,31 +56,33 @@
       function login() {
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
-        input(A.password, "password", "commute2026", "current-password");
+        const code = pin(A.pin, "246810", "current-password");
         const e = error();
+        button(A.back, "", welcome); // Back on the left (Marco, 2026-12-01)
         button(A.login, "button", function () {
-          if (!/.+@.+\..+/.test(email.value)) { e.hidden = false; e.textContent = A.email_invalid; return; }
+          const why = !/.+@.+\..+/.test(email.value) ? A.email_invalid : !/^[0-9]{6}$/.test(code.value) ? A.pin_invalid : "";
+          if (why) { e.hidden = false; e.textContent = why; return; }
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
-        button(A.back, "", welcome);
       }
       function register() {
         step(null, null, 1);
         const fields = [input(A.first_name, "text", "", "given-name"), input(A.last_name, "text", "", "family-name"),
-          input(A.email, "email", "", "email"), input(A.password, "password", "", "new-password")];
-        card.appendChild(P.el("p", "meta", A.password_hint));
-        const terms = card.appendChild(P.el("p")).appendChild(P.el("label"));
+          input(A.email, "email", "", "email"), pin(A.pin, "", "new-password"), pin(A.pin_again, "", "new-password")];
+        // The checkbox on the left of its text.
+        const terms = group("fields").appendChild(P.el("label", "check"));
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox";
-        terms.appendChild(document.createTextNode(" " + A.terms));
+        terms.appendChild(P.el("span", "", A.terms));
         const e = error();
+        button(A.back, "", welcome); // Back on the left (Marco, 2026-12-01)
         button(A.create, "button", function () {
           const missing = fields.some(function (f) { return !f.value.trim(); });
           const why = missing ? A.missing : !/.+@.+\..+/.test(fields[2].value) ? A.email_invalid
-            : fields[3].value.length < 8 ? A.password_hint : !ok.checked ? A.terms_needed : "";
+            : !/^[0-9]{6}$/.test(fields[3].value) ? A.pin_invalid : fields[4].value !== fields[3].value ? A.pin_mismatch
+            : !ok.checked ? A.terms_needed : "";
           if (why) { e.hidden = false; e.textContent = why; return; }
           position(fields[0].value.trim(), fields[1].value.trim());
         });
-        button(A.back, "", welcome);
       }
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
       function position(name, surname) {

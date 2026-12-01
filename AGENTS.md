@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-01 00:12
+date: 2026-12-01 23:31
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -151,6 +151,7 @@ This section is the running list of the standing instructions Marco gives during
 | 54 | 2026-11-29 | The prototype is accessible at least at WCAG 2.2 level AA on the screen it is designed for, the mobile view (390 × 844 CSS px, default): font sizes, size of touch targets in pixels, contrast, reflow, focus. A dedicated accessibility agent, `.claude/agents/accessibility.md`, holds the numbers, checks and fixes the prototype, and writes the irregularities and the actions to resolve them in `05_Prototype/Accessibility_report.md`, leaving the doubts to Marco; run it after changes to the style or the components. | Marco found the elements too small for the mobile size |
 | 55 | 2026-11-30 | The icons of the prototype are Pictogrammers Material Design Icons, in `05_Prototype/assets/icons/mdi/`. The other sets compared (AIGA/DOT, Maki, Temaki, Material Symbols, Font Awesome, Phosphor) stay outside the repository. | Marco chose it among seven free sets close to the Isotype style; the others only took up space |
 | 56 | 2026-12-01 | Write commit messages with the Conventional Commits types: `<type>(<optional scope>): <description>` in English, with type `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`; for example `feat(prototype): edit trip page` or `docs(specs): SPEC-17 rule 6`. Applies to the commits of 49. | Not stated |
+| 57 | 2026-12-01 | Fields and the other elements of the interface follow the rules of a usual design kit that meets WCAG: the parts of one component sit closer than two components (a label 2px from its field, 16px from one field to the next), every field of a form is the same, a checkbox sits on the left of its text, buttons side by side keep 16px between them with "Back" on the left. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
 
 ### Language
 

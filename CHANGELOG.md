@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 23:31
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** Fields across the prototype: label above, 2px from the field, every field full width, 16px between fields (`.fields`) and between buttons (`.actions`); checkboxes on the left of their text. Log in and register: a PIN of 6 digits in place of the password, typed twice when registering, last among the fields; "Back" on the left of the button that goes on. Rule written into Style.md "Spacing and grid" and AGENTS.md instruction 57; SPEC-01 flow and `<account-entry>` updated.
+- **Why:** Marco: use the rules of a usual design kit that meets WCAG, the parts of a component closer than components to each other; the fields were all different and Email was wrong; the password becomes a 6-digit PIN typed twice; the checkbox on the left of its text; space between Create account and Back, Back on the left. Reason not stated.
+- **Do not:** go back to labels inline beside their fields, fields of different widths, or a password in place of the PIN.
+
 ## 2026-12-01 22:57
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
