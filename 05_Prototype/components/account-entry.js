@@ -3,10 +3,10 @@
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method> and <pin-field>
- * Reacts to: the step chosen on the splash; "Back", which returns to the splash or to the screen before; the registration
- *   in five steps: the details (first name, last name, email, terms), the position (Allow, or Not now and once more what
- *   is lost), the channels for news, the way to pay, saved or skipped, the PIN chosen and then confirmed on a second
- *   screen; then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
+ * Reacts to: the step chosen on the splash; "Back", which returns to the splash or to the screen before, with what was
+ *   entered still there; the registration in six steps: the details (first name, last name, email, terms; Proceed off
+ *   until all are filled), the position (Allow, or Not now and once more what is lost), the channels for news, the way
+ *   to pay, saved or skipped, the recap of name and email, the PIN chosen and then confirmed on a second screen; then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
  *   mock commuter. What is typed is shown, not kept
  */
 (function () {
@@ -17,7 +17,7 @@
     connectedCallback() {
       const acc = DATA.profile.account;
       const card = this.appendChild(P.el("section", "account"));
-      // n: the step of the registration (1 to 5); the title "Create an account", its stepper, then "Step n / 5" and its name
+      // n: the step of the registration (1 to 6); the title "Create an account", its stepper, then "Step n / 6" and its name
       // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
       function step(title, intro, n) {
         card.textContent = "";
@@ -96,8 +96,8 @@
       // The email: empty, or not in the form mail@domain.
       const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       function emailError(i) { return !i.value.trim() ? A.field_missing : !EMAIL_OK.test(i.value.trim()) ? A.email_invalid : ""; }
-      // Checked also when the commuter leaves the field, once something is typed.
-      function watchEmail(i) { i.addEventListener("blur", function () { if (i.value.trim() && emailError(i)) mark(i, emailError(i)); }); }
+      // A field is checked also when the commuter leaves it, empty or wrong (Marco, 2026-12-02).
+      function watch(i, err) { i.addEventListener("blur", function () { if (err(i)) mark(i, err(i)); }); }
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }
@@ -105,85 +105,110 @@
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
         const code = pin(A.pin, "Tr4in!", "current-password");
-        watchEmail(email);
+        watch(email, emailError);
         back(welcome);
         button(A.login, "button", function () {
           if (!check([[email, emailError(email)], [code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
       }
+      // What the commuter enters, kept while they go back and forth between the steps (Marco, 2026-12-02); not kept after.
+      const d = { first: "", last: "", email: "", terms: false, on: false, channels: [], payment: null, pin: "" };
       function register() {
         step(null, null, 1);
-        const fields = [input(A.first_name, "text", "", "given-name"), input(A.last_name, "text", "", "family-name"),
-          input(A.email, "email", "", "email")];
+        const fields = [input(A.first_name, "text", d.first, "given-name"), input(A.last_name, "text", d.last, "family-name"),
+          input(A.email, "email", d.email, "email")];
         // The checkbox on the left of its text.
         const terms = group("fields").appendChild(P.el("label", "check"));
-        const ok = terms.appendChild(P.el("input")); ok.type = "checkbox";
+        const ok = terms.appendChild(P.el("input")); ok.type = "checkbox"; ok.checked = d.terms;
         terms.appendChild(P.el("span", "", A.terms));
-        watchEmail(fields[2]);
+        const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
+        watch(fields[0], filled); watch(fields[1], filled); watch(fields[2], emailError);
         back(welcome);
-        button(A.proceed, "button", function () {
-          const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
+        const go = button(A.proceed, "button", function () {
           if (!check([[fields[0], filled(fields[0])], [fields[1], filled(fields[1])], [fields[2], emailError(fields[2])],
             [ok, ok.checked ? "" : A.terms_needed]])) return;
-          position(fields[0].value.trim(), fields[1].value.trim());
+          position();
         });
+        // Proceed stays off until every field is filled and the terms accepted (Marco, 2026-12-02).
+        function keep() {
+          d.first = fields[0].value.trim(); d.last = fields[1].value.trim(); d.email = fields[2].value.trim(); d.terms = ok.checked;
+          go.disabled = !(d.first && d.last && d.email && d.terms);
+        }
+        fields.concat(ok).forEach(function (f) { f.addEventListener("input", keep); f.addEventListener("change", keep); });
+        keep();
       }
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
-      function position(name, surname) {
+      function position() {
         step(A.position_title, A.position_text, 2);
         secondary(A.not_now, function () {
           step(A.position_why_title, A.position_why_text, 2);
           card.appendChild(P.el("p", "meta", A.position_why_more));
-          secondary(A.continue_without, function () { notify(name, surname, false); });
-          back(function () { position(name, surname); });
-          button(A.allow, "button", function () { notify(name, surname, true); });
+          secondary(A.continue_without, function () { d.on = false; notify(); });
+          back(position);
+          button(A.allow, "button", function () { d.on = true; notify(); });
         });
         back(register);
-        button(A.allow, "button", function () { notify(name, surname, true); });
+        button(A.allow, "button", function () { d.on = true; notify(); });
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
-      function notify(name, surname, on) {
+      function notify() {
         step(A.notify_title, A.notify_text, 3);
-        if (on) card.appendChild(P.el("p", "meta", A.position_on));
+        if (d.on) card.appendChild(P.el("p", "meta", A.position_on));
         P.T.setup.channel_list.forEach(function (c) {
           const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
-          const i = l.appendChild(P.el("input")); i.type = "checkbox"; i.value = c;
+          const i = l.appendChild(P.el("input")); i.type = "checkbox"; i.value = c; i.checked = d.channels.indexOf(c) !== -1;
           l.appendChild(document.createTextNode(" " + c));
+          i.addEventListener("change", function () {
+            d.channels = d.channels.filter(function (x) { return x !== c; }).concat(i.checked ? [c] : []);
+          });
         });
         card.appendChild(P.el("p", "meta", A.notify_none));
-        back(function () { position(name, surname); });
-        button(A.proceed, "button", function () { pay(name, surname, on); });
+        back(position);
+        button(A.proceed, "button", pay);
       }
-      // A way to pay, now or later (Marco, 2026-11-30); then the PIN.
-      function pay(name, surname, on) {
-        step(P.fill(A.pay_title, { name: name }), A.pay_intro, 4);
+      // A way to pay, now or later (Marco, 2026-11-30); one already added is shown again on coming back. Then the recap.
+      function pay() {
+        step(P.fill(A.pay_title, { name: d.first }), A.pay_intro, 4);
         const pm = document.createElement("payment-method");
-        pm.setAttribute("holder", name + " " + surname);
+        pm.setAttribute("holder", d.first + " " + d.last);
         card.appendChild(pm);
-        const toPin = function () { choosePin(null, function () { pay(name, surname, on); }); };
-        pm.addEventListener("payment-add", function () { button(A.proceed, "button", toPin).focus(); }, { once: true });
-        card.appendChild(P.el("p")).appendChild(make(A.skip_pay, "button-tertiary", toPin));
-        back(function () { notify(name, surname, on); });
+        let go = null;
+        function added() { if (!go) go = button(A.proceed, "button", recap); return go; }
+        pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; added().focus(); });
+        if (d.payment) card.appendChild(P.el("p", "notice", P.fill(P.T.payment.added, { name: d.payment.name })));
+        card.appendChild(P.el("p")).appendChild(make(A.skip_pay, "button-tertiary", function () { d.payment = null; recap(); }));
+        back(notify);
+        if (d.payment) added();
       }
-      // Step 5, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
-      // toPay: Back, to the way to pay.
-      function choosePin(first, toPay) {
-        step(A.pin_title, A.pin_intro, 5);
-        const code = pin(A.pin);
-        if (first) code.value = first;
-        back(toPay);
+      // Step 5: the recap of the name and the email, before the PIN (Marco, 2026-12-02).
+      function recap() {
+        step(A.recap_title, A.recap_intro, 5);
+        const list = card.appendChild(P.el("dl", "recap"));
+        [[A.first_name, d.first], [A.last_name, d.last], [A.email, d.email]].forEach(function (r) {
+          list.appendChild(P.el("dt", "", r[0]));
+          list.appendChild(P.el("dd", "", r[1]));
+        });
+        back(pay);
+        button(A.proceed, "button", choosePin);
+      }
+      // Step 6, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
+      function choosePin() {
+        step(A.pin_title, A.pin_intro, 6);
+        const code = pin(A.pin, d.pin);
+        back(recap);
         button(A.proceed, "button", function () {
           if (!check([[code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
-          confirmPin(code.value, toPay);
+          d.pin = code.value;
+          confirmPin();
         });
       }
-      function confirmPin(first, toPay) {
-        step(A.pin_again_title, A.pin_again_intro, 5);
+      function confirmPin() {
+        step(A.pin_again_title, A.pin_again_intro, 6);
         const code = pin(A.pin_again);
-        back(function () { choosePin(first, toPay); });
+        back(choosePin);
         button(A.proceed, "button", function () {
-          if (!check([[code, code.value === first ? "" : A.pin_mismatch]])) return;
+          if (!check([[code, code.value === d.pin ? "" : A.pin_mismatch]])) return;
           location.href = P.href("setup.html", { scenario: "none", from: "account" });
         });
       }

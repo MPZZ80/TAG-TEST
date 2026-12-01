@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:23
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** Registration keeps what is entered (details, position, channels, way to pay, PIN) while going back and forth. New step 5, Recap (first name, last name, email), before the PIN, now step 6. On Your details, Proceed is disabled until every field is filled and the terms accepted, and a field left empty shows its error on blur (also on log in). Red field edge kept. AGENTS.md instruction 59; Style.md and SPEC-01 updated.
+- **Why:** Marco: find the data again when going back; a recap of name, surname and email before the PIN; Proceed disabled on Your details until the fields are filled; the error shown when a field is entered and left empty. Reason not stated.
+
 ## 2026-12-02 00:02
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`

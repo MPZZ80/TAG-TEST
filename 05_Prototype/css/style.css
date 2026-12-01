@@ -611,6 +611,10 @@ label.pin { display: flex; flex-direction: column; align-items: stretch; gap: 2p
 .pin-wrap:focus-within .pin-cell.is-next { outline: 3px solid var(--colour-text); outline-offset: 2px; } /* where the next character goes (2.4.7) */
 .pin-wrap:has(.pin-input[aria-invalid]) .pin-cell { border-color: var(--colour-bad); }
 .pin-wrap > input.pin-input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; opacity: 0; font-size: 1rem; cursor: text; }
+/* The recap: each label small and muted, its value under it (Marco, 2026-12-02). */
+.recap { margin: var(--space-3) 0; }
+.recap dt { font-size: var(--size-caption); color: var(--colour-muted); }
+.recap dd { margin: 2px 0 var(--space-3); }
 .account .stepper-label { margin: 0; font-size: var(--size-caption); font-weight: 600; }
 .account h3 { margin-top: var(--space-2); }
 
