@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 23:48
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Back" on every registration step (position to the details, the second position screen to the first, notifications to position, the way to pay to notifications, the first PIN screen to the way to pay). The buttons of log in and registration moved to the bottom of the screen; "Not now" and "Continue without" become full-width secondary buttons above the row of Back and Allow. SPEC-01 updated.
+- **Why:** Marco: add Back to steps 2–4 too, and move Back and Proceed to the bottom; reason not stated.
+
 ## 2026-12-01 23:47
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `06_Design/Style.md`

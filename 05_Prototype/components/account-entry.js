@@ -51,7 +51,14 @@
         return group("fields").appendChild(f);
       }
       const PIN_OK = /^.{6}$/u;
-      function button(text, cls, fn) { const b = group("actions").appendChild(P.el("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
+      // The buttons go at the bottom of the screen (Marco, 2026-12-01): a full-width secondary choice, if any, then the row of
+      // Back and the button that goes on.
+      function bottom() {
+        return card.querySelector(".account-bottom") || card.appendChild(P.el("div", "account-bottom")).appendChild(P.el("div", "actions")).parentNode;
+      }
+      function make(text, cls, fn) { const b = P.el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
+      function button(text, cls, fn) { return bottom().lastElementChild.appendChild(make(text, cls, fn)); }
+      function secondary(text, fn) { const box = bottom(); return box.insertBefore(make(text, "account-secondary", fn), box.lastElementChild); }
       // Back: a tertiary button, the arrow and the word, with no outline, on the left (Marco, 2026-12-01).
       function back(fn) {
         const b = button(A.back, "button-tertiary", fn);
@@ -60,7 +67,7 @@
         b.insertBefore(arrow, b.firstChild);
         return b;
       }
-      const error = function () { const e = card.appendChild(P.el("p", "notice")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
+      const error = function () { const e = card.insertBefore(P.el("p", "notice"), card.querySelector(".account-bottom")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }
@@ -97,13 +104,15 @@
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
       function position(name, surname) {
         step(A.position_title, A.position_text, 2);
-        button(A.allow, "button", function () { notify(name, surname, true); });
-        button(A.not_now, "", function () {
+        secondary(A.not_now, function () {
           step(A.position_why_title, A.position_why_text, 2);
           card.appendChild(P.el("p", "meta", A.position_why_more));
+          secondary(A.continue_without, function () { notify(name, surname, false); });
+          back(function () { position(name, surname); });
           button(A.allow, "button", function () { notify(name, surname, true); });
-          button(A.continue_without, "", function () { notify(name, surname, false); });
         });
+        back(register);
+        button(A.allow, "button", function () { notify(name, surname, true); });
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
       function notify(name, surname, on) {
@@ -115,38 +124,38 @@
           l.appendChild(document.createTextNode(" " + c));
         });
         card.appendChild(P.el("p", "meta", A.notify_none));
-        button(A.proceed, "button", function () { pay(name, surname); });
+        back(function () { position(name, surname); });
+        button(A.proceed, "button", function () { pay(name, surname, on); });
       }
       // A way to pay, now or later (Marco, 2026-11-30); then the PIN.
-      function pay(name, surname) {
+      function pay(name, surname, on) {
         step(P.fill(A.pay_title, { name: name }), A.pay_intro, 4);
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", name + " " + surname);
         card.appendChild(pm);
-        pm.addEventListener("payment-add", function () {
-          card.appendChild(P.el("div", "actions")); // after the form, a row of its own
-          button(A.proceed, "button", choosePin).focus();
-        }, { once: true });
-        const skip = card.appendChild(P.el("p")).appendChild(P.el("button", "button-tertiary", A.skip_pay));
-        skip.type = "button";
-        skip.addEventListener("click", choosePin);
+        const toPin = function () { choosePin(null, function () { pay(name, surname, on); }); };
+        pm.addEventListener("payment-add", function () { button(A.proceed, "button", toPin).focus(); }, { once: true });
+        card.appendChild(P.el("p")).appendChild(make(A.skip_pay, "button-tertiary", toPin));
+        back(function () { notify(name, surname, on); });
       }
       // Step 5, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
-      function choosePin(first) {
+      // toPay: Back, to the way to pay.
+      function choosePin(first, toPay) {
         step(A.pin_title, A.pin_intro, 5);
         const code = pin(A.pin);
-        if (typeof first === "string") code.value = first;
+        if (first) code.value = first;
         const e = error();
+        back(toPay);
         button(A.proceed, "button", function () {
           if (!PIN_OK.test(code.value)) { e.hidden = false; e.textContent = A.pin_invalid; return; }
-          confirmPin(code.value);
+          confirmPin(code.value, toPay);
         });
       }
-      function confirmPin(first) {
+      function confirmPin(first, toPay) {
         step(A.pin_again_title, A.pin_again_intro, 5);
         const code = pin(A.pin_again);
         const e = error();
-        back(function () { choosePin(first); });
+        back(function () { choosePin(first, toPay); });
         button(A.proceed, "button", function () {
           if (code.value !== first) { e.hidden = false; e.textContent = A.pin_mismatch; return; }
           location.href = P.href("setup.html", { scenario: "none", from: "account" });

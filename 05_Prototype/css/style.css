@@ -581,7 +581,13 @@ main:has(> .splash) { display: flex; flex-direction: column; }
 .payment-kind { margin-top: var(--space-2); }
 /* Log in or register, with no box; the registration with a stepper: done and current steps thick (3px), the rest as
    thin as the line of a card (1px) (Marco, 2026-12-01). */
-.account { margin: var(--space-3) 0; }
+/* The steps fill the screen, their buttons at the bottom (Marco, 2026-12-01). */
+main:has(> account-entry) { display: flex; flex-direction: column; }
+account-entry { flex: 1; display: flex; flex-direction: column; }
+.account { flex: 1; display: flex; flex-direction: column; margin: var(--space-3) 0 0; }
+.account-bottom { margin-top: auto; padding-top: var(--space-3); }
+.account-bottom > .actions { margin-top: 0; }
+.account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
 .stepper li.stepper-done { border-top: 3px solid #000000; }
