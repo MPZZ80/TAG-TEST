@@ -43,6 +43,7 @@
   --colour-page: #ffffff;
   --colour-surface: #ffffff;
   --colour-field: #f2f2f2;
+  --colour-field-border: #86868b; /* the edge of a field: 3.6:1 on white, 3.2:1 on the field grey (WCAG 1.4.11, A11Y-49); the fill alone is 1.1:1 */
   --colour-line: #ececee;
   --colour-accent: #000000;     /* links, the main button, the selected item: black; green stays for "on time" (--colour-ok) */
   --colour-ok: #0b7f3f;
@@ -202,7 +203,7 @@ button {
 }
 button:disabled { opacity: 0.5; cursor: default; }
 select, input:not([type="checkbox"]):not([type="radio"]) {
-  min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--colour-field); /* as round as the buttons (Marco, 2026-12-01) */
+  min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--colour-field-border); border-radius: var(--radius-pill); background: var(--colour-field); /* as round as the buttons (Marco, 2026-12-01) */
 }
 label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; }
 /* A text field, as in a design kit: the label above, 2px from the field; every field as wide as its column; 16px between
@@ -213,10 +214,12 @@ label > input:not([type="checkbox"]):not([type="radio"]), label > select { width
 .fields { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-3) 0; }
 /* A checkbox or radio on the left of its text, the text wrapping beside it. */
 label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--target); flex-wrap: nowrap; }
-input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; }
+input[type="checkbox"], input[type="radio"] { flex: none; accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; } /* not squeezed by a long label beside it (A11Y-51) */
 /* One focus ring for every control: dark on the white page and on the white band, white on the phone (WCAG 2.4.7). */
 :focus-visible, input[type="time"]:focus { outline: 3px solid var(--colour-text); outline-offset: 2px; }
 .phone :focus-visible { outline-color: var(--colour-phone-text); }
+/* A heading that takes the focus by script after a step changes (tabindex=-1) is not a control: no ring (WCAG 2.4.7 asks it of controls; A11Y-52). */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
 .actions > a { display: inline-flex; align-items: center; min-height: var(--target); } /* a link beside the buttons, as tall as they are (WCAG 2.5.8) */
 
@@ -584,13 +587,14 @@ main:has(> .splash) { display: flex; flex-direction: column; }
 .stepper li.stepper-done { border-top: 3px solid #000000; }
 .account-title { margin: 0 0 var(--space-3); }
 /* The buttons of a step: Back as wide as its word, the button that goes on filling the rest, to the edge of the fields. */
-.account .actions { flex-wrap: nowrap; }
+.account .actions { flex-wrap: wrap; } /* Back and Proceed on one row; Proceed goes under Back only when large text does not fit (WCAG 1.4.10, A11Y-50) */
 .account .actions > .button { flex: 1; }
 /* The PIN: six boxes side by side, as wide as the fields together, 8px apart (Marco, 2026-12-01). */
 .pin { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pin legend { padding: 0; margin-bottom: 2px; }
-.pin-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
-input.pin-box { width: 100%; min-width: 0; min-height: 3.5rem; padding: 0; text-align: center; font-size: 1.5rem; box-sizing: border-box; }
+.pin-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
+/* .pin-boxes: stronger than the field rule, whose padding pushed the boxes over each other at 200% text (A11Y-50). */
+.pin-boxes input.pin-box { width: 100%; min-width: 0; min-height: 3.5rem; padding: 0; text-align: center; font-size: 1.5rem; box-sizing: border-box; }
 .account .stepper-label { margin: 0; font-size: var(--size-caption); font-weight: 600; }
 .account h3 { margin-top: var(--space-2); }
 

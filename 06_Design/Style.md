@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 23:40
+date: 2026-12-01 23:47
 method: synthesis
 status: draft
 grade: n/a
@@ -78,6 +78,7 @@ From transit-itinerary (revision of 2026-11-23).
 | `--colour-page` | `#ffffff` | Page background | transit-itinerary |
 | `--colour-surface` | `#ffffff` | Cards, pills, round buttons | transit-itinerary |
 | `--colour-field` | `#f2f2f2` | Fields, rows like "Find more trips", pills of state | NYCTA look (was `#f4f4f6`) |
+| `--colour-field-border` | `#86868b` | The 1px edge of every field and of the PIN boxes: 3.6:1 on white (WCAG 1.4.11; A11Y-49, 2026-12-01) | accessibility pass |
 | `--colour-line` | `#ececee` | Dividers between rows | transit-itinerary |
 | `--colour-accent` | `#000000` | Links (underlined), the primary button, the selected item | NYCTA look (was the green `#0b7f3f`, which stays as `--colour-ok`) |
 | `--colour-ok` | `#0b7f3f` | On time | as the accent |
@@ -294,6 +295,7 @@ Applied in `05_Prototype/css/style.css`. The revision of 2026-11-23 added `--col
   --colour-page: #ffffff;
   --colour-surface: #ffffff;
   --colour-field: #f2f2f2;
+  --colour-field-border: #86868b;
   --colour-line: #ececee;
   --colour-accent: #000000;
   --colour-ok: #0b7f3f;

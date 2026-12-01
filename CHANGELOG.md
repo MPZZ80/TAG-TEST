@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 23:47
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `06_Design/Style.md`
+- **Change:** Accessibility pass on the first opening (A11Y-49 to A11Y-56): a 1px edge on every field and PIN box (new token `--colour-field-border` `#86868b`, 3.6:1); Back and Proceed may wrap and the PIN boxes shrink at 320px with 200% text; the terms checkbox no longer squeezed; no focus ring on headings focused by script. Doubts 23–27 left to Marco in the report.
+- **Why:** Marco asked for a pass of the accessibility agent after the PIN and button changes.
+
 ## 2026-12-01 23:40
 
 - **Files:** `05_Prototype/components/pin-field.js` (created), `05_Prototype/components/account-entry.js`, `05_Prototype/html/welcome.html`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`
