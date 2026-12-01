@@ -155,7 +155,7 @@
       function notify() {
         step(A.notify_title, A.notify_text, 3);
         if (d.on) card.appendChild(P.el("p", "meta", A.position_on));
-        P.T.setup.channel_list.forEach(function (c) {
+        A.channels.forEach(function (c) { // two channels only at registration (Marco, 2026-12-02)
           const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
           const i = l.appendChild(P.el("input")); i.type = "checkbox"; i.value = c; i.checked = d.channels.indexOf(c) !== -1;
           l.appendChild(document.createTextNode(" " + c));
@@ -163,7 +163,6 @@
             d.channels = d.channels.filter(function (x) { return x !== c; }).concat(i.checked ? [c] : []);
           });
         });
-        card.appendChild(P.el("p", "meta", A.notify_none));
         back(position);
         button(A.proceed, "button", pay);
       }

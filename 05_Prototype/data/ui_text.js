@@ -321,7 +321,7 @@ DATA.ui_text = {
     position_on: "Position on. You can turn it off at any time in the set-up.",
     notify_title: "Where can we tell you?",
     notify_text: "When something changes on your trip and the app is closed: a delay, a cancellation, your stop coming. Choose any, or none.",
-    notify_none: "With none, you are told only inside the app.",
+    channels: ["Notification", "Email"],
     next: "Next",
     login: "Log in",
     login_title: "Log in",

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:49
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Registration step 3 offers only "Notification" (was "Notification on the phone") and "Email"; spoken, vibration and watch removed there, and the closing line "With none, you are told only inside the app." removed. The channel list of the set-up is unchanged.
+- **Why:** Marco: remove spoken, vibration and message on the watch from step 3, rename "Notification on the phone" to "Notification", and remove the last line; reason not stated.
+
 ## 2026-12-02 00:45
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/html/welcome.html`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
