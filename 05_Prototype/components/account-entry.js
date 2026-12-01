@@ -1,9 +1,9 @@
 /*
  * Component: <account-entry>
  * Defined in: SPEC-01 (Account and first opening)
- * Used by: SPEC-01, on the welcome page (welcome.html), after the splash
+ * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>
- * Reacts to: "Create an account" and "Log in"; the registration form (first name, last name, email, password, terms),
+ * Reacts to: the step chosen on the splash; "Back", which returns to the splash; the registration form (first name, last name, email, password, terms),
  *   then the position (Allow, or Not now and once more what is lost), the channels for news, the way to pay, saved or
  *   skipped, then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
  *   mock commuter. What is typed is shown, not kept
@@ -11,7 +11,7 @@
 (function () {
   const P = Proto, A = P.T.account;
 
-  // <account-entry>: log in or register; after registering, a way to pay (or later), then the set-up of doors and trips.
+  // <account-entry>: log in or register, as chosen on the splash; after registering, a way to pay (or later), then the set-up of doors and trips.
   class AccountEntry extends HTMLElement {
     connectedCallback() {
       const acc = DATA.profile.account;
@@ -33,14 +33,8 @@
       function button(text, cls, fn) { const b = card.appendChild(P.el("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
       const error = function () { const e = card.appendChild(P.el("p", "notice")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
 
-      function welcome() {
-        card.textContent = "";
-        card.appendChild(P.el("h2", "", A.welcome_title));
-        card.appendChild(P.el("p", "", A.welcome_text));
-        const row = card.appendChild(P.el("div", "actions"));
-        const reg = row.appendChild(P.el("button", "button", A.register)); reg.type = "button"; reg.addEventListener("click", register);
-        const log = row.appendChild(P.el("button", "", A.login)); log.type = "button"; log.addEventListener("click", login);
-      }
+      // Back to the splash, where the two ways on are (Marco, 2026-12-01).
+      function welcome() { location.href = P.href("splash.html"); }
       function login() {
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
@@ -108,7 +102,7 @@
         const skip = card.appendChild(P.el("p")).appendChild(P.el("a", "", A.skip_pay));
         skip.href = next;
       }
-      welcome();
+      if (P.params.get("step") === "login") login(); else register();
     }
   }
 

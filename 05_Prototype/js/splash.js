@@ -1,5 +1,5 @@
 /*
- * Script: splash (page PG-19, Splash). Shows SPEC-01: the logo while the product opens, then the welcome.
+ * Script: splash (page PG-19, Splash). Shows SPEC-01: the logo, the name and the payoff, then "Create an account" and "Log in".
  * No app bar. Uses the component <splash-screen>.
  */
 (function () {

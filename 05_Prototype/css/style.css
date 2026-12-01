@@ -560,11 +560,14 @@ polyline { fill: none; }
 .lock-card-meta { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); }
 .connection-stops { font-weight: 700; }
 
-/* The first opening (SPEC-01, Account and first opening): the splash with a placeholder logo, the welcome. */
-.splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); min-height: 70vh; text-align: center; }
+/* The first opening (SPEC-01, Account and first opening): the splash with a placeholder logo, the payoff and the two ways on (Marco, 2026-12-01). */
+main:has(> .splash) { display: flex; flex-direction: column; }
+.splash { flex: 1; display: flex; flex-direction: column; min-height: 70vh; text-align: center; } /* the two ways on at the bottom of the screen */
+.splash-top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
+.splash-top p { margin: 0; max-width: 20rem; }
+.splash-actions { justify-content: center; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--colour-line); }
 .splash-logo { display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; border-radius: 2rem; border: 3px dashed var(--colour-muted); color: var(--colour-muted); font-weight: 700; }
 .splash h1 { margin: 0; }
-.splash-continue { display: inline-flex; align-items: center; min-height: var(--target); }
 .payment-kind { margin-top: var(--space-2); }
 
 /* A place typed as in a map app: the field, then the suggestions under it, the favourites first (Marco, 2026-11-30). */

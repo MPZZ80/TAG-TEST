@@ -305,7 +305,9 @@ DATA.ui_text = {
     logo: "Logo",
     logo_alt: "Commute logo, to be designed",
     name: "Commute",
-    continue: "Continue"
+    payoff: "Your trips door to door, with the real state of every run.",
+    register: "Create an account",
+    login: "Log in"
   },
   account: {
     position_title: "Can we use your position?",
@@ -321,9 +323,6 @@ DATA.ui_text = {
     notify_text: "When something changes on your trip and the app is closed: a delay, a cancellation, your stop coming. Choose any, or none.",
     notify_none: "With none, you are told only inside the app.",
     next: "Next",
-    welcome_title: "Welcome to Commute",
-    welcome_text: "Your trips door to door, with the real state of every run. Create an account, or log in if you have one.",
-    register: "Create an account",
     login: "Log in",
     login_title: "Log in",
     register_title: "Create an account",

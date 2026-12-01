@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 00:03
+date: 2026-12-01 22:36
 method: synthesis
 status: draft
 grade: n/a
@@ -200,8 +200,8 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-15 **Set-up** | The initial set-up, step by step, and later where each element is changed or deleted: doors, trip, how often, own rules, needs, channels, position | Today at the first opening; "Change" on Profile; every "Set it up" link; "Add a trip" at the top of Trips; "Save to your trips" on Way detail | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-17](SPEC-17_trips.md) |
 | PG-16 **Trips** | The commuter's trips door to door, as a free list, and the one followed today | The navigation; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) |
 | PG-18 **Ways found** | The ways found by a search, one compact row each, the best for the commuter first | "Search" on Ways or on Today when nothing is set up | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
-| PG-19 **Splash** | The logo while the product opens | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) |
-| PG-20 **Log in or register** | The welcome: log in, or create an account and add a way to pay, before the set-up | The splash, while no one is logged in | [SPEC-01](SPEC-01_foundation.md) |
+| PG-19 **Splash** | The logo, the payoff, and "Create an account" or "Log in" | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) |
+| PG-20 **Log in or register** | Log in, or create an account and add a way to pay, before the set-up | "Create an account" or "Log in" on the splash | [SPEC-01](SPEC-01_foundation.md) |
 | PG-21 **Profile** | Everything entered at registration and in the set-up, each changed in the set-up | The profile icon at the top right of every page | [SPEC-01](SPEC-01_foundation.md) |
 | PG-22 **Edit trip** | One trip: its name, its way and how often, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) |
 | PG-17 **Alternative** | One way to replace a leg that is late or cancelled: details, a sketch of its route, the trip as it would become, the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) |

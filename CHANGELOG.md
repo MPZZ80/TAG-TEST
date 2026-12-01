@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 22:36
+
+- **Files:** `05_Prototype/components/splash-screen.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/js/splash.js`, `05_Prototype/js/welcome.js`, `05_Prototype/html/splash.html`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`
+- **Change:** The splash and the welcome are one page: the logo where it was, the name, the payoff just below, and at the bottom, under a light line, "Create an account" and "Log in", which open those steps on PG-20 (`?step=`); "Back" returns to the splash. The "Welcome to Commute" title, the timer and "Continue" removed. SPEC-01 (splash, flow step 1, PG-19, PG-20, components) and SPEC-00 updated.
+- **Why:** Marco: merge the splash and the welcome page, keep the logo where it is, the payoff under it, the two CTAs at the bottom under a light line, and delete "Welcome to Commute"; reason not stated.
+- **Do not:** reintroduce the "Welcome to Commute" box or the timed jump from the splash to the welcome.
+
 ## 2026-12-01 01:34
 
 - **Files:** `05_Prototype/data/scenarios.js`, `05_Prototype/js/common.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

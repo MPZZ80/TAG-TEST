@@ -25,8 +25,8 @@ The web components of the prototype, one file per component, named after its tag
 | `stop-track.js` | `<stop-track>`: on the leg in progress of Today, "N stops to <stop>" with a chevron; the stops on the line of the leg with a moving cursor, delays on the names and the minutes to each | SPEC-14 | SPEC-14, SPEC-04 |
 | `lock-trip-card.js` | `<lock-trip-card>`: on the lock screen, the card of the leg under way: means and line, the stops left to get off or to the change, a bar of progress, arrival and minutes left | SPEC-04 | SPEC-04, SPEC-07 |
 | `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way, with `<way-chain>`; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
-| `splash-screen.js` | `<splash-screen>`: the placeholder logo while the product opens | SPEC-01 | SPEC-01 |
-| `account-entry.js` | `<account-entry>`: log in, or register, then the position (with what is lost if not now), the channels, a way to pay or skip, then the set-up | SPEC-01 | SPEC-01 |
+| `splash-screen.js` | `<splash-screen>`: the placeholder logo, the name, the payoff, and "Create an account" and "Log in" at the bottom | SPEC-01 | SPEC-01 |
+| `account-entry.js` | `<account-entry>`: log in, or register, as chosen on the splash, then the position (with what is lost if not now), the channels, a way to pay or skip, then the set-up | SPEC-01 | SPEC-01 |
 | `payment-method.js` | `<payment-method>`: a way to pay, a fake card or a fake PayPal login | SPEC-01 | SPEC-01 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
