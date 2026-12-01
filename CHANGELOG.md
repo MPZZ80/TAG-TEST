@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:40
+
+- **Files:** `05_Prototype/data/ui_text.js`
+- **Change:** The error of the terms checkbox shortened to "Accept terms of use and privacy notice."
+- **Why:** Marco: shorten it, without the "the" and the closing "to go on".
+
 ## 2026-12-02 00:30
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/components/page-head.js`, `06_Design/Style.md`

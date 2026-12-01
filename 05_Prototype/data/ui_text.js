@@ -339,7 +339,7 @@ DATA.ui_text = {
     pin_again_intro: "Type the same 6 characters again.",
     pin_invalid: "The PIN is 6 characters: fill every box.", pin_mismatch: "The two PINs are not the same. Type it again, or go back and choose another.",
     terms: "I accept the terms of use and the privacy notice",
-    terms_needed: "Accept the terms of use and the privacy notice to go on.",
+    terms_needed: "Accept terms of use and privacy notice.",
     field_missing: "Fill in this field.",
     email_invalid: "This is not a valid email address. Type it in the form mail@domain, for example name@example.com.",
     back: "Back",
