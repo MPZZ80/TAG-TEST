@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 01:34
+
+- **Files:** `05_Prototype/data/scenarios.js`, `05_Prototype/js/common.js`, `05_Prototype/components/scenario-switch.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** New scenario Registration (`registration`): the state after a reset, with the data of `none` (new fields `start` and `data` in `scenarios.list`); choosing it in the configurator opens the splash, so the first opening runs splash, welcome, account, start page. SPEC-01 configurator row and `scenarios` dataset row updated.
+- **Why:** Marco: "Crea un nuovo scenario che chiamerai Registration dove si parte dalla splash page", taking the state after a reset; reason not stated.
+
 ## 2026-12-01 00:12
 
 - **Files:** `AGENTS.md`

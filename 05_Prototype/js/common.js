@@ -15,9 +15,9 @@
   const view = ["desktop", "app"].indexOf(params.get("view") || DATA.config.view) !== -1 ? (params.get("view") || DATA.config.view) : "mobile";
   if (!travelDay) Object.assign(DATA.clock, DATA.clock.off_day);
   // On a day with no travel the next trip has no live facts yet: its runs show as planned, from the on-time data.
-  const dataKey = travelDay ? scenarioKey : "on_time";
-  // The scenario, with the hour of the mock clock where the configurator puts the commuter.
   const base = DATA.scenarios.list[scenarioKey];
+  const dataKey = travelDay ? (base.data || scenarioKey) : "on_time";
+  // The scenario, with the hour of the mock clock where the configurator puts the commuter.
   const scenario = Object.assign({}, base, { now: (travelDay && base.times && base.times[at]) || base.now });
   const built = DATA.screens.map(function (s) { return s.file; });
 

@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Architecture)
  * Used by: every screen, in a bar of its own at the top of the page (common.js)
  * Reads: `DATA.scenarios`, `DATA.config`, the trip followed today (`DATA.profile.trips`) for its legs
- * Reacts to: choosing a scenario, where the commuter is, the day, the signal, or the view, which reloads the page with `?scenario=`, `?at=`,
+ * Reacts to: choosing a scenario (Registration opens the splash), where the commuter is, the day, the signal, or the view, which reloads the page with `?scenario=`, `?at=`,
  *   `?day=`, `?signal=`, `?view=`;
  *   the link to the lock screen, where the messages outside the product are
  */
@@ -23,7 +23,10 @@
     select.addEventListener("change", function () {
       const q = new URLSearchParams(location.search);
       q.set(name, select.value);
-      location.search = q.toString();
+      // A scenario with a start page (Registration) opens on it, from the page it starts on.
+      const start = name === "scenario" && DATA.scenarios.list[select.value].start;
+      if (start) location.href = start + "?" + q.toString();
+      else location.search = q.toString();
     });
     label.appendChild(select);
     return label;
