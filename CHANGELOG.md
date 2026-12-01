@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 23:40
+
+- **Files:** `05_Prototype/components/pin-field.js` (created), `05_Prototype/components/account-entry.js`, `05_Prototype/html/welcome.html`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`
+- **Change:** "Back" is a tertiary button (arrow and word, no outline, same size); the button beside it fills the rest of the width. "Create account" becomes "Proceed". The title "Create an account" back above the stepper. The PIN leaves the details and becomes step 5 on two screens, choose and confirm, 6 characters of any kind in six boxes side by side (new `<pin-field>`), also used to log in. Fields with the corners of the buttons (0.25rem). Style.md (tertiary button, field corners, code boxes), SPEC-01 flow and components, SPEC-00 updated.
+- **Why:** Marco: Back as a tertiary button with an arrow, Proceed filling the width aligned with the fields, the PIN as a fifth step on two screens with one box per character, less roundness on the fields as in the NYCTA guidelines, the title above the stepper, and "Proceed" since other steps follow. Reason not stated.
+- **Do not:** put the PIN back among the details, or both PIN fields on the same screen.
+
 ## 2026-12-01 23:31
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`

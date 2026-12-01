@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 22:36
+date: 2026-12-01 23:40
 method: synthesis
 status: draft
 grade: n/a
@@ -99,6 +99,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<setup-flow>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md) |
 | `<splash-screen>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<account-entry>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<pin-field>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<payment-method>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<trip-repeat>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-17](SPEC-17_trips.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md) |
 | `<source-gap>` | [SPEC-02](SPEC-02_real-state-of-the-run.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md) |

@@ -2,11 +2,11 @@
  * Component: <account-entry>
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
- * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>
- * Reacts to: the step chosen on the splash; "Back", which returns to the splash; the registration form (first name, last name, email,
- *   a PIN of 6 digits typed twice, terms),
- *   then the position (Allow, or Not now and once more what is lost), the channels for news, the way to pay, saved or
- *   skipped, then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
+ * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method> and <pin-field>
+ * Reacts to: the step chosen on the splash; "Back", which returns to the splash or to the screen before; the registration
+ *   in five steps: the details (first name, last name, email, terms), the position (Allow, or Not now and once more what
+ *   is lost), the channels for news, the way to pay, saved or skipped, the PIN chosen and then confirmed on a second
+ *   screen; then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
  *   mock commuter. What is typed is shown, not kept
  */
 (function () {
@@ -17,18 +17,19 @@
     connectedCallback() {
       const acc = DATA.profile.account;
       const card = this.appendChild(P.el("section", "account"));
-      // n: the step of the registration (1 to 4); its stepper, then "Step n / 4" and its name in small type in place of a
-      // title, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
+      // n: the step of the registration (1 to 5); the title "Create an account", its stepper, then "Step n / 5" and its name
+      // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
       function step(title, intro, n) {
         card.textContent = "";
         let h;
         if (n) {
+          card.appendChild(P.el("h1", "account-title", A.register_title));
           const bar = card.appendChild(P.el("ol", "stepper"));
           bar.setAttribute("aria-hidden", "true"); // the label below says the same in words
           A.steps.forEach(function (s, i) { bar.appendChild(P.el("li", i < n ? "stepper-done" : "")); });
           h = card.appendChild(P.el("h2", "stepper-label", P.fill(A.step_of, { n: n, total: A.steps.length, name: A.steps[n - 1] })));
           if (title) card.appendChild(P.el("h3", "", title));
-        } else h = card.appendChild(P.el("h2", "", title));
+        } else h = card.appendChild(P.el("h1", "account-title", title));
         h.setAttribute("tabindex", "-1");
         if (intro) card.appendChild(P.el("p", "muted", intro));
         h.focus();
@@ -42,13 +43,23 @@
         if (auto) i.autocomplete = auto;
         return i;
       }
-      // A PIN of 6 digits, in place of a password (Marco, 2026-12-01).
-      function pin(label, value, auto) {
-        const i = input(label, "password", value, auto);
-        i.inputMode = "numeric"; i.maxLength = 6; i.pattern = "[0-9]{6}";
-        return i;
+      // A PIN of 6 characters, letters, numbers or symbols, one box each (<pin-field>, Marco, 2026-12-01).
+      function pin(label, value) {
+        const f = document.createElement("pin-field");
+        f.setAttribute("label", label);
+        if (value) f.value = value;
+        return group("fields").appendChild(f);
       }
+      const PIN_OK = /^.{6}$/u;
       function button(text, cls, fn) { const b = group("actions").appendChild(P.el("button", cls, text)); b.type = "button"; b.addEventListener("click", fn); return b; }
+      // Back: a tertiary button, the arrow and the word, with no outline, on the left (Marco, 2026-12-01).
+      function back(fn) {
+        const b = button(A.back, "button-tertiary", fn);
+        const arrow = P.el("span", "back-arrow", "←");
+        arrow.setAttribute("aria-hidden", "true");
+        b.insertBefore(arrow, b.firstChild);
+        return b;
+      }
       const error = function () { const e = card.appendChild(P.el("p", "notice")); e.setAttribute("role", "alert"); e.hidden = true; return e; };
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
@@ -56,11 +67,11 @@
       function login() {
         step(A.login_title);
         const email = input(A.email, "email", acc.email, "email");
-        const code = pin(A.pin, "246810", "current-password");
+        const code = pin(A.pin, "Tr4in!");
         const e = error();
-        button(A.back, "", welcome); // Back on the left (Marco, 2026-12-01)
+        back(welcome);
         button(A.login, "button", function () {
-          const why = !/.+@.+\..+/.test(email.value) ? A.email_invalid : !/^[0-9]{6}$/.test(code.value) ? A.pin_invalid : "";
+          const why = !/.+@.+\..+/.test(email.value) ? A.email_invalid : !PIN_OK.test(code.value) ? A.pin_invalid : "";
           if (why) { e.hidden = false; e.textContent = why; return; }
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
@@ -68,17 +79,16 @@
       function register() {
         step(null, null, 1);
         const fields = [input(A.first_name, "text", "", "given-name"), input(A.last_name, "text", "", "family-name"),
-          input(A.email, "email", "", "email"), pin(A.pin, "", "new-password"), pin(A.pin_again, "", "new-password")];
+          input(A.email, "email", "", "email")];
         // The checkbox on the left of its text.
         const terms = group("fields").appendChild(P.el("label", "check"));
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox";
         terms.appendChild(P.el("span", "", A.terms));
         const e = error();
-        button(A.back, "", welcome); // Back on the left (Marco, 2026-12-01)
-        button(A.create, "button", function () {
+        back(welcome);
+        button(A.proceed, "button", function () {
           const missing = fields.some(function (f) { return !f.value.trim(); });
           const why = missing ? A.missing : !/.+@.+\..+/.test(fields[2].value) ? A.email_invalid
-            : !/^[0-9]{6}$/.test(fields[3].value) ? A.pin_invalid : fields[4].value !== fields[3].value ? A.pin_mismatch
             : !ok.checked ? A.terms_needed : "";
           if (why) { e.hidden = false; e.textContent = why; return; }
           position(fields[0].value.trim(), fields[1].value.trim());
@@ -105,22 +115,42 @@
           l.appendChild(document.createTextNode(" " + c));
         });
         card.appendChild(P.el("p", "meta", A.notify_none));
-        button(A.next, "button", function () { pay(name, surname); });
+        button(A.proceed, "button", function () { pay(name, surname); });
       }
-      // After registering: a way to pay, now or later (Marco, 2026-11-30); then the set-up from its first step.
+      // A way to pay, now or later (Marco, 2026-11-30); then the PIN.
       function pay(name, surname) {
         step(P.fill(A.pay_title, { name: name }), A.pay_intro, 4);
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", name + " " + surname);
         card.appendChild(pm);
-        const next = P.href("setup.html", { scenario: "none", from: "account" });
         pm.addEventListener("payment-add", function () {
-          const go = card.appendChild(P.el("p")).appendChild(P.el("a", "button", A.continue_setup));
-          go.href = next;
-          go.focus();
+          card.appendChild(P.el("div", "actions")); // after the form, a row of its own
+          button(A.proceed, "button", choosePin).focus();
         }, { once: true });
-        const skip = card.appendChild(P.el("p")).appendChild(P.el("a", "", A.skip_pay));
-        skip.href = next;
+        const skip = card.appendChild(P.el("p")).appendChild(P.el("button", "button-tertiary", A.skip_pay));
+        skip.type = "button";
+        skip.addEventListener("click", choosePin);
+      }
+      // Step 5, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
+      function choosePin(first) {
+        step(A.pin_title, A.pin_intro, 5);
+        const code = pin(A.pin);
+        if (typeof first === "string") code.value = first;
+        const e = error();
+        button(A.proceed, "button", function () {
+          if (!PIN_OK.test(code.value)) { e.hidden = false; e.textContent = A.pin_invalid; return; }
+          confirmPin(code.value);
+        });
+      }
+      function confirmPin(first) {
+        step(A.pin_again_title, A.pin_again_intro, 5);
+        const code = pin(A.pin_again);
+        const e = error();
+        back(function () { choosePin(first); });
+        button(A.proceed, "button", function () {
+          if (code.value !== first) { e.hidden = false; e.textContent = A.pin_mismatch; return; }
+          location.href = P.href("setup.html", { scenario: "none", from: "account" });
+        });
       }
       if (P.params.get("step") === "login") login(); else register();
     }

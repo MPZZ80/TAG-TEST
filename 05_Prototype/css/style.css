@@ -202,7 +202,7 @@ button {
 }
 button:disabled { opacity: 0.5; cursor: default; }
 select, input:not([type="checkbox"]):not([type="radio"]) {
-  min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: 0.625rem; background: var(--colour-field);
+  min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--colour-field); /* as round as the buttons (Marco, 2026-12-01) */
 }
 label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; }
 /* A text field, as in a design kit: the label above, 2px from the field; every field as wide as its column; 16px between
@@ -582,6 +582,15 @@ main:has(> .splash) { display: flex; flex-direction: column; }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
 .stepper li.stepper-done { border-top: 3px solid #000000; }
+.account-title { margin: 0 0 var(--space-3); }
+/* The buttons of a step: Back as wide as its word, the button that goes on filling the rest, to the edge of the fields. */
+.account .actions { flex-wrap: nowrap; }
+.account .actions > .button { flex: 1; }
+/* The PIN: six boxes side by side, as wide as the fields together, 8px apart (Marco, 2026-12-01). */
+.pin { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pin legend { padding: 0; margin-bottom: 2px; }
+.pin-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+input.pin-box { width: 100%; min-width: 0; min-height: 3.5rem; padding: 0; text-align: center; font-size: 1.5rem; box-sizing: border-box; }
 .account .stepper-label { margin: 0; font-size: var(--size-caption); font-weight: 600; }
 .account h3 { margin-top: var(--space-2); }
 
@@ -660,6 +669,9 @@ page-head h1.is-small { font-size: 1.125rem; padding-top: 0.5rem; padding-bottom
 /* Buttons: the main one black, the others outlined in black; square. */
 button { border: 2px solid #000000; background: #ffffff; }
 .button { border: 2px solid #000000; }
+/* The tertiary button: the word (and its icon) alone, no outline, no fill; as big as the others, for its touch area
+   (Marco, 2026-12-01: Back). The secondary keeps its black outline. */
+button.button-tertiary { border-color: transparent; background: none; box-shadow: none; display: inline-flex; align-items: center; gap: 0.3em; }
 .steps button[aria-current], .chip:has(input:checked) { background: #000000; color: #ffffff; }
 
 /* The band: white, dark text, a thin grey line under it; the profile icon outlined, or it would vanish on the white (Marco, 2026-12-01). */

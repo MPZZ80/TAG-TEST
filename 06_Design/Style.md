@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 23:31
+date: 2026-12-01 23:40
 method: synthesis
 status: draft
 grade: n/a
@@ -120,7 +120,7 @@ From transit-itinerary (revision of 2026-11-23).
 
 - Base unit 4 px. Steps: `--space-1` 0.25rem, `--space-2` 0.5rem, `--space-3` 1rem, `--space-4` 1.5rem, `--space-5` 2rem.
 - **Screen margin** `--space-3`; **gap between cards** `--space-2` on the phone, `--space-3` in a grid; **padding inside a card** `--space-3`; **gap between sections** `--space-5`. (transit-itinerary: cards with even gaps on a white page.)
-- **Inside a component and between components** (Marco, 2026-12-01), as in a usual design kit that meets WCAG: the parts of one component sit closer than two components do. A text field has its label above it, 2px from the field; every field of a form is the same, as wide as its column; one field (or checkbox) is 16px (`--space-3`) from the next. A checkbox or radio sits on the left of its text, which wraps beside it. Buttons side by side are 16px apart, and "Back" is on the left of the button that goes on.
+- **Inside a component and between components** (Marco, 2026-12-01), as in a usual design kit that meets WCAG: the parts of one component sit closer than two components do. A text field has its label above it, 2px from the field; every field of a form is the same, as wide as its column; one field (or checkbox) is 16px (`--space-3`) from the next. A checkbox or radio sits on the left of its text, which wraps beside it. Buttons side by side are 16px apart, and "Back" is on the left of the button that goes on. Fields have the corners of the buttons, 0.25rem (`--radius-pill`), not rounder (Marco, 2026-12-01). A code such as the PIN is one box per character, side by side.
 - **Grid:** one column up to `--max-width` (40rem); above it, cards of equal width in two or three columns with the same gutter (Traderepublic_1).
 
 ## Shape and elevation
@@ -237,6 +237,7 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 
 - **Primary:** black fill, white text, 500, 0.25rem corners, at least 44px high.
 - **Secondary:** white with a 2px black outline.
+- **Tertiary:** the word alone, with its icon before it, no outline and no fill, as big as the others for its touch area; "Back", with an arrow, on the left of the button that goes on, which fills the rest of the width (Marco, 2026-12-01).
 - **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus) and for "Follow today" on a trip not followed.
 - **Extra-small:** smaller than the small one, 28px high, text at 0.875rem, an icon at 1rem; its touch area stays 44px high. Secondary (white, black outline) for "Edit", with a pencil, beside the name of a trip.
 - **Round:** white circle, icon only, no shadow (the profile icon on the band).
