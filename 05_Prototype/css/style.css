@@ -207,7 +207,7 @@ select, input:not([type="checkbox"]):not([type="radio"]) {
 label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); max-width: 100%; }
 label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--target); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--colour-accent); width: 1.25rem; height: 1.25rem; }
-/* One focus ring for every control: dark on the white page, white on the band and on the phone (WCAG 2.4.7). */
+/* One focus ring for every control: dark on the white page and on the white band, white on the phone (WCAG 2.4.7). */
 :focus-visible, input[type="time"]:focus { outline: 3px solid var(--colour-text); outline-offset: 2px; }
 .phone :focus-visible { outline-color: var(--colour-phone-text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
