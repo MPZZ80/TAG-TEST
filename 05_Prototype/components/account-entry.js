@@ -124,6 +124,7 @@
         terms.appendChild(P.el("span", "", A.terms));
         const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
         watch(fields[0], filled); watch(fields[1], filled); watch(fields[2], emailError);
+        watch(ok, function () { return ok.checked ? "" : A.terms_needed; }); // the terms too, when the focus leaves them
         back(welcome);
         const go = button(A.proceed, "button", function () {
           if (!check([[fields[0], filled(fields[0])], [fields[1], filled(fields[1])], [fields[2], emailError(fields[2])],

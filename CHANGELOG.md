@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:30
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/components/page-head.js`, `06_Design/Style.md`
+- **Change:** The terms checkbox shows its error when the focus leaves it unchecked. The way-back arrow redrawn from the NYCTA manual (page 55) with the weight of the other icons: shaft and 90-degree head, 2 on 24, square ends, 24px; replaces `arrow-left-bold`. Style.md Arrow and Icons updated.
+- **Why:** Marco: the terms error also when the focus reaches the checkbox and leaves; the arrow as in the brand manual but with the thickness of the other icons. Reason not stated.
+
 ## 2026-12-02 00:23
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`

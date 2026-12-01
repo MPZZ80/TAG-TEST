@@ -14,7 +14,7 @@
     connectedCallback() {
       const h = this.head || {};
       if (h.back) {
-        // The arrow on its own, so that a style can draw it (the heavy arrow of the NYCTA manual, style.css).
+        // The arrow on its own, so that a style can draw it (the arrow of the NYCTA manual, style.css).
         const back = P.link(h.back[0], h.back[1], h.back[2]);
         back.classList.add("back");
         const arrow = P.el("span", "back-arrow", "←");

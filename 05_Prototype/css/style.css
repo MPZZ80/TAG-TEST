@@ -719,11 +719,12 @@ main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underl
   font-size: var(--size-caption); font-weight: 600; letter-spacing: -0.02em;
 }
 
-/* The heavy arrow: arrow-left-bold of Pictogrammers (assets/icons/mdi/), close to the arrow of the NYCTA manual, drawn in the text colour of the link. */
+/* The arrow of the NYCTA manual (Construction of the arrow, page 55): a shaft and a 90-degree head of two arms, all three as
+   thick as the strokes of the other icons (2 on 24), the ends cut square (Marco, 2026-12-02). */
 .back-arrow {
-  display: inline-block; width: 1.1em; height: 1.1em; color: transparent; overflow: hidden; /* the "←" stays for no-CSS reading */
+  display: inline-block; flex: none; width: 1.5rem; height: 1.5rem; color: transparent; overflow: hidden; /* the "←" stays for no-CSS reading */
   background: var(--colour-text);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,9V15H12V19.84L4.16,12L12,4.16V9H20Z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,9V15H12V19.84L4.16,12L12,4.16V9H20Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21,12H6M12.4,4L4.4,12L12.4,20' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21,12H6M12.4,4L4.4,12L12.4,20' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .back { color: var(--colour-text); }

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-02 00:23
+date: 2026-12-02 00:30
 method: synthesis
 status: draft
 grade: n/a
@@ -133,7 +133,7 @@ From transit-itinerary (revision of 2026-11-23).
 ## Icons
 
 - Pictogrammers Material Design Icons (`05_Prototype/assets/icons/mdi/`, Apache 2.0), filled, chosen by Marco on 2026-11-30 among seven free sets close to the Isotype style (AGENTS.md 55). 24px on their own and in the tab bar, 16px inside the waiting segment, in `--colour-text` (or the colour of the label). Drawn by `Proto.icon(name)` in `05_Prototype/js/common.js`, which holds the path of each icon used.
-- In use: `walk`, `train`, `subway-variant` (underground), `tram`, `bus` (bus and coach), `car` (car and lift), `scooter-electric`; `calendar-today`, `map-marker-path`, `ticket-confirmation`, `bell` (the tabs); `account-circle` (profile), `share-variant`, `tune-variant` (filter), `clock-time-four` (waiting), `arrow-left-bold` (back, as a CSS mask); `signal-cellular-3`, `wifi`, `battery-80` (the phone's status bar).
+- In use: `walk`, `train`, `subway-variant` (underground), `tram`, `bus` (bus and coach), `car` (car and lift), `scooter-electric`; `calendar-today`, `map-marker-path`, `ticket-confirmation`, `bell` (the tabs); `account-circle` (profile), `share-variant`, `tune-variant` (filter), `clock-time-four` (waiting), the NYCTA arrow drawn for the project (back, as a CSS mask; see Arrow); `signal-cellular-3`, `wifi`, `battery-80` (the phone's status bar).
 - One icon per means: walk, train, coach, underground, car, bicycle, shared scooter; plus clock (waiting), change (arrows), live signal (the small arcs next to a live time), close, position, swap.
 
 ## Motion
@@ -193,7 +193,7 @@ A rounded rectangle (`--radius-small`) in the line colour, with the line name in
 
 ### Arrow
 
-The heavy arrow of the NYCTA manual (pages 58 to 60), drawn with `arrow-left-bold` of Pictogrammers since 2026-11-30 (a thick shaft, a triangular head; see Icons); the way back of every page (`<page-head>`) draws it in looks A and B, in the text colour, with the "←" kept for reading without styles.
+The arrow of the NYCTA manual (Construction of the arrow, page 55), drawn for the project on 2026-12-02 at Marco's request, with the weight of the other icons: on a 24 grid, a shaft and a 90-degree head of two arms, all three 2 thick, the ends cut square, the head as tall as the arrow is long (path `M21,12H6M12.4,4L4.4,12L12.4,20`, stroked); 24px, in the text colour. It replaces `arrow-left-bold` of Pictogrammers (2026-11-30), whose heavy shaft was not the weight of the other icons. At this weight it is close to a usual arrow: what made the manual's arrow its own was its heaviness; the way back of every page (`<page-head>`) draws it in looks A and B, in the text colour, with the "←" kept for reading without styles.
 - **Source:** NYCTA manual.
 
 ### Legs of a trip `<trip-legs>`
