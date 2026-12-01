@@ -39,7 +39,7 @@ The web components of the prototype, one file per component, named after its tag
 | `map-base.js` | `MapBase`, a helper (not a component): the grey background of the maps, from `data/map_features.js` | SPEC-02 | `<leg-map>`, `<route-map>` |
 | `run-stops.js` | `<run-stops>`: the stops of a run, with planned and expected times | SPEC-02 | SPEC-02 |
 | `route-map.js` | `<route-map>`: a sketch of a route from approximate points: an alternative, or a whole way on Way detail | SPEC-02 | SPEC-02, SPEC-09 |
-| `confirm-choice.js` | `<confirm-choice>`: asks yes or no before anything changes | SPEC-01 | SPEC-02, later SPEC-05, SPEC-10, SPEC-15 |
+| `confirm-choice.js` | `<confirm-choice>`: asks yes or no in a dialog before anything changes; the words of the buttons can be given | SPEC-01 | SPEC-01 (position at registration), SPEC-02, later SPEC-05, SPEC-10, SPEC-15 |
 | `trip-card.js` | `<trip-card>`: one trip door to door, its legs as a `<way-chain>`, leading to its runs | SPEC-01 | SPEC-02, SPEC-17 |
 | `alert-settings.js` | `<alert-settings>`: the kinds of event and the moments of a travel day, each with a switch | SPEC-03 | SPEC-03 |
 | `alert-log.js` | `<alert-log>`: the alerts sent today, with time, text and source; nothing outside the days of travel | SPEC-03 | SPEC-03 |

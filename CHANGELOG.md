@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 00:45
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/html/welcome.html`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Not now" on the position step opens what is lost in a dialog (`<confirm-choice>`, now with custom button words, a note and an action for "no") instead of a second screen; "Allow" or "Continue without". Dialogs stay as wide as the phone in the mobile view. SPEC-01 updated.
+- **Why:** Marco: clicking "Not now" in step 2 opens a modal, not a page; reason not stated.
+- **Do not:** go back to a screen of its own for "Not now".
+
 ## 2026-12-02 00:40
 
 - **Files:** `05_Prototype/data/ui_text.js`

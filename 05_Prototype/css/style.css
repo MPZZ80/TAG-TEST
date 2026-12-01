@@ -276,6 +276,8 @@ summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color
   max-width: calc(var(--max-width) - 2 * var(--space-3));
 }
 .modal::backdrop { background: rgba(0, 0, 0, 0.35); }
+/* In the mobile view a dialog stays as wide as the phone, less its margins (it opens over the whole page). */
+.device .modal { max-width: calc(390px - 2 * var(--space-3)); box-sizing: border-box; }
 .modal button { margin: var(--space-2) var(--space-1) 0 0; }
 
 .notification {

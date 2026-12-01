@@ -2,8 +2,8 @@
  * Component: <account-entry>
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
- * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method> and <pin-field>
- * Reacts to: the step chosen on the splash; "Back", which returns to the splash or to the screen before, with what was
+ * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>, <pin-field> and <confirm-choice>
+ * Reacts to: the step chosen on the splash; "Not now" on the position, which opens what is lost in a dialog (<confirm-choice>); "Back", which returns to the splash or to the screen before, with what was
  *   entered still there; the registration in six steps: the details (first name, last name, email, terms; Proceed off
  *   until all are filled), the position (Allow, or Not now and once more what is lost), the channels for news, the way
  *   to pay, saved or skipped, the recap of name and email, the PIN chosen and then confirmed on a second screen; then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
@@ -142,12 +142,11 @@
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
       function position() {
         step(A.position_title, A.position_text, 2);
+        // Not now: what is lost without it, once, in a dialog over the step, not a page of its own (Marco, 2026-12-02).
+        const dialog = card.appendChild(document.createElement("confirm-choice"));
         secondary(A.not_now, function () {
-          step(A.position_why_title, A.position_why_text, 2);
-          card.appendChild(P.el("p", "meta", A.position_why_more));
-          secondary(A.continue_without, function () { d.on = false; notify(); });
-          back(position);
-          button(A.allow, "button", function () { d.on = true; notify(); });
+          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; notify(); },
+            { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; notify(); } });
         });
         back(register);
         button(A.allow, "button", function () { d.on = true; notify(); });
