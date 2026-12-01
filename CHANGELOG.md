@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-01 22:57
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Log in and register lose the card around them (thick top line, thin sides). The registration has a stepper of four segments (Your details, Position, Notifications, A way to pay): done and current 3px, the rest 1px; "Step n / 4 · name" in small type replaces the "Create an account" title and its introduction. SPEC-01 flow and `<account-entry>` row updated.
+- **Why:** Marco did not like the elements enclosed by the thick top line and thin side lines, and asked for a stepper in place of the subtitle; reason not stated.
+
 ## 2026-12-01 22:36
 
 - **Files:** `05_Prototype/components/splash-screen.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/js/splash.js`, `05_Prototype/js/welcome.js`, `05_Prototype/html/splash.html`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`

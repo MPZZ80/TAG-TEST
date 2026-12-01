@@ -569,6 +569,14 @@ main:has(> .splash) { display: flex; flex-direction: column; }
 .splash-logo { display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; border-radius: 2rem; border: 3px dashed var(--colour-muted); color: var(--colour-muted); font-weight: 700; }
 .splash h1 { margin: 0; }
 .payment-kind { margin-top: var(--space-2); }
+/* Log in or register, with no box; the registration with a stepper: done and current steps thick (3px), the rest as
+   thin as the line of a card (1px) (Marco, 2026-12-01). */
+.account { margin: var(--space-3) 0; }
+.stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
+.stepper li.stepper-done { border-top: 3px solid #000000; }
+.account .stepper-label { margin: 0; font-size: var(--size-caption); font-weight: 600; }
+.account h3 { margin-top: var(--space-2); }
 
 /* A place typed as in a map app: the field, then the suggestions under it, the favourites first (Marco, 2026-11-30). */
 place-field { position: relative; display: block; margin: var(--space-3) 0; }

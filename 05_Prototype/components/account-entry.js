@@ -15,10 +15,19 @@
   class AccountEntry extends HTMLElement {
     connectedCallback() {
       const acc = DATA.profile.account;
-      const card = this.appendChild(P.el("section", "card"));
-      function step(title, intro) {
+      const card = this.appendChild(P.el("section", "account"));
+      // n: the step of the registration (1 to 4); its stepper, then "Step n / 4" and its name in small type in place of a
+      // title, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
+      function step(title, intro, n) {
         card.textContent = "";
-        const h = card.appendChild(P.el("h2", "", title));
+        let h;
+        if (n) {
+          const bar = card.appendChild(P.el("ol", "stepper"));
+          bar.setAttribute("aria-hidden", "true"); // the label below says the same in words
+          A.steps.forEach(function (s, i) { bar.appendChild(P.el("li", i < n ? "stepper-done" : "")); });
+          h = card.appendChild(P.el("h2", "stepper-label", P.fill(A.step_of, { n: n, total: A.steps.length, name: A.steps[n - 1] })));
+          if (title) card.appendChild(P.el("h3", "", title));
+        } else h = card.appendChild(P.el("h2", "", title));
         h.setAttribute("tabindex", "-1");
         if (intro) card.appendChild(P.el("p", "muted", intro));
         h.focus();
@@ -47,7 +56,7 @@
         button(A.back, "", welcome);
       }
       function register() {
-        step(A.register_title, A.register_intro);
+        step(null, null, 1);
         const fields = [input(A.first_name, "text", "", "given-name"), input(A.last_name, "text", "", "family-name"),
           input(A.email, "email", "", "email"), input(A.password, "password", "", "new-password")];
         card.appendChild(P.el("p", "meta", A.password_hint));
@@ -66,10 +75,10 @@
       }
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
       function position(name, surname) {
-        step(A.position_title, A.position_text);
+        step(A.position_title, A.position_text, 2);
         button(A.allow, "button", function () { notify(name, surname, true); });
         button(A.not_now, "", function () {
-          step(A.position_why_title, A.position_why_text);
+          step(A.position_why_title, A.position_why_text, 2);
           card.appendChild(P.el("p", "meta", A.position_why_more));
           button(A.allow, "button", function () { notify(name, surname, true); });
           button(A.continue_without, "", function () { notify(name, surname, false); });
@@ -77,7 +86,7 @@
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
       function notify(name, surname, on) {
-        step(A.notify_title, A.notify_text);
+        step(A.notify_title, A.notify_text, 3);
         if (on) card.appendChild(P.el("p", "meta", A.position_on));
         P.T.setup.channel_list.forEach(function (c) {
           const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
@@ -89,7 +98,7 @@
       }
       // After registering: a way to pay, now or later (Marco, 2026-11-30); then the set-up from its first step.
       function pay(name, surname) {
-        step(P.fill(A.pay_title, { name: name }), A.pay_intro);
+        step(P.fill(A.pay_title, { name: name }), A.pay_intro, 4);
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", name + " " + surname);
         card.appendChild(pm);
