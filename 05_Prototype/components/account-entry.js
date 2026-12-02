@@ -78,10 +78,13 @@
         if (next && next.classList.contains("field-error")) next.remove();
         c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby");
       }
-      function mark(field, text) {
+      // live: the error appears while the focus is elsewhere (on leaving the field), so it is announced as it appears (WCAG 4.1.3,
+      // A11Y-59); on Proceed the focus goes to the field, which reads it through aria-describedby.
+      function mark(field, text, live) {
         clear(field);
         const c = control(field), p = P.el("p", "field-error", text);
         p.id = "field-error-" + (++errors);
+        if (live) p.setAttribute("role", "alert");
         host(field).after(p);
         c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", p.id);
         c.addEventListener(c.type === "checkbox" ? "change" : "input", function () { clear(field); }, { once: true });
@@ -97,7 +100,7 @@
       const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       function emailError(i) { return !i.value.trim() ? A.field_missing : !EMAIL_OK.test(i.value.trim()) ? A.email_invalid : ""; }
       // A field is checked also when the commuter leaves it, empty or wrong (Marco, 2026-12-02).
-      function watch(i, err) { i.addEventListener("blur", function () { if (err(i)) mark(i, err(i)); }); }
+      function watch(i, err) { i.addEventListener("blur", function () { if (err(i)) mark(i, err(i), true); }); }
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }

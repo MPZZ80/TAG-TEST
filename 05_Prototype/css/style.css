@@ -272,13 +272,15 @@ summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color
 .info::after { content: ""; position: absolute; inset: calc((1.75rem - var(--target)) / 2); } /* the same small circle, a 44px touch area */
 
 .modal {
-  border: 0; border-radius: var(--radius); box-shadow: var(--shadow-float); padding: var(--space-4);
-  max-width: calc(var(--max-width) - 2 * var(--space-3));
+  border: 0; border-radius: var(--radius); box-shadow: var(--shadow-float); padding: min(var(--space-4), 6.2vw);
+  max-width: min(calc(var(--max-width) - 2 * var(--space-3)), calc(100vw - 2 * min(var(--space-3), 4.1vw))); box-sizing: border-box;
 }
+/* Never wider than the screen, and its buttons never wider than the dialog, at 320px with 200% text (1.4.10, A11Y-58): the
+   margins, the padding and the side padding of the buttons shrink with the screen only below 390px (6.2vw = 24px, 4.1vw = 16px there). */
 .modal::backdrop { background: rgba(0, 0, 0, 0.35); }
 /* In the mobile view a dialog stays as wide as the phone, less its margins (it opens over the whole page). */
-.device .modal { max-width: calc(390px - 2 * var(--space-3)); box-sizing: border-box; }
-.modal button { margin: var(--space-2) var(--space-1) 0 0; }
+.device .modal { max-width: calc(min(390px, 100vw) - 2 * min(var(--space-3), 4.1vw)); }
+.modal button { margin: var(--space-2) var(--space-1) 0 0; max-width: 100%; padding-left: min(var(--space-4), 6.2vw); padding-right: min(var(--space-4), 6.2vw); }
 
 .notification {
   display: block;
@@ -598,7 +600,7 @@ account-entry { flex: 1; display: flex; flex-direction: column; }
 account-entry .payment-card, account-entry .payment-paypal { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
 account-entry .payment-card[hidden], account-entry .payment-paypal[hidden] { display: none; }
 account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
-.payment-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-3); } /* one row, two rows when large text does not fit (1.4.10) */
+.payment-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--space-3); } /* one row, two rows when large text does not fit; min() so that a track never outgrows the box at 200% text (1.4.10, A11Y-57) */
 .payment-row p { margin: 0; }
 .account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }

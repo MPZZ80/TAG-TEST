@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:27
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/components/account-entry.js`, `05_Prototype/Accessibility_report.md`
+- **Change:** Eighth accessibility pass on registration and log in (A11Y-57 to 61): expiry and security code may go one under the other with large text (`.payment-row`); dialogs limited to the screen width, with smaller margins and padding under 390px; an error shown on leaving a field is announced (`role="alert"`). Doubts 28 (Proceed disabled on Your details) and 29 (errors on leaving an empty field) left to Marco.
+- **Why:** Marco asked for a pass of the accessibility agent on the registration.
+
 ## 2026-12-02 01:10
 
 - **Files:** `04_Specifications/01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/README.md`
