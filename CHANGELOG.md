@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:33
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** Doubts 28 and 29 decided as recommended: Proceed on Your details uses `aria-disabled` instead of `disabled` (same grey look, reachable, pressed it shows the errors); on leaving a field only a value typed wrong is flagged (the email), empty fields and the unchecked terms only on Proceed. A11Y-60 and 61 fixed. AGENTS.md instruction 60 (updates 59); Style.md and SPEC-01 updated.
+- **Why:** Marco: "segui le raccomandazioni sui dubbi 28 e 29".
+- **Do not:** flag empty fields on blur again, or take the Proceed button out of the Tab order with `disabled`.
+
 ## 2026-12-02 01:27
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/components/account-entry.js`, `05_Prototype/Accessibility_report.md`

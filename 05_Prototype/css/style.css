@@ -201,7 +201,7 @@ button {
   min-height: var(--target); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill);
   background: var(--colour-surface); box-shadow: var(--shadow-float); font-weight: 500; cursor: pointer;
 }
-button:disabled { opacity: 0.5; cursor: default; }
+button:disabled, button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 select, input:not([type="checkbox"]):not([type="radio"]) {
   min-height: var(--target); max-width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--colour-field-border); border-radius: var(--radius-pill); background: var(--colour-field); /* as round as the buttons (Marco, 2026-12-01) */
 }

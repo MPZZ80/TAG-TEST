@@ -99,8 +99,9 @@
       // The email: empty, or not in the form mail@domain.
       const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       function emailError(i) { return !i.value.trim() ? A.field_missing : !EMAIL_OK.test(i.value.trim()) ? A.email_invalid : ""; }
-      // A field is checked also when the commuter leaves it, empty or wrong (Marco, 2026-12-02).
-      function watch(i, err) { i.addEventListener("blur", function () { if (err(i)) mark(i, err(i), true); }); }
+      // A field is checked also when the commuter leaves it, but only for a value typed wrong: an empty field is said on
+      // Proceed, not while the commuter tabs through or goes back (Accessibility report, Doubt 29, Marco 2026-12-02).
+      function watch(i, err) { i.addEventListener("blur", function () { if (i.value.trim() && err(i)) mark(i, err(i), true); }); }
 
       // Back to the splash, where the two ways on are (Marco, 2026-12-01).
       function welcome() { location.href = P.href("splash.html"); }
@@ -126,18 +127,18 @@
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox"; ok.checked = d.terms;
         terms.appendChild(P.el("span", "", A.terms));
         const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
-        watch(fields[0], filled); watch(fields[1], filled); watch(fields[2], emailError);
-        watch(ok, function () { return ok.checked ? "" : A.terms_needed; }); // the terms too, when the focus leaves them
+        watch(fields[2], emailError);
         back(welcome);
         const go = button(A.proceed, "button", function () {
           if (!check([[fields[0], filled(fields[0])], [fields[1], filled(fields[1])], [fields[2], emailError(fields[2])],
             [ok, ok.checked ? "" : A.terms_needed]])) return;
           position();
         });
-        // Proceed stays off until every field is filled and the terms accepted (Marco, 2026-12-02).
+        // Proceed looks off until every field is filled and the terms accepted (Marco, 2026-12-02); aria-disabled, not
+        // disabled, so that it can still be reached and, pressed, says what is missing (Accessibility report, Doubt 28).
         function keep() {
           d.first = fields[0].value.trim(); d.last = fields[1].value.trim(); d.email = fields[2].value.trim(); d.terms = ok.checked;
-          go.disabled = !(d.first && d.last && d.email && d.terms);
+          go.setAttribute("aria-disabled", String(!(d.first && d.last && d.email && d.terms)));
         }
         fields.concat(ok).forEach(function (f) { f.addEventListener("input", keep); f.addEventListener("change", keep); });
         keep();
