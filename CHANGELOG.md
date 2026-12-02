@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:05
+
+- **Files:** `05_Prototype/data/notifications.js`, `05_Prototype/data/stop.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/alert-settings.js`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-14_stop-approaching.md`, `04_Specifications/SPEC-15_the-route-stays-with-the-driver.md`
+- **Change:** No spoken or vibration channel anywhere: every message on the lock screen is a "Notification"; the driving question ends "Open to answer." instead of "Say yes or no."; the "spoken" line under an alert moment and the `heard` field removed; the stop warning's channel a notification. SPEC-01 Channels ("Heard rather than read" replaced by "No spoken messages"), PG-11, SPEC-03, SPEC-14, SPEC-15 updated.
+- **Why:** Marco: align the messages too; spoken messages do not go on the app.
+- **Do not:** reintroduce spoken or vibration channels.
+
 ## 2026-12-02 01:03
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/profile.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

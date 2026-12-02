@@ -46,7 +46,7 @@ DATA.ui_text = {
     { file: "alerts.html", label: "Alerts" }
   ],
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-  channel_options: ["Notification on the phone", "Text message", "Spoken, while driving"],
+  channel_options: ["Notification", "Email"],
   modes: { lift: "Lift", train: "Train", underground: "Underground", walk: "On foot", car: "Car", bus: "Bus", coach: "Coach", bicycle: "Bicycle" },
   states: {
     trip: { planned: "Planned", today: "Today", "under way": "Under way", completed: "Completed", broken: "Broken", abandoned: "Abandoned" },
@@ -386,7 +386,6 @@ DATA.ui_text = {
     kinds: "What to be told about",
     moments: "When news may reach you",
     moment: "{label}, {from} – {to}",
-    heard: "spoken, so you can take it in without looking",
     sent: "Sent today",
     none_sent: "Nothing sent today: nothing has changed.",
     announced: "Works and strikes on coming travel days",

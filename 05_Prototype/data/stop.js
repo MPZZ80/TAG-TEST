@@ -13,6 +13,6 @@ DATA.stop = {
   warn_before: 5,
   repeat_every: 2,
   repeat_max: 3,
-  // the channels that reach the commuter without looking (OQ-03): provisional, vibration and sound with the notification
-  channels_without_looking: ["Vibration and sound"]
+  // the channels that reach the commuter without looking (OQ-03): the notification only
+  channels_without_looking: ["Notification"] // no spoken or vibration channel (Marco, 2026-12-02)
 };

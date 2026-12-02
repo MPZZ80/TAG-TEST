@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 10:44
+date: 2026-12-02 01:05
 method: synthesis
 status: draft
 grade: n/a
@@ -52,7 +52,7 @@ Tells the commuter when their stop is approaching, so they can travel without wa
   3. Tell the commuter, in a way that reaches them without looking, when the stop is approaching [not traced: how far before, provisional 5 minutes]: a message on the lock screen only, not on the page (Marco, 2026-11-29).
   4. Repeat the message if the commuter does not respond, until the stop [not traced: how often, provisional every 2 minutes, up to 3 times]; not simulated on the page.
 - **States:** `watching` → `told` → `arrived`, shown on the leg by the cursor and the countdown; `told` is the message on the lock screen.
-- **The user receives:** Inside the product: the stops still to come and the minutes to each, on the leg in progress of Today. Outside it: a message on the chosen channel, in a form that reaches them without looking [technology choice open].
+- **The user receives:** Inside the product: the stops still to come and the minutes to each, on the leg in progress of Today. Outside it: a notification on the chosen channel, never spoken (Marco, 2026-12-02).
 - **Depends on:** Trip of the day ([SPEC-04](SPEC-04_todays-trip-at-a-glance.md)); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); Consent to use position ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Channels ([SPEC-01](SPEC-01_foundation.md), Initial set-up)
 - **Provides:** none
 
@@ -63,7 +63,7 @@ Tells the commuter when their stop is approaching, so they can travel without wa
   - `<stop-track>`: on the leg in progress, "N stops to <stop>" with a chevron, closed until opened; inside, the stops from the boarding stop to the commuter's own, their dots on the line of the leg, each with its time (planned struck through and expected when late), the delay on its name and the minutes to it, a cursor that moves along the line, and how the commuter will be told; reads the leg, its run in `runs`, the hour of the scenario, `stop`; reacts to the chevron; the cursor and the countdown move on their own, by simulated minutes.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the warning on the lock screen.
 - **Datasets:**
-  - `stop` (defined here): `warn_before` (minutes, provisional 5, OQ-29), `repeat_every` (minutes, provisional 2), `repeat_max` (provisional 3), `channels_without_looking[]` (provisional: vibration and sound, OQ-03). The run and the stop come from the trip of the day (`profile.trips`) and its runs.
+  - `stop` (defined here): `warn_before` (minutes, provisional 5, OQ-29), `repeat_every` (minutes, provisional 2), `repeat_max` (provisional 3), `channels_without_looking[]` (a notification: no spoken or vibration channel, Marco, 2026-12-02; OQ-03). The run and the stop come from the trip of the day (`profile.trips`) and its runs.
   - `runs` (defined in the foundation): the run the commuter is on, its stops, its delay.
   - `notifications` (defined in the foundation): `stop.any[]`, leading to Today.
 - **Simulated events:**

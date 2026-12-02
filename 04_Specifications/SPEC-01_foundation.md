@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-02 01:03
+date: 2026-12-02 01:05
 method: synthesis
 status: draft
 grade: n/a
@@ -82,7 +82,7 @@ The product helps a person who commutes, often between cities and on more than o
 
 - **Inside the product,** when the commuter opens it.
 - **A message** on the channel the commuter chose in the initial set-up, for news that must reach them when the product is closed (F-03, F-06, F-23, F-18).
-- **Heard rather than read,** while the commuter drives (F-03: "during the seven minutes he drives") [technology choice open].
+- **No spoken messages:** nothing is sent by voice; what must reach the commuter outside the product, also while driving (F-03), is a notification (Marco, 2026-12-02). The channels are "Notification" and "Email".
 - **A trip shared,** from the phone's share sheet on the app the commuter chooses, with a message the commuter writes and a link to the trip (F-09; SPEC-06).
 
 **When the product stays quiet:** outside the days of travel; when nothing has changed since the last message; when a change does not touch a run, connection or place of the commuter's trip.
@@ -192,7 +192,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 | Page | Name | What it is for | Reached from | What it holds, in order |
 | --- | --- | --- | --- | --- |
-| PG-01 | **Today (start page)** | What the product opens on: the trip of the day, with nothing in front of it; at the first opening, the way into the set-up or a one-off search | Opening the product; the navigation | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) the trip of the day, first, divided into legs, each leading to its detail on Run; [SPEC-17](SPEC-17_trips.md) the other trips, under it; [SPEC-02](SPEC-02_real-state-of-the-run.md) the state of each run, as a line of the trip; [SPEC-07](SPEC-07_the-connection-ahead.md) the change, as a line of the trip; [SPEC-13](SPEC-13_the-station-ahead.md) a facility that fails on the trip, as a line (paused); [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) a line leading to the ways out when the trip breaks; [SPEC-06](SPEC-06_those-waiting-are-told.md) "Share updates" in the box of the expected arrival at the door, which opens the share sheet of the phone; [SPEC-14](SPEC-14_stop-approaching.md) the stops still to come on the leg in progress, with a moving cursor; [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) the spoken question while driving leads here; [SPEC-16](SPEC-16_sessions-still-running.md) a line for a session still running (paused) |
+| PG-01 | **Today (start page)** | What the product opens on: the trip of the day, with nothing in front of it; at the first opening, the way into the set-up or a one-off search | Opening the product; the navigation | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) the trip of the day, first, divided into legs, each leading to its detail on Run; [SPEC-17](SPEC-17_trips.md) the other trips, under it; [SPEC-02](SPEC-02_real-state-of-the-run.md) the state of each run, as a line of the trip; [SPEC-07](SPEC-07_the-connection-ahead.md) the change, as a line of the trip; [SPEC-13](SPEC-13_the-station-ahead.md) a facility that fails on the trip, as a line (paused); [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) a line leading to the ways out when the trip breaks; [SPEC-06](SPEC-06_those-waiting-are-told.md) "Share updates" in the box of the expected arrival at the door, which opens the share sheet of the phone; [SPEC-14](SPEC-14_stop-approaching.md) the stops still to come on the leg in progress, with a moving cursor; [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) the question while driving, a notification, leads here; [SPEC-16](SPEC-16_sessions-still-running.md) a line for a session still running (paused) |
 | PG-02 | **Run** | One leg of a trip: the real state of its run with its stops, or its means and time; the alternatives when it fails | The name of a leg on Today, a trip on Trips, a way; a message about a run (the starting point of the prototype) | [SPEC-02](SPEC-02_real-state-of-the-run.md) the leg, first; its stops; the alternatives when it is late or cancelled |
 | PG-03 | **Connection** | Whether the change ahead still holds, and the next one that does (asking the connection to wait set aside on 2026-11-22) | The change on Today; a message about the connection | [SPEC-07](SPEC-07_the-connection-ahead.md) the whole page |
 | PG-04 | **Ways out** | Not a page of its own since 2026-11-21 (Marco): the ways out are the alternatives on the Run page (PG-02) of the leg that broke | The broken trip on Today; a message that the trip is broken; Run, when its run is cancelled | [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) the whole page; [SPEC-06](SPEC-06_those-waiting-are-told.md) "Share updates", under the ways out (no message prepared) |
@@ -202,7 +202,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-08 | **Claims** | The past trips with a delay, what may be owed, and, where the operator's conditions are met, the conditions and the way to the operator's website | Tickets; a message after a delayed trip | [SPEC-12](SPEC-12_compensation-from-the-trip.md) the whole page |
 | PG-09 | **Station** (paused on 2026-11-29, with SPEC-13) | The state of a station at the hour the commuter will be there: parking, bike places, staff, light, lifts | A station line on Today or Way detail; a message about a facility | [SPEC-13](SPEC-13_the-station-ahead.md) the whole page |
 | PG-10 | **Stop** | Not a page since 2026-11-29 (Marco): the stops still to come are on the leg in progress of Today, as a map app shows them | — | [SPEC-14](SPEC-14_stop-approaching.md) |
-| PG-11 | **Drive** | Not a page since 2026-11-29 (Marco): the road and the tolls of a driven way are by its price in the ways found and on Way detail; the faster route is a spoken question | — | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
+| PG-11 | **Drive** | Not a page since 2026-11-29 (Marco): the road and the tolls of a driven way are by its price in the ways found and on Way detail; the faster route is a question sent as a notification | — | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | PG-12 | **Sessions** (paused on 2026-11-30, with SPEC-16) | A parking session or a shared ride still running, and where a shared vehicle can be returned | Today; the reminder message | [SPEC-16](SPEC-16_sessions-still-running.md) the whole page |
 | PG-13 | **Alerts** | What the commuter is told about the usual trip and when; the alerts sent; works and strikes announced | The navigation; an alert message | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) the whole page |
 | PG-14 | **Contacts** | Not a page since 2026-11-22 (Marco): the trip is shared from the phone's share sheet with "Share updates" on Today and on every leg of Run | — | [SPEC-06](SPEC-06_those-waiting-are-told.md) |

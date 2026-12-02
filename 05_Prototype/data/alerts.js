@@ -3,7 +3,7 @@
  * What it holds: the alert settings of the usual trip (SPEC-03): kinds of event and moments of a travel day,
  *   the alerts sent in each scenario, and the works and strikes announced for coming travel days.
  * Used by: alerts.html
- * Fields: kinds[{id, label, on}], moments[{id, label, from, to, heard}], sent{scenario: [{time, text, source}]}, announced[{date, text, source, told}]
+ * Fields: kinds[{id, label, on}], moments[{id, label, from, to}], sent{scenario: [{time, text, source}]}, announced[{date, text, source, told}]
  * Source: mock
  * Updated: 2026-11-21
  */
@@ -17,9 +17,8 @@ DATA.alerts = {
     { id: "platform", label: "Platform change", on: false }
   ],
   moments: [
-    { id: "wake", label: "When I wake up", from: "06:30", to: "06:45", heard: false },
-    // heard: a form taken in without looking; how is OQ-03
-    { id: "way", label: "On the way to the station", from: "07:25", to: "07:45", heard: true }
+    { id: "wake", label: "When I wake up", from: "06:30", to: "06:45" },
+    { id: "way", label: "On the way to the station", from: "07:25", to: "07:45" }
   ],
   // "nothing changed" is never sent: OQ-07
   sent: {

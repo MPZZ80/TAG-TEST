@@ -37,7 +37,6 @@
       const moments = P.el("ul", "list");
       DATA.alerts.moments.forEach(function (m) {
         const li = toggle(P.fill(A.moment, m), true, note);
-        if (m.heard) li.appendChild(P.el("p", "meta", A.heard)); // how it is heard is OQ-03
         moments.appendChild(li);
       });
       this.appendChild(moments);

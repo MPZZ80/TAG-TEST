@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 00:18
+date: 2026-12-02 01:05
 method: synthesis
 status: draft
 grade: n/a
@@ -48,25 +48,25 @@ When the commuter drives, asks them before the route is changed, and warns them 
 - **Needs to know:** The road a driven way takes; tolls and stickers by road and country; traffic and queues (third parties).
 - **Rules:**
   1. Keep the route the driver chose until they agree to change it.
-  2. When a faster route is found while driving, ask the driver, with the reason and the time saved, in a form a driver can take in: a spoken question, as a message outside the product.
+  2. When a faster route is found while driving, ask the driver, with the reason and the time saved, as a question sent as a notification outside the product, never spoken (Marco, 2026-12-02); how a driver takes it in safely is [OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md).
   3. Before the drive, show by the price of a way the commuter would drive the road it takes and the tolls or stickers it needs, with what they cost; "No tolls" when none, "Tolls unknown" when not known. In the ways found and on Way detail, not on a page of its own (Marco, 2026-11-29).
   4. Change nothing if the driver does not answer.
 - **States:** Route: `kept` → `change asked` → `changed` or `kept`.
-- **The user receives:** Inside the product: the road and the tolls by the price of a driven way. Outside it: the spoken question when a faster route is found [technology choice open].
+- **The user receives:** Inside the product: the road and the tolls by the price of a driven way. Outside it: the question, as a notification, when a faster route is found.
 - **Depends on:** Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
 - **Provides:** none
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Ways found** (PG-18): under the line of the price of a driven way, its road and tolls; **Way detail** (PG-06): the same under the full price. No page of its own: page PG-11 Drive dropped on 2026-11-29 (Marco). The spoken question leads to Today.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Ways found** (PG-18): under the line of the price of a driven way, its road and tolls; **Way detail** (PG-06): the same under the full price. No page of its own: page PG-11 Drive dropped on 2026-11-29 (Marco). The question, a notification, leads to Today.
 - **Components:**
   - `<way-results>` and `<way-facts>`: defined in [SPEC-08](SPEC-08_every-way-door-to-door.md); they show, for a way with `tolls`, "By <road> · <toll>: <what it needs>, <cost>", or "No tolls", or "Tolls unknown".
-  - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the spoken question on the lock screen.
+  - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the question on the lock screen.
 - **Datasets:**
   - `ways` (defined in the foundation): for a way the commuter drives, `road` and `tolls[{road, needs, cost}]`; `[]` no tolls, `null` unknown. Mock: the car the whole way by the A4, toll € 13 paid at the exit; the car to Verona Porta Nuova by city roads, no tolls.
-  - `notifications` (defined in the foundation): `drive.any[]`, the spoken question, leading to Today.
+  - `notifications` (defined in the foundation): `drive.any[]`, the question as a notification, leading to Today.
 - **Simulated events:**
-  - A queue ahead: the lock screen shows the spoken question of `notifications.drive` as text with its channel; the answer is not simulated, and with no answer the route is kept. How it is heard while driving is [technology choice open] ([OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md)).
+  - A queue ahead: the lock screen shows the question of `notifications.drive` as a notification; the answer is not simulated, and with no answer the route is kept. How it is heard while driving is [technology choice open] ([OQ-03](01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md)).
 
 ## When things go wrong
 
@@ -82,7 +82,7 @@ Comparing car and train (SPEC-08).
 - **Given** the car the whole way among the ways found **when** they are shown **then** by its price the row says it goes by the A4 and the toll costs € 13, paid at the exit.
 - **Given** a driven way with no tolls **when** it is shown **then** it says "No tolls".
 - **Given** a route onto a foreign motorway that needs a sticker **when** it is shown **then** the sticker and its cost are by the price.
-- **Given** a queue ahead and a faster route **when** the product finds it **then** the driver is asked before the route changes, by a spoken question.
+- **Given** a queue ahead and a faster route **when** the product finds it **then** the driver is asked before the route changes, by a notification.
 - **Given** the driver does not answer **when** the question times out **then** the route stays as it was.
 
 ## Open questions
