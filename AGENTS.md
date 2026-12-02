@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-02 01:33
+date: 2026-12-02 01:56
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -155,6 +155,7 @@ This section is the running list of the standing instructions Marco gives during
 | 58 | 2026-12-02 | The error of a field (left empty, or filled wrong) is shown right under that field, in small red type; an email field checks the form mail@domain and its error explains it. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
 | 59 | 2026-12-02 | Updated by 60 (an empty field is flagged only on going on). In a flow of steps, going back finds what was entered still there; a field entered and left without being filled shows its error as soon as it is left. Details in `06_Design/Style.md` ("Spacing and grid") and `04_Specifications/SPEC-01_foundation.md` (Account and first opening). | Not stated |
 | 60 | 2026-12-02 | On leaving a field, flag only a value typed wrong; an empty field is flagged when the commuter tries to go on. A button to go on may look off until the form is complete, but stays reachable (`aria-disabled`, not `disabled`) and, pressed, shows the errors. Updates 59. Details in `06_Design/Style.md`. | Marco followed the accessibility agent's recommendations (Doubts 28 and 29) |
+| 61 | 2026-12-02 | What is entered at registration is kept in the browser (localStorage) and shown by the other pages of the prototype when nothing is set up, in place of the mock data; choosing the scenario Registration clears it. An exception to "nothing is stored" of SPEC-01. Details in `04_Specifications/SPEC-01_foundation.md` (Architecture, Account and first opening). | Not stated |
 
 ### Language
 

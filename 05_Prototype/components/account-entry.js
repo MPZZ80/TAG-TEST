@@ -3,21 +3,22 @@
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>, <pin-field> and <confirm-choice>
- * Reacts to: the step chosen on the splash; "Not now" on the position, which opens what is lost in a dialog (<confirm-choice>); "Back", which returns to the splash or to the screen before, with what was
- *   entered still there; the registration in six steps: the details (first name, last name, email, terms; Proceed off
- *   until all are filled), the position (Allow, or Not now and once more what is lost), the channels for news, the way
- *   to pay, saved or skipped, the recap of name and email, the PIN chosen and then confirmed on a second screen; then the set-up (setup.html?from=account, nothing set up); logging in opens Today with the
- *   mock commuter. What is typed is shown, not kept
+ * Reacts to: the step chosen on the splash (?step=); "Back", which returns to the splash or to the screen before, with what
+ *   was entered still there; the registration in nine steps: the details (first name, last name, email, terms; Proceed
+ *   looks off until all are filled), the position (Allow, or Not now: what is lost, in a dialog, <confirm-choice>),
+ *   preferences, getting around, favourite addresses (<place-field>), the channels for news, the way to pay, saved or
+ *   skipped, the recap of name and email, the PIN chosen and then confirmed; then Today, nothing set up. What is entered
+ *   is kept in this browser (Proto.saveRegistration) and shown by the other pages; logging in opens the mock commuter
  */
 (function () {
-  const P = Proto, A = P.T.account;
+  const P = Proto, A = P.T.account, S = P.T.setup;
 
   // <account-entry>: log in or register, as chosen on the splash; after registering, a way to pay (or later), then the set-up of doors and trips.
   class AccountEntry extends HTMLElement {
     connectedCallback() {
       const acc = DATA.profile.account;
       const card = this.appendChild(P.el("section", "account"));
-      // n: the step of the registration (1 to 6); the title "Create an account", its stepper, then "Step n / 6" and its name
+      // n: the step of the registration (1 to 9); the title "Create an account", its stepper, then "Step n / 9" and its name
       // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
       function step(title, intro, n) {
         card.textContent = "";
@@ -117,7 +118,9 @@
         });
       }
       // What the commuter enters, kept while they go back and forth between the steps (Marco, 2026-12-02); not kept after.
-      const d = { first: "", last: "", email: "", terms: false, on: false, channels: [], payment: null, pin: "" };
+      const d = { first: "", last: "", email: "", terms: false, on: false, prefs: { long: [], short: [] }, access: [],
+        doors: S.door_suggestions.map(function (n) { return { name: n, place: "", suggested: true }; }),
+        channels: [], payment: null, pin: "" };
       function register() {
         step(null, null, 1);
         const fields = [input(A.first_name, "text", d.first, "given-name"), input(A.last_name, "text", d.last, "family-name"),
@@ -149,15 +152,85 @@
         // Not now: what is lost without it, once, in a dialog over the step, not a page of its own (Marco, 2026-12-02).
         const dialog = card.appendChild(document.createElement("confirm-choice"));
         secondary(A.not_now, function () {
-          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; notify(); },
-            { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; notify(); } });
+          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; prefs(); },
+            { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; prefs(); } });
         });
         back(register);
-        button(A.allow, "button", function () { d.on = true; notify(); });
+        button(A.allow, "button", function () { d.on = true; prefs(); });
+      }
+      // Steps 3 to 5, the first steps of the set-up, asked here after the position (Marco, 2026-12-02): what the commuter
+      // prefers to travel by, what makes a route harder, and the favourite addresses. Every one can be left empty.
+      function prefs() {
+        step(null, S.prefs_intro, 3);
+        function group(title, hint, ids, chosen) {
+          const box = card.appendChild(P.el("fieldset", "account-group"));
+          box.appendChild(P.el("legend", "", title));
+          box.appendChild(P.el("p", "meta", hint));
+          const chips = box.appendChild(P.el("div", "chips"));
+          return ids.map(function (id) {
+            const l = chips.appendChild(P.el("label", "chip"));
+            const i = l.appendChild(P.el("input"));
+            i.type = "checkbox"; i.value = id; i.checked = chosen.indexOf(id) !== -1;
+            l.appendChild(P.el("span", "", P.modeName(id)));
+            return i;
+          });
+        }
+        const long = group(S.prefs_long, S.prefs_long_hint, P.options.long, d.prefs.long);
+        const short = group(S.prefs_short, S.prefs_short_hint, P.options.short, d.prefs.short);
+        card.appendChild(P.el("p", "meta", S.prefs_note));
+        function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+        function keep() { d.prefs = { long: on(long), short: on(short) }; }
+        back(function () { keep(); position(); });
+        button(A.proceed, "button", function () { keep(); access(); });
+      }
+      function access() {
+        step(null, S.access_intro, 4);
+        const box = card.appendChild(P.el("fieldset", "account-group"));
+        box.appendChild(P.el("legend", "", S.access_legend));
+        const boxes = P.options.access.map(function (k) {
+          const l = box.appendChild(P.el("label", "check"));
+          const i = l.appendChild(P.el("input"));
+          i.type = "checkbox"; i.value = k; i.checked = d.access.indexOf(k) !== -1;
+          l.appendChild(P.el("span", "", S.access_options[k]));
+          return i;
+        });
+        card.appendChild(P.el("p", "meta", S.access_privacy));
+        function keep() { d.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+        back(function () { keep(); prefs(); });
+        button(A.proceed, "button", function () { keep(); doors(); });
+      }
+      // The favourite addresses: a name and an address typed with suggestions; Home, Office and School suggested, to inspire;
+      // only the ones with an address are kept (SPEC-01, Initial set-up).
+      function doors() {
+        step(null, S.doors_intro, 5);
+        const list = card.appendChild(P.el("div", "fields"));
+        const rows = [];
+        function row(door) {
+          const box = list.appendChild(P.el("div", "door-entry" + (door.suggested ? " door-suggested" : "")));
+          const l = box.appendChild(P.el("label", "", S.door_name));
+          const n = l.appendChild(P.el("input"));
+          n.value = door.name;
+          const f = document.createElement("place-field");
+          f.setAttribute("label", S.door_place);
+          f.setAttribute("nofavourites", "");
+          if (door.place) f.setAttribute("value", door.place);
+          box.appendChild(f);
+          rows.push([n, f]);
+        }
+        d.doors.forEach(row);
+        const add = card.appendChild(P.el("p")).appendChild(make(S.add_door, "button-tertiary", function () { row({ name: "", place: "" }); }));
+        add.insertAdjacentHTML("afterbegin", P.icon("plus"));
+        card.appendChild(P.el("p", "meta", S.doors_one));
+        function keep() {
+          d.doors = rows.map(function (r) { return { name: r[0].value.trim(), place: r[1].value.trim() }; })
+            .filter(function (x) { return x.name || x.place; });
+        }
+        back(function () { keep(); access(); });
+        button(A.proceed, "button", function () { keep(); notify(); });
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
       function notify() {
-        step(A.notify_title, A.notify_text, 3);
+        step(A.notify_title, A.notify_text, 6);
         if (d.on) card.appendChild(P.el("p", "meta", A.position_on));
         P.T.setup.channel_list.forEach(function (c) {
           const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
@@ -167,13 +240,13 @@
             d.channels = d.channels.filter(function (x) { return x !== c; }).concat(i.checked ? [c] : []);
           });
         });
-        back(position);
+        back(doors);
         button(A.proceed, "button", pay);
       }
       // Step 4: a way to pay, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
       // full-width secondary button (Marco, 2026-12-02). Then the recap.
       function pay() {
-        step(null, null, 4);
+        step(null, null, 7);
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", d.first + " " + d.last);
         pm.setAttribute("inline", "");
@@ -185,7 +258,7 @@
       }
       // Step 5: the recap of the name and the email, before the PIN (Marco, 2026-12-02).
       function recap() {
-        step(A.recap_title, A.recap_intro, 5);
+        step(A.recap_title, A.recap_intro, 8);
         const list = card.appendChild(P.el("dl", "recap"));
         [[A.first_name, d.first], [A.last_name, d.last], [A.email, d.email]].forEach(function (r) {
           list.appendChild(P.el("dt", "", r[0]));
@@ -196,7 +269,7 @@
       }
       // Step 6, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
       function choosePin() {
-        step(A.pin_title, A.pin_intro, 6);
+        step(A.pin_title, A.pin_intro, 9);
         const code = pin(A.pin, d.pin);
         back(recap);
         button(A.proceed, "button", function () {
@@ -206,16 +279,25 @@
         });
       }
       function confirmPin() {
-        step(A.pin_again_title, A.pin_again_intro, 6);
+        step(A.pin_again_title, A.pin_again_intro, 9);
         const code = pin(A.pin_again);
         back(choosePin);
         button(A.proceed, "button", function () {
           if (!check([[code, code.value === d.pin ? "" : A.pin_mismatch]])) return;
-          location.href = P.href("setup.html", { scenario: "none", from: "account" });
+          // Everything entered is kept in this browser and shown by the other pages; then Today, with no trip yet (Marco, 2026-12-02).
+          P.saveRegistration({
+            account: { first_name: d.first, last_name: d.last, email: d.email },
+            position: d.on, preferences: d.prefs, access: d.access,
+            doors: d.doors.filter(function (x) { return x.place; }).map(function (x, i) { return { id: "reg-" + (i + 1), name: x.name || x.place, place: x.place }; }),
+            channels: d.channels,
+            payments: d.payment ? [{ name: d.payment.name, kind: d.payment.kind, first: true }] : []
+          });
+          location.href = P.href("today.html", { scenario: "none" });
         });
       }
-      // ?step= opens the prototype on a step: login, register, position, notify, pay, recap, pin (for review).
-      const steps = { login: login, register: register, position: position, notify: notify, pay: pay, recap: recap, pin: choosePin };
+      // ?step= opens the prototype on a step: login, register, position, prefs, access, doors, notify, pay, recap, pin (for review).
+      const steps = { login: login, register: register, position: position, prefs: prefs, access: access, doors: doors,
+        notify: notify, pay: pay, recap: recap, pin: choosePin };
       (steps[P.params.get("step")] || register)();
     }
   }

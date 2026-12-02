@@ -227,10 +227,35 @@
 
   function doorName(id) { const d = DATA.profile.doors.find(function (x) { return x.id === id; }); return d ? d.name : id; }
 
+  // What was entered at registration, kept in this browser (localStorage) so that the other pages show it (Marco,
+  // 2026-12-02). Choosing the scenario Registration starts again from nothing; logging in uses the mock commuter.
+  const REG_KEY = "commute.registration";
+  let registered = null;
+  try { registered = JSON.parse(localStorage.getItem(REG_KEY)); } catch (e) { registered = null; }
+  if (scenarioKey === "registration") { try { localStorage.removeItem(REG_KEY); } catch (e) {} registered = null; }
+  function saveRegistration(data) { try { localStorage.setItem(REG_KEY, JSON.stringify(data)); } catch (e) {} }
+  // The profile the pages read: the mock commuter's once set up; with nothing set up, what was registered, or nothing.
+  const mock = DATA.profile, r = registered || {};
+  const profile = scenario.setup ? {
+    account: mock.account, preferences: mock.preferences, access: mock.needs.access, doors: mock.doors,
+    channels: mock.channels, position: mock.position, payments: DATA.payments
+  } : {
+    account: r.account || mock.account, preferences: r.preferences || { long: [], short: [] }, access: r.access || [],
+    doors: r.doors || [], channels: r.channels || [], position: !!r.position, payments: r.payments || []
+  };
+  // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
+  const options = {
+    long: ["high_speed", "regional", "coach", "car", "ridesharing"],
+    short: ["car", "bike", "e_scooter", "bus", "tram", "underground", "taxi", "carsharing"],
+    access: ["step_free", "no_stairs", "no_escalators", "more_time", "least_walking"]
+  };
+  function modeName(id) { let n = id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
+
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
-    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide };
+    tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
+    profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName };
 })();

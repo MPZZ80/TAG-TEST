@@ -4,22 +4,17 @@
  * Used by: SPEC-01, the Set-up page (PG-15); reached from Today at the first opening, "Add a trip" on Trips (step trip),
  *   "Save to your trips" on Way detail (step repeat, with the way), and every "Set it up" link
  * Reads: `DATA.profile` once set up (scenario with setup), empty otherwise; `DATA.ways.search` for the ways found; `DATA.modes`;
- *   the address: ?step= (prefs, access, doors, trip, repeat, rules, channels, position, payment, done), ?way= (a way saved as a
- *   trip) and ?from=account (coming from the registration: channels, position and payment left out, as just asked)
+ *   what was entered at registration (Proto.profile); the address: ?step= (prefs, access, doors, trip, repeat, rules,
+ *   channels, position, payment, done) and ?way= (a way saved as a trip)
  * Holds: <place-field> (the places of the doors, From and To), <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
  * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
 (function () {
   const P = Proto, S = P.T.setup, W = P.T.ways;
-  // Coming from the registration (?from=account), the channels, the position and the way to pay were just asked there.
-  const ALL = ["prefs", "access", "doors", "trip", "repeat", "rules", "channels", "position", "payment", "done"];
-  const STEPS = P.params.get("from") === "account" ? ALL.filter(function (k) { return ["channels", "position", "payment"].indexOf(k) === -1; }) : ALL;
-  // The means offered for the long legs, between cities, and for the short ones, in a city (Marco, 2026-11-30).
-  const LONG = ["high_speed", "regional", "coach", "car", "ridesharing"];
-  const SHORT = ["car", "bike", "e_scooter", "bus", "tram", "underground", "taxi", "carsharing"];
-  const ACCESS = ["step_free", "no_stairs", "no_escalators", "more_time", "least_walking"];
-  function modeName(id) { let n = id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
+  const STEPS = ["prefs", "access", "doors", "trip", "repeat", "rules", "channels", "position", "payment", "done"];
+  // The means offered for the long and the short legs and the needs: shared with the registration (Proto.options).
+  const LONG = P.options.long, SHORT = P.options.short, ACCESS = P.options.access, modeName = P.modeName;
 
   // <setup-flow>: the initial set-up, one step at a time, every step skippable (SPEC-01, Initial set-up).
   class SetupFlow extends HTMLElement {
@@ -30,7 +25,8 @@
       // What the flow starts from: the mock profile once set up, nothing before; a way saved arrives as a new trip.
       const state = {
         // Nothing set up: three suggested names, to inspire; each kept, renamed, or left with no address (Marco, 2026-11-30).
-        doors: set ? pr.doors.map(function (d) { return { name: d.name, place: d.place }; })
+        // The doors, preferences, needs, channels and position: the mock commuter's, or what was registered (Proto.profile).
+        doors: set || P.profile.doors.length ? P.profile.doors.map(function (d) { return { name: d.name, place: d.place }; })
           : S.door_suggestions.map(function (n) { return { name: n, place: "", suggested: true }; }),
         from: set ? P.doorName(first.from) : "", to: set ? P.doorName(first.to) : "",
         way: saved || (set ? DATA.ways.search.ways.find(function (w) { return w.id === DATA.timing.way; }) : null),
@@ -38,10 +34,10 @@
         exclude: [],
         repeat: saved ? null : set ? first.repeat : null,
         rules: set ? pr.own_rules : { min_change: "", per_station: [], margin: "", max_changes: "", own_leg: "" },
-        prefs: set ? { long: pr.preferences.long.slice(), short: pr.preferences.short.slice() } : { long: [], short: [] },
-        access: set ? pr.needs.access.slice() : [],
-        channels: set ? pr.channels.slice() : [],
-        position: set ? pr.position : false,
+        prefs: { long: P.profile.preferences.long.slice(), short: P.profile.preferences.short.slice() },
+        access: P.profile.access.slice(),
+        channels: P.profile.channels.slice(),
+        position: P.profile.position,
         skipped: {}
       };
       let step = Math.max(0, STEPS.indexOf(P.params.get("step") || STEPS[0]));
@@ -231,7 +227,7 @@
             [S.steps.access, state.access.map(function (k) { return S.access_options[k]; }).join("; ")],
             [S.channels, state.channels.join(", ")],
             [S.position, state.position ? S.set : ""],
-            [S.steps.payment, state.payment || (set ? DATA.payments.map(function (m) { return m.name; }).join(", ") : "")]
+            [S.steps.payment, state.payment || P.profile.payments.map(function (m) { return m.name; }).join(", ")]
           ];
           const dl = body.appendChild(P.el("dl", "summary"));
           rows.forEach(function (x) {

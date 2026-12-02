@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:56
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/js/common.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/components/place-field.js`, `05_Prototype/components/way-results.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/html/welcome.html`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** Registration in nine steps: Preferences, Getting around and Favourite addresses added after the position. At the end everything entered is saved in the browser (`localStorage`, `commute.registration`) and Today opens with nothing set up. New `Proto.profile` in common.js (the mock commuter once set up, the registered data otherwise) read by Profile, the set-up, the favourites of `<place-field>`, the preferences of the ways found and the ways to pay held; choosing the scenario Registration clears it. The set-up no longer leaves steps out for `?from=account`. Shared `Proto.options` and `Proto.modeName`. SPEC-01 and AGENTS.md instruction 61.
+- **Why:** Marco: add the set-up steps Preferences, Getting around and Favourite addresses to the registration after the position; keep all the registration data in the browser so the prototype works with it; end on Today, empty, as in the scenario Nothing set up.
+
 ## 2026-12-02 01:33
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`

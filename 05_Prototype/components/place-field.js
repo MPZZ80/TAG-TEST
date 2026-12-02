@@ -23,7 +23,7 @@
     connectedCallback() {
       if (this.input) return;
       const self = this, T = P.T.place, id = "place-" + (++count);
-      const favs = this.favourites || (P.scenario.setup && !this.hasAttribute("nofavourites") ? DATA.profile.doors : []);
+      const favs = this.favourites || (!this.hasAttribute("nofavourites") ? P.profile.doors : []); // the mock doors, or the registered ones
       const label = this.appendChild(P.el("label", "place-label", this.getAttribute("label") || ""));
       label.htmlFor = id + "-input";
       const input = this.appendChild(P.el("input", "place-input"));

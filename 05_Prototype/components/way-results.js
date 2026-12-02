@@ -22,8 +22,8 @@
   // Whether a way matches the means the commuter prefers: its longest leg by a means preferred for long legs, the others
   // by means preferred for either (SPEC-01, Initial set-up, Preferences). Walking always fits.
   function matches(w) {
-    const pr = P.scenario.setup && DATA.profile.preferences;
-    if (!pr) return false;
+    const pr = P.profile.preferences; // the mock commuter's, or the ones registered
+    if (!pr.long.length && !pr.short.length) return false;
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     let k = 0;
     rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });

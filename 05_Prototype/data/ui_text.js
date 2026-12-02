@@ -102,7 +102,7 @@ DATA.ui_text = {
     skip_hint: "You can skip any element: the screens that need it will tell you it is missing.",
     save: "Save",
     saved_channel: "Prototype",
-    not_kept: "In this prototype what you type is not kept: the set-up comes from the mock data.",
+    not_kept: "In this prototype what you type here is not kept: the set-up starts from the mock data, or from what you entered when you registered.",
     steps: { prefs: "Preferences", access: "Getting around", doors: "Favourite addresses", trip: "Trip", repeat: "How often", rules: "Own rules", channels: "Channels", position: "Position", payment: "Payment", done: "Done" },
     prefs_intro: "What you prefer to travel by. Among the ways found, the one marked best for you is one that matches, when there is one.",
     prefs_long: "Long legs, between cities",
@@ -299,7 +299,7 @@ DATA.ui_text = {
     position_on: "The product may use your position",
     position_off: "Not used",
     change: "Change",
-    not_kept: "In this prototype what you change is not kept: the profile comes from the mock data."
+    not_kept: "In this prototype what you entered when you registered is kept in this browser; what you change later is not kept, and the rest comes from the mock data."
   },
   splash: {
     logo: "Logo",
@@ -325,7 +325,7 @@ DATA.ui_text = {
     login: "Log in",
     login_title: "Log in",
     register_title: "Create an account",
-    steps: ["Your details", "Position", "Notifications", "A way to pay", "Recap", "Your PIN"],
+    steps: ["Your details", "Position", "Preferences", "Getting around", "Favourite addresses", "Notifications", "A way to pay", "Recap", "Your PIN"],
     recap_title: "Is this right?",
     recap_intro: "Your name and email. To change them, go back to the first step.",
     proceed: "Proceed",

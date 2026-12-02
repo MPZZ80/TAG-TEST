@@ -602,6 +602,13 @@ account-entry .payment-card[hidden], account-entry .payment-paypal[hidden] { dis
 account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .payment-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--space-3); } /* one row, two rows when large text does not fit; min() so that a track never outgrows the box at 200% text (1.4.10, A11Y-57) */
 .payment-row p { margin: 0; }
+/* The steps of the set-up asked at registration (Marco, 2026-12-02): groups with no frame; each favourite address in a
+   box, its name and address 16px apart; a suggested one dashed until its address is typed. */
+.account-group { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; border: 0; min-width: 0; }
+.account-group legend { padding: 0; margin-bottom: var(--space-1); font-weight: 600; }
+.account-group .meta { margin: 0; }
+.door-entry { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
+.door-entry.door-suggested { border-style: dashed; padding-left: var(--space-3); }
 .account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }

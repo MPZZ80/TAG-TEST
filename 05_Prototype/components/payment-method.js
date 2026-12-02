@@ -15,10 +15,10 @@
   class PaymentMethod extends HTMLElement {
     connectedCallback() {
       const self = this;
-      if (this.hasAttribute("show-held") && P.scenario.setup && DATA.payments.length) {
+      if (this.hasAttribute("show-held") && P.profile.payments.length) {
         this.appendChild(P.el("h3", "", Y.held));
         const ul = this.appendChild(P.el("ul", "list"));
-        DATA.payments.forEach(function (m) { ul.appendChild(P.el("li", "", m.name + (m.first ? " · " + Y.first : ""))); });
+        P.profile.payments.forEach(function (m) { ul.appendChild(P.el("li", "", m.name + (m.first ? " · " + Y.first : ""))); });
       }
       const box = this.appendChild(P.el("fieldset", "payment-kind"));
       box.appendChild(P.el("legend", "", Y.add));
