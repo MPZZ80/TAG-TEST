@@ -7,7 +7,7 @@ The questions the specifications leave open, one file each, with the chain that 
 | `00_Open_questions_index.md` | The list of the questions, with the specifications that raise them, their marker, research support and state |
 | `OQ-01_sources-of-the-real-position.md` | Which sources tell the real position, and which leads (SPEC-01, SPEC-02; research: partly) |
 | `OQ-02_age-limit-of-a-fact.md` | The age after which a fact is outdated (SPEC-01, SPEC-02; research: ⚠ not supported) |
-| `OQ-03_reaching-the-commuter-without-looking.md` | Reaching the commuter without looking: driving (SPEC-01, SPEC-03, SPEC-14, SPEC-15; research: ⚠ not supported) |
+| `OQ-03_reaching-the-commuter-without-looking.md` | Reaching the commuter without looking: driving, partly decided (SPEC-01, SPEC-03, SPEC-14, SPEC-15; research: ⚠ not supported) |
 | `OQ-04_suggesting-the-usual-trip.md` | Suggesting the usual trip from repeated trips (SPEC-01; research: ⚠ not supported) |
 | `OQ-05_more-than-one-usual-trip.md` | More than one usual trip (SPEC-01, SPEC-04, SPEC-06; research: supported; decided: a free list of trips, SPEC-17) |
 | `OQ-06_length-of-the-record-of-past-runs.md` | How long the record of past runs must be (SPEC-02; research: ⚠ not supported) |

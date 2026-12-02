@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-18 19:55
+date: 2026-12-02 01:10
 method: synthesis
 status: draft
 grade: n/a
@@ -19,13 +19,15 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Raised in** | [SPEC-01](../SPEC-01_foundation.md), [SPEC-03](../SPEC-03_alerts-on-the-usual-trip.md), [SPEC-14](../SPEC-14_stop-approaching.md), [SPEC-15](../SPEC-15_the-route-stays-with-the-driver.md) |
 | **Marker** | [technology choice open] |
 | **Research support** | ⚠ Not supported by the research: it shows the situation at most, not the answer |
-| **State** | open |
-| **Decision** | none yet |
-| **Decided on** | none yet |
+| **State** | partly decided |
+| **Decision** | No spoken or vibration channel: every message outside the product is a notification (or an email). Open: how a driver takes in a notification safely, above all the question before rerouting (SPEC-15) |
+| **Decided on** | 2026-12-02 (Marco): "i messaggi a voce non vanno sull'app" (spoken messages do not go on the app); the channels are "Notification" and "Email" everywhere (registration, set-up, profile, lock screen). Open: how a notification reaches a driver without a look at the screen being needed |
 
 ## Why it is open
 
 SPEC-03 sends alerts during the drive to the station, SPEC-15 asks a driver before rerouting, SPEC-14 warns before the stop. Each needs a form the commuter takes in without reading.
+
+On 2026-12-02 Marco ruled out spoken messages: all three now reach the commuter as a notification. What stays open is the drive: a notification asks for a look at the phone, which a driver should not give. For now SPEC-15 keeps its rule that nothing changes when the driver does not answer, so no one has to read while driving; how the question can reach a driver safely (for example through the car's own system, or only when stopped) is still to be decided.
 
 ## Chain to the research
 

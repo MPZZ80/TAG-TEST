@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:10
+
+- **Files:** `04_Specifications/01_Open_Questions/OQ-03_reaching-the-commuter-without-looking.md`, `04_Specifications/01_Open_Questions/00_Open_questions_index.md`, `04_Specifications/01_Open_Questions/README.md`
+- **Change:** OQ-03 moved to "partly decided": no spoken or vibration channel, every message outside the product a notification (or an email); still open, how a driver takes in a notification safely (SPEC-15). Index and README rows updated.
+- **Why:** Marco: "aggiorna OQ-03", after deciding that spoken messages do not go on the app.
+
 ## 2026-12-02 01:05
 
 - **Files:** `05_Prototype/data/notifications.js`, `05_Prototype/data/stop.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/alert-settings.js`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-14_stop-approaching.md`, `04_Specifications/SPEC-15_the-route-stays-with-the-driver.md`

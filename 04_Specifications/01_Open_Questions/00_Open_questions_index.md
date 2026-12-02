@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 22:35
+date: 2026-12-02 01:10
 method: synthesis
 status: draft
 grade: n/a
@@ -27,7 +27,7 @@ The questions the specifications leave open, one file each, so that they can be 
 | --- | --- | --- | --- | --- | --- |
 | [OQ-01](OQ-01_sources-of-the-real-position.md) | Which sources tell the real position and the expected time of a vehicle (the operator, the position of travellers on board, what travellers report), and which one leads when they disagree? | SPEC-01, SPEC-02 | [not traced] | partly | open |
 | [OQ-02](OQ-02_age-limit-of-a-fact.md) | After how long without news is a fact (a time, a state, a position) marked outdated, and a run marked `no news`? | SPEC-01, SPEC-02 | [not traced] | ⚠ not supported | open |
-| [OQ-03](OQ-03_reaching-the-commuter-without-looking.md) | How does a message reach a commuter who cannot look at a screen, for example while driving to the station or on a rerouted drive? | SPEC-01, SPEC-03, SPEC-14, SPEC-15 | [technology choice open] | ⚠ not supported | open |
+| [OQ-03](OQ-03_reaching-the-commuter-without-looking.md) | How does a message reach a commuter who cannot look at a screen, for example while driving to the station or on a rerouted drive? | SPEC-01, SPEC-03, SPEC-14, SPEC-15 | [technology choice open] | ⚠ not supported | partly decided 2026-12-02: no spoken messages, a notification; open: a driver taking it in safely |
 | [OQ-04](OQ-04_suggesting-the-usual-trip.md) | May the product suggest a usual trip from trips the commuter repeats, for them to confirm, or does the commuter always enter it? | SPEC-01 | [not traced] | ⚠ not supported | open |
 | [OQ-05](OQ-05_more-than-one-usual-trip.md) | Does the commuter keep more than one usual trip, for example the morning trip and the evening return, or two trains used most? | SPEC-01, SPEC-04, SPEC-06 | [not traced] | supported | decided 2026-11-18: a free list of trips (SPEC-17) |
 | [OQ-06](OQ-06_length-of-the-record-of-past-runs.md) | Over how many past runs, or how long a period, is the record kept to tell how late a run usually is? | SPEC-02 | [not traced] | ⚠ not supported | open |
