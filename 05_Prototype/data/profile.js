@@ -73,7 +73,7 @@ DATA.profile = {
   needs: { access: [] },
   // the means preferred for the long legs, between cities, and for the short ones, in a city; the ways found follow them
   preferences: { long: ["high_speed", "regional"], short: ["car", "underground", "tram"] },
-  channels: ["Notification on the phone"],
+  channels: ["Notification"],
   // consent to use position: off by default in the set-up (SPEC-01); given in this mock, so that the legs follow the
   // commuter's position (set by the configurator, config.js); without it, how legs move on is open (OQ-37)
   position: true

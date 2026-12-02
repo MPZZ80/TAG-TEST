@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-02 01:03
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/profile.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Channels of the set-up and of the profile aligned with registration: "Notification" and "Email" only. Registration step 4: no "Welcome" title or introduction; "Select payment method" (was "Add a way to pay"); the card or PayPal details in a box, expiry and security code on one row; "Proceed" saves the card (the "Save the card" button gone there, `inline` on `<payment-method>`); "Skip, add it later" a full-width secondary button like "Not now". `?step=` opens the registration on any step, for review. SPEC-01 updated.
+- **Why:** Marco: align set-up and profile; remove welcome and subtitle from step 4, "Select payment method", details in a box, expiry and CVV on the same row, Skip like Not now, Save the card becomes Proceed. Reason not stated.
+
 ## 2026-12-02 00:49
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`

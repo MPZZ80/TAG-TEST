@@ -155,7 +155,7 @@
       function notify() {
         step(A.notify_title, A.notify_text, 3);
         if (d.on) card.appendChild(P.el("p", "meta", A.position_on));
-        A.channels.forEach(function (c) { // two channels only at registration (Marco, 2026-12-02)
+        P.T.setup.channel_list.forEach(function (c) {
           const l = card.appendChild(P.el("p")).appendChild(P.el("label"));
           const i = l.appendChild(P.el("input")); i.type = "checkbox"; i.value = c; i.checked = d.channels.indexOf(c) !== -1;
           l.appendChild(document.createTextNode(" " + c));
@@ -166,19 +166,18 @@
         back(position);
         button(A.proceed, "button", pay);
       }
-      // A way to pay, now or later (Marco, 2026-11-30); one already added is shown again on coming back. Then the recap.
+      // Step 4: a way to pay, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
+      // full-width secondary button (Marco, 2026-12-02). Then the recap.
       function pay() {
-        step(P.fill(A.pay_title, { name: d.first }), A.pay_intro, 4);
+        step(null, null, 4);
         const pm = document.createElement("payment-method");
         pm.setAttribute("holder", d.first + " " + d.last);
+        pm.setAttribute("inline", "");
         card.appendChild(pm);
-        let go = null;
-        function added() { if (!go) go = button(A.proceed, "button", recap); return go; }
-        pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; added().focus(); });
-        if (d.payment) card.appendChild(P.el("p", "notice", P.fill(P.T.payment.added, { name: d.payment.name })));
-        card.appendChild(P.el("p")).appendChild(make(A.skip_pay, "button-tertiary", function () { d.payment = null; recap(); }));
+        pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; recap(); });
+        secondary(A.skip_pay, function () { d.payment = null; recap(); });
         back(notify);
-        if (d.payment) added();
+        button(A.proceed, "button", function () { pm.add(); });
       }
       // Step 5: the recap of the name and the email, before the PIN (Marco, 2026-12-02).
       function recap() {
@@ -211,7 +210,9 @@
           location.href = P.href("setup.html", { scenario: "none", from: "account" });
         });
       }
-      if (P.params.get("step") === "login") login(); else register();
+      // ?step= opens the prototype on a step: login, register, position, notify, pay, recap, pin (for review).
+      const steps = { login: login, register: register, position: position, notify: notify, pay: pay, recap: recap, pin: choosePin };
+      (steps[P.params.get("step")] || register)();
     }
   }
 

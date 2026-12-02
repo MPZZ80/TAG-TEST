@@ -136,7 +136,7 @@ DATA.ui_text = {
     rules_intro: "Your own rules for changes. Empty, the times of the schedule are used, and you are told so.",
     needs_intro: "What changes how a trip can be made for you.",
     channels_intro: "Where news may reach you when the product is closed. None is on until you turn it on.",
-    channel_list: ["Notification on the phone", "Spoken, on the way to the station", "Vibration and sound", "Message on the watch", "Email"],
+    channel_list: ["Notification", "Email"], // the same two as at registration (Marco, 2026-12-02)
     done_intro: "What you set up. Anything missing can be set later; the screens that need it say so.",
     back: "Back", next: "Next", skip: "Skip", finish: "Go to Today"
   },
@@ -321,7 +321,6 @@ DATA.ui_text = {
     position_on: "Position on. You can turn it off at any time in the set-up.",
     notify_title: "Where can we tell you?",
     notify_text: "When something changes on your trip and the app is closed: a delay, a cancellation, your stop coming. Choose any, or none.",
-    channels: ["Notification", "Email"],
     next: "Next",
     login: "Log in",
     login_title: "Log in",
@@ -343,20 +342,19 @@ DATA.ui_text = {
     field_missing: "Fill in this field.",
     email_invalid: "This is not a valid email address. Type it in the form mail@domain, for example name@example.com.",
     back: "Back",
-    pay_title: "Welcome, {name}. A way to pay",
-    pay_intro: "For the tickets you book in the app. You can skip it and add it later in the set-up.",
     skip_pay: "Skip, add it later"
   },
   payment: {
     held: "Ways to pay you hold",
     first: "used first",
-    add: "Add a way to pay",
+    add: "Select payment method",
     card: "Credit or debit card",
     paypal: "PayPal",
     holder: "Name on the card", number: "Card number", expiry: "Expiry", cvc: "Security code",
     save_card: "Save the card",
     card_name: "Card ending {last}, expires {expiry}",
     paypal_login: "Log in with PayPal",
+    paypal_note: "Proceed opens PayPal, where you log in.",
     paypal_name: "PayPal, connected",
     added: "Added: {name}. In this prototype nothing is charged or kept."
   },

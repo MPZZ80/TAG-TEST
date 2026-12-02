@@ -594,6 +594,12 @@ account-entry { flex: 1; display: flex; flex-direction: column; }
 .account { flex: 1; display: flex; flex-direction: column; margin: var(--space-3) 0 0; }
 .account-bottom { margin-top: auto; padding-top: var(--space-3); }
 .account-bottom > .actions { margin-top: 0; }
+/* The details of a way to pay in a box: a thin edge, the fields 16px apart (Marco, 2026-12-02). */
+account-entry .payment-card, account-entry .payment-paypal { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
+account-entry .payment-card[hidden], account-entry .payment-paypal[hidden] { display: none; }
+account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
+.payment-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-3); } /* one row, two rows when large text does not fit (1.4.10) */
+.payment-row p { margin: 0; }
 .account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
