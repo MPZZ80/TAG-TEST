@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-09 20:56
+
+- **Files:** `05_Prototype/css/style.css`, `06_Design/Style.md`
+- **Change:** The box of a checkbox row (`label.check`) gets a top margin of (line height − box) / 2, about 2px, so that it is centred on the first line of its text; Style.md says so.
+- **Why:** Marco: "Aggiungi i 2px di margine sopra la casella … in modo che il centro della sola prima riga sia allineata al centro della casella"; reason not stated.
+
 ## 2026-12-09 20:54
 
 - **Files:** `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
