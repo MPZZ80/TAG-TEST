@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-09 20:57
+
+- **Files:** `AGENTS.md`
+- **Change:** Instruction 62 added to the log of section 1: changes in Figma only when Marco asks for them.
+- **Why:** Marco: "Fai modifiche in figma solo se te lo dico io"; reason not stated. The agent had carried the checkbox text and alignment into the Figma frame without being asked.
+- **Do not:** carry changes of the prototype or the specifications into the Figma file on the agent's own initiative.
+
 ## 2026-12-09 20:56
 
 - **Files:** `05_Prototype/css/style.css`, `06_Design/Style.md`
