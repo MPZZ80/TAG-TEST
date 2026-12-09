@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-09 20:53
+
+- **Files:** `05_Prototype/css/style.css`, `06_Design/Style.md`
+- **Change:** The checkbox row (`label.check`, the terms of step 1 of the registration and the Getting around step) aligned to the top, no padding, 8px gap, at least 24px high instead of 44px, white background. Style.md, "Spacing and grid", says so.
+- **Why:** Marco: "Correggi il codice della checkbox seguendo questo", with the CSS of the Terms row of the Figma frame; reason not stated.
+
 ## 2026-12-09 20:22
 
 - **Files:** `.mcp.json`, `AGENTS.md`
