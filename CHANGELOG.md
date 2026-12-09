@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-10 00:04
+
+- **Files:** `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Step 3 of the registration (Preferences): shorter intro ("Select the means of transport you prefer in the categories below."); the groups are "Long distances, between cities" and "Short distances, in a city", with hints for travel between cities or from the area around a large city into its centre, and for getting around within a city; the summary of the set-up says "distances" too. SPEC-01, step 5 of Log in or register, describes the texts.
+- **Why:** Marco: make the intro shorter and simpler, do not name legs but distances, keep "between cities" and "in a city", explain that long distances also cover the hinterland of large cities to the centre and short ones getting around a city; reason not stated.
+
 ## 2026-12-09 20:58
 
 - **Files:** `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
