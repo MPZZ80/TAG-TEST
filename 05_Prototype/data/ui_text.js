@@ -34,6 +34,12 @@ DATA.ui_text = {
     view: "View",
     view_mobile: "Mobile",
     view_desktop: "Desktop",
+    flow: "Registration flow",
+    flow_splash: "Splash",
+    flow_confirm: "9b. PIN again",
+    flow_login: "Log in",
+    flow_prev: "← Previous",
+    flow_next: "Next →",
     yes: "Yes",
     no: "No",
     money: "€ {n}"

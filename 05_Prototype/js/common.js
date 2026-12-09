@@ -107,7 +107,9 @@
       while (document.body.firstChild) device.appendChild(document.body.firstChild);
       document.body.appendChild(device);
     }
-    document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild);
+    const config = document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild);
+    // The bar of the registration flow, outside the frame, on the pages that load <flow-nav> (Marco, 2026-12-09).
+    if (customElements.get("flow-nav")) config.after(document.createElement("flow-nav"));
   }
 
   // The state of a run in the current scenario.

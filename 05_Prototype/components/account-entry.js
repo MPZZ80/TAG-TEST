@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
  * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>, <pin-field> and <confirm-choice>
- * Reacts to: the step chosen on the splash (?step=); "Back", which returns to the splash or to the screen before, with what
+ * Reacts to: the step chosen on the splash or on <flow-nav> (?step=, kept in the address at every step, with a "flow-step" event); "Back", which returns to the splash or to the screen before, with what
  *   was entered still there; the registration in nine steps: the details (first name, last name, email, terms; Proceed
  *   looks off until all are filled), the position (Allow, or Not now: what is lost, in a dialog, <confirm-choice>),
  *   preferences, getting around, favourite addresses (<place-field>), the channels for news, the way to pay, saved or
@@ -20,8 +20,13 @@
       const card = this.appendChild(P.el("section", "account"));
       // n: the step of the registration (1 to 9); the title "Create an account", its stepper, then "Step n / 9" and its name
       // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
+      const KEYS = ["register", "position", "prefs", "access", "doors", "notify", "pay", "recap", "pin"];
       function step(title, intro, n) {
         card.textContent = "";
+        // The step in the address and to <flow-nav>, the bar for testing outside the frame (Marco, 2026-12-09).
+        const key = !n ? "login" : title === A.pin_again_title ? "confirm" : KEYS[n - 1];
+        history.replaceState(null, "", P.href("welcome.html", { step: key }));
+        document.dispatchEvent(new CustomEvent("flow-step", { detail: key }));
         let h;
         if (n) {
           card.appendChild(P.el("h1", "account-title", A.register_title));
@@ -295,9 +300,9 @@
           location.href = P.href("today.html", { scenario: "none" });
         });
       }
-      // ?step= opens the prototype on a step: login, register, position, prefs, access, doors, notify, pay, recap, pin (for review).
+      // ?step= opens the prototype on a step: login, register, position, prefs, access, doors, notify, pay, recap, pin, confirm (for review).
       const steps = { login: login, register: register, position: position, prefs: prefs, access: access, doors: doors,
-        notify: notify, pay: pay, recap: recap, pin: choosePin };
+        notify: notify, pay: pay, recap: recap, pin: choosePin, confirm: confirmPin };
       (steps[P.params.get("step")] || register)();
     }
   }
