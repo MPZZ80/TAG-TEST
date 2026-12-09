@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-10 00:39
+
+- **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/welcome.html`, `05_Prototype/html/setup.html`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** File `door-list.js` created: `<door-list>`, the favourite address boxes, used by step 5 of the registration and by the set-up page, which no longer suggests Home, Office and School. "Close", a small tertiary button with a cross (icon `close`), top right of each box while there are two or more, removes it. The plus of "Add a favourite address" as big as the arrow of Back on every tertiary button. Texts `door_placeholder` and `door_suggestions` removed, `door_remove` and `door_remove_label` added; CSS of `.door-row` and `.door-suggested` removed. SPEC-01 and the components README.
+- **Why:** Marco: align the set-up page with step 5 of the registration; boxes added by mistake can be removed with a cross and the word Close, a smaller variant of the Back button; reason not stated.
+- **Do not:** suggest three prefilled boxes (Home, Office, School) on the set-up page either.
+
 ## 2026-12-10 00:34
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

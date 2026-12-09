@@ -215,33 +215,15 @@
         back(function () { keep(); prefs(); });
         button(A.proceed, "button", function () { keep(); doors(); });
       }
-      // The favourite addresses: one box to start, a name ("e.g. Home" as a hint) and an address typed with suggestions; more
-      // with "Add a favourite address"; only the ones filled in are kept (SPEC-01, Initial set-up; Marco, 2026-12-10).
+      // The favourite addresses (<door-list>): one box to start; more with "Add a favourite address", each closed with
+      // "Close"; only the ones filled in are kept (SPEC-01, Initial set-up; Marco, 2026-12-10).
       function doors() {
         step(null, S.doors_intro, 5);
-        const list = card.appendChild(P.el("div", "fields"));
-        const rows = [];
-        function row(door) {
-          const box = list.appendChild(P.el("div", "door-entry"));
-          const l = box.appendChild(P.el("label", "", S.door_name));
-          const n = l.appendChild(P.el("input"));
-          n.value = door.name;
-          if (!rows.length) n.placeholder = S.door_name_hint;
-          const f = document.createElement("place-field");
-          f.setAttribute("label", S.door_place);
-          f.setAttribute("nofavourites", "");
-          if (door.place) f.setAttribute("value", door.place);
-          box.appendChild(f);
-          rows.push([n, f]);
-        }
-        (d.doors.length ? d.doors : [{ name: "", place: "" }]).forEach(row);
-        const add = card.appendChild(P.el("p")).appendChild(make(S.add_door, "button-tertiary", function () { row({ name: "", place: "" }); }));
-        add.insertAdjacentHTML("afterbegin", P.icon("plus"));
+        const list = document.createElement("door-list");
+        list.doors = d.doors;
+        card.appendChild(list);
         card.appendChild(P.el("p", "meta", S.doors_one));
-        function keep() {
-          d.doors = rows.map(function (r) { return { name: r[0].value.trim(), place: r[1].value.trim() }; })
-            .filter(function (x) { return x.name || x.place; });
-        }
+        function keep() { d.doors = list.value; }
         back(function () { keep(); access(); });
         button(A.proceed, "button", function () { keep(); notify(); });
       }

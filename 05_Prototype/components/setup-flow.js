@@ -24,10 +24,9 @@
       const first = set ? pr.trips[0] : null;
       // What the flow starts from: the mock profile once set up, nothing before; a way saved arrives as a new trip.
       const state = {
-        // Nothing set up: three suggested names, to inspire; each kept, renamed, or left with no address (Marco, 2026-11-30).
-        // The doors, preferences, needs, channels and position: the mock commuter's, or what was registered (Proto.profile).
-        doors: set || P.profile.doors.length ? P.profile.doors.map(function (d) { return { name: d.name, place: d.place }; })
-          : S.door_suggestions.map(function (n) { return { name: n, place: "", suggested: true }; }),
+        // The doors, preferences, needs, channels and position: the mock commuter's, or what was registered (Proto.profile);
+        // nothing set up, one empty box (<door-list>, Marco, 2026-12-10).
+        doors: P.profile.doors.map(function (d) { return { name: d.name, place: d.place }; }),
         from: set ? P.doorName(first.from) : "", to: set ? P.doorName(first.to) : "",
         way: saved || (set ? DATA.ways.search.ways.find(function (w) { return w.id === DATA.timing.way; }) : null),
         name: saved ? "" : set ? first.name : "",
@@ -80,24 +79,14 @@
       const draw = {
         doors: function () {
           body.appendChild(P.el("p", "", S.doors_intro));
-          const rows = body.appendChild(P.el("div"));
-          const fields = [];
-          function row(d) {
-            const p = rows.appendChild(P.el("p", "door-row" + (d.suggested ? " door-suggested" : "")));
-            const n = p.appendChild(P.el("label", "", S.door_name + " ")).appendChild(P.el("input"));
-            n.value = d.name;
-            n.placeholder = S.door_placeholder.split(":")[0];
-            const a = placeField(p, S.door_place, d.place);
-            fields.push([n, a]);
-          }
-          state.doors.forEach(row);
-          const add = body.appendChild(P.el("button", "", S.add_door));
-          add.type = "button";
-          add.addEventListener("click", function () { row({ name: "", place: "" }); });
+          // The same boxes as step 5 of the registration (<door-list>, Marco, 2026-12-10).
+          const list = document.createElement("door-list");
+          list.doors = state.doors;
+          body.appendChild(list);
           body.appendChild(P.el("p", "meta", S.doors_one));
-          // Only the rows with an address are kept: one is enough; a suggestion left empty is not saved.
+          // Only the boxes with an address are kept, named after the address when the name is empty.
           return function () {
-            state.doors = fields.map(function (f) { return { name: f[0].value.trim() || f[1].value.trim(), place: f[1].value.trim() }; })
+            state.doors = list.value.map(function (d) { return { name: d.name || d.place, place: d.place }; })
               .filter(function (d) { return d.place; });
           };
         },
