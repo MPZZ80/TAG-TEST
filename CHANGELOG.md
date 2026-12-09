@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-10 00:15
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Preferences step: "Walking is always included" removed from the hint of short distances; "On foot" (`walk`) added as the first choice of short distances; Car moved last in both lists (`Proto.options`); `Proto.modeName` takes names from `ui_text.modes` when a means is not in `modes.js`; the last line reads "You will always see the other means of transport available too. Change it here at any time." SPEC-01, Initial set-up, Preferences.
+- **Why:** Marco: drop the sentence on walking and make it a choice of the short distances, Car last among the choices, last sentence with the same sense saying the other available means are always shown; reason not stated.
+
 ## 2026-12-10 00:04
 
 - **Files:** `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-10 00:04
+date: 2026-12-10 00:15
 method: synthesis
 status: draft
 grade: n/a
@@ -281,7 +281,7 @@ References:
 Concepts and families are references only: the flow comes from the stories.
 
 - **The steps, in order,** each on its own page of the flow, each with what it shows and asks:
-  1. **Preferences,** on one screen: the means preferred for the long legs, between cities (high-speed train, regional train, coach, car, ride sharing), and for the short legs, in a city (car, bike, e-scooter, local bus, tram, underground, taxi, car sharing; walking always included). Nothing is left out of the search: among the ways found, the one marked "Best for you" is one that matches, when there is one ([SPEC-08](SPEC-08_every-way-door-to-door.md) rule 12). Marco, 2026-11-30.
+  1. **Preferences,** on one screen: the means preferred for the long legs, between cities (high-speed train, regional train, coach, ride sharing, car), and for the short legs, in a city (on foot, bike, e-scooter, local bus, tram, underground, taxi, car sharing, car); car last in both, walking a choice like the others (Marco, 2026-12-10). Nothing is left out of the search, and the screen says that the other means available are always shown too: among the ways found, the one marked "Best for you" is one that matches, when there is one ([SPEC-08](SPEC-08_every-way-door-to-door.md) rule 12). Marco, 2026-11-30.
   2. **Getting around:** what makes some routes harder for the commuter, asked as needs and not as conditions, for anyone (a wheelchair or a walking aid, a pram, heavy luggage, an injury, tired legs): step-free access all the way; escalators but not stairs; stairs but not escalators; more time to change; as little walking as possible. Any or none; optional; used only to plan the trips, never shown to anyone, changed at any time (F-20; Marco, 2026-11-30, asked "in the most inclusive way").
   3. **Favourite addresses** (the doors of the trips; called favourite addresses in the interface, Marco, 2026-11-30): one is enough, each with a name and an address, typed with suggestions as in the search; as many as the commuter wants. With nothing set up, three rows are suggested to inspire, named Home, Office and School, each kept, renamed, or left with no address, and then not saved (Marco, 2026-11-30). They are suggested first, marked as favourites, wherever an address is typed ([SPEC-08](SPEC-08_every-way-door-to-door.md)). Marco, 2026-11-22.
   4. **Trip:** From and To as in Google Maps (`<place-field>`, [SPEC-08](SPEC-08_every-way-door-to-door.md) rule 7; Marco, 2026-11-30): From starts at the commuter's position; focusing a field shows the doors of step 3 first, and typing shows the real places, so a trip can also start or end at a place that is not a door; the means of transport it may use, all included unless some are left out (`<mode-picker>`, [SPEC-08](SPEC-08_every-way-door-to-door.md) rule 9), "Find the ways", and one of the ways found picked as the trip, in the compact rows of [SPEC-08](SPEC-08_every-way-door-to-door.md) with the best for the commuter first; then its name, by default "<from> to <to>". More trips are added later the same way, from "Add a trip" on Trips ([SPEC-17](SPEC-17_trips.md)) or "Save to your trips" on a way found; the commuter chooses the one to follow today. Marco, 2026-11-29.

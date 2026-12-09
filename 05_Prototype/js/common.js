@@ -247,11 +247,12 @@
   };
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
   const options = {
-    long: ["high_speed", "regional", "coach", "car", "ridesharing"],
-    short: ["car", "bike", "e_scooter", "bus", "tram", "underground", "taxi", "carsharing"],
+    long: ["high_speed", "regional", "coach", "ridesharing", "car"],
+    short: ["walk", "bike", "e_scooter", "bus", "tram", "underground", "taxi", "carsharing", "car"], // car last (Marco, 2026-12-10)
     access: ["step_free", "no_stairs", "no_escalators", "more_time", "least_walking"]
   };
-  function modeName(id) { let n = id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
+  // The name of a means; walk is not in modes.js, so it is "On foot" from the interface texts.
+  function modeName(id) { let n = T.modes[id] || id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
 
   window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
