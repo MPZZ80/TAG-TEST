@@ -16,7 +16,7 @@ Repository layout:
 
 | Location | What it holds |
 | --- | --- |
-| Repository root | Only the files that tools or conventions expect there: `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, and `Index.md`, the list of the files in `01_Research/`, `02_Analysis/`, `03_Ideation/` and `04_Specifications/` with their tags (see "Index" below) |
+| Repository root | Only the files that tools or conventions expect there: `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `.mcp.json` (the MCP servers of the project, such as Figma), and `Index.md`, the list of the files in `01_Research/`, `02_Analysis/`, `03_Ideation/` and `04_Specifications/` with their tags (see "Index" below) |
 | `00_Intro/` | The project brief and the metadata schema |
 | `00_Intro/Brief/` | The project brief |
 | `00_Intro/Metadata/` | The metadata schema: the block every file starts with and its allowed values |

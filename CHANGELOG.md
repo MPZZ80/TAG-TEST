@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-09 20:22
+
+- **Files:** `.mcp.json`, `AGENTS.md`
+- **Change:** File `.mcp.json` created: project-scoped MCP server `figma`, the remote Figma MCP server (`https://mcp.figma.com/mcp`, HTTP). `.mcp.json` added to the root row of the layout table in `AGENTS.md`.
+- **Why:** Marco: "Collega il progetto ad un server mcp di figma"; reason not stated.
+
 ## 2026-12-09 20:11
 
 - **Files:** `05_Prototype/components/legal-page.js`, `05_Prototype/data/legal.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/welcome.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`
