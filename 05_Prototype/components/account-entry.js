@@ -125,7 +125,7 @@
       }
       // What the commuter enters, kept while they go back and forth between the steps (Marco, 2026-12-02); not kept after.
       const d = { first: "", last: "", email: "", terms: false, on: false, prefs: { long: [], short: [] }, access: [],
-        doors: S.door_suggestions.map(function (n) { return { name: n, place: "", suggested: true }; }),
+        doors: [],
         channels: [], payment: null, pin: "" };
       function register() {
         step(null, null, 1);
@@ -215,17 +215,18 @@
         back(function () { keep(); prefs(); });
         button(A.proceed, "button", function () { keep(); doors(); });
       }
-      // The favourite addresses: a name and an address typed with suggestions; Home, Office and School suggested, to inspire;
-      // only the ones with an address are kept (SPEC-01, Initial set-up).
+      // The favourite addresses: one box to start, a name ("e.g. Home" as a hint) and an address typed with suggestions; more
+      // with "Add a favourite address"; only the ones filled in are kept (SPEC-01, Initial set-up; Marco, 2026-12-10).
       function doors() {
         step(null, S.doors_intro, 5);
         const list = card.appendChild(P.el("div", "fields"));
         const rows = [];
         function row(door) {
-          const box = list.appendChild(P.el("div", "door-entry" + (door.suggested ? " door-suggested" : "")));
+          const box = list.appendChild(P.el("div", "door-entry"));
           const l = box.appendChild(P.el("label", "", S.door_name));
           const n = l.appendChild(P.el("input"));
           n.value = door.name;
+          if (!rows.length) n.placeholder = S.door_name_hint;
           const f = document.createElement("place-field");
           f.setAttribute("label", S.door_place);
           f.setAttribute("nofavourites", "");
@@ -233,7 +234,7 @@
           box.appendChild(f);
           rows.push([n, f]);
         }
-        d.doors.forEach(row);
+        (d.doors.length ? d.doors : [{ name: "", place: "" }]).forEach(row);
         const add = card.appendChild(P.el("p")).appendChild(make(S.add_door, "button-tertiary", function () { row({ name: "", place: "" }); }));
         add.insertAdjacentHTML("afterbegin", P.icon("plus"));
         card.appendChild(P.el("p", "meta", S.doors_one));

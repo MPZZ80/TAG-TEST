@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-10 00:34
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Step 5 of the registration (Favourite addresses): "They come first wherever you type an address." removed from the intro; one box to start instead of the three suggested (Home, Office, School), its name empty with the hint "e.g. Home" (`door_name_hint`); padding of the box 8px instead of 16px; the plus of "Add a favourite address" 24px, as the arrow of Back; the last line reads "If you skip this step, you can still save your addresses later." SPEC-01 step 7 of Log in or register.
+- **Why:** Marco: drop the sentence, a single box with less padding, a hint "e.g. Home" in the first field, the plus as big as the Back arrow, a last line saying the addresses can be saved later if the step is skipped; reason not stated.
+- **Do not:** suggest three prefilled boxes (Home, Office, School) in the registration.
+
 ## 2026-12-10 00:15
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-10 00:15
+date: 2026-12-10 00:34
 method: synthesis
 status: draft
 grade: n/a
@@ -233,7 +233,7 @@ How the commuter enters the product the first time, from the splash, designed as
   4. **Position:** what it is for, in plain words: following the trip as it is made (the stop coming, the ways out from where the commuter is, the trip moving on leg by leg) and, shared anonymously, telling other travellers how late a run really is when the operator gives no live data; "Allow" or "Not now". After "Not now", once, what is lost without it, in a dialog over the step, not a page of its own (`<confirm-choice>`, Marco, 2026-12-02), with "Allow" or "Continue without"; closing it leaves the step as it was; it can be turned on later in the set-up, and everything else works without it. Consent stays free: never asked more than twice, never forced. Marco, 2026-11-30.
   5. **Preferences:** after the position, whatever was answered there, the first step of the set-up (below): what the commuter prefers for the long and the short distances, as chips; any or none (Marco, 2026-12-02). The step asks in one plain line to select the preferred means in the categories below; the categories are "Long distances, between cities" (from one city to another, or from the area around a large city into its centre) and "Short distances, in a city" (getting around within a city); the screen does not say "legs" (Marco, 2026-12-10).
   6. **Getting around:** the needs that make some routes harder (step-free, no stairs, no escalators, more time to change, least walking), as checkboxes; optional (Marco, 2026-12-02).
-  7. **Favourite addresses:** a name and an address typed with suggestions (`<place-field>`), each in a box; Home, Office and School suggested, dashed, kept only with an address; "Add a favourite address" (Marco, 2026-12-02).
+  7. **Favourite addresses:** a name and an address typed with suggestions (`<place-field>`), each in a box (Marco, 2026-12-02); one box to start, its name empty with the hint "e.g. Home"; "Add a favourite address", its plus as big as the arrow of Back, adds another; only the boxes filled in are kept; a line says that if the step is skipped the addresses can still be saved later (Marco, 2026-12-10).
   8. **Notifications:** the channels on which news may reach the commuter when the app is closed, any or none: "Notification" and "Email" only (Marco, 2026-12-02); with none, only inside the app (not said on the step).
   9. **A way to pay** (`<payment-method>`): no title or introduction of its own; "Select payment method", a credit or debit card or PayPal (radio buttons), and the details in a box under them, expiry and security code on one row, with fake data (a test card number, a fake PayPal login); "Proceed" saves them, "Skip, add it later", a full-width secondary button above Back and Proceed as "Not now" on the position, goes on without (Marco, 2026-12-02); it can be added later in the set-up (step Payment). Nothing is charged.
   10. **Recap:** the first name, last name and email entered, to be checked before the PIN; "Back" to change them (Marco, 2026-12-02).
