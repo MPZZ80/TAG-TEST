@@ -343,7 +343,7 @@ DATA.ui_text = {
     pin_again_title: "Confirm your PIN",
     pin_again_intro: "Type the same 6 characters again.",
     pin_invalid: "The PIN is 6 characters: fill every box.", pin_mismatch: "The two PINs are not the same. Type it again, or go back and choose another.",
-    terms: "I accept the {terms} and the {privacy}",
+    terms: "Accept {terms} and {privacy}",
     terms_needed: "Accept Terms of Use and Privacy Notice.",
     legal_close: "Close",
     field_missing: "Fill in this field.",
