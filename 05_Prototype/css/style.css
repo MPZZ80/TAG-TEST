@@ -85,7 +85,7 @@ scenario-switch, flow-nav, fact-line, run-card, usual-delay, message-preview, mi
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
 alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking, ticket-card, ticket-show, ticket-move, ticket-entry,
-app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone, place-field, profile-summary { display: block; }
+app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, ticket-list, screen-index, lock-phone, place-field, profile-summary, legal-page { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
 
 body {
@@ -278,6 +278,14 @@ summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color
 /* Never wider than the screen, and its buttons never wider than the dialog, at 320px with 200% text (1.4.10, A11Y-58): the
    margins, the padding and the side padding of the buttons shrink with the screen only below 390px (6.2vw = 24px, 4.1vw = 16px there). */
 .modal::backdrop { background: rgba(0, 0, 0, 0.35); }
+/* A text to read, full screen (<legal-page>, Marco, 2026-12-09): the title and Close stay at the top, the text scrolls. */
+.modal.legal-page { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border-radius: 0; flex-direction: column; }
+.modal.legal-page[open] { display: flex; }
+.device .modal.legal-page { max-width: none; border-radius: 40px; }
+.legal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3); border-bottom: 1px solid var(--colour-line); }
+.legal-head h2 { margin: 0; }
+.legal-page .legal-head button { margin: 0; }
+.legal-body { flex: 1; overflow: auto; padding: 0 var(--space-3) var(--space-4); }
 /* In the mobile view a dialog stays as wide as the phone, less its margins (it opens over the whole page). */
 .device .modal { max-width: calc(min(390px, 100vw) - 2 * min(var(--space-3), 4.1vw)); }
 .modal button { margin: var(--space-2) var(--space-1) 0 0; max-width: 100%; padding-left: min(var(--space-4), 6.2vw); padding-right: min(var(--space-4), 6.2vw); }
@@ -594,7 +602,8 @@ main:has(> .splash) { display: flex; flex-direction: column; }
 main:has(> account-entry) { display: flex; flex-direction: column; }
 account-entry { flex: 1; display: flex; flex-direction: column; }
 .account { flex: 1; display: flex; flex-direction: column; margin: var(--space-3) 0 0; }
-.account-bottom { margin-top: auto; padding-top: var(--space-3); }
+/* The buttons stay at the bottom of the screen while a long step scrolls under them (Marco, 2026-12-09). */
+.account-bottom { margin-top: auto; position: sticky; bottom: 0; z-index: 5; margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3)); margin-bottom: calc(-1 * var(--space-3)); padding: var(--space-3); background: var(--colour-page); }
 .account-bottom > .actions { margin-top: 0; }
 /* The details of a way to pay in a box: a thin edge, the fields 16px apart (Marco, 2026-12-02). */
 account-entry .payment-card, account-entry .payment-paypal { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }

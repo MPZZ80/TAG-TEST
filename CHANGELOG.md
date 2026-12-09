@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-09 20:12
+
+- **Files:** `05_Prototype/components/legal-page.js`, `05_Prototype/data/legal.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/welcome.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Files `legal-page.js` and `legal.js` created. Step 1 of the registration: the checkbox reads "Accept Terms of Use and Privacy Notice" on one line, the two names are links opening `<legal-page>`, a full-screen dialog (over the phone frame in the mobile view) with placeholder text from `DATA.legal` and Close. The Back and Proceed row of every registration step is sticky at the bottom of the screen. SPEC-01 updated (step 3 of Log in or register, `<account-entry>`, new `<legal-page>` and `legal` rows).
+- **Why:** Marco: shorter checkbox text without articles, on one line; Terms of Use and Privacy Notice as clickable links opening full-screen pages with realistic placeholder text; the Back and buttons group sticky at the bottom when the content is long. Reason not stated.
+
 ## 2026-12-09 19:51
 
 - **Files:** `05_Prototype/components/flow-nav.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/splash.html`, `05_Prototype/html/welcome.html`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

@@ -2,9 +2,10 @@
  * Component: <account-entry>
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, on welcome.html, after "Create an account" or "Log in" on the splash (?step=register, ?step=login)
- * Reads: `DATA.profile.account` (the mock commuter, for logging in); holds <payment-method>, <pin-field> and <confirm-choice>
+ * Reads: `DATA.profile.account` (the mock commuter, for logging in), `DATA.legal` (the titles of the two texts accepted);
+ *   holds <payment-method>, <pin-field>, <confirm-choice> and <legal-page>
  * Reacts to: the step chosen on the splash or on <flow-nav> (?step=, kept in the address at every step, with a "flow-step" event); "Back", which returns to the splash or to the screen before, with what
- *   was entered still there; the registration in nine steps: the details (first name, last name, email, terms; Proceed
+ *   was entered still there; the registration in nine steps: the details (first name, last name, email, terms, with links to the Terms of Use and the Privacy Notice; Proceed
  *   looks off until all are filled), the position (Allow, or Not now: what is lost, in a dialog, <confirm-choice>),
  *   preferences, getting around, favourite addresses (<place-field>), the channels for news, the way to pay, saved or
  *   skipped, the recap of name and email, the PIN chosen and then confirmed; then Today, nothing set up. What is entered
@@ -133,7 +134,17 @@
         // The checkbox on the left of its text.
         const terms = group("fields").appendChild(P.el("label", "check"));
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox"; ok.checked = d.terms;
-        terms.appendChild(P.el("span", "", A.terms));
+        // "Terms of Use" and "Privacy Notice" are links that open each text, full screen (<legal-page>, Marco, 2026-12-09);
+        // a link inside the label opens its text without ticking the box.
+        const legal = card.appendChild(document.createElement("legal-page"));
+        const text = terms.appendChild(P.el("span"));
+        A.terms.split(/(\{\w+\})/).forEach(function (part) {
+          const key = part.slice(1, -1);
+          if (!DATA.legal[key] || part[0] !== "{") { text.appendChild(document.createTextNode(part)); return; }
+          const a = text.appendChild(P.el("a", "", DATA.legal[key].title));
+          a.href = "#" + key;
+          a.addEventListener("click", function (e) { e.preventDefault(); legal.open(key); });
+        });
         const filled = function (f) { return f.value.trim() ? "" : A.field_missing; };
         watch(fields[2], emailError);
         back(welcome);
