@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-10 10:30
+
+- **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** `<door-list>` starts with no box, only "Add a favourite address" at the top; "Close" shown on every box. Step 5 of the registration gets "Skip", full width as "Not now" of step 2, going on with no address saved (`account.skip`). SPEC-01 and the components README.
+- **Why:** Marco: on landing, an add address button at the top with no box; a Skip button on the addresses step like the one of step 2; reason not stated.
+
 ## 2026-12-10 00:39
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/welcome.html`, `05_Prototype/html/setup.html`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

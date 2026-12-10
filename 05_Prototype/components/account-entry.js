@@ -215,8 +215,8 @@
         back(function () { keep(); prefs(); });
         button(A.proceed, "button", function () { keep(); doors(); });
       }
-      // The favourite addresses (<door-list>): one box to start; more with "Add a favourite address", each closed with
-      // "Close"; only the ones filled in are kept (SPEC-01, Initial set-up; Marco, 2026-12-10).
+      // The favourite addresses (<door-list>): no box on landing, "Add a favourite address" at the top; each box closed with
+      // "Close"; only the ones filled in are kept; or Skip (SPEC-01, Initial set-up; Marco, 2026-12-10).
       function doors() {
         step(null, S.doors_intro, 5);
         const list = document.createElement("door-list");
@@ -224,6 +224,8 @@
         card.appendChild(list);
         card.appendChild(P.el("p", "meta", S.doors_one));
         function keep() { d.doors = list.value; }
+        // Skip: as "Not now" of step 2, full width above the row; goes on with no address saved (Marco, 2026-12-10).
+        secondary(A.skip, function () { d.doors = []; notify(); });
         back(function () { keep(); access(); });
         button(A.proceed, "button", function () { keep(); notify(); });
       }

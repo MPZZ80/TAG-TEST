@@ -317,7 +317,7 @@ DATA.ui_text = {
     position_title: "Can we use your position?",
     position_text: "With it, we follow your trip as you make it: we tell you when your stop is coming, show the ways out from where you are, and move your trip on leg by leg. Shared anonymously, it also tells other travellers how late a bus or train really is when the operator gives no live data.",
     allow: "Allow",
-    not_now: "Not now",
+    not_now: "Not now", skip: "Skip",
     position_why_title: "Without your position, we can help you less",
     position_why_text: "We can't tell you when your stop is coming, or show the ways out from where you actually are, and we can't move your trip on as you go. And when the operator gives no live data, travellers who share their position, anonymously, are the ones who tell everyone how late a bus or train really is: without yours, we can't help them either.",
     position_why_more: "You can turn it on later in the set-up. Everything else works without it.",
