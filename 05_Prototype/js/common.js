@@ -113,6 +113,8 @@
       Object.entries({ top: top, left: left, right: innerWidth - left - w, bottom: innerHeight - top - h })
         .forEach(function (e) { d.style.setProperty("--frame-" + e[0], e[1] + "px"); });
       if (d.classList.contains("legal-page")) return; // it fills the screen of the frame on its own (<legal-page>)
+      // With the drawn keys up in it, the dialog sits above them: <phone-keyboard> places both.
+      if (d.querySelector("phone-keyboard:not([hidden])") && d.contains(document.activeElement)) { Proto.keyboard(document.activeElement, true); return; }
       d.style.margin = "0";
       d.style.top = Math.max(top, top + (h - d.offsetHeight) / 2) + "px";
       d.style.left = (left + (w - d.offsetWidth) / 2) + "px";

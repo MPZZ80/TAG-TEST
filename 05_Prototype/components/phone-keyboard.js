@@ -3,7 +3,8 @@
  * Defined in: SPEC-01 (Architecture), for the prototype only: the phone's own keyboard, drawn
  * Used by: <place-field> and any text field of the mobile view, through Proto.keyboard(input, on)
  * Reads: none
- * Reacts to: Proto.keyboard, which shows it at the bottom of the phone frame while a field has the focus; tapping a key,
+ * Reacts to: Proto.keyboard, which shows it at the bottom of the phone frame while a field has the focus (in a dialog,
+ *   under the dialog, which moves up; never on a screen 440px wide or less, where the system keyboard comes up); tapping a key,
  *   which types into that field (the computer's keyboard works too). Not shown in the app view: a real phone draws its own.
  */
 (function () {
@@ -47,13 +48,30 @@
   }
   customElements.define("phone-keyboard", PhoneKeyboard);
 
-  // Shows the keyboard while `input` has the focus, in the phone frame of the mobile view.
+  // Shows the keyboard while `input` has the focus, in the phone frame of the mobile view. On a screen 440px wide or
+  // less (a real phone, or a phone in the browser) none is drawn: the system keyboard comes up (Marco, 2026-12-12).
   P.keyboard = function (input, on) {
     const device = document.querySelector(".device");
-    if (!device) return;
-    if (!board) { board = document.createElement("phone-keyboard"); board.hidden = true; device.appendChild(board); }
+    if (!device || innerWidth <= 440) return;
+    if (!board) { board = document.createElement("phone-keyboard"); board.hidden = true; }
     target = on ? input : null;
     board.hidden = !on;
-    if (on) input.scrollIntoView({ block: "start" }); // the suggestions under the field stay above the keys
+    if (!on) return;
+    // In a dialog, the keys go in the dialog, drawn at the bottom of the phone, and the dialog moves up above them, as
+    // on a phone: the page under a dialog is inert and blurred, the keys would not be seen (Marco, 2026-12-12). The
+    // dialog stays up when the keys go down, so that a button pressed meanwhile is not moved from under the pointer.
+    const dialog = input.closest("dialog[open]");
+    if (dialog) {
+      dialog.appendChild(board);
+      const r = device.getBoundingClientRect(), b = parseFloat(getComputedStyle(device).borderTopWidth) || 0;
+      Object.assign(board.style, { position: "fixed", bottom: "auto", left: (r.left + b) + "px", width: (r.width - 2 * b) + "px", boxSizing: "border-box", borderRadius: "0 0 40px 40px" });
+      board.style.top = (r.bottom - b - board.offsetHeight) + "px";
+      dialog.style.margin = "0";
+      dialog.style.minHeight = "0"; // only as tall as its content, so that it fits above the keys
+      dialog.style.top = Math.max(r.top + b + 8, r.bottom - b - board.offsetHeight - dialog.offsetHeight - 8) + "px";
+      return;
+    }
+    if (board.parentNode !== device) { board.removeAttribute("style"); device.appendChild(board); }
+    input.scrollIntoView({ block: "start" }); // the suggestions under the field stay above the keys
   };
 })();

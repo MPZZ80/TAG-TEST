@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 20:45
+
+- **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
+- **Change:** `<phone-keyboard>`: with a dialog open, the drawn keys go in the dialog, fixed at the bottom of the phone frame, and the dialog moves up above them, as tall as its content (`frameDialogs` keeps it there); on a screen 440px wide or less no keyboard is drawn, so the system keyboard comes up. SPEC-01 row of `<phone-keyboard>`, prototype instructions.
+- **Why:** Marco: with the dialog open the keyboard appeared under it and could not be seen; in the mockup show it with the dialog above it; on a real mobile page, in a browser or on a phone, the system keyboard must come up.
+
 ## 2026-12-12 20:25
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
