@@ -99,6 +99,29 @@
     return main.appendChild(node);
   }
 
+  // In the mobile view every dialog opens over the phone, not the window (Marco, 2026-12-12): centred on the screen of
+  // the frame, its dark and blurred backdrop cut to that screen (--frame-*, read by .modal::backdrop). The top layer
+  // ignores the frame, so the place is set by hand, again on scroll and resize while the dialog is open.
+  function frameDialogs(device) {
+    const show = HTMLDialogElement.prototype.showModal;
+    function place(d) {
+      if (innerWidth <= 440) { d.removeAttribute("data-framed"); return; } // the frame is the whole screen there (style.css)
+      const r = device.getBoundingClientRect(), b = parseFloat(getComputedStyle(device).borderTopWidth) || 0;
+      const top = r.top + b, left = r.left + b, w = r.width - 2 * b, h = r.height - 2 * b;
+      d.setAttribute("data-framed", "");
+      Object.entries({ top: top, left: left, right: innerWidth - left - w, bottom: innerHeight - top - h })
+        .forEach(function (e) { d.style.setProperty("--frame-" + e[0], e[1] + "px"); });
+      if (d.classList.contains("legal-page")) return; // it fills the screen of the frame on its own (<legal-page>)
+      d.style.margin = "0";
+      d.style.top = Math.max(top, top + (h - d.offsetHeight) / 2) + "px";
+      d.style.left = (left + (w - d.offsetWidth) / 2) + "px";
+    }
+    HTMLDialogElement.prototype.showModal = function () { show.call(this); place(this); };
+    function again() { document.querySelectorAll("dialog[open]").forEach(place); }
+    addEventListener("scroll", again, { passive: true });
+    addEventListener("resize", again);
+  }
+
   // The configurator alone, at the very top: every screen has it, the lock screen without the app bar.
   // In the mobile view the page goes inside a phone frame (.device) under the configurator; called before the page is drawn.
   function configBar() {
@@ -107,6 +130,7 @@
       const device = el("div", "device");
       while (document.body.firstChild) device.appendChild(document.body.firstChild);
       document.body.appendChild(device);
+      frameDialogs(device);
     }
     const config = document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild);
     // The bar of the registration flow, outside the frame, on the pages that load <flow-nav> (Marco, 2026-12-09).

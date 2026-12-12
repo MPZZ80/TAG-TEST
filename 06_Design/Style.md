@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-12 17:56
+date: 2026-12-12 18:10
 method: synthesis
 status: draft
 grade: n/a
@@ -126,9 +126,9 @@ From transit-itinerary (revision of 2026-11-23).
 
 ## Shape and elevation
 
-- **Radius:** `--radius` 0.125rem for panels and dialogs, `--radius-pill` 0.25rem for buttons and pills, `--radius-small` 0 for the segments of a way; the line discs are circles. (NYCTA look; before: 1rem, 999px, 0.1875rem)
+- **Radius:** `--radius` 0.125rem for panels, 1rem (16px) for dialogs (Marco, 2026-12-12), `--radius-pill` 0.25rem for buttons and pills, `--radius-small` 0 for the segments of a way; the line discs are circles. (NYCTA look; before: 1rem, 999px, 0.1875rem)
 - **Elevation:** none: `--shadow-float: none`; panels are told apart by a 1px `#d0d0d0` outline and the 0.5rem black band at the top. (NYCTA look; before: a soft shadow on every card)
-- **Dialogs:** every dialog (`.modal`) darkens the page under it (black at 45%) and blurs it (6px), so that the dialog stands out (Marco, 2026-12-12).
+- **Dialogs:** every dialog (`.modal`) darkens the page under it (black at 45%) and blurs it (6px), so that the dialog stands out; corners 16px; in the mobile view the dialog and its backdrop stay inside the phone frame, centred on its screen, never over the page around it (Marco, 2026-12-12).
 - **Lines:** rows inside a card divided by 1px `--colour-line`; legs drawn with a 3px line, hollow rings of 3px, dotted for walking.
 
 ## Icons
