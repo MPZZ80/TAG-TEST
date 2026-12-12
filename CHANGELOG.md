@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 20:01
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/components/phone-keyboard.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/Accessibility_report.md`
+- **Change:** Ninth accessibility pass on the changes of the day (A11Y-62 to A11Y-67): the dialog with the drawn keys moves further up so the field, its error and its suggestions are not under the keys; scroll padding on the page and the frame so a focused control is not hidden by the sticky band, title row, tab bar or keys (`.place-input` scroll margin removed); in the address dialog an empty suggestion box is not drawn (it hid the error) and the dialog scrolls on screens shorter than 34em; `min-width: 0` on `fieldset` and on the title beside Back, and the "Add a favourite address" button wraps, for 320px with 200% text. Report: findings, changes, Doubts 30 to 34. SPEC-01 and components README, row of `<phone-keyboard>`.
+- **Why:** Agent's initiative on the request to review the changes of 2026-12-12 against WCAG 2.2 AA (2.4.11 Focus Not Obscured, 3.3.1, 1.4.10); the fixes are scoped or strictly accessibility, as AGENTS 65 allows.
+
 ## 2026-12-12 21:15
 
 - **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, 14 pages of `05_Prototype/html/` (alerts, alternative, claims, connection, index, lockscreen, profile, results, run, splash, tickets, trip, trips, way), `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`

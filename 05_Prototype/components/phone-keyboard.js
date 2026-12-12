@@ -6,6 +6,8 @@
  * Reads: none
  * Reacts to: the focus entering or leaving a text field of the mobile view (in the phone frame, or in the browser's phone
  *   emulation), which shows or hides it at the bottom of the phone; in a dialog, under the dialog, which moves up;
+ *   in a dialog taller than the room above the keys, the dialog moves further up so that the field, its error and its
+ *   suggestions stay above the keys, also as the commuter types (A11Y-62);
  *   tapping a key, which types into that field (the computer's keyboard works too); "123" and "ABC", which switch
  *   between letters and numbers. Not shown in the app view, for tests on a real phone: the system keyboard comes up.
  */
@@ -84,6 +86,13 @@
       dialog.style.minHeight = "0"; // only as tall as its content, so that it fits above the keys
       dialog.style.left = (r.left + b + (r.width - 2 * b - dialog.offsetWidth) / 2) + "px"; // still in the middle, its margin gone
       dialog.style.top = Math.max(top + 8, bottom - board.offsetHeight - dialog.offsetHeight - 8) + "px";
+      // A dialog taller than the room above the keys moves up further, so that the field typed in, its error and its
+      // suggestions, when they fit, are never under the keys (WCAG 2.4.11, Accessibility report A11Y-62).
+      const ir = input.getBoundingClientRect(), list = input.closest("place-field"), box = list && list.querySelector(".place-box");
+      const err = document.getElementById(input.getAttribute("aria-describedby"));
+      const low = Math.max(ir.bottom, box && box.offsetHeight ? box.getBoundingClientRect().bottom : 0, err ? err.getBoundingClientRect().bottom : 0);
+      const up = Math.min(low + 8 - (bottom - board.offsetHeight), ir.top - 8);
+      if (up > 0) dialog.style.top = (parseFloat(dialog.style.top) - up) + "px";
       return;
     }
     if (board.parentNode !== device) { board.removeAttribute("style"); device.appendChild(board); }
@@ -95,4 +104,6 @@
   function field(e) { const t = e.target; return t.tagName === "INPUT" && TEXT.indexOf(t.type) !== -1 && !t.readOnly && !t.disabled ? t : null; }
   document.addEventListener("focusin", function (e) { const t = field(e); if (t) P.keyboard(t, true); });
   document.addEventListener("focusout", function (e) { const t = field(e); if (t && target === t) P.keyboard(t, false); });
+  // In a dialog the suggestions grow as the commuter types: the dialog is placed again above the keys (A11Y-62).
+  document.addEventListener("input", function (e) { if (e.target === target && target.closest("dialog[open]")) P.keyboard(target, true); });
 })();
