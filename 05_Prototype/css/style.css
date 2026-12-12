@@ -547,6 +547,9 @@ polyline { fill: none; }
 @media (max-width: 440px) {
   .device { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; }
   .status-bar, .home-indicator { display: none; } /* a real phone draws its own */
+  /* shortcut: on a real phone the configurator and the flow bar are hidden, so the scenario cannot be changed there;
+     how to reach them on a phone is to be designed (Marco, 2026-12-12). */
+  scenario-switch, flow-nav { display: none; }
 }
 
 /* Desktop view: the configurator behind a gear top right, invisible until the pointer or the focus gets there. */

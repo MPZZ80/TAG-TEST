@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 18:20
+
+- **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
+- **Change:** On a screen 440px wide or less, `<scenario-switch>` and `<flow-nav>` are hidden in every view. SPEC-01 rows of the two components and the prototype instructions (Scenarios and configurator).
+- **Why:** Marco: the configuration of the prototype must not show on a phone; how to handle it there will be decided later.
+
 ## 2026-12-12 18:10
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `AGENTS.md`
