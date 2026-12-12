@@ -5,7 +5,8 @@
  * Reads: `DATA.profile.doors` once set up (the favourite places), `DATA.places` (real places from OpenStreetMap), the
  *   consent to use position (`DATA.profile.position`, before the set-up asked only as a suggestion)
  * Reacts to: focus, which opens the suggestions: "Your position" (attribute `position`), then the favourite places;
- *   typing, which shows the favourites and the real places that match; the arrow keys, Enter and Escape; tapping a
+ *   typing, which shows the favourites and the real places that match (a house number at the end keeps the street and
+ *   is added to it); the arrow keys, Enter and Escape; tapping a
  *   suggestion, which fills the field and sends "change". Attributes: `label`, `value`, `position` (the field starts at
  *   the commuter's position, as the From of a map app), `nofavourites` (the field where a favourite is named);
  *   the property `.favourites` [{name, place}] in place of the doors of the profile (the doors just typed in the set-up)
@@ -57,12 +58,23 @@
         favs.forEach(function (d) {
           if (!typed || plain(d.name + " " + d.place).indexOf(q) !== -1) out.push({ kind: "favourite", text: d.name, sub: d.place });
         });
-        if (typed && q.length >= 2) {
-          const words = new RegExp("(^|[\\s'(-])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-          for (let i = 0; i < DATA.places.length && out.length < 8; i++) {
+        // A house number at the end ("via isarco 35", "via isarco, 35a"), when the whole text finds nothing, is set aside:
+        // the street is found by its name and shown with the number, as in Google Maps (Marco, 2026-12-12).
+        function find(name, number) {
+          const words = new RegExp("(^|[\\s'(-])" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+          const found = [];
+          for (let i = 0; i < DATA.places.length && out.length + found.length < 8; i++) {
             const p = DATA.places[i];
-            if (words.test(plain(p[0]))) out.push({ kind: p[2], text: p[0] + ", " + p[1], sub: T.kinds[p[2]] + " · " + p[1] });
+            if (!words.test(plain(p[0])) || (number && p[2] !== "street")) continue; // a number goes only with a street
+            found.push({ kind: p[2], text: (number ? p[0] + " " + number : p[0]) + ", " + p[1], sub: T.kinds[p[2]] + " · " + p[1] });
           }
+          return found;
+        }
+        if (typed && q.length >= 2) {
+          let found = find(q);
+          const num = q.match(/^(.*?)[\s,]+(\d+[a-z]?(?:\/\d+)?)$/);
+          if (!found.length && num && num[1].length >= 2) found = find(num[1], num[2]);
+          out.push.apply(out, found);
         }
         return out;
       }

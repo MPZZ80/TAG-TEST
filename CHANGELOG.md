@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 18:50
+
+- **Files:** `05_Prototype/components/place-field.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** `<place-field>`: when the text typed finds nothing and ends with a house number ("via isarco 35", "via isarco, 35a", "35/2"), the street is found by the rest and suggested with the number ("Via Isarco 35, Verona"); only streets take a number. SPEC-01 row of `<place-field>`.
+- **Why:** Marco: typing the house number after "via isarco" removed the suggestion and showed "No place found"; he wants to add any number and keep the right result, as in Google.
+
 ## 2026-12-12 18:35
 
 - **Files:** `05_Prototype/css/style.css`
