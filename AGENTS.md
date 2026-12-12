@@ -159,6 +159,7 @@ This section is the running list of the standing instructions Marco gives during
 | 62 | 2026-12-09 | Make changes in Figma only when Marco asks for them. A change to the prototype or the specifications is not carried into the Figma file unless he says so. | Not stated |
 | 63 | 2026-12-12 | Every dialog of the prototype darkens and blurs the page under it, so that it stands out, has 16px corners and, in the mobile view, stays inside the phone frame; a form that adds an item to a list, such as a favourite address, opens in a dialog with room between "Close" and the fields. Details in "Dialogs" of `06_Design/Style.md`. | Not stated |
 | 64 | 2026-12-12 | Back is the arrow alone, at the top, on the left of the title of the page or step, everywhere there is a way back (registration, set-up, page heads); title and arrow on the left for now. In a flow of steps the bottom buttons are pinned in a bar at the bottom, one under the other, as wide as the column: the secondary choice (Skip) above, the button that goes on (Proceed) last. Updates 57 on Back. Details in "Back and the bottom bar" of `06_Design/Style.md`. | Feedback Marco received, which he agrees with |
+| 65 | 2026-12-12 | Never change the components of the prototype (the web components in `05_Prototype/components/` and their shared style, such as the fields) unless Marco says so explicitly in a request. A fix for one screen or dialog stays scoped to it. | A change made for the favourite address dialog altered the fields shared with the other steps |
 
 ### Language
 

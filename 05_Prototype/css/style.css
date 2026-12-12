@@ -640,6 +640,9 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .door-dialog-title { margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid #d0d0d0; margin-bottom: var(--space-4); }
 .door-dialog .door-dialog-head button { margin: 0; padding-right: 0; flex: none; } /* the word lines up with the right edge of the fields */
 .door-dialog .fields { margin: 0 0 var(--space-5); }
+/* The address field as the other fields of the registration steps: 16px from the field above, its label of the same weight. */
+.door-dialog place-field { margin: 0; }
+.door-dialog .place-label { font-weight: inherit; }
 .door-dialog .actions button { margin: 0; }
 .account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }

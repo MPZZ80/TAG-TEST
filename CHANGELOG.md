@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 20:10
+
+- **Files:** `05_Prototype/css/style.css`, `AGENTS.md`
+- **Change:** In the dialog "Add a favourite address" only, the address field sits 16px under the name field and its label has the weight of the other labels, as in the steps of the registration (`.door-dialog place-field`, `.door-dialog .place-label`); `<place-field>` itself is unchanged. AGENTS log 65.
+- **Why:** Marco: something was wrong with the input fields; bring the proportions and distances back to those of the other registration steps; from now on never change the components unless told explicitly.
+- **Do not:** change a shared component or its shared style to fix one screen.
+
 ## 2026-12-12 19:55
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
