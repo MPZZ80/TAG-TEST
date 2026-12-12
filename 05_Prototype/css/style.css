@@ -549,7 +549,7 @@ polyline { fill: none; }
   .status-bar, .home-indicator { display: none; } /* a real phone draws its own */
   /* shortcut: on a real phone the configurator and the flow bar are hidden, so the scenario cannot be changed there;
      how to reach them on a phone is to be designed (Marco, 2026-12-12). */
-  scenario-switch, flow-nav { display: none; }
+  scenario-switch.config-bar, scenario-switch.config-float, flow-nav.config-bar { display: none; } /* the class too: .config-bar sets flex */
 }
 
 /* Desktop view: the configurator behind a gear top right, invisible until the pointer or the focus gets there. */

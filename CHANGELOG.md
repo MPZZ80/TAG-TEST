@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 18:35
+
+- **Files:** `05_Prototype/css/style.css`
+- **Change:** The rule that hides the configurator and the flow bar on a screen 440px wide or less now names their class too (`scenario-switch.config-bar`, `scenario-switch.config-float`, `flow-nav.config-bar`): `.config-bar { display: flex }` won over the tag alone, so they still showed.
+- **Why:** Marco: the configuration still showed in the browser's phone emulation.
+
 ## 2026-12-12 18:20
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
