@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 20:25
+
+- **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Each favourite address box: "Close" becomes "Delete" with the bin icon (`delete`, Material Design Icons, added to the icons of `common.js`); its name for screen readers is "Delete <name>". The Close of the dialog keeps its word through a text of its own (`door_close`). SPEC-01 and the components README.
+- **Why:** Marco: no Close on the address box but a delete button with the bin icon; every address added has the same form, the name given, the address and Delete. (He would rather have an icon to manage the address, later.)
+
 ## 2026-12-12 20:10
 
 - **Files:** `05_Prototype/css/style.css`, `AGENTS.md`

@@ -128,7 +128,7 @@ DATA.ui_text = {
     payment_intro: "A way to pay for the tickets you book here. You can skip it and add it later.",
     step_of: "Step {n} of {total}",
     doors_intro: "The places you go to most: home, work, school, the gym.",
-    door_name: "Name", door_name_hint: "e.g. Home", door_remove: "Close", door_remove_label: "Close: remove this address", door_place: "Address",
+    door_name: "Name", door_name_hint: "e.g. Home", door_remove: "Delete", door_remove_label: "Delete {name}", door_close: "Close", door_place: "Address",
     door_cancel: "Cancel", door_place_error: "Enter the address.",
     trip_intro: "Between two of your favourite addresses: choose the means, search, and pick the way you usually take.",
     trip_name: "Name of the trip",

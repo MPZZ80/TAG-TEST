@@ -5,7 +5,7 @@
  * Reads: the property `.doors` [{name, place}] set before it is added (none: no box, only "Add a favourite address")
  * Reacts to: "Add a favourite address", which opens a dialog with a name (the first hinted "e.g. Home") and an address
  *   (<place-field>), under Close (top right), the title and a thin line; "Cancel" (secondary) above "Save"; "Save" adds a box with the two under the others (an empty address shows its error under the field),
- *   "Cancel", "Close" or Esc close it without adding. "Close" on a box removes it (the focus goes to "Add a favourite
+ *   "Cancel", "Close" or Esc close it without adding. "Delete" (a bin) on a box removes it (the focus goes to "Add a favourite
  *   address"). The property `.value` gives back the addresses saved, [{name, place}]
  */
 (function () {
@@ -21,11 +21,11 @@
         const box = list.appendChild(P.el("div", "door-entry"));
         box.appendChild(P.el("p", "door-name", door.name || door.place));
         if (door.name) box.appendChild(P.el("p", "meta", door.place));
-        // Close: a smaller Back, the cross and the word, top right of the box.
+        // Delete: the bin and the word, top right of the box (Marco, 2026-12-12; it was Close).
         const close = box.appendChild(P.el("button", "button-tertiary button-small door-close", S.door_remove));
         close.type = "button";
-        close.setAttribute("aria-label", S.door_remove_label);
-        close.insertAdjacentHTML("afterbegin", P.icon("close"));
+        close.setAttribute("aria-label", P.fill(S.door_remove_label, { name: door.name || door.place }));
+        close.insertAdjacentHTML("afterbegin", P.icon("delete"));
         doors.push(door);
         close.addEventListener("click", function () { doors.splice(doors.indexOf(door), 1); box.remove(); add.focus(); });
       }
@@ -42,7 +42,7 @@
         // Close alone on the top row, on the right; under it the title, a thin line, the fields, then Cancel (secondary)
         // above Save, each as wide as the dialog (Marco, 2026-12-12).
         const head = d.appendChild(P.el("div", "door-dialog-head"));
-        const x = head.appendChild(P.el("button", "button-tertiary button-small", S.door_remove));
+        const x = head.appendChild(P.el("button", "button-tertiary button-small", S.door_close));
         x.type = "button";
         x.insertAdjacentHTML("afterbegin", P.icon("close"));
         x.addEventListener("click", function () { d.close(); });
