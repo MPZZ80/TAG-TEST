@@ -4,7 +4,7 @@
  * Used by: SPEC-01, in <account-entry> (step 5 of the registration) and <setup-flow> (Favourite addresses)
  * Reads: the property `.doors` [{name, place}] set before it is added (none: no box, only "Add a favourite address")
  * Reacts to: "Add a favourite address", which opens a dialog with a name (the first hinted "e.g. Home") and an address
- *   (<place-field>); "Save" adds a box with the two under the others (an empty address shows its error under the field),
+ *   (<place-field>), under Close (top right), the title and a thin line; "Cancel" (secondary) above "Save"; "Save" adds a box with the two under the others (an empty address shows its error under the field),
  *   "Cancel", "Close" or Esc close it without adding. "Close" on a box removes it (the focus goes to "Add a favourite
  *   address"). The property `.value` gives back the addresses saved, [{name, place}]
  */
@@ -39,12 +39,14 @@
       d.addEventListener("close", function () { add.focus(); });
       function open() {
         d.textContent = "";
+        // Close alone on the top row, on the right; under it the title, a thin line, the fields, then Cancel (secondary)
+        // above Save, each as wide as the dialog (Marco, 2026-12-12).
         const head = d.appendChild(P.el("div", "door-dialog-head"));
-        head.appendChild(P.el("h2", "", S.add_door)).id = "door-dialog-title";
         const x = head.appendChild(P.el("button", "button-tertiary button-small", S.door_remove));
         x.type = "button";
         x.insertAdjacentHTML("afterbegin", P.icon("close"));
         x.addEventListener("click", function () { d.close(); });
+        d.appendChild(P.el("h2", "door-dialog-title", S.add_door)).id = "door-dialog-title";
         const fields = d.appendChild(P.el("div", "fields"));
         const l = fields.appendChild(P.el("label", "", S.door_name));
         const n = l.appendChild(P.el("input"));
@@ -53,8 +55,8 @@
         f.setAttribute("label", S.door_place);
         f.setAttribute("nofavourites", "");
         fields.appendChild(f);
-        const actions = d.appendChild(P.el("div", "actions"));
-        const cancel = actions.appendChild(P.el("button", "button-tertiary", S.door_cancel));
+        const actions = d.appendChild(P.el("div", "actions actions-stack"));
+        const cancel = actions.appendChild(P.el("button", "", S.door_cancel));
         cancel.type = "button";
         cancel.addEventListener("click", function () { d.close(); });
         const save = actions.appendChild(P.el("button", "button", S.save));

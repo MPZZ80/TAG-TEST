@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 19:40
+
+- **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The dialog "Add a favourite address": Close alone on the top row, right-aligned with the fields; the title on its own row over a thin grey line; Cancel a secondary button above Save, both as wide as the dialog. A `<place-field>` inside `.fields` loses its own margin, so it sits 16px from the field before it as the other fields do.
+- **Why:** Marco: Cancel secondary like Skip, above Save; a light line under the title; Close at the top on the right, then the title, the line, the fields and the buttons.
+
 ## 2026-12-12 19:20
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/page-head.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
