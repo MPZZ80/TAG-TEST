@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 21:15
+
+- **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, 14 pages of `05_Prototype/html/` (alerts, alternative, claims, connection, index, lockscreen, profile, results, run, splash, tickets, trip, trips, way), `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
+- **Change:** `<phone-keyboard>` comes up on its own in every text field (text, email, password, search, tel, url, number) of the mobile view, the browser's phone emulation included, and never in the app view; a "123" / "ABC" layer of numbers and signs; email and number fields typed at the end; in a dialog on a narrow screen the dialog stays centred. Loaded on every page. Replaces the rule of 20:45 (no drawn keyboard at 440px or less).
+- **Why:** Marco works in Chrome's phone emulation, which shows no system keyboard, and wants the drawn keyboard there in every input field, Name and Address included.
+- **Do not:** hide the drawn keyboard on narrow screens in the mobile view; the real-phone tests use the app view.
+
 ## 2026-12-12 20:55
 
 - **Files:** `05_Prototype/css/style.css`

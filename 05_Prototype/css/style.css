@@ -697,6 +697,8 @@ phone-keyboard[hidden] { display: none; }
 .kb-space { flex: 1 1 auto; background: #fff; }
 .kb-row:last-child .kb-key:last-child { flex: 0 1 88px; background: var(--colour-accent); color: #fff; }
 .kb-upper .kb-key:not(.kb-wide) { text-transform: uppercase; }
+.kb-digits, .kb-numbers .kb-letters { display: none; } /* "123" and "ABC" switch the layer */
+.kb-numbers .kb-digits { display: block; }
 
 /* The Profile page: one card per element of the registration and the set-up, "Change" on the right of its title. */
 .profile-card { margin: 0 0 var(--space-2); overflow-wrap: anywhere; } /* the e-mail address breaks with large text (A11Y-43) */
