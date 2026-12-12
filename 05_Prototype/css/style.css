@@ -628,7 +628,7 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .account-group .meta { margin: 0; }
 .door-entry { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
 /* Close, top right of an address box, beside the label of the name (Marco, 2026-12-10). */
-.door-entry > .door-close { position: absolute; top: var(--space-1); right: var(--space-1); padding: var(--space-1) var(--space-2); }
+.door-entry > .door-close { position: absolute; top: 50%; transform: translateY(-50%); right: var(--space-1); /* Delete in the middle of the box's height (Marco, 2026-12-12) */ padding: var(--space-1) var(--space-2); }
 .door-entry > p { margin: 0; padding-right: 6rem; } /* the name and address never run under Close */
 .door-name { font-weight: 600; }
 /* The dialog to add a favourite address (Marco, 2026-12-12): Close well apart from the fields, the suggestions of the address
