@@ -282,7 +282,8 @@ summary { min-height: var(--target); padding: 0.625rem 0; cursor: pointer; color
 }
 /* Never wider than the screen, and its buttons never wider than the dialog, at 320px with 200% text (1.4.10, A11Y-58): the
    margins, the padding and the side padding of the buttons shrink with the screen only below 390px (6.2vw = 24px, 4.1vw = 16px there). */
-.modal::backdrop { background: rgba(0, 0, 0, 0.35); }
+/* Every dialog darkens and blurs the page under it, so that it stands out (Marco, 2026-12-12). */
+.modal::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 /* A text to read, full screen (<legal-page>, Marco, 2026-12-09): the title and Close stay at the top, the text scrolls. */
 .modal.legal-page { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border-radius: 0; flex-direction: column; }
 .modal.legal-page[open] { display: flex; }
@@ -623,6 +624,17 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .door-entry { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
 /* Close, top right of an address box, beside the label of the name (Marco, 2026-12-10). */
 .door-entry > .door-close { position: absolute; top: var(--space-1); right: var(--space-1); padding: var(--space-1) var(--space-2); }
+.door-entry > p { margin: 0; padding-right: 6rem; } /* the name and address never run under Close */
+.door-name { font-weight: 600; }
+/* The dialog to add a favourite address (Marco, 2026-12-12): Close well apart from the fields, the suggestions of the address
+   free to fall outside the dialog. */
+.door-dialog { width: 100%; overflow: visible; }
+.door-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.door-dialog-head h2 { margin: 0; }
+.door-dialog .door-dialog-head button { margin: 0; flex: none; }
+.door-dialog .fields { margin: 0 0 var(--space-4); }
+.door-dialog .actions button { margin: 0; }
+.door-dialog .actions > .button { flex: 1; }
 .account-secondary { width: 100%; margin-bottom: var(--space-3); }
 .stepper { display: flex; align-items: flex-end; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }

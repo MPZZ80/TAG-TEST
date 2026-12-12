@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 17:56
+
+- **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
+- **Change:** "Add a favourite address" in `<door-list>` opens a dialog: title and "Close" at the top, 24px above the name and the address, "Cancel" and "Save"; "Save" needs the address (error under the field) and adds a box showing name and address, with "Close" to remove it. Every `.modal` backdrop now darkens (45%) and blurs (6px) the page. Texts `door_cancel`, `door_place_error`. SPEC-01, Style.md ("Dialogs"), components README, AGENTS log 63.
+- **Why:** Marco: the creation of a favourite address as a modal, with wider spaces (Close was too close to the name and address fields); all modals blur and darken what is under them, so that they stand out.
+
 ## 2026-12-10 10:30
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
