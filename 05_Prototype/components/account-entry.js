@@ -59,20 +59,23 @@
         return group("fields").appendChild(f);
       }
       const PIN_OK = /^.{6}$/u;
-      // The buttons go at the bottom of the screen (Marco, 2026-12-01): a full-width secondary choice, if any, then the row of
-      // Back and the button that goes on.
+      // The buttons go at the bottom of the screen, pinned as a bar (Marco, 2026-12-01): a full-width secondary choice, if
+      // any, above the button that goes on, as wide (Marco, 2026-12-12).
       function bottom() {
         return card.querySelector(".account-bottom") || card.appendChild(P.el("div", "account-bottom")).appendChild(P.el("div", "actions")).parentNode;
       }
       function make(text, cls, fn) { const b = P.el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
       function button(text, cls, fn) { return bottom().lastElementChild.appendChild(make(text, cls, fn)); }
       function secondary(text, fn) { const box = bottom(); return box.insertBefore(make(text, "account-secondary", fn), box.lastElementChild); }
-      // Back: a tertiary button, the arrow and the word, with no outline, on the left (Marco, 2026-12-01).
+      // Back: the arrow alone, at the top, left of the title "Create an account" (Marco, 2026-12-12; Style.md "Back").
       function back(fn) {
-        const b = button(A.back, "button-tertiary", fn);
-        const arrow = P.el("span", "back-arrow", "←");
+        const b = make("", "button-tertiary back-button", fn);
+        b.setAttribute("aria-label", A.back);
+        const arrow = b.appendChild(P.el("span", "back-arrow", "←"));
         arrow.setAttribute("aria-hidden", "true");
-        b.insertBefore(arrow, b.firstChild);
+        const title = card.querySelector(".account-title"), row = P.el("div", "title-row");
+        title.before(row);
+        row.append(b, title);
         return b;
       }
       // An error goes right under its field, in small red type (Marco, 2026-12-02), tied to the field (aria-describedby,

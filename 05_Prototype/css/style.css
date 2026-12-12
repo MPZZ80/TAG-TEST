@@ -545,7 +545,7 @@ polyline { fill: none; }
 .device .phone { max-width: none; min-height: 100%; margin: 0; border-radius: 0; box-sizing: border-box; }
 /* On a screen narrower than the frame (a real phone, 320px included) the frame goes and the page takes the screen (WCAG 1.4.10). */
 @media (max-width: 440px) {
-  .device { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; overflow: visible; }
+  .device { width: auto; height: auto; flex: 1 0 auto; margin: 0; border: 0; border-radius: 0; overflow: visible; } /* as tall as the screen at least, so the bottom bar of a step stays at the bottom */
   .status-bar, .home-indicator { display: none; } /* a real phone draws its own */
   /* shortcut: on a real phone the configurator and the flow bar are hidden, so the scenario cannot be changed there;
      how to reach them on a phone is to be designed (Marco, 2026-12-12). */
@@ -626,7 +626,7 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .account-group { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; border: 0; min-width: 0; }
 .account-group legend { padding: 0; margin-bottom: var(--space-1); font-weight: 600; }
 .account-group .meta { margin: 0; }
-.door-entry { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
+.door-entry { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
 /* Close, top right of an address box, beside the label of the name (Marco, 2026-12-10). */
 .door-entry > .door-close { position: absolute; top: var(--space-1); right: var(--space-1); padding: var(--space-1) var(--space-2); }
 .door-entry > p { margin: 0; padding-right: 6rem; } /* the name and address never run under Close */
@@ -645,9 +645,11 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
 .stepper li.stepper-done { border-top: 3px solid #000000; }
 .account-title { margin: 0 0 var(--space-3); }
+.title-row > .account-title { margin: 0; }
+.account > .title-row { margin-bottom: var(--space-3); }
 /* The buttons of a step: Back as wide as its word, the button that goes on filling the rest, to the edge of the fields. */
-.account .actions { flex-wrap: wrap; } /* Back and Proceed on one row; Proceed goes under Back only when large text does not fit (WCAG 1.4.10, A11Y-50) */
-.account .actions > .button { flex: 1; }
+/* The bottom bar of a step: one button under the other, each as wide as the column, the one that goes on last (Marco, 2026-12-12). */
+.account .actions { flex-direction: column; align-items: stretch; }
 /* The PIN: six boxes side by side, as wide as the fields together, 8px apart (Marco, 2026-12-01). */
 /* One password field, invisible, laid over six boxes drawn under it (Doubts 25 and 27); the boxes 8px apart, 4px on a
    narrow column so that each stays at least 44px wide (Doubt 24). */
@@ -721,18 +723,19 @@ h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
 
 /* The page title across the width: dark on white, closed by a black line under it (Marco, 2026-12-01: the header white;
    it was a station sign, white on black). */
-page-head h1 {
+.page-title {
   background: #ffffff; color: var(--colour-text); margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3));
   padding: 1rem var(--space-3) 0.75rem; border-bottom: 2px solid #000000;
 }
 /* With no way back above it, the title meets the band, with no strip in between (Marco, 2026-11-30). */
-main > page-head:first-child > h1:first-child { margin-top: calc(-1 * var(--space-3)); }
+main > page-head:first-child > .page-title:first-child { margin-top: calc(-1 * var(--space-3)); }
+.page-title > h1 { font-size: inherit; }
 /* The sign stays under the band while the page scrolls, and gets smaller, meeting the band (Marco, 2026-11-30). The head
    lets the title stick within the whole page, not only within the head. `top` is the height of the band, set by <page-head>. */
 page-head { display: contents; }
-page-head h1 { position: sticky; z-index: 9; transition: font-size 0.2s, padding 0.2s; }
-page-head h1.is-small { font-size: 1.125rem; padding-top: 0.5rem; padding-bottom: 0.375rem; }
-@media (prefers-reduced-motion: reduce) { page-head h1 { transition: none; } }
+.page-title { position: sticky; z-index: 9; font-size: 1.75rem; transition: font-size 0.2s, padding 0.2s; }
+.page-title.is-small { font-size: 1.125rem; padding-top: 0.5rem; padding-bottom: 0.375rem; }
+@media (prefers-reduced-motion: reduce) { .page-title { transition: none; } }
 
 /* Panels: flat, a thin outline, the black band at the top (the sign plate of the manual). */
 .card { border: 1px solid #d0d0d0; border-top: 0.5rem solid #000000; border-radius: var(--radius); }
@@ -775,6 +778,16 @@ main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underl
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21,12H6M12.4,4L4.4,12L12.4,20' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .back { color: var(--colour-text); }
+/* Back, everywhere: the arrow alone, at the top, left of the title of the page or step, both on the left (Marco, 2026-12-12).
+   A 44px touch area; the arrow itself lines up with the left edge of the column. */
+.title-row { display: flex; align-items: center; gap: var(--space-1); }
+.title-row > h1, .title-row > h2 { margin: 0; }
+.actions-stack { flex-direction: column; align-items: stretch; } /* the button that goes on last, every one as wide as the column */
+.actions-stack > a.button { justify-content: center; }
+.back-button, .title-row > .back {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target);
+  min-height: var(--target); margin: 0 0 0 calc((1.5rem - var(--target)) / 2); padding: 0;
+}
 /* The icon of a tertiary button (the plus of "Add a favourite address") as big as the arrow of Back; in the small variant
    (Close of an address box) as big as the small buttons' icons (Marco, 2026-12-10). */
 .button-tertiary:not(.button-small) > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }

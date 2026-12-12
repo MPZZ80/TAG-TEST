@@ -7,7 +7,7 @@
  *   what was entered at registration (Proto.profile); the address: ?step= (prefs, access, doors, trip, repeat, rules,
  *   channels, position, payment, done) and ?way= (a way saved as a trip)
  * Holds: <place-field> (the places of the doors, From and To), <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
- * Reacts to: the steps at the top, "Back", "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
+ * Reacts to: the steps at the top, Back (the arrow left of the title of the step), "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
 (function () {
@@ -44,7 +44,7 @@
       const nav = this.appendChild(P.el("ol", "steps"));
       const counter = this.appendChild(P.el("p", "meta"));
       const body = this.appendChild(P.el("section", "card"));
-      const bar = this.appendChild(P.el("div", "actions"));
+      const bar = this.appendChild(P.el("div", "actions actions-stack")); // Skip above Next, each as wide as the column (Style.md "Back")
       this.appendChild(P.el("p", "meta", S.not_kept));
 
       function input(label, value, type) {
@@ -239,11 +239,19 @@
           b.addEventListener("click", function () { go(i, true); });
         });
         counter.textContent = P.fill(S.step_of, { n: step + 1, total: STEPS.length });
-        const head = body.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
+        // Back: the arrow alone, left of the title of the step (Marco, 2026-12-12; Style.md "Back").
+        const row = body.appendChild(P.el("div", "title-row"));
+        if (step > 0) {
+          const b = row.appendChild(P.el("button", "button-tertiary back-button"));
+          b.type = "button";
+          b.setAttribute("aria-label", S.back);
+          b.appendChild(P.el("span", "back-arrow", "←")).setAttribute("aria-hidden", "true");
+          b.addEventListener("click", function () { go(step - 1, true); });
+        }
+        const head = row.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
         head.tabIndex = -1;
         if (moved) head.focus(); // the button pressed is redrawn: focus goes to the new step, not lost (WCAG 2.4.3)
         read = draw[STEPS[step]]();
-        if (step > 0) button(S.back, "", function () { go(step - 1, true); });
         if (STEPS[step] === "done") { bar.appendChild(P.link("today.html", S.finish)).classList.add("button"); return; }
         button(S.skip, "", function () { read = function () {}; go(step + 1, true); }); // a skipped step stays as it was: missing, not assumed
         button(S.next, "button", function () { go(step + 1, true); });

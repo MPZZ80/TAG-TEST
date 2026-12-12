@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 19:20
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/page-head.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
+- **Change:** Fix: on a screen 440px wide or less the frame stretches to the screen (`.device { flex: 1 0 auto }`), so the bottom bar of the registration is pinned at the bottom again. Back becomes the arrow alone (named by its words for screen readers), at the top left of the title: "Create an account" in the registration, the step title in the set-up, the page title in `<page-head>` (title and arrow now in a sticky `.page-title` row). The bottom buttons are stacked, each as wide as the column: Skip above, Proceed / Next last. Address boxes tighter (4px). Style.md "Back and the bottom bar", SPEC-01, AGENTS log 64 (updates 57).
+- **Why:** Marco: Skip, Back and Proceed had moved to the top instead of being pinned at the bottom; after feedback he agrees with, Back goes to the top beside the title as an arrow only, and Skip above Proceed, full width, across the registration and wherever there is a Back; title and arrow both on the left for now.
+- **Do not:** put "Back" with its word among the buttons at the bottom.
+
 ## 2026-12-12 18:50
 
 - **Files:** `05_Prototype/components/place-field.js`, `04_Specifications/SPEC-01_foundation.md`
