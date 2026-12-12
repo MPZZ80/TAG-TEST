@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-12 19:55
+
+- **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The rule `.fields > place-field { margin: 0 }` of the entry before is removed: the space between Name and Address is as it was. The dialog "Add a favourite address" is taller (at least 34rem, at most 80% of the screen), with Cancel and Save at its bottom; 24px under Close, 32px under the fields.
+- **Why:** Marco: everything looked compressed; keep the distances there were before and make the dialog taller.
+- **Do not:** remove the margin of `<place-field>` inside a form to tighten the fields.
+
 ## 2026-12-12 19:40
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
