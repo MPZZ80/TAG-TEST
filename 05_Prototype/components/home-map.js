@@ -14,7 +14,7 @@
  * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line, arc}),
  *   following the shape of its railway or road (`DATA.ways.lines`) where the point names one, a pin at its end, and fits
  *   it in the part of the map left free (`.free = {top, bottom}`, in pixels); `.route(null)` takes it away and centres
- *   the map on the commuter again; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01).
+ *   the map on the commuter again; `.route([point])`, the destination alone, its pin; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01).
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -43,8 +43,8 @@
       useGlyphs();
       // Where the commuter is: the real position of the tester when allowed (this visit only), else the dataset's; or
       // where the trip under way puts them (`.place`).
-      const real = !P.scenario.setup && P.profile.position;
-      let here = (real && P.realHere()) || M.here, way = null;
+      const real = !P.scenario.setup && (P.profile.position || P.realHere());
+      let here = (!P.scenario.setup && P.realHere()) || M.here, way = null;
       const map = new maplibregl.Map({
         container: view, style: DATA.map_style, center: [here.lon, here.lat], zoom: M.zoom - 1, // MapLibre's tiles are 512px: one zoom less is the same scale
         attributionControl: false, pitchWithRotate: false, dragRotate: false, touchPitch: false, maxZoom: 19
@@ -63,7 +63,8 @@
       const dot = marker("map-here");
       dot.el.setAttribute("role", "img");
       dot.el.setAttribute("aria-label", TD.here);
-      dot.mk.setLngLat([here.lon, here.lat]).addTo(map);
+      dot.mk.setLngLat([here.lon, here.lat]);
+      if (P.scenario.setup || P.realHere()) dot.mk.addTo(map); // no dot in Verona for a tester whose position is not known (Marco, 2026-12-14)
       const end = marker("map-pin", "map-marker");
 
       // The credit, behind a small button (Marco, 2026-12-13).
@@ -106,11 +107,11 @@
         if (pending) { self.route(pending.p); }
       });
 
-      this.place = function (lat, lon) { here = { lat: lat, lon: lon }; dot.mk.setLngLat([lon, lat]); };
+      this.place = function (lat, lon) { here = { lat: lat, lon: lon }; dot.mk.setLngLat([lon, lat]).addTo(map); };
       // Asked again on opening, so that the dot follows the tester; the map moves to it unless a way is drawn.
       if (real) P.locate(function (h) { self.place(h.lat, h.lon); if (!way) map.jumpTo({ center: [h.lon, h.lat] }); });
       this.route = function (points) {
-        way = points && points.length > 1 ? points : null;
+        way = points && points.length ? points : null; // one point: the destination alone, its pin
         if (!ready) { pending = { p: points }; return; }
         pending = null;
         const parts = way ? shape(way) : [];
@@ -123,6 +124,7 @@
         const b = new maplibregl.LngLatBounds();
         parts.forEach(function (part) { part.pts.forEach(function (x) { b.extend(x); }); });
         const f = self.free || { top: 0, bottom: 0 };
+        if (!parts.length) { map.easeTo({ center: [last.lon, last.lat], zoom: 13, offset: [0, (f.top - f.bottom) / 2], duration: 0 }); return; } // offset, not padding, which the map would keep
         map.fitBounds(b, { padding: { top: f.top + 24, bottom: f.bottom + 24, left: 24, right: 24 }, maxZoom: 16, animate: false });
       };
     }

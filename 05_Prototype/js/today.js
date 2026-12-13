@@ -21,8 +21,10 @@
     main.appendChild(P.el("h1", "visually-hidden", P.fill(TD.live_label, { to: P.params.get("dest") || "" })));
     const lmap = main.appendChild(document.createElement("home-map"));
     // From the real position, the dot stays where the tester is; otherwise it goes to the leg of the mock way.
-    const real = P.realRoute(live, P.params.get("dest")), here = P.profile.position && P.realHere();
-    main.addEventListener("live-at", function (e) { if (e.detail && !here) lmap.place(e.detail.lat, e.detail.lon); });
+    // From a start typed or the real position, the dot stays there; otherwise it goes to the leg of the mock way.
+    const real = P.realRoute(live, P.params.get("dest")), from = !P.scenario.setup && (P.start() ? P.placeOf(P.start()) : P.realHere());
+    if (from) requestAnimationFrame(function () { lmap.place(from.lat, from.lon); });
+    main.addEventListener("live-at", function (e) { if (e.detail && !from) lmap.place(e.detail.lat, e.detail.lon); });
     const box = document.createElement("trip-live");
     box.setAttribute("way", live.id);
     box.setAttribute("to", P.params.get("dest") || "");
@@ -59,6 +61,11 @@
       drawer = document.createElement("way-drawer");
       drawer.setAttribute("to", e.detail.text);
       main.appendChild(drawer);
+      const h = !P.scenario.setup && P.realHere(); // the blue dot, once the position is known (it may come only now)
+      if (h) map.place(h.lat, h.lon);
+      // No start yet: the map on the destination alone, its pin, until the start is known (Marco, 2026-12-14).
+      const d = P.needStart() && P.placeOf(e.detail.text);
+      if (d) requestAnimationFrame(function () { map.free = { top: ends.offsetTop + ends.offsetHeight, bottom: drawer.offsetHeight }; map.route([d]); });
       if (e.detail.kind) ends.toButton.focus(); // chosen in the search, not on coming back
     });
     // The way chosen in the drawer on the map, in the part left free by the box at the top and the drawer.
@@ -69,6 +76,15 @@
       map.route(e.detail.way ? P.realRoute(e.detail.way, ends.getAttribute("to")) || e.detail.way.route : null); // to the destination chosen
     });
     main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
+    // The start (Marco, 2026-12-14): a place chosen in From is kept for the visit; "Your position" asks the browser; the
+    // drawer's "Use my position" sends start-change. Then the ways are found again from there.
+    function again() { if (ends) main.dispatchEvent(new CustomEvent("destination", { detail: { text: ends.getAttribute("to") } })); }
+    main.addEventListener("start-change", again);
+    main.addEventListener("change", function (e) {
+      if (!ends || !e.detail || !e.target.closest || e.target.closest("trip-ends") !== ends) return; // <place-field>'s, not an input's
+      if (e.detail.kind === "position") { P.setStart(""); P.locate(again, again); }
+      else { P.setStart(e.detail.value); again(); }
+    });
     // A day or hour chosen: the ways found again for it (common.js moves them), the destination kept.
     main.addEventListener("when-change", function () { location.href = P.href("today.html", { dest: ends.getAttribute("to") }); });
     // Back from a way opened in the drawer: the destination chosen again (?dest=).

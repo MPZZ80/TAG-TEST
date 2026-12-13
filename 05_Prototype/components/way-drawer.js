@@ -168,6 +168,22 @@
       });
       dialog.addEventListener("close", function () { opts.focus(); });
 
+      // No start known (no position, nothing in From): asked here in place of the ways, which cannot be found without it
+      // (Marco, 2026-12-14). "Use my position" asks the browser; then, or once From is filled, "start-change" finds them.
+      if (P.needStart()) {
+        const ask = body.appendChild(P.el("div", "drawer-start"));
+        ask.appendChild(P.el("h3", "", TD.start_title));
+        const say = ask.appendChild(P.el("p", "meta", TD.start_text));
+        say.setAttribute("role", "status");
+        const use = ask.appendChild(P.el("button", "button button-secondary"));
+        use.type = "button";
+        use.insertAdjacentHTML("afterbegin", P.icon("crosshairs-gps"));
+        use.appendChild(P.el("span", "", TD.start_use));
+        use.addEventListener("click", function () {
+          P.locate(function () { self.dispatchEvent(new CustomEvent("start-change", { bubbles: true })); }, function () { say.textContent = TD.start_fail; });
+        });
+        return;
+      }
       // When the commuter leaves, right above the results it changes (Marco, 2026-12-13); with a day or hour chosen, a
       // note that the ways are the mock ones moved to it.
       body.appendChild(document.createElement("when-pick"));

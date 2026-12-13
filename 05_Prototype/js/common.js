@@ -307,17 +307,23 @@
   // the mock position of map.js.
   const HERE_KEY = "commute.here";
   function realHere() { try { return JSON.parse(sessionStorage.getItem(HERE_KEY)); } catch (e) { return null; } }
-  function locate(done) {
-    if (!navigator.geolocation) return;
+  function locate(done, fail) {
+    if (!navigator.geolocation) { if (fail) fail(); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       const h = { lat: p.coords.latitude, lon: p.coords.longitude };
       try { sessionStorage.setItem(HERE_KEY, JSON.stringify(h)); } catch (e) {}
       if (done) done(h);
-    }, function () {}, { maximumAge: 60000, timeout: 10000 });
+    }, function () { if (fail) fail(); }, { maximumAge: 60000, timeout: 10000 });
   }
+  // Where the tester starts when they typed it in From, for the visit (Marco, 2026-12-14: without the position, the
+  // start is asked, or the way cannot be made). needStart: no start known, outside the scenarios set up from the data.
+  const START_KEY = "commute.start";
+  function start() { try { return sessionStorage.getItem(START_KEY) || ""; } catch (e) { return ""; } }
+  function setStart(text) { try { if (text) sessionStorage.setItem(START_KEY, text); else sessionStorage.removeItem(START_KEY); } catch (e) {} }
+  function needStart() { return !scenario.setup && !realHere() && !start(); }
   // The way on the map, ending at the destination chosen (Marco, 2026-12-14: the map goes to the destination), starting
-  // from the tester's real position when there is one (Marco, 2026-12-13: the tester may not be in Verona), else from
-  // the start of the mock way. A destination where the mock way stops: the way up to there, along its railway or road;
+  // from the place typed in From, else from the tester's real position (Marco, 2026-12-13: the tester may not be in
+  // Verona), else (the scenarios set up from the data) from the start of the mock way. A destination where the mock way stops: the way up to there, along its railway or road;
   // anywhere else, a gentle arc, in the colour of the way's longest ride. Null when the destination cannot be placed
   // (the mock way is drawn as it is). shortcut: an arc, not a road or a railway; the legs, times and stops stay those
   // of the mock ways.
@@ -328,14 +334,14 @@
     return found || (DATA.map && DATA.map.cities && DATA.map.cities[city]) || null;
   }
   function realRoute(w, to) {
-    const d = placeOf(to), real = !scenario.setup && profile.position && realHere();
+    const d = placeOf(to), typed = !scenario.setup && start(), real = !scenario.setup && !typed && realHere();
     if (!d || !w) return null;
-    if (!real) {
+    if (!real && !typed) {
       const k = w.route.indexOf(d);
       if (k === w.route.length - 1) return null;
       if (k > 0) return w.route.slice(0, k + 1);
     }
-    const h = real || w.route[0];
+    const h = (typed && placeOf(typed)) || real || w.route[0];
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     const main = rides.reduce(function (a, b) { return (b.minutes || 0) > (a.minutes || 0) ? b : a; }, rides[0] || { mode: "car" });
     const dx = d.lon - h.lon, dy = d.lat - h.lat, arc = [];
@@ -406,7 +412,7 @@
   const BOOKED_KEY = "commute.booked";
   function booked() { try { return JSON.parse(localStorage.getItem(BOOKED_KEY)) || []; } catch (e) { return []; } }
   function addBooked(b) { try { localStorage.setItem(BOOKED_KEY, JSON.stringify([b].concat(booked()))); } catch (e) {} }
-  if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); sessionStorage.removeItem(HERE_KEY); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); sessionStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
 
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
   const options = {
@@ -425,5 +431,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

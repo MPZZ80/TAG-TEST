@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:10
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Without the tester's position and with nothing in From, the start is asked: From empty, the drawer shows "Where do you start from?" with "Use my position" (asks the browser again; on refusal, points to From) in place of the ways; the map shows the destination alone, no blue dot in Verona. A place chosen in From is kept for the visit and the way is drawn from it. Fixed the map keeping a padding that stopped it from fitting the way.
+- **Why:** Marco: if the position was not shared, ask for it again or ask for the starting place, otherwise the way cannot be made.
+- **Do not:** start the tester from Verona when their position is unknown.
+
 ## 2026-12-14 00:03
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/way.js`, `04_Specifications/SPEC-01_foundation.md`

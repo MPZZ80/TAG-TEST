@@ -2,7 +2,8 @@
  * Component: <trip-ends>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01), at the top of the map once a destination is chosen
- * Reads: the destination in the attribute `to`; the favourite addresses and the position through <place-field>
+ * Reads: the destination in the attribute `to`; the favourite addresses and the position through <place-field>; the
+ *   start typed for the visit (`Proto.start`): From is empty while neither it nor the position is known (Marco, 2026-12-14)
  * Holds: From, a <place-field> at the commuter's position that can take a favourite or any place typed, and To, the
  *   destination, a button that opens the search again; on their left the dots of the way, a hollow one for From and a
  *   full one for To, joined by a dotted line (Marco, 2026-12-13). No box around them, straight on the map (Marco,
@@ -24,6 +25,9 @@
       const from = document.createElement("place-field");
       from.setAttribute("label", TD.from);
       from.setAttribute("position", ""); // at the commuter's position; a favourite or any place can be chosen instead
+      // The place typed before, for the visit; empty while the start is not known (Marco, 2026-12-14), "Your position" a suggestion.
+      if (P.start()) from.setAttribute("value", P.start());
+      else if (P.needStart()) from.setAttribute("value", "");
       box.appendChild(from);
       const to = this.toButton = box.appendChild(P.el("button", "ends-to-button", this.getAttribute("to") || ""));
       to.type = "button";

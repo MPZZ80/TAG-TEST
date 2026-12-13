@@ -168,6 +168,10 @@ DATA.ui_text = {
     // The start page with no trip in progress: the map, then From and To of a destination (Marco, 2026-12-13).
     home_title: "Today",
     map_label: "Map around you",
+    start_title: "Where do you start from?",
+    start_text: "We need it to find your ways. Use your position, or type where you start in From, above.",
+    start_use: "Use my position",
+    start_fail: "We couldn't get your position. Type where you start in From, above, or allow the position in your browser.",
     map_credit: "Credit of the map",
     here: "You are here",
     recenter: "Back to your position",
