@@ -460,6 +460,10 @@
     const n = (name || "").toLowerCase();
     return /trenitalia/.test(n) ? "trenitalia" : /italo|ntv/.test(n) ? "italo" : /^atm\b/.test(n) ? "atm" : /flix/.test(n) ? "flixbus" : /blablacar/.test(n) ? "blablacar" : /^atv\b/.test(n) ? "atv" : undefined;
   }
+  function sane(path, a, b) {
+    const pad = 0.2 + Math.max(Math.abs(a.lat - b.lat), Math.abs(a.lon - b.lon));
+    return path && path.every(function (q) { return Math.abs(q[0] - (a.lat + b.lat) / 2) <= pad && Math.abs(q[1] - (a.lon + b.lon) / 2) <= pad; }) ? path : null;
+  }
   function clock(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function wayOf(it, fromName, toText) {
@@ -488,8 +492,10 @@
       if (wait > 0) leg.wait_before = wait;
       prevEnd = new Date(l.endTime);
       legs.push(leg);
-      route.push({ name: l.from.name === "START" ? fromName : l.from.name, lat: l.from.lat, lon: l.from.lon, mode: mode,
-        path: l.legGeometry ? decode(l.legGeometry.points, +l.legGeometry.precision) : null });
+      // A shape that strays far from its two stops is broken in the data (Marco, 2026-12-14: a tram of Milan drawn to the
+      // Gulf of Guinea): left out, the leg drawn straight from stop to stop.
+      const path = sane(l.legGeometry ? decode(l.legGeometry.points, +l.legGeometry.precision) : null, l.from, l.to);
+      route.push({ name: l.from.name === "START" ? fromName : l.from.name, lat: l.from.lat, lon: l.from.lon, mode: mode, path: path });
     });
     const last = it.legs[it.legs.length - 1].to;
     route.push({ name: toName, lat: last.lat, lon: last.lon });
@@ -544,7 +550,10 @@
   }
   function results() { const r = readJSON(sessionStorage, RESULTS_KEY, null); return r ? r.ids : []; }
   // The real ways found before, next to the mock ones, so that a way opened, started or saved is found again by its id.
-  if (DATA.ways && realSearch()) DATA.ways.search.ways = DATA.ways.search.ways.concat(readJSON(localStorage, FOUND_KEY, []));
+  if (DATA.ways && realSearch()) DATA.ways.search.ways = DATA.ways.search.ways.concat(readJSON(localStorage, FOUND_KEY, []).map(function (w) {
+    w.route.forEach(function (p, i) { if (p.path && w.route[i + 1]) p.path = sane(p.path, p, w.route[i + 1]); }); // kept before the check
+    return w;
+  }));
   if (fresh) { try { localStorage.removeItem(FOUND_KEY); sessionStorage.removeItem(RESULTS_KEY); sessionStorage.removeItem(PLACES_KEY); } catch (e) {} }
 
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).

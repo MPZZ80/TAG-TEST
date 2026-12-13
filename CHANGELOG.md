@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:34
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/way.js`, `05_Prototype/js/today.js`, `05_Prototype/html/way.html`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Way detail opened from the results keeps From and To at the top (`<trip-ends>`): To opens the search on the results again, a new From finds the ways again. A leg shape from Transitous that strays far from its two stops (a Milan tram whose data put a point at latitude 0) is dropped and the leg drawn straight, also for the ways already kept in the browser.
+- **Why:** Marco: keep To and From at the top after choosing a result, as on the results page; a Milan–Verona way drew a line to the middle of the Gulf of Guinea.
+
 ## 2026-12-14 00:31
 
 - **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`

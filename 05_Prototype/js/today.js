@@ -89,6 +89,7 @@
     main.addEventListener("when-change", function () { location.href = P.href("today.html", { dest: ends.getAttribute("to") }); });
     // Back from a way opened in the drawer: the destination chosen again (?dest=).
     if (P.params.get("dest")) main.dispatchEvent(new CustomEvent("destination", { detail: { text: P.params.get("dest") } }));
+    if (ends && P.params.get("pick") === "to") search.open(ends.toButton); // To pressed on Way detail: the search open
     return;
   }
 

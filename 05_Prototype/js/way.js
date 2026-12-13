@@ -20,11 +20,23 @@
     main.classList.add("home", "routing");
     main.appendChild(P.el("h1", "visually-hidden", way.label));
     const map = main.appendChild(document.createElement("home-map"));
+    // From and To stay at the top, as on the results (Marco, 2026-12-14): changing either goes back to the results, found
+    // again from the new start, or with the search of the destination open.
+    const ends = document.createElement("trip-ends");
+    ends.setAttribute("to", dest);
+    main.appendChild(ends);
+    const results = function (extra) { location.href = P.href("today.html", Object.assign({ dest: dest }, extra || {})); };
+    main.addEventListener("ends-to", function () { results({ pick: "to" }); });
+    main.addEventListener("change", function (e) {
+      if (!e.detail || !e.target.closest || e.target.closest("trip-ends") !== ends) return; // <place-field>'s, not an input's
+      if (e.detail.kind === "position") { P.setStart(""); P.locate(function () { results(); }, function () { results(); }); }
+      else { P.setStart(e.detail.value); results(); }
+    });
     const drawer = document.createElement("way-drawer");
     drawer.setAttribute("way", way.id);
     drawer.setAttribute("to", dest);
     main.appendChild(drawer);
-    requestAnimationFrame(function () { map.free = { top: 72, bottom: drawer.offsetHeight + 56 }; map.route(P.realRoute(way, dest) || way.route); }); // to the destination chosen
+    requestAnimationFrame(function () { map.free = { top: ends.offsetTop + ends.offsetHeight, bottom: drawer.offsetHeight + 56 }; map.route(P.realRoute(way, dest) || way.route); }); // to the destination chosen
     return;
   }
   P.head(main, {
