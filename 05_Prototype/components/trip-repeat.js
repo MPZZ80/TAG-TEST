@@ -1,7 +1,7 @@
 /*
  * Component: <trip-repeat>
  * Defined in: SPEC-01 (Initial set-up, step 3)
- * Used by: SPEC-01 (in <setup-flow>), SPEC-17 (a trip added), SPEC-11 (reads what it sets)
+ * Used by: SPEC-01 (in <trip-save>), SPEC-17 (a trip added), SPEC-11 (reads what it sets)
  * Reads: how often a trip is made, `{kind, days[], n, date}` (profile.trips[].repeat), set with .repeat
  * Reacts to: choosing just once, on set days, some days a week or some days a month, and their day, weekdays or number;
  *   "Every weekday" ticks Monday to Friday. `.value` gives what is chosen (shown, not kept)

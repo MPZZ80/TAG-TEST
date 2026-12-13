@@ -8,9 +8,10 @@
 
   P.shell();
   const main = document.querySelector("main");
-  // "Add a trip" beside the line under the title, as a small button with a plus (Marco, 2026-11-30); doors, rules and
+  // "Add a trip" beside the line under the title, as a small button with a plus (Marco, 2026-11-30), to the search of
+  // Trips: a trip is made only by saving a way found (Marco, 2026-12-14, no set-up); doors, rules and
   // channels are on the Profile page.
-  P.head(main, { title: TR.title, intro: P.scenario.setup ? TR.intro : null, action: P.scenario.setup ? ["setup.html", TR.add, { step: "trip" }, "plus"] : null });
+  P.head(main, { title: TR.title, intro: P.scenario.setup ? TR.intro : null, action: P.scenario.setup ? ["today.html", TR.add, {}, "plus"] : null });
 
   if (!P.scenario.setup) {
     const cta = document.createElement("first-trip-cta");

@@ -3,7 +3,7 @@
  * What it holds: the operators that run the legs of the ways found, each with a small mark drawn in its brand colours
  *   (a short text on a tile), in place of the real logo, shown before the line badge of a leg (Marco, 2026-11-30, from
  *   the results of Google Maps). Real logos from a client replace `mark`, `bg` and `fg` with an image.
- * Used by: <way-chain> (results.html, setup.html, way.html), <trip-book> and <booked-tickets> (book.html, tickets.html)
+ * Used by: <way-chain> (results.html, way.html), <trip-book> and <booked-tickets> (book.html, tickets.html)
  * Fields: {id: {name, mark, bg, fg, url}}; name: what a screen reader says; mark: the short text on the tile; bg, fg: its colours;
  *   url: where a booking made with the service is opened ("Open in <service>" on Tickets)
  * Source: mock; colours approximate the operators' own, by eye.

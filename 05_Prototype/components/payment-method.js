@@ -1,7 +1,7 @@
 /*
  * Component: <payment-method>
  * Defined in: SPEC-01 (Account and first opening)
- * Used by: SPEC-01, in <account-entry> after registration, and in <setup-flow> (step Payment) to add one later
+ * Used by: SPEC-01, in <account-entry> after registration, to add one later
  * Reads: `DATA.payments` once set up (attribute `show-held`); attribute `holder`, the name just registered; attribute `inline`,
  *   when the flow around it has its own button to go on (registration); `DATA.ui_text.payment`
  *   `paypal`, to offer PayPal beside the card (not used for now: a card only, Marco, 2026-12-13)

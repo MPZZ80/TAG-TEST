@@ -1,7 +1,7 @@
 /*
  * Component: <door-list>
  * Defined in: SPEC-01 (Account and first opening, step 5; Initial set-up, Favourite addresses)
- * Used by: SPEC-01, in <account-entry> (step 5 of the registration) and <setup-flow> (Favourite addresses)
+ * Used by: SPEC-01, in <account-entry> (step 5 of the registration)
  * Reads: the property `.doors` [{name, place}] set before it is added (none: no box, only "Add a favourite address")
  * Reacts to: "Add a favourite address", which opens a dialog with a name (the first hinted "e.g. Home") and an address
  *   (<place-field>; its error goes at the first key typed), under Close (top right), the title and a thin line; "Cancel" (secondary) above "Save"; "Save" adds a box with the two under the others (an empty address shows its error under the field),

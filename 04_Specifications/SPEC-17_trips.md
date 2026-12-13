@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 00:03
+date: 2026-12-14 00:50
 method: synthesis
 status: draft
 grade: n/a
@@ -45,18 +45,18 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
 ## Operating logic
 
 - **Starts when:** The commuter opens Trips from the navigation, or from the invitation to set up the first trip.
-- **Needs to know:** The trips the commuter entered: the first one in the initial set-up, the others added here; the doors from the initial set-up.
+- **Needs to know:** The trips the commuter saved, each from a way found on the search of Trips ("Save to your trips", PG-23; no set-up since 2026-12-14, Marco); the doors from the registration.
 - **Rules:**
   1. Show every trip of the list with its name, its legs in order as the chain of means of the ways found (the means icon, the operator's mark, the line badge, the minutes of a leg with no line; [SPEC-08](SPEC-08_every-way-door-to-door.md), Marco, 2026-11-30) and how often it is made ("Made on Tuesday, Wednesday", "Made 1 day a month").
   2. Let the commuter choose the trip to follow today; one trip is followed at a time, marked "Followed today" by its name; every other trip has a "Follow today" button, which moves the mark to it (Marco, 2026-11-30).
   3. The trip followed today is the trip of the day for [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), and the trip [SPEC-02](SPEC-02_real-state-of-the-run.md) shows first.
   4. Each trip leads to its runs on the Run page ([SPEC-02](SPEC-02_real-state-of-the-run.md)).
-  5. "Add a trip", a small button with a plus beside the line under the title of Trips (Marco, 2026-11-30), opens the trip step of the initial set-up (From and To as in Google Maps, the means, the ways found, one picked), then How often; "Save to your trips" on a way found by [SPEC-08](SPEC-08_every-way-door-to-door.md) opens How often directly (Marco, 2026-11-29).
+  5. "Add a trip", a small button with a plus beside the line under the title of Trips (Marco, 2026-11-30), opens the search of Trips (today.html): a destination, the ways found, one picked, then "Save to your trips" (PG-23), the only way to make a trip (no set-up since 2026-12-14, Marco).
   6. A trip can be changed at any time: "Edit", an extra-small button with a pencil beside the name of the trip, opens the Edit trip page (PG-22), where everything about the trip is changed in one place: its name, in a field; its way, with "Change the way", which opens the search of Ways ([SPEC-08](SPEC-08_every-way-door-to-door.md)) with the two doors of the trip; how often it is made; then "Save". At the bottom, apart, "Delete this trip" asks first, then the trip is gone: no longer followed or shown anywhere, and if it was followed, none is until the commuter chooses one. Rename and Delete are not on the card (Marco, 2026-11-30 and 2026-12-01).
-  7. Each trip says how often it is made: just once, on set weekdays, some days a week or some days a month, asked when it is entered ([SPEC-01](SPEC-01_foundation.md), Initial set-up, step 3; Marco, 2026-11-29). The weekdays of the trip followed are the days of travel of the alerts and of Today; how often it is made, the days of the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)) ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
+  7. Each trip says how often it is made: just once, on set weekdays, some days a week or some days a month, asked when it is saved (Save a trip, PG-23, [SPEC-01](SPEC-01_foundation.md) Start page; Marco, 2026-11-29 and 2026-12-14). The weekdays of the trip followed are the days of travel of the alerts and of Today; how often it is made, the days of the fare ([SPEC-11](SPEC-11_the-fare-that-fits-the-days.md)) ([OQ-34](01_Open_Questions/OQ-34_days-of-travel-with-a-list-of-trips.md)).
 - **States:** A trip is `followed today` or not.
 - **The user receives:** Inside the product: the list of trips, which one is followed today, and the way to add, rename and delete them.
-- **Depends on:** Doors and the first trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
+- **Depends on:** Doors (registration) and the trips saved ([SPEC-01](SPEC-01_foundation.md), Start page, Save to your trips); Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
 - **Provides:** The list of trips and the trip followed today, to [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md)
 
 ## Architecture
@@ -67,16 +67,16 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
   - `<way-chain>`: defined in the foundation; reused, the legs of each trip as in the ways found, on Trips and on Edit trip.
   - `<trip-edit>`: defined here; on Edit trip (PG-22): the name in a field, the way (`<way-chain>` and "Change the way" to Ways with the trip's doors), how often (`<trip-repeat>`), "Save", and at the bottom "Delete this trip", asked first with `<confirm-choice>`; shown, not kept.
   - `<trip-repeat>`, `<confirm-choice>`: defined in the foundation; reused in `<trip-edit>`.
-  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when nothing is set up, leading to the set-up.
+  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when no trip is saved, leading to the search.
 - **Datasets:**
   - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, operator, line, colour, minutes, stage}]}]`, `doors`; `operators`, for the marks.
 - **Simulated events:** None: what the commuter changes is shown, not kept; the trips come from `profile.trips`.
 
 ## When things go wrong
 
-- **Nothing set up yet:** no trip: the page shows the invitation to set up the first trip, which opens the set-up.
+- **No trip saved yet:** the page shows "No trip saved yet" and "Search a destination", which opens the search.
 - **The trip followed today is deleted:** no trip is followed until the commuter chooses one; Today says so.
-- **A run of a trip no longer exists in the schedule:** the trip is kept and marked, and the commuter is asked to choose another run (Initial set-up).
+- **A run of a trip no longer exists in the schedule:** the trip is kept and marked, and the commuter is asked to choose another run (by searching and saving the way again).
 - **The commuter does not choose:** the trip followed the day before stays followed.
 
 ## Out of scope

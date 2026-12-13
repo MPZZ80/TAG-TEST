@@ -29,9 +29,8 @@
       card.appendChild(P.el("h2", "", K.title));
       card.appendChild(P.el("p", "muted", P.fill(K.for_trip, { trip: trip.name })));
 
-      // How often the commuter said they make the trip (SPEC-01, Initial set-up, step 3), changed in the set-up.
-      const said = card.appendChild(P.el("p", "", expected != null ? P.fill(K.expected, { repeat: P.repeatText(trip.repeat), n: expected }) + " " : K.no_expected + " "));
-      said.appendChild(P.link("setup.html", K.change, { step: "repeat" }));
+      // How often the commuter said they make the trip (its repeat, set on Save a trip; no set-up since 2026-12-14).
+      card.appendChild(P.el("p", "", expected != null ? P.fill(K.expected, { repeat: P.repeatText(trip.repeat), n: expected }) : K.no_expected));
 
       // The days actually travelled, from completed trips; with none yet, the days expected over the period (rule 1).
       let days = F.days_travelled != null ? F.days_travelled : expected || 0;

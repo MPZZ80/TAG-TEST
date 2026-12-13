@@ -1,7 +1,7 @@
 /*
  * Script: alerts (page PG-13, Alerts). Shows SPEC-03, alerts on the usual trip.
  * The settings, the alerts sent today and the works and strikes announced; the messages themselves are on the lock screen.
- * Uses the components <page-head>, <missing-setup>, <alert-settings>, <alert-log> and <announced-list>.
+ * Uses the components <page-head>, <first-trip-cta>, <alert-settings>, <alert-log> and <announced-list>.
  */
 (function () {
   const P = Proto, A = P.T.alerts;
@@ -16,11 +16,7 @@
 
   // No usual trip or no days of travel: no alert can be sent (SPEC-03, When things go wrong).
   if (!setup) {
-    ["usual_trip", "days"].forEach(function (what) {
-      const m = document.createElement("missing-setup");
-      m.setAttribute("what", what);
-      main.appendChild(m);
-    });
+    main.appendChild(document.createElement("first-trip-cta")); // to the search: no set-up (Marco, 2026-12-14)
     return;
   }
   ["alert-settings", "alert-log", "announced-list"].forEach(function (tag) {

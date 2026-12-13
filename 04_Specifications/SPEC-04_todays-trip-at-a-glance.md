@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 17:28
+date: 2026-12-14 00:50
 method: synthesis
 status: draft
 grade: n/a
@@ -62,7 +62,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
   12. While a leg is under way, a card stays on the lock screen: the means and line of the leg, one leading fact (for example "Get off in 18 stops"), a bar of progress along the leg, the arrival time and the minutes left. Tapping it opens that leg on Run (Marco's note on the moodboard image transit-live-activity, 2026-11-23). How a card stays on the lock screen of a phone is [technology choice open].
 - **States:** Trip states of the foundation: planned, today, under way, completed, broken, abandoned.
 - **The user receives:** Inside the product, on opening: the trip of the day and its state.
-- **Depends on:** Usual trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Days of travel ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Doors ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); A way chosen for today ([SPEC-08](SPEC-08_every-way-door-to-door.md))
+- **Depends on:** Usual trip and its days of travel (a trip saved, [SPEC-01](SPEC-01_foundation.md), Start page); Doors ([SPEC-01](SPEC-01_foundation.md), Account and first opening); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md)); A way chosen for today ([SPEC-08](SPEC-08_every-way-door-to-door.md))
 - **Provides:** Trip of the day, to [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-07](SPEC-07_the-connection-ahead.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md), [SPEC-14](SPEC-14_stop-approaching.md)
 
 ## Architecture
@@ -72,7 +72,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
   - `<today-trip>`: the trip of the day divided into legs, each a section with its number, stage and means of transport, its run, state and platforms or its time, the change, and the arrival at the door, with nothing in front of it; the name of each leg leads to the Run page on that leg; it is the first content of the start page once the set-up is done; reads `profile.trips` (the trip followed today), `profile.days`, `runs`, `connections`, `clock`, `scenarios`; reacts to the scenario changing and to a leg being opened (leads to SPEC-02 or SPEC-07).
   - `<run-card>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
   - `<fact-line>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
-  - `<missing-setup>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
+  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused when no trip is saved (`<missing-setup>` removed on 2026-12-14).
   - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the other trips under the trip of the day, each a `<trip-card>`.
   - `<leg-problem>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, under a car or walking leg of the trip of the day (traffic, an accident, works), as SPEC-02 rule 16 describes.
   - `<share-updates>`: defined in [SPEC-06](SPEC-06_those-waiting-are-told.md); reused, in the box of the arrival (rule 10).
@@ -87,7 +87,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
   - `config` (defined in the foundation): `scenario`, `at` (where the commuter is), `day` (travel day or not).
   - `leg_events` (defined in the foundation): what changes a car or walking leg of the trip.
 - **Simulated events:**
-  - The trip changing during the morning: the scenario of the configurator (`on_time`, `late`, `cancelled`); with `none`, nothing is set up and `<missing-setup>` leads to the initial set-up.
+  - The trip changing during the morning: the scenario of the configurator (`on_time`, `late`, `cancelled`); with `none`, no trip is saved and the start page is the search ([SPEC-01](SPEC-01_foundation.md), Start page).
   - The commuter moving along the trip: where the configurator puts them (before the trip, on leg 1 to 4, after the trip) sets the state of each leg and of the trip.
   - A day with no travel: the day of the configurator.
   - The leg under way on the lock screen: the lock screen shows `<lock-trip-card>` for the leg where the configurator puts the commuter.

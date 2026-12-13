@@ -6,7 +6,8 @@
  *   this browser (account, preferences, getting around, doors, channels, position, payment); `DATA.profile.own_rules` once
  *   set up; `DATA.modes` for the names of the means; what is not there is "Missing"
  * Reacts to: "Change" on each card, which opens the step of the registration that holds it, as it is there but with no
- *   title "Create an account" and no stepper (welcome.html?edit=…); own rules, in the set-up (setup.html?step=rules)
+ *   title "Create an account" and no stepper (welcome.html?edit=…); own rules, from the data only, not changed (the
+ *   set-up was removed on 2026-12-14, Marco), and no card when there are none
  */
 (function () {
   const P = Proto;
@@ -20,7 +21,7 @@
       const pf = pr.preferences;
       const cards = [
         // The third value: the step of the registration that changes it, opened as it is there (welcome.html?edit=,
-        // Marco, 2026-12-13); own rules, not asked at registration, in the set-up (setup.html?step=).
+        // Marco, 2026-12-13); own rules, not asked at registration, shown and not changed (no set-up, 2026-12-14).
         [PF.account, [pr.account.first_name + " " + pr.account.last_name, pr.account.email], "register"],
         [S.steps.prefs, pf.long.length || pf.short.length ? [PF.long + ": " + (pf.long.map(modeName).join(", ") || "—"), PF.short + ": " + (pf.short.map(modeName).join(", ") || "—")] : [], "prefs"],
         [S.steps.access, pr.access.map(function (k) { return S.access_options[k]; }), "access"],
@@ -32,11 +33,11 @@
         [PF.pin, set || P.registered ? ["••••••"] : [], "pin"]
       ];
       cards.forEach(function (c) {
+        if (c[2] === "rules" && !c[1].length) return; // no set-up any more (Marco, 2026-12-14): own rules only from the data
         const card = this.appendChild(P.el("section", "card profile-card"));
         const head = card.appendChild(P.el("div", "profile-head"));
         head.appendChild(P.el("h2", "", c[0]));
-        const where = c[2] === "rules" ? P.link("setup.html", PF.change, { step: c[2] }) : P.link("welcome.html", PF.change, { edit: c[2] });
-        head.appendChild(where).setAttribute("aria-label", PF.change + ": " + c[0]);
+        if (c[2] !== "rules") head.appendChild(P.link("welcome.html", PF.change, { edit: c[2] })).setAttribute("aria-label", PF.change + ": " + c[0]);
         if (!c[1].length) { card.appendChild(P.el("p", "muted", S.missing)); return; }
         const ul = card.appendChild(P.el("ul", "profile-values"));
         c[1].forEach(function (v) { ul.appendChild(P.el("li", "", v)); });

@@ -4,7 +4,7 @@
  * Used by: SPEC-08, on the Way detail page (way.html), under the way
  * Reads: one way of `DATA.ways.search.ways[]`, set with .way; holds <confirm-choice>
  * Reacts to: "Take this way today", asked first, which says what would happen (nothing kept); "Save to your trips",
- *   which opens the set-up at the step that asks how often the trip is made (setup.html?step=repeat&way=ID)
+ *   which opens Save a trip (save.html?way=&dest=; the set-up removed on 2026-12-14, Marco)
  */
 (function () {
   const P = Proto, W = P.T.ways;
@@ -17,7 +17,7 @@
       const box = this.appendChild(P.el("div", "actions"));
       const today = box.appendChild(P.el("button", "button", W.today));
       today.type = "button";
-      box.appendChild(P.link("setup.html", W.save, { step: "repeat", way: w.id }));
+      box.appendChild(P.link("save.html", W.save, { way: w.id, dest: P.doorName(DATA.ways.search.to) }));
       this.appendChild(P.el("p", "meta", W.save_hint));
       const status = this.appendChild(P.el("p", "notice"));
       status.setAttribute("role", "status");

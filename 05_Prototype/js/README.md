@@ -15,7 +15,6 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `trips.js` | Fills the Trips page (SPEC-17) |
 | `ways.js` | Fills the Ways page (SPEC-08): the search |
 | `results.js` | Fills the Ways found page (SPEC-08) from the search in the address; `<way-results>` orders the ways and marks the best |
-| `setup.js` | Fills the Set-up page (SPEC-01) with `<setup-flow>` |
 | `way.js` | Fills the Way detail page (SPEC-09, SPEC-10) |
 | `tickets.js` | Fills the Tickets page (SPEC-10, SPEC-11) |
 | `claims.js` | Fills the Claims page (SPEC-12) |

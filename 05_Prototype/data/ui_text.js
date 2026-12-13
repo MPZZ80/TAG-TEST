@@ -47,7 +47,7 @@ DATA.ui_text = {
   // the tab bar; label_off: on a day with no travel; also: the pages reached from the section, which keep it marked
   nav: [
     // Today and Trips are one section, "Trips", the map (Marco, 2026-12-13); the pages of both stay marked under it.
-    { file: "today.html", label: "Trips", also: ["run.html", "connection.html", "alternative.html", "trips.html", "ways.html", "results.html", "way.html", "setup.html", "trip.html", "save.html", "book.html"] },
+    { file: "today.html", label: "Trips", also: ["run.html", "connection.html", "alternative.html", "trips.html", "ways.html", "results.html", "way.html", "trip.html", "save.html", "book.html"] },
     { file: "tickets.html", label: "Tickets", also: ["claims.html"] },
     { file: "alerts.html", label: "Alerts" }
   ],
@@ -359,9 +359,9 @@ DATA.ui_text = {
     alt_fullness_unknown: "How full: unknown",
     last_way: "After {time} no way reaches {door} today.",
     other_trips: "Your other trips",
-    no_trip_title: "No trip set up yet",
-    no_trip_text: "Set up your first trip, and its runs will show here with their real state.",
-    no_trip_cta: "Set up your first trip"
+    no_trip_title: "No trip saved yet",
+    no_trip_text: "Search a destination, then save the way to your trips: its runs will show here with their real state.",
+    no_trip_cta: "Search a destination"
   },
   alternative: {
     title: "Alternative",
@@ -407,7 +407,7 @@ DATA.ui_text = {
   },
   profile: {
     title: "Profile",
-    intro: "What you entered when you registered and set up the product. Change any of it here.",
+    intro: "What you entered when you registered, and your saved trips. Change any of it here.",
     account: "Account",
     long: "Long legs", short: "Short legs",
     rules: "Change at least {change} min · {margin} min kept at the door · at most {max} changes",

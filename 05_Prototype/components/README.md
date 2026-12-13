@@ -29,7 +29,6 @@ The web components of the prototype, one file per component, named after its tag
 | `payment-method.js` | `<payment-method>`: a payment method, a fake card (for now the only one); a fake PayPal login beside it with the attribute `paypal`, kept for later; `inline` for a flow with its own Proceed | SPEC-01 | SPEC-01 |
 | `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
-| `missing-setup.js` | `<missing-setup>`: what is missing and where it is set up | SPEC-01 | every specification |
 | `source-gap.js` | `<source-gap>`: two sources that disagree, and the gap, shown in a dialog | SPEC-02 | SPEC-02 |
 | `today-trip.js` | `<today-trip>`: the trip followed today divided into legs, each a section leading to its detail on Run, with the change, the arrival at the door, and the choice of the run taken today | SPEC-04 | SPEC-04 |
 | `leg-alternatives.js` | `<leg-alternatives>`: the other ways to make a leg that is late or cancelled, in grey; tapping one selects it and shows "Choose" | SPEC-02 | SPEC-02 |
@@ -44,8 +43,7 @@ The web components of the prototype, one file per component, named after its tag
 | `connection-state.js` | `<connection-state>`: the change ahead, its state, the margin against the commuter's own rule, the next connection that holds | SPEC-07 | SPEC-07 |
 | `announced-list.js` | `<announced-list>`: works and strikes announced for coming travel days, and when the commuter is told | SPEC-03 | SPEC-03 |
 | `share-updates.js` | `<share-updates>`: "Share updates" with the share icon: the trip's link handed to the phone's share sheet, or a sheet of the prototype's own that sends nothing | SPEC-06 | SPEC-06, on Today (SPEC-04) and every leg of Run (SPEC-02, SPEC-05) |
-| `first-trip-cta.js` | `<first-trip-cta>`: the invitation to set up the first trip, leading to the set-up | SPEC-01 | SPEC-01, SPEC-02, SPEC-17 |
-| `setup-flow.js` | `<setup-flow>`: the initial set-up step by step: preferences for long and short legs, getting around, doors, trip, how often, own rules, channels, position, payment, done | SPEC-01 | SPEC-01, SPEC-17 |
+| `first-trip-cta.js` | `<first-trip-cta>`: "No trip saved yet" and "Search a destination", leading to the search of Trips (no set-up) | SPEC-01 | SPEC-01, SPEC-02, SPEC-03, SPEC-17 |
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |
 | `app-bar.js` | `<app-bar>`: the white band at the top, always visible: logo placeholder and name, the mock day, the profile icon to Profile; in the mobile view the phone's status bar above it (time, notch, icons) | SPEC-01 | every screen of the product |
 | `tab-bar.js` | `<tab-bar>`: the navigation always at the bottom, Trips, Tickets, Alerts (Today and Trips one section since 2026-12-13), with icons, the section open marked; in the mobile view the phone's home indicator under it | SPEC-01 | every screen of the product |

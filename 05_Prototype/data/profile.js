@@ -2,7 +2,7 @@
  * Dataset: profile
  * What it holds: the commuter's set-up (SPEC-01): doors, trips and how often each is made, own rules,
  *   needs on the way, channels, consent to use position. Every screen reads it, so all screens agree.
- * Used by: setup.html and every other screen
+ * Used by: every screen
  * Fields: persona, account{first_name, last_name, email}, doors[{id, name, place}], trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, operator, line, colour, minutes, stage, route[{name, lat, lon}]}]}],
  *   own_rules{min_change, per_station[{station, minutes}], margin, max_changes, own_leg},
  *   needs{access[]}, preferences{long[], short[]}, channels[], position

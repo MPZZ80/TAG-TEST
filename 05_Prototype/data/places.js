@@ -4,7 +4,7 @@
  *   search would: streets, railway and underground stations, bus stations, squares and districts, and notable places
  *   (museums, universities, hospitals, theatres) of Milan, Verona, Brescia and Como; the commuter's favourite places (the
  *   doors of profile.js) are suggested first.
- * Used by: <place-field> (ways.html, today.html, setup.html)
+ * Used by: <place-field> (ways.html, today.html)
  * Fields: places[[name, city, kind]]; kind: "street", "station", "bus station", "area" or "place"; stations, places and
  *   areas first, then streets, each group in alphabetical order
  * Source: OpenStreetMap, extracted with the Overpass API on 2026-11-30 (named streets, stations, bus stations, squares,

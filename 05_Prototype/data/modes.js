@@ -7,7 +7,7 @@
  *   others (ride sharing, sharing) the search is made inside that service, and what it found is shown on the way
  *   (ways.js, searched). Bikes and scooters are for the legs inside a city, not the main leg. Walking is always
  *   included and not listed.
- * Used by: <mode-picker> (ways.html, setup.html, today.html), <way-results> (results.html, setup.html)
+ * Used by: <mode-picker> (ways.html, today.html), <way-results> (results.html)
  * Fields: groups[{id, name, note, modes[{id, name, examples}]}]; examples: services of that kind, named as the commuter knows them
  * Source: mock
  * Updated: 2026-11-29

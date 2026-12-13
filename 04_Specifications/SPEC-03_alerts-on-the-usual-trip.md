@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-02 01:05
+date: 2026-12-14 00:50
 method: synthesis
 status: draft
 grade: n/a
@@ -56,7 +56,7 @@ Tells the commuter, on their days of travel and only when something changes, of 
   7. When a strike announced for a coming travel day touches the planned run, say whether that run is guaranteed; when it is not, say which runs are guaranteed among the alternatives of the leg ([SPEC-02](SPEC-02_real-state-of-the-run.md) rule 19), and, when there are none, the other means (coach, car). Asked by Marco on 2026-11-21.
 - **States:** An alert is `sent` or `not needed`. The settings are `set` or `missing`.
 - **The user receives:** A message on the chosen channel: what changed, the expected time and its source.
-- **Depends on:** Usual trip ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Days of travel ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Channels ([SPEC-01](SPEC-01_foundation.md), Initial set-up); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md))
+- **Depends on:** Usual trip and its days of travel (a trip saved, [SPEC-01](SPEC-01_foundation.md), Start page); Channels ([SPEC-01](SPEC-01_foundation.md), Account and first opening); Real state of a run ([SPEC-02](SPEC-02_real-state-of-the-run.md))
 - **Provides:** none
 
 ## Architecture
@@ -67,7 +67,7 @@ Tells the commuter, on their days of travel and only when something changes, of 
   - `<alert-log>`: the alerts sent today, each with its time, text and source; reads `alerts.sent.<scenario>`; reacts to the scenario changing.
   - `<announced-list>`: works and strikes announced for coming travel days, and when the commuter is told; reads `alerts.announced`; no events.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
-  - `<missing-setup>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
+  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused when no trip is saved, leading to the search (`<missing-setup>` removed on 2026-12-14).
 - **Datasets:**
   - `alerts` (defined here): `kinds[{id, label, on}]`, `moments[{id, label, from, to}]`, `sent.<scenario>[{time, text, source}]`, `announced[{date, text, source, told}]`.
   - `profile` (defined in the foundation): `trips` (the trip followed today), `days`, `channels`.

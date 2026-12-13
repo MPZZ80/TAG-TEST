@@ -3,7 +3,7 @@
  * What it holds: the ways from door to door for a search (SPEC-08) and, for the ways out when the trip breaks (SPEC-05),
  *   the run they replace and the last time any way reaches the door; the ways out themselves are the alternatives of
  *   that run in runs.js, the same the Run page shows, so that both pages agree.
- * Used by: results.html and setup.html (the ways found, <way-results>), way.html (one way), run.html (ways_out)
+ * Used by: results.html (the ways found, <way-results>), way.html (one way), run.html (ways_out)
  * Fields: search{from, to, day, when ("leave_after" or "arrive_by"), time, back_after,
  *   ways[{id, label, modes[], legs[{mode, text, run, operator, line, colour, minutes, wait_before}], route[{name, lat, lon, mode}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source,
  *   not_bookable, searched{service, found, pick}, road, tolls[{road, needs, cost}]}]},
