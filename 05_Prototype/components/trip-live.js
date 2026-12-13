@@ -5,11 +5,12 @@
  * Reads: the way in the attribute `way` (an id of `DATA.ways.search.ways`) and the destination in `to`; where the
  *   commuter is, from the configurator (`Proto.at`: before the trip, on leg n, after it); the runs of the legs that have
  *   one (`DATA.runs`), for their stops (<stop-track>)
- * Holds: a box above the tab bar with the legs as a carousel, one card each (Marco, 2026-12-13): "Leg n of N" and its
+ * Holds: the legs as a carousel of cards straight on the map, above the tab bar, no drawer around them, and under them
+ *   small dots, one per leg, the one in sight marked (Marco, 2026-12-13); one card each: "Leg n of N" and its
  *   state, the marks of its means (<way-chain> of one leg), its name, from → to, its times; "More details", which opens
  *   the run's departure, arrival, platform and stops with their planned and expected times, where the prototype has
  *   them. The card in sight is the leg where the commuter is (at home, the first); after the last, "You have arrived"
- * Reacts to: swiping, or the arrow buttons, which show the leg before or after; "More details". Sends "live-at" with the
+ * Reacts to: swiping, or a dot, which shows its leg; "More details". Sends "live-at" with the
  *   point where the commuter is (the start of their leg, or the door), for the blue dot of the map
  */
 (function () {
@@ -87,21 +88,25 @@
         return card;
       });
 
-      // The arrows, for whoever does not swipe: the leg before and the leg after.
-      const nav = this.appendChild(P.el("div", "live-nav"));
-      function go(d) {
-        const i = Math.round(track.scrollLeft / (cards[0].offsetWidth + 8));
-        const k = Math.max(0, Math.min(cards.length - 1, i + d));
+      // Small dots under the cards, one per leg, the one in sight marked (Marco, 2026-12-13: no big arrows); each a
+      // button that shows its leg, for whoever does not swipe (24px to tap, WCAG 2.5.8).
+      const nav = this.appendChild(P.el("div", "live-dots"));
+      function go(k) {
         track.scrollTo({ left: cards[k].offsetLeft - track.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
-      [["chevron-left", TD.leg_before, -1], ["chevron-right", TD.leg_after, 1]].forEach(function (b) {
-        const btn = nav.appendChild(P.el("button", "live-arrow"));
-        btn.type = "button";
-        btn.setAttribute("aria-label", b[1]);
-        btn.insertAdjacentHTML("afterbegin", P.icon(b[0]));
-        btn.addEventListener("click", function () { go(b[2]); });
+      const dots = cards.map(function (c, k) {
+        const b = nav.appendChild(P.el("button", "live-dot"));
+        b.type = "button";
+        b.setAttribute("aria-label", P.fill(TD.leg_of, { n: k + 1, total: cards.length }));
+        b.addEventListener("click", function () { go(k); });
+        return b;
       });
-      requestAnimationFrame(function () { track.scrollLeft = cards[at].offsetLeft - track.offsetLeft; });
+      function mark() {
+        const i = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (cards[0].offsetWidth + 8))));
+        dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      }
+      track.addEventListener("scroll", mark, { passive: true });
+      requestAnimationFrame(function () { track.scrollLeft = cards[at].offsetLeft - track.offsetLeft; mark(); });
       this.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[Math.min(at, stops.length - 1)] }));
     }
   }

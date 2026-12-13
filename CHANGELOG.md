@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 23:49
+
+- **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The trip started: the leg cards sit straight on the map (no white drawer around them), with a shadow, above the credit of the map; the two big arrows replaced by small dots, one per leg, the leg in sight longer and black, each dot a 24px button that shows its leg.
+- **Why:** Marco: the carousel of the legs not in a drawer but its cards on the map; no big arrows, small dots as many as the cards, the leg being seen highlighted.
+- **Do not:** bring back the drawer around the cards or the big arrows.
+
 ## 2026-12-13 23:35
 
 - **Files:** `05_Prototype/components/when-pick.js` (created), `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/way.js`, `05_Prototype/data/map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`

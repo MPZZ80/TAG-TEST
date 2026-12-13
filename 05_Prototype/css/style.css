@@ -953,7 +953,9 @@ main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { disp
 .next-trip::after { content: ""; position: absolute; inset: calc((2.5rem - var(--target)) / 2) 0; } /* 44px to tap */
 
 /* The trip under way (Marco, 2026-12-13): a box above the tab bar, the legs as a carousel, one card in sight. */
-trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: block; padding: var(--space-3) 0 var(--space-2); background: #ffffff; border-top: 2px solid #000000; border-radius: 1rem 1rem 0 0; }
+trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 1.25rem; display: block; padding: 0 0 var(--space-1); } /* the cards straight on the map, no drawer, above its credit (Marco, 2026-12-13) */
+trip-live .live-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+trip-live .live-track { padding-bottom: var(--space-1); }
 .live-track { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--space-3); scroll-padding: 0 var(--space-3); }
 .live-track::-webkit-scrollbar { display: none; }
 .live-card { flex: none; width: calc(100% - 2 * var(--space-3)); box-sizing: border-box; scroll-snap-align: start; position: relative; padding: var(--space-3) var(--space-3) var(--space-3) 2.25rem; border: 1px solid #d0d0d0; border-radius: 1rem; background: #ffffff; max-height: 50vh; overflow-y: auto; }
@@ -964,9 +966,11 @@ trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; displa
 /* A leg done is told by its badge "Completed", not faded: at 0.7 its grey text fell to 2.8:1 (1.4.3, A11Y-68). */
 .live-more { margin-top: var(--space-2); }
 .live-more > summary { min-height: var(--target); display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-.live-nav { display: flex; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
-.live-arrow { display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); padding: 0; border-radius: 50%; }
-.live-arrow svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.live-dots { display: flex; width: max-content; margin: var(--space-1) auto 0; padding: 0 var(--space-1); border-radius: 999px; background: rgba(255, 255, 255, 0.9); }
+.live-dot { position: relative; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; } /* 24px to tap, the dot drawn small inside */
+.live-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: #767676; transform: translate(-50%, -50%); transition: width 0.2s; }
+.live-dot[aria-current]::after { width: 20px; background: #000000; } /* the leg in sight: longer and black */
+@media (prefers-reduced-motion: reduce) { .live-dot::after { transition: none; } }
 .live-arrived { position: relative; margin: 0 var(--space-3); padding-left: var(--space-3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .live-arrived h2 { margin: 0; text-transform: none; letter-spacing: normal; font-size: var(--size-title); color: inherit; }
 .live-arrived .wl-pin { position: static; width: 2rem; height: 2rem; }
