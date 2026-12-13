@@ -1,6 +1,6 @@
 ---
 source: Marco
-date: 2026-12-13 23:55
+date: 2026-12-14 00:16
 method: generated
 status: draft
 grade: n/a
@@ -22,7 +22,7 @@ How an agent builds the prototype of the product in `05_Prototype/`. Read this f
 ### Not allowed
 
 - No backend.
-- No API calls, no `fetch` to remote services. One exception: the map of the start page (`<home-map>`) loads OpenFreeMap's vector tiles of OpenStreetMap (free, no key; style Positron, light grey) and needs a connection; the style is in `data/map_style.js`. Without a connection the map is a pale ground; everything else works.
+- No API calls, no `fetch` to remote services. One exception: the map of the start page (`<home-map>`) loads OpenFreeMap's vector tiles of OpenStreetMap (free, no key; style Positron, light grey) and needs a connection; the style is in `data/map_style.js`. Without a connection the map is a pale ground; everything else works. A second exception (Marco, 2026-12-14): a way from a start or to a destination the mock ways do not reach is drawn along the roads found by OSRM's public demo router (`router.project-osrm.org`, OpenStreetMap data, no key, light use only), which receives the two points, the tester's position among them; offline, only the pins are shown.
 - No server-side code, and no local server needed to open the prototype.
 
 ## 2. Stack

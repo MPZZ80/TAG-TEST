@@ -324,9 +324,9 @@
   // The way on the map, ending at the destination chosen (Marco, 2026-12-14: the map goes to the destination), starting
   // from the place typed in From, else from the tester's real position (Marco, 2026-12-13: the tester may not be in
   // Verona), else (the scenarios set up from the data) from the start of the mock way. A destination where the mock way stops: the way up to there, along its railway or road;
-  // anywhere else, a gentle arc, in the colour of the way's longest ride. Null when the destination cannot be placed
-  // (the mock way is drawn as it is). shortcut: an arc, not a road or a railway; the legs, times and stops stay those
-  // of the mock ways.
+  // anywhere else, along the roads (Marco, 2026-12-14: realistic, following the map, not curves), in the colour of the
+  // way's longest ride. Null when the destination cannot be placed (the mock way is drawn as it is). shortcut: the road
+  // a car would take, not the railway of a train; the legs, times and stops stay those of the mock ways.
   function placeOf(text) {
     const parts = (text || "").split(","), name = parts[0].trim(), city = parts[parts.length - 1].trim();
     let found = null;
@@ -344,12 +344,7 @@
     const h = (typed && placeOf(typed)) || real || w.route[0];
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     const main = rides.reduce(function (a, b) { return (b.minutes || 0) > (a.minutes || 0) ? b : a; }, rides[0] || { mode: "car" });
-    const dx = d.lon - h.lon, dy = d.lat - h.lat, arc = [];
-    for (let i = 1; i < 16; i++) {
-      const t = i / 16, bend = 0.15 * 4 * t * (1 - t); // up to 15% of the distance, to the left of the way
-      arc.push([h.lat + dy * t + dx * bend, h.lon + dx * t - dy * bend]);
-    }
-    return [{ lat: h.lat, lon: h.lon, mode: main.mode, arc: arc }, { lat: d.lat, lon: d.lon }];
+    return [{ lat: h.lat, lon: h.lon, mode: main.mode, road: true }, { lat: d.lat, lon: d.lon }]; // along the roads (<home-map>)
   }
   // The trips saved from a way found (Marco, 2026-12-13: "Save to your trips"), kept in this browser as the registration:
   // [{id, way, to, name, repeat}]; repeat as the trips of profile.js, or {kind: "month", month_days[]}.

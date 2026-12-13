@@ -11,7 +11,7 @@
  *   the blue dot; "ⓘ", the small button at the bottom left, which shows the credit of the map and its data (Marco,
  *   2026-12-13: hidden, not removed, since OpenStreetMap's licence asks for it). The map fills the page from the top of
  *   the phone to the tab bar, as a map app.
- * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line, arc}),
+ * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line, road}),
  *   following the shape of its railway or road (`DATA.ways.lines`) where the point names one, a pin at its end, and fits
  *   it in the part of the map left free (`.free = {top, bottom}`, in pixels); `.route(null)` takes it away and centres
  *   the map on the commuter again; `.route([point])`, the destination alone, its pin; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01).
@@ -78,18 +78,38 @@
       recenter.insertAdjacentHTML("afterbegin", P.icon("crosshairs-gps"));
       recenter.addEventListener("click", function () { map.easeTo({ center: [here.lon, here.lat] }); });
 
-      // From one stop to the next: along the shape of its railway or road when the data has one (`line`), an arc given
-      // point by point (Proto.realRoute), straight otherwise. Each part as [lon, lat], as GeoJSON has it.
+      // From one stop to the next: along the shape of its railway or road when the data has one (`line`), along the roads
+      // found by OSRM (`road`, Proto.realRoute), straight otherwise. Each part as [lon, lat], as GeoJSON has it.
       function shape(points) {
         return points.slice(0, -1).map(function (p, i) {
           const q = points[i + 1], line = p.line && DATA.ways && DATA.ways.lines && DATA.ways.lines[p.line];
-          let mid = p.arc ? p.arc.slice() : [];
+          if (p.road) { const r = roads[key(p, q)]; return { mode: p.mode, pts: r || null }; } // along the roads, once found
+          let mid = [];
           if (line) {
             const near = function (t) { let k = 0, d = Infinity; line.forEach(function (l, j) { const e = Math.pow(l[0] - t.lat, 2) + Math.pow(l[1] - t.lon, 2); if (e < d) { d = e; k = j; } }); return k; };
             const a = near(p), b = near(q);
             mid = a <= b ? line.slice(a + 1, b) : line.slice(b + 1, a).reverse();
           }
           return { mode: p.mode || "walk", pts: [[p.lat, p.lon]].concat(mid, [[q.lat, q.lon]]).map(function (x) { return [x[1], x[0]]; }) };
+        });
+      }
+      // The roads between two points, from OSRM's public router on OpenStreetMap (Marco, 2026-12-14), kept for the visit.
+      // shortcut: OSRM's demo server, free with no key and for light use only; a real product would use its own router.
+      const roads = (function () { try { return JSON.parse(sessionStorage.getItem("commute.roads")) || {}; } catch (e) { return {}; } })();
+      function key(p, q) { return [p.lon, p.lat, q.lon, q.lat].map(function (v) { return v.toFixed(4); }).join(","); }
+      function findRoads(points) {
+        points.slice(0, -1).forEach(function (p, i) {
+          const q = points[i + 1], k = key(p, q);
+          if (!p.road || roads[k]) return;
+          fetch("https://router.project-osrm.org/route/v1/driving/" + p.lon + "," + p.lat + ";" + q.lon + "," + q.lat + "?overview=full&geometries=geojson")
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (!j.routes || !j.routes[0]) return;
+              roads[k] = j.routes[0].geometry.coordinates;
+              try { sessionStorage.setItem("commute.roads", JSON.stringify(roads)); } catch (e) {}
+              if (way === points) self.route(points); // drawn now that its road is known
+            })
+            .catch(function () {}); // offline: the pins alone
         });
       }
       const css = getComputedStyle(document.documentElement);
@@ -114,7 +134,8 @@
         way = points && points.length ? points : null; // one point: the destination alone, its pin
         if (!ready) { pending = { p: points }; return; }
         pending = null;
-        const parts = way ? shape(way) : [];
+        const parts = way ? shape(way).filter(function (part) { return part.pts; }) : [];
+        if (way) findRoads(way);
         map.getSource("way").setData({ type: "FeatureCollection", features: parts.map(function (part) { return { type: "Feature", properties: { mode: part.mode }, geometry: { type: "LineString", coordinates: part.pts } }; }) });
         map.getSource("stops").setData({ type: "FeatureCollection", features: (way || []).slice(1, -1).map(function (p) { return { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [p.lon, p.lat] } }; }) });
         if (!way) { end.mk.remove(); map.jumpTo({ center: [here.lon, here.lat], zoom: M.zoom - 1 }); return; }
@@ -123,8 +144,9 @@
         // The largest zoom at which the way fits in the free part of the map, centred in it.
         const b = new maplibregl.LngLatBounds();
         parts.forEach(function (part) { part.pts.forEach(function (x) { b.extend(x); }); });
+        way.forEach(function (p) { b.extend([p.lon, p.lat]); }); // the ends too, while a road is being found
         const f = self.free || { top: 0, bottom: 0 };
-        if (!parts.length) { map.easeTo({ center: [last.lon, last.lat], zoom: 13, offset: [0, (f.top - f.bottom) / 2], duration: 0 }); return; } // offset, not padding, which the map would keep
+        if (way.length === 1) { map.easeTo({ center: [last.lon, last.lat], zoom: 13, offset: [0, (f.top - f.bottom) / 2], duration: 0 }); return; } // offset, not padding, which the map would keep
         map.fitBounds(b, { padding: { top: f.top + 24, bottom: f.bottom + 24, left: 24, right: 24 }, maxZoom: 16, animate: false });
       };
     }
