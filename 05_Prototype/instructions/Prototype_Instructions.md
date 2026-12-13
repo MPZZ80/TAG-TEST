@@ -1,6 +1,6 @@
 ---
 source: Marco
-date: 2026-12-12 18:44
+date: 2026-12-13 16:49
 method: generated
 status: draft
 grade: n/a
@@ -22,7 +22,7 @@ How an agent builds the prototype of the product in `05_Prototype/`. Read this f
 ### Not allowed
 
 - No backend.
-- No API calls, no `fetch` to remote services.
+- No API calls, no `fetch` to remote services. One exception: the map of the start page (`<home-map>`) shows map images (tiles) from the OpenStreetMap tile server, as `<img>`, and needs a connection; the address of the tiles is in `data/map.js` (Marco, 2026-12-13: the same source as the places of the search). Without a connection the map is a grey ground; everything else works.
 - No server-side code, and no local server needed to open the prototype.
 
 ## 2. Stack

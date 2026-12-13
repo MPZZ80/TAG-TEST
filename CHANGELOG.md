@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 16:49
+
+- **Files:** `05_Prototype/components/home-map.js`, `05_Prototype/components/quick-search.js`, `05_Prototype/data/map.js`, `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`
+- **Change:** Files `home-map.js`, `quick-search.js` and `map.js` created. Today with no trip in progress (nothing set up, as after the registration) no longer shows "Plan a trip" and "Set up your first trip": the map of OpenStreetMap tiles fills the page (drag, pinch, wheel, double click, keys), the commuter a blue dot in the middle, a round button back to the position above the tab bar, and in a white panel at the top only From, To and "Search" with a magnifying glass, to Ways found. Icons `magnify` and `crosshairs-gps`. The prototype now loads map tiles from the OpenStreetMap server (an exception to "no remote services", in the instructions and SPEC-01 Architecture; OQ-36 decided in part).
+- **Why:** Marco: the Today page ultra simple, the main screen of the app after the registration and when no trip is in progress: a map as in Google Maps with the commuter's blue dot in the middle, two small fields From and To suggesting the position and the saved addresses, Search with a magnifying glass, the bottom bar, and a small button to centre the map again; the map from the same service as the address search.
+- **Do not:** put the search with day, time and means, or the invitation to set up the first trip, back on this screen.
+
 ## 2026-12-13 16:35
 
 - **Files:** `05_Prototype/components/payment-method.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

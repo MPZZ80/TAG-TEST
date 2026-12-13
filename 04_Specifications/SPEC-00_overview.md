@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-01 23:40
+date: 2026-12-13 16:49
 method: synthesis
 status: draft
 grade: n/a
@@ -116,7 +116,9 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<today-trip>` | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<share-updates>` | [SPEC-06](SPEC-06_those-waiting-are-told.md) | [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) |
 | `<connection-state>` | [SPEC-07](SPEC-07_the-connection-ahead.md) | [SPEC-07](SPEC-07_the-connection-ahead.md) |
-| `<way-search>` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
+| `<way-search>` | [SPEC-08](SPEC-08_every-way-door-to-door.md) | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
+| `<home-map>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
+| `<quick-search>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<leg-timing>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<change-tightness>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<works-note>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |

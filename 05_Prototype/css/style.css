@@ -809,3 +809,22 @@ a.back { padding-left: 2px; }
 /* The icon of a tertiary button (the plus of "Add a favourite address") as big as the arrow of Back; in the small variant
    (Close of an address box) as big as the small buttons' icons (Marco, 2026-12-10). */
 .button-tertiary:not(.button-small) > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
+
+/* Today with no trip in progress (Marco, 2026-12-13): the map fills the page between the band and the tab bar, as in a
+   map app; From, To and Search in a white panel at the top; the button back to the position at the bottom right. */
+main.home { position: relative; max-width: none; padding: var(--space-3); overflow: hidden; min-height: 32rem; }
+home-map { position: absolute; inset: 0; display: block; }
+.map-view { position: absolute; inset: 0; overflow: hidden; background: #e5e3df; touch-action: none; cursor: grab; }
+.map-view:active { cursor: grabbing; }
+.map-view:focus-visible { outline-offset: -4px; }
+.map-tiles img { position: absolute; left: 0; top: 0; width: 256px; height: 256px; max-width: none; user-select: none; pointer-events: none; }
+/* The commuter: a blue dot with a white edge and a pale halo, as in map apps (blue for now, Marco). */
+.map-here { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #1a73e8; border: 3px solid #ffffff; box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.2), 0 1px 3px rgba(0, 0, 0, 0.4); }
+.map-credit { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0 var(--space-1); font-size: var(--size-caption); background: rgba(255, 255, 255, 0.85); }
+.map-recenter { position: absolute; right: var(--space-3); bottom: var(--space-4); display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border-radius: 50%; background: #ffffff; }
+.map-recenter svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+main.home quick-search { position: relative; z-index: 2; display: block; padding: var(--space-3); background: #ffffff; border: 1px solid #d0d0d0; border-radius: 1rem; }
+quick-search .fields { margin: 0; }
+.quick-go { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; margin-top: var(--space-3); }
+.quick-go svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+quick-search place-field { margin: 0; } /* 16px apart, as the fields of the registration */

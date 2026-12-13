@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-21 18:11
+date: 2026-12-13 16:49
 method: synthesis
 status: draft
 grade: n/a
@@ -20,7 +20,7 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Marker** | [technology choice open] |
 | **Research support** | ⚠ Not supported by the research: no note asks for a map; the maps (of an alternative, then of each leg with the live position) were asked by Marco on 2026-11-19 |
 | **State** | open |
-| **Decision** | none yet |
+| **Decision** | none yet for the maps of a route. In part, for the map of the start page (Marco, 2026-12-13): OpenStreetMap tiles, the same open data as the address search (`<home-map>`, SPEC-01); its terms for a real product are still open |
 | **Decided on** | none yet |
 
 ## Why it is open

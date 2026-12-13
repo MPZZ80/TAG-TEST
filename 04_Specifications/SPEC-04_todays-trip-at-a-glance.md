@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 23:46
+date: 2026-12-13 16:49
 method: synthesis
 status: draft
 grade: n/a
@@ -76,8 +76,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
   - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the other trips under the trip of the day, each a `<trip-card>`.
   - `<leg-problem>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, under a car or walking leg of the trip of the day (traffic, an accident, works), as SPEC-02 rule 16 describes.
   - `<share-updates>`: defined in [SPEC-06](SPEC-06_those-waiting-are-told.md); reused, in the box of the arrival (rule 10).
-  - `<way-search>`: defined in [SPEC-08](SPEC-08_every-way-door-to-door.md); reused under "Plan a trip" when nothing is set up.
-  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, when nothing is set up.
+  - `<home-map>` and `<quick-search>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); the start page when no trip is in progress (Marco, 2026-12-13; until then `<way-search>` and `<first-trip-cta>`).
   - `<lock-trip-card>`: the card of the leg under way on the lock screen (rule 12): means and line, the leading fact, the bar of progress, arrival and minutes left; reads `profile.trips` (the trip followed today), `runs.<id>.stops` and their expected times, `connections` (when the leg leads to the change, the leading fact is the stops left before it, SPEC-07 rule 6), the hour of the scenario and `config.at`; on a leg with no run, "About N min to <end>"; built on 2026-11-30, `clock`; reacts to a tap, which opens the leg on Run.
 - **Datasets:**
   - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, legs[{mode, from, to, run, minutes, stage}]}]` (the trip followed today), `days`, `doors`.
@@ -95,7 +94,7 @@ Opens the product on the trip the commuter is about to make today: its run, stat
 
 ## When things go wrong
 
-- **No usual trip and no trip chosen:** the product opens on "Plan a trip", the search of SPEC-08, which opens the Ways page with the search (Marco, 2026-11-22), and on the invitation to set up the first trip (SPEC-01).
+- **No usual trip and no trip chosen:** the product opens on the map around the commuter with From, To and "Search" over it, which opens the ways found ([SPEC-01](SPEC-01_foundation.md), Start page; Marco, 2026-12-13; until then "Plan a trip" and the invitation to set up the first trip).
 - **Not a travel day:** the page is called "Next trip" instead of Today, in its title, in the navigation and in the links back to it, and opens on the next travel day's trip with its day, its date and how far it is (tomorrow, in 3 days); its runs show as planned, with no live facts, and every leg is to do.
 - **No data about the run:** "no news since <time>", as in SPEC-02.
 - **The commuter takes another run without saying so:** the trip of the day stays on the planned run [not traced: whether it may be inferred].
@@ -114,7 +113,7 @@ The detail of the run (SPEC-02); planning other ways (SPEC-08).
 - **Given** an announcement to make **when** the commuter opens the product **then** it is not shown before the trip information.
 - **Given** a trip followed today with the 7:45 **when** the commuter opens the product **then** the 7:45 is the run of the trip, with no step to confirm it, and it stays so when it is late until the commuter chooses an alternative.
 - **Given** a Saturday, not a travel day, with travel days Tuesday and Wednesday **when** the commuter opens the product **then** the page is called "Next trip" and shows "Tuesday 24 Nov, in 3 days" and the trip with its planned runs.
-- **Given** no usual trip **when** the commuter opens the product **then** it opens on "Plan a trip" and the invitation to set up the first trip.
+- **Given** no usual trip **when** the commuter opens the product **then** it opens on the map with the blue dot of the position in the middle, From and To with "Search" at the top, and the button back to the position at the bottom right.
 - **Given** the trip of the day **when** the commuter reaches the end of Today **then** a box after leg 4 gives the expected arrival at the Milan apartment, with "Share updates" and "How long each leg really takes".
 - **Given** the FlixBus chosen in place of the cancelled 9707 **when** the commuter lands on Today **then** a line says the FlixBus replaced the 9707, with the new arrival at the door and a way back to the planned trip.
 - **Given** the commuter on the train of leg 2 **when** they look at the lock screen **then** a card shows the train, how many stops are left, the progress along the leg and the arrival; tapping it opens leg 2 on Run.

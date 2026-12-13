@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-30 20:57
+date: 2026-12-13 16:49
 method: synthesis
 status: draft
 grade: n/a
@@ -71,7 +71,7 @@ Shows every way of making a trip door to door, for a given day and time, side by
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01), when nothing is set up: `<way-search>` under "Plan a trip" (Marco, 2026-11-22); **Ways** (PG-05): the search, reached from "Change" on a trip of Trips, with a way back to Trips (Marco, 2026-11-30); **Ways found** (PG-18): the whole page, the ways found by the search of Ways or of Today, with "Change the search" back to Ways (Marco, 2026-11-29); **Way detail** (PG-06): `<way-facts>` and `<way-actions>` for a way found, with [SPEC-09](SPEC-09_times-that-can-be-kept.md) and [SPEC-10](SPEC-10_tickets-that-work-when-needed.md); **Set-up** (PG-15): `<mode-picker>` and `<way-results>` in the trip step ([SPEC-01](SPEC-01_foundation.md)); **Trips** (PG-16): a way saved arrives here through the set-up ([SPEC-17](SPEC-17_trips.md)).
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Today (start page)** (PG-01), when no trip is in progress: the search made small, From, To and Search over a map (`<quick-search>` of [SPEC-01](SPEC-01_foundation.md), Marco, 2026-12-13; until then `<way-search>` under "Plan a trip"); **Ways** (PG-05): the search, reached from "Change" on a trip of Trips, with a way back to Trips (Marco, 2026-11-30); **Ways found** (PG-18): the whole page, the ways found by the search of Ways or of Today, with "Change the search" back to Ways (Marco, 2026-11-29); **Way detail** (PG-06): `<way-facts>` and `<way-actions>` for a way found, with [SPEC-09](SPEC-09_times-that-can-be-kept.md) and [SPEC-10](SPEC-10_tickets-that-work-when-needed.md); **Set-up** (PG-15): `<mode-picker>` and `<way-results>` in the trip step ([SPEC-01](SPEC-01_foundation.md)); **Trips** (PG-16): a way saved arrives here through the set-up ([SPEC-17](SPEC-17_trips.md)).
 - **Components:**
   - `<way-search>`: From and To as two `<place-field>`s (rule 7), From at the commuter's position, the day, a time to leave after or to arrive by, and `<mode-picker>`; reads `ways.search{from, to, day, when, time}`; reacts to "Search", which opens Ways found (PG-18) with the search in the address (`from`, `to`, `when`, `time`, `exclude`). The places and the day are shown, not kept.
   - `<mode-picker>` (defined here): the three groups of `modes` as checkboxes, all on, each turned on or off at once, partly on ("2 of 3") when some means are left out; beside each, a filter button (sliders icon, named "Choose the means of <group>") that opens a modal with the group's means as checkboxes and "Done"; reads `modes`; sends the means left out. Used by `<way-search>` and the trip step of the set-up.

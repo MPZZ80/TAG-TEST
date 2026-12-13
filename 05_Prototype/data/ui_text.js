@@ -158,6 +158,14 @@ DATA.ui_text = {
     unknown: "how often not said"
   },
   today: {
+    // The start page with no trip in progress: the map, From and To, Search (Marco, 2026-12-13).
+    home_title: "Today",
+    map_label: "Map around you",
+    here: "You are here",
+    recenter: "Back to your position",
+    from: "From", to: "To",
+    search: "Search",
+    to_missing: "Enter where you are going.",
     title: "Today's trip",
     title_off: "Next trip",
     intro: "The trip you are about to make, first, with nothing in front of it.",
