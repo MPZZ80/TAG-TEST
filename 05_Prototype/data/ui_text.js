@@ -304,7 +304,8 @@ DATA.ui_text = {
     position_on: "The product may use your position",
     position_off: "Not used",
     change: "Change",
-    not_kept: "In this prototype what you entered when you registered is kept in this browser; what you change later is not kept, and the rest comes from the mock data."
+    pin: "PIN",
+    not_kept: "In this prototype what you entered when you registered, and what you change here, is kept in this browser and shown when nothing else is set up; the rest comes from the mock data."
   },
   splash: {
     logo: "Logo",

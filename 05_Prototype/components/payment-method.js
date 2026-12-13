@@ -4,7 +4,8 @@
  * Used by: SPEC-01, in <account-entry> after registration, and in <setup-flow> (step Payment) to add one later
  * Reads: `DATA.payments` once set up (attribute `show-held`); attribute `holder`, the name just registered; attribute `inline`,
  *   when the flow around it has its own button to go on (registration); `DATA.ui_text.payment`
- * Reacts to: choosing a card or PayPal; "Save the card" (fake card details, prefilled with a test number); "Log in with
+ *   `paypal`, to offer PayPal beside the card (not used for now: a card only, Marco, 2026-12-13)
+ * Reacts to: choosing a card or PayPal (with `paypal`); "Save the card" (fake card details, prefilled with a test number); "Log in with
  *   PayPal" (a fake login); with `inline`, neither button: the flow calls `.add()`; each sends "payment-add" with the way
  *   to pay, shown, not kept
  */
@@ -20,10 +21,13 @@
         const ul = this.appendChild(P.el("ul", "list"));
         P.profile.payments.forEach(function (m) { ul.appendChild(P.el("li", "", m.name + (m.first ? " · " + Y.first : ""))); });
       }
-      const box = this.appendChild(P.el("fieldset", "payment-kind"));
-      box.appendChild(P.el("legend", "", Y.add));
-      const kinds = {};
-      ["card", "paypal"].forEach(function (k) {
+      // For now a card only (Marco, 2026-12-13); the choice of a card or PayPal is kept, with the attribute `paypal`.
+      const both = this.hasAttribute("paypal");
+      const kinds = { card: { checked: true }, paypal: { checked: false } };
+      if (!both) this.appendChild(P.el("h3", "", Y.card));
+      const box = both ? this.appendChild(P.el("fieldset", "payment-kind")) : null;
+      if (both) box.appendChild(P.el("legend", "", Y.add));
+      (both ? ["card", "paypal"] : []).forEach(function (k) {
         const l = box.appendChild(P.el("p")).appendChild(P.el("label"));
         const r = l.appendChild(P.el("input"));
         r.type = "radio"; r.name = "payment-kind"; r.value = k; r.checked = k === "card";

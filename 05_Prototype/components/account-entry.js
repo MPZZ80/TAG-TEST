@@ -22,14 +22,22 @@
       // n: the step of the registration (1 to 9); the title "Create an account", its stepper, then "Step n / 9" and its name
       // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
       const KEYS = ["register", "position", "prefs", "access", "doors", "notify", "pay", "recap", "pin"];
+      // ?edit=<step>: one step of the registration opened from Profile, to change what it holds (Marco, 2026-12-13): it
+      // starts from the profile, its Back goes to Profile, its button that goes on is "Save", which keeps it and goes back.
+      const edit = KEYS.indexOf(P.params.get("edit")) !== -1 && P.params.get("edit") !== "recap" ? P.params.get("edit") : null;
       function step(title, intro, n) {
         card.textContent = "";
         // The step in the address and to <flow-nav>, the bar for testing outside the frame (Marco, 2026-12-09).
         const key = !n ? "login" : title === A.pin_again_title ? "confirm" : KEYS[n - 1];
-        history.replaceState(null, "", P.href("welcome.html", { step: key }));
+        if (!edit) history.replaceState(null, "", P.href("welcome.html", { step: key }));
         document.dispatchEvent(new CustomEvent("flow-step", { detail: key }));
         let h;
-        if (n) {
+        if (edit) {
+          // Opened from Profile: the same screen, with no "Create an account" and no stepper; the name of the step as
+          // its title, then the step's own question, if any (Marco, 2026-12-13).
+          h = card.appendChild(P.el("h1", "account-title", title === A.pin_again_title ? title : A.steps[n - 1]));
+          if (title && title !== A.pin_again_title) card.appendChild(P.el("h2", "account-question", title)); // looks as the h3 of the registration
+        } else if (n) {
           card.appendChild(P.el("h1", "account-title", A.register_title));
           const bar = card.appendChild(P.el("ol", "stepper"));
           bar.setAttribute("aria-hidden", "true"); // the label below says the same in words
@@ -65,12 +73,16 @@
         return card.querySelector(".account-bottom") || card.appendChild(P.el("div", "account-bottom")).appendChild(P.el("div", "actions")).parentNode;
       }
       function make(text, cls, fn) { const b = P.el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
-      function button(text, cls, fn) { return bottom().lastElementChild.appendChild(make(text, cls, fn)); }
+      // From Profile "Proceed" is "Save", unless the step has a screen after it (`more`: the PIN typed again).
+      function button(text, cls, fn, more) { return bottom().lastElementChild.appendChild(make(edit && !more && text === A.proceed ? S.save : text, cls, fn)); }
       function secondary(text, fn) { const box = bottom(); return box.insertBefore(make(text, "account-secondary", fn), box.lastElementChild); }
       // Back: "← Back to <the step before>", on a row of its own at the top, above the title "Create an account"
       // (Marco, 2026-12-13; Style.md "Back"). `to`: the number of the step before (0 for the first), or the start.
       function back(fn, to) {
-        const b = make(to === undefined ? A.back_start : P.fill(S.back_to, { name: A.steps[to] }), "button-tertiary back", fn);
+        // From Profile, the first screen goes back to Profile (the second screen of the PIN goes back to the first).
+        const home = edit && fn !== choosePin;
+        const b = make(home ? P.fill(S.back_to, { name: P.T.profile.title }) : to === undefined ? A.back_start : P.fill(S.back_to, { name: A.steps[to] }),
+          "button-tertiary back", home ? toProfile : fn);
         const arrow = P.el("span", "back-arrow", "←");
         arrow.setAttribute("aria-hidden", "true");
         b.insertBefore(arrow, b.firstChild);
@@ -129,12 +141,35 @@
       const d = { first: "", last: "", email: "", terms: false, on: false, prefs: { long: [], short: [] }, access: [],
         doors: [],
         channels: [], payment: null, pin: "" };
+      if (edit) { // what is set up already, to change
+        const pr = P.profile;
+        Object.assign(d, { first: pr.account.first_name, last: pr.account.last_name, email: pr.account.email, terms: true, on: !!pr.position,
+          prefs: { long: pr.preferences.long.slice(), short: pr.preferences.short.slice() }, access: pr.access.slice(),
+          doors: pr.doors.map(function (x) { return { name: x.name, place: x.place }; }), channels: pr.channels.slice(),
+          payment: pr.payments[0] ? { name: pr.payments[0].name, kind: pr.payments[0].kind } : null });
+      }
+      function toProfile() { location.href = P.href("profile.html"); }
+      // Everything entered, kept in this browser and shown by the other pages; at the end of the registration, then Today
+      // with no trip yet (Marco, 2026-12-02); from Profile, then Profile.
+      function finish() {
+        P.saveRegistration({
+          account: { first_name: d.first, last_name: d.last, email: d.email },
+          position: d.on, preferences: d.prefs, access: d.access,
+          doors: d.doors.filter(function (x) { return x.place; }).map(function (x, i) { return { id: "reg-" + (i + 1), name: x.name || x.place, place: x.place }; }),
+          channels: d.channels,
+          payments: d.payment ? [{ name: d.payment.name, kind: d.payment.kind, first: true }] : []
+        });
+        if (edit) toProfile(); else location.href = P.href("today.html", { scenario: "none" });
+      }
+      // The step after this one; from Profile, Save and back.
+      function next(fn) { if (edit) finish(); else fn(); }
       function register() {
         step(null, null, 1);
         const fields = [input(A.first_name, "text", d.first, "given-name"), input(A.last_name, "text", d.last, "family-name"),
           input(A.email, "email", d.email, "email")];
         // The checkbox on the left of its text.
         const terms = group("fields").appendChild(P.el("label", "check"));
+        terms.hidden = !!edit; // accepted at registration
         const ok = terms.appendChild(P.el("input")); ok.type = "checkbox"; ok.checked = d.terms;
         // "Terms of Use" and "Privacy Notice" are links that open each text, full screen (<legal-page>, Marco, 2026-12-09);
         // a link inside the label opens its text without ticking the box.
@@ -153,7 +188,7 @@
         const go = button(A.proceed, "button", function () {
           if (!check([[fields[0], filled(fields[0])], [fields[1], filled(fields[1])], [fields[2], emailError(fields[2])],
             [ok, ok.checked ? "" : A.terms_needed]])) return;
-          position();
+          next(position);
         });
         // Proceed looks off until every field is filled and the terms accepted (Marco, 2026-12-02); aria-disabled, not
         // disabled, so that it can still be reached and, pressed, says what is missing (Accessibility report, Doubt 28).
@@ -170,11 +205,11 @@
         // Not now: what is lost without it, once, in a dialog over the step, not a page of its own (Marco, 2026-12-02).
         const dialog = card.appendChild(document.createElement("confirm-choice"));
         secondary(A.not_now, function () {
-          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; prefs(); },
-            { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; prefs(); } });
+          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; next(prefs); },
+            { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; next(prefs); } });
         });
         back(register, 0);
-        button(A.allow, "button", function () { d.on = true; prefs(); });
+        button(A.allow, "button", function () { d.on = true; next(prefs); });
       }
       // Steps 3 to 5, the first steps of the set-up, asked here after the position (Marco, 2026-12-02): what the commuter
       // prefers to travel by, what makes a route harder, and the favourite addresses. Every one can be left empty.
@@ -199,7 +234,7 @@
         function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
         function keep() { d.prefs = { long: on(long), short: on(short) }; }
         back(function () { keep(); position(); }, 1);
-        button(A.proceed, "button", function () { keep(); access(); });
+        button(A.proceed, "button", function () { keep(); next(access); });
       }
       function access() {
         step(null, S.access_intro, 4);
@@ -215,7 +250,7 @@
         card.appendChild(P.el("p", "meta", S.access_privacy));
         function keep() { d.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
         back(function () { keep(); prefs(); }, 2);
-        button(A.proceed, "button", function () { keep(); doors(); });
+        button(A.proceed, "button", function () { keep(); next(doors); });
       }
       // The favourite addresses (<door-list>): no box on landing, "Add a favourite address" at the top; each box closed with
       // "Close"; only the ones filled in are kept; or Skip (SPEC-01, Initial set-up; Marco, 2026-12-10).
@@ -227,9 +262,9 @@
         card.appendChild(P.el("p", "meta", S.doors_one));
         function keep() { d.doors = list.value; }
         // Skip: as "Not now" of step 2, full width above the row; goes on with no address saved (Marco, 2026-12-10).
-        secondary(A.skip, function () { d.doors = []; notify(); });
+        if (!edit) secondary(A.skip, function () { d.doors = []; notify(); });
         back(function () { keep(); access(); }, 3);
-        button(A.proceed, "button", function () { keep(); notify(); });
+        button(A.proceed, "button", function () { keep(); next(notify); });
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
       function notify() {
@@ -244,7 +279,7 @@
           });
         });
         back(doors, 4);
-        button(A.proceed, "button", pay);
+        button(A.proceed, "button", function () { next(pay); });
       }
       // Step 4: a way to pay, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
       // full-width secondary button (Marco, 2026-12-02). Then the recap.
@@ -254,8 +289,8 @@
         pm.setAttribute("holder", d.first + " " + d.last);
         pm.setAttribute("inline", "");
         card.appendChild(pm);
-        pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; recap(); });
-        secondary(A.skip_pay, function () { d.payment = null; recap(); });
+        pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; next(recap); });
+        if (!edit) secondary(A.skip_pay, function () { d.payment = null; recap(); });
         back(notify, 5);
         button(A.proceed, "button", function () { pm.add(); });
       }
@@ -279,7 +314,7 @@
           if (!check([[code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
           d.pin = code.value;
           confirmPin();
-        });
+        }, true);
       }
       function confirmPin() {
         step(A.pin_again_title, A.pin_again_intro, 9);
@@ -287,21 +322,13 @@
         back(choosePin, 8);
         button(A.proceed, "button", function () {
           if (!check([[code, code.value === d.pin ? "" : A.pin_mismatch]])) return;
-          // Everything entered is kept in this browser and shown by the other pages; then Today, with no trip yet (Marco, 2026-12-02).
-          P.saveRegistration({
-            account: { first_name: d.first, last_name: d.last, email: d.email },
-            position: d.on, preferences: d.prefs, access: d.access,
-            doors: d.doors.filter(function (x) { return x.place; }).map(function (x, i) { return { id: "reg-" + (i + 1), name: x.name || x.place, place: x.place }; }),
-            channels: d.channels,
-            payments: d.payment ? [{ name: d.payment.name, kind: d.payment.kind, first: true }] : []
-          });
-          location.href = P.href("today.html", { scenario: "none" });
+          finish();
         });
       }
       // ?step= opens the prototype on a step: login, register, position, prefs, access, doors, notify, pay, recap, pin, confirm (for review).
       const steps = { login: login, register: register, position: position, prefs: prefs, access: access, doors: doors,
         notify: notify, pay: pay, recap: recap, pin: choosePin, confirm: confirmPin };
-      (steps[P.params.get("step")] || register)();
+      (edit ? steps[edit] : steps[P.params.get("step")] || register)();
     }
   }
 

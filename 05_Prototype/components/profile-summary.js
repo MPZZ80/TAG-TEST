@@ -5,7 +5,8 @@
  * Reads: `Proto.profile`: the mock commuter once set up; with nothing set up, what was entered at registration, kept in
  *   this browser (account, preferences, getting around, doors, channels, position, payment); `DATA.profile.own_rules` once
  *   set up; `DATA.modes` for the names of the means; what is not there is "Missing"
- * Reacts to: "Change" on each card, which opens the set-up at that step (setup.html?step=…)
+ * Reacts to: "Change" on each card, which opens the step of the registration that holds it, as it is there but with no
+ *   title "Create an account" and no stepper (welcome.html?edit=…); own rules, in the set-up (setup.html?step=rules)
  */
 (function () {
   const P = Proto;
@@ -18,20 +19,24 @@
       const pr = P.profile, set = P.scenario.setup, S = P.T.setup, PF = P.T.profile, r = DATA.profile.own_rules, modeName = P.modeName;
       const pf = pr.preferences;
       const cards = [
-        [PF.account, [pr.account.first_name + " " + pr.account.last_name, pr.account.email], null],
+        // The third value: the step of the registration that changes it, opened as it is there (welcome.html?edit=,
+        // Marco, 2026-12-13); own rules, not asked at registration, in the set-up (setup.html?step=).
+        [PF.account, [pr.account.first_name + " " + pr.account.last_name, pr.account.email], "register"],
         [S.steps.prefs, pf.long.length || pf.short.length ? [PF.long + ": " + (pf.long.map(modeName).join(", ") || "—"), PF.short + ": " + (pf.short.map(modeName).join(", ") || "—")] : [], "prefs"],
         [S.steps.access, pr.access.map(function (k) { return S.access_options[k]; }), "access"],
         [S.steps.doors, pr.doors.map(function (d) { return d.name + " · " + d.place; }), "doors"],
         [S.steps.rules, set ? [P.fill(PF.rules, { change: r.min_change, margin: r.margin, max: r.max_changes })].concat(r.per_station.map(function (x) { return x.station + ": " + x.minutes + " min"; }), r.own_leg ? [r.own_leg] : []) : [], "rules"],
-        [S.steps.channels, pr.channels, "channels"],
+        [S.steps.channels, pr.channels, "notify"],
         [S.steps.position, set || P.registered ? [pr.position ? PF.position_on : PF.position_off] : [], "position"],
-        [S.steps.payment, pr.payments.map(function (m) { return m.name; }), "payment"]
+        [S.steps.payment, pr.payments.map(function (m) { return m.name; }), "pay"],
+        [PF.pin, set || P.registered ? ["••••••"] : [], "pin"]
       ];
       cards.forEach(function (c) {
         const card = this.appendChild(P.el("section", "card profile-card"));
         const head = card.appendChild(P.el("div", "profile-head"));
         head.appendChild(P.el("h2", "", c[0]));
-        if (c[2]) head.appendChild(P.link("setup.html", PF.change, { step: c[2] })).setAttribute("aria-label", PF.change + ": " + c[0]);
+        const where = c[2] === "rules" ? P.link("setup.html", PF.change, { step: c[2] }) : P.link("welcome.html", PF.change, { edit: c[2] });
+        head.appendChild(where).setAttribute("aria-label", PF.change + ": " + c[0]);
         if (!c[1].length) { card.appendChild(P.el("p", "muted", S.missing)); return; }
         const ul = card.appendChild(P.el("ul", "profile-values"));
         c[1].forEach(function (v) { ul.appendChild(P.el("li", "", v)); });

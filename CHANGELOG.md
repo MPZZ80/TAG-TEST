@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 16:35
+
+- **Files:** `05_Prototype/components/payment-method.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** `<payment-method>` offers a card only; the choice of a card or PayPal is kept behind the attribute `paypal`. `<account-entry>` with `?edit=<step>` opens one step of the registration from Profile: no "Create an account", no stepper, the name of the step as h1 (its question as an h2 looking as the h3 of the registration), "← Back to Profile", "Save" in place of "Proceed", no Skip; it starts from the profile and saves into the browser's registration, then Profile. `<profile-summary>`: "Change" on every card opens that screen (own rules still in the set-up); new PIN card (`profile.pin`); the line about what is kept. SPEC-01 rows of the three components, step 9, PG-20 and PG-21; components README.
+- **Why:** Marco: for now only a credit card, keeping the page made so far somewhere (he is not sure the step will stay); every part of the registration reachable from Profile, each with its CTA, on the same screen and elements without the title "Create an account" and the stepper.
+
 ## 2026-12-13 16:28
 
 - **Files:** `CHANGELOG.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/css/style.css`, `06_Design/Style.md`
