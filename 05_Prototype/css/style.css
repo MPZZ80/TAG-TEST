@@ -941,8 +941,27 @@ way-legs { display: block; margin-top: var(--space-2); }
 when-pick { display: block; margin: 0 0 var(--space-1); }
 .when-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target); margin: 0; padding: 0 var(--space-2) 0 0; border: 0; background: none; font-size: var(--size-small); font-weight: 600; text-align: left; } /* by the results (Marco, 2026-12-13) */
 .when-button svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.when-dialog .door-dialog-head, .when-dialog .door-dialog-head button { margin: 0; padding-right: 0; }
-.when-kinds { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+/* The dialog of When, as in a map app (Marco, 2026-12-14): Leave and Arrive, two wheels, the day, reset, Cancel and Set. */
+.when-dialog { width: 22rem; }
+.when-tabs { margin-top: 0; }
+.when-wheels { display: flex; justify-content: center; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; }
+.when-col { position: relative; width: 5rem; }
+.when-col::before, .when-col::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: #000000; pointer-events: none; }
+.when-col::before { top: 48px; } .when-col::after { top: 94px; } /* the lines round the value chosen */
+.when-wheel { height: 144px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 48px 0; box-sizing: border-box; overscroll-behavior: contain; }
+.when-wheel::-webkit-scrollbar { display: none; }
+.when-wheel:focus-visible { outline: 3px solid #000000; outline-offset: 2px; border-radius: 4px; }
+.when-item { display: flex; align-items: center; justify-content: center; height: 48px; scroll-snap-align: center; font-size: 1.25rem; color: var(--colour-muted); cursor: pointer; }
+.when-item.on { color: #000000; font-weight: 700; }
+.when-colon { font-size: 1.25rem; font-weight: 700; }
+.when-days { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) 0; border-top: 1px solid var(--colour-line); border-bottom: 1px solid var(--colour-line); }
+.when-day { font-weight: 600; text-align: center; }
+.modal .when-day-step { display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #000000; }
+.when-day-step svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.when-day-step[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
+.modal button.when-reset { display: flex; width: max-content; margin: var(--space-2) auto; }
+.when-actions { display: flex; gap: var(--space-3); }
+.when-actions .button { flex: 1 1 0; margin: 0; }
 .drawer-when { margin: var(--space-1) 0 0; }
 
 /* The next trip saved, or the saved trips: a white pill at the top of the map, left of the profile (Marco, 2026-12-13). */

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:12
+
+- **Files:** `05_Prototype/components/when-pick.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The dialog of "Leave now" redone on Marco's screenshots of a map app: tabs Leave and Arrive, hour and minute wheels that snap (spin buttons for the keyboard), the day with ‹ and › (Today, Tomorrow, then the date), "Reset to now", Cancel and Set side by side. Leaving today at the time of now counts as "Leave now". The radios and the date and time fields removed.
+- **Why:** Marco: clicking Leave now must open a dialog like the ones attached.
+
 ## 2026-12-14 00:10
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
