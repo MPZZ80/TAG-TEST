@@ -7,7 +7,7 @@
  *   what was entered at registration (Proto.profile); the address: ?step= (prefs, access, doors, trip, repeat, rules,
  *   channels, position, payment, done) and ?way= (a way saved as a trip)
  * Holds: <place-field> (the places of the doors, From and To), <mode-picker>, <way-results choose>, <trip-repeat>, <payment-method> (step Payment)
- * Reacts to: the steps at the top, Back (the arrow left of the title of the step), "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
+ * Reacts to: the steps at the top, "Back to <the step before>" (above the title of the step), "Skip", "Next"; in the trip step "Find the ways" and "way-choose";
  *   "Go to Today" at the end. What is typed is shown, not kept: the screens read the mock profile.
  */
 (function () {
@@ -239,16 +239,14 @@
           b.addEventListener("click", function () { go(i, true); });
         });
         counter.textContent = P.fill(S.step_of, { n: step + 1, total: STEPS.length });
-        // Back: the arrow alone, left of the title of the step (Marco, 2026-12-12; Style.md "Back").
-        const row = body.appendChild(P.el("div", "title-row"));
+        // Back: "← Back to <the step before>", on a row of its own above the title of the step (Marco, 2026-12-13; Style.md "Back").
         if (step > 0) {
-          const b = row.appendChild(P.el("button", "button-tertiary back-button"));
+          const b = body.appendChild(P.el("button", "button-tertiary back", P.fill(S.back_to, { name: S.steps[STEPS[step - 1]] })));
           b.type = "button";
-          b.setAttribute("aria-label", S.back);
-          b.appendChild(P.el("span", "back-arrow", "←")).setAttribute("aria-hidden", "true");
+          b.insertBefore(P.el("span", "back-arrow", "←"), b.firstChild).setAttribute("aria-hidden", "true");
           b.addEventListener("click", function () { go(step - 1, true); });
         }
-        const head = row.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
+        const head = body.appendChild(P.el("h2", "", S.steps[STEPS[step]]));
         head.tabIndex = -1;
         if (moved) head.focus(); // the button pressed is redrawn: focus goes to the new step, not lost (WCAG 2.4.3)
         read = draw[STEPS[step]]();

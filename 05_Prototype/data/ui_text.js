@@ -143,7 +143,7 @@ DATA.ui_text = {
     channels_intro: "Where news may reach you when the product is closed. None is on until you turn it on.",
     channel_list: ["Notification", "Email"], // the same two as at registration (Marco, 2026-12-02)
     done_intro: "What you set up. Anything missing can be set later; the screens that need it say so.",
-    back: "Back", next: "Next", skip: "Skip", finish: "Go to Today"
+    back: "Back", back_to: "Back to {name}", next: "Next", skip: "Skip", finish: "Go to Today"
   },
   repeat: {
     legend: "How often",
@@ -347,7 +347,7 @@ DATA.ui_text = {
     legal_close: "Close",
     field_missing: "Fill in this field.",
     email_invalid: "This is not a valid email address. Type it in the form mail@domain, for example name@example.com.",
-    back: "Back",
+    back: "Back", back_start: "Back to the start",
     skip_pay: "Skip, add it later"
   },
   payment: {
@@ -460,7 +460,7 @@ DATA.ui_text = {
     modes_partly: "{on} of {all}",
     results_title: "Ways found",
     results_head: "{from} → {to} · {day} · {when} {time}",
-    change_search: "Change the search",
+    change_search: "Change the search", back_search: "Back to the search",
     hidden: "{n} more left out by the means you excluded.",
     best: "Best for you",
     best_why: "Best for you: at the door by {time}, {changes} changes (your limit {max}), the shortest.",

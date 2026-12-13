@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-12 19:20
+date: 2026-12-13 16:25
 method: synthesis
 status: draft
 grade: n/a
@@ -128,7 +128,7 @@ From transit-itinerary (revision of 2026-11-23).
 
 - **Radius:** `--radius` 0.125rem for panels, 1rem (16px) for dialogs (Marco, 2026-12-12), `--radius-pill` 0.25rem for buttons and pills, `--radius-small` 0 for the segments of a way; the line discs are circles. (NYCTA look; before: 1rem, 999px, 0.1875rem)
 - **Elevation:** none: `--shadow-float: none`; panels are told apart by a 1px `#d0d0d0` outline and the 0.5rem black band at the top. (NYCTA look; before: a soft shadow on every card)
-- **Dialogs:** every dialog (`.modal`) darkens the page under it (black at 45%) and blurs it (6px), so that the dialog stands out; corners 16px; in the mobile view the dialog and its backdrop stay inside the phone frame, centred on its screen, never over the page around it (Marco, 2026-12-12).
+- **Dialogs:** every dialog (`.modal`) darkens the page under it (black at 45%) and blurs it (6px), so that the dialog stands out; corners 16px; in the mobile view the dialog and its backdrop stay inside the phone frame, centred on its screen, never over the page around it (Marco, 2026-12-12). A dialog scrolls only when it must: with the drawn keyboard up it fits in the room above the keys and scrolls there; with no keyboard it scrolls only when the screen is too short for it, and otherwise does not, so that the suggestions of an address fall outside it; to keep the field typed in visible it may move above the top of the phone frame (Marco, 2026-12-13).
 - **Lines:** rows inside a card divided by 1px `--colour-line`; legs drawn with a 3px line, hollow rings of 3px, dotted for walking.
 
 ## Icons
@@ -240,7 +240,7 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 - **Primary:** black fill, white text, 500, 0.25rem corners, at least 44px high.
 - **Secondary:** white with a 2px black outline.
 - **Tertiary:** the word alone, with its icon before it, no outline and no fill, as big as the others for its touch area (Marco, 2026-12-01). "Back" is no longer one of the buttons at the bottom (Marco, 2026-12-12): see "Back and the bottom bar".
-- **Back and the bottom bar** (Marco, 2026-12-12, after feedback): wherever there is a way back (the steps of the registration, the steps of the set-up, the head of every page), it is the arrow alone, with no word, at the top, on the left of the title of the page or step; the arrow and the title both on the left (to be reviewed). Its touch area is 44 × 44px, and its words ("Back", "Back to the ways") are its name for a screen reader. In a flow of steps the buttons at the bottom sit in a bar pinned to the bottom of the screen, one under the other, each as wide as the column, 16px apart: a secondary choice ("Skip", "Not now") above, the button that goes on ("Proceed", "Next") last.
+- **Back and the bottom bar** (Marco, 2026-12-12, after feedback; Back changed on 2026-12-13): wherever there is a way back (the steps of the registration, the steps of the set-up, the head of every page), it is "← Back to <where>", the arrow and the words, a tertiary button or a link on a row of its own at the top, above the title of the page or step: "Back to Getting around", "Back to Trips", "Back to the start". Until 2026-12-13 it was the arrow alone beside the title. In a flow of steps the buttons at the bottom sit in a bar pinned to the bottom of the screen, one under the other, each as wide as the column, 16px apart: a secondary choice ("Skip", "Not now") above, the button that goes on ("Proceed", "Next") last.
 - **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus) and for "Follow today" on a trip not followed.
 - **Extra-small:** smaller than the small one, 28px high, text at 0.875rem, an icon at 1rem; its touch area stays 44px high. Secondary (white, black outline) for "Edit", with a pencil, beside the name of a trip.
 - **Round:** white circle, icon only, no shadow (the profile icon on the band).

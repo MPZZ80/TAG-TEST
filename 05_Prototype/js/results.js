@@ -13,7 +13,7 @@
   // Places other than the mock ones are shown in the head, but the ways are those of the mock data (not kept).
   const moved = (search.from && search.from !== P.doorName(q.from)) || (search.to && search.to !== P.doorName(q.to));
   P.head(main, {
-    back: ["ways.html", W.change_search, search],
+    back: ["ways.html", W.back_search, search],
     title: W.results_title,
     intro: P.fill(W.results_head, { from: from, to: to, day: q.day, when: W.when[search.when], time: search.time }),
     notes: moved ? [["meta", W.not_kept]] : []

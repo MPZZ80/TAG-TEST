@@ -645,6 +645,8 @@ account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
 /* When the screen, measured in the commuter's text size, is shorter than the dialog, the dialog scrolls, or Cancel and Save
    would fall off the screen (1.4.4, 1.4.10, A11Y-66); taller screens keep the suggestions free to fall outside it. */
 @media (max-height: 34em) { .door-dialog { overflow-y: auto; } }
+/* With the drawn keys up, a dialog fits in the room above them and scrolls (Marco, 2026-12-13; <phone-keyboard>). */
+.modal.kb-up { overflow-y: auto; }
 .door-dialog-head { display: flex; justify-content: flex-end; margin-bottom: var(--space-4); }
 .door-dialog-title { margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid #d0d0d0; margin-bottom: var(--space-4); }
 .door-dialog .door-dialog-head button { margin: 0; padding-right: 0; flex: none; } /* the word lines up with the right edge of the fields */
@@ -661,8 +663,6 @@ door-list > p > .button-tertiary { max-width: 100%; overflow-wrap: anywhere; } /
 .stepper li { flex: 1; margin: 0; border-top: 1px solid #d0d0d0; }
 .stepper li.stepper-done { border-top: 3px solid #000000; }
 .account-title { margin: 0 0 var(--space-3); }
-.title-row > .account-title { margin: 0; }
-.account > .title-row { margin-bottom: var(--space-3); }
 /* The buttons of a step: Back as wide as its word, the button that goes on filling the rest, to the edge of the fields. */
 /* The bottom bar of a step: one button under the other, each as wide as the column, the one that goes on last (Marco, 2026-12-12). */
 .account .actions { flex-direction: column; align-items: stretch; }
@@ -796,16 +796,11 @@ main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underl
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21,12H6M12.4,4L4.4,12L12.4,20' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .back { color: var(--colour-text); }
-/* Back, everywhere: the arrow alone, at the top, left of the title of the page or step, both on the left (Marco, 2026-12-12).
-   A 44px touch area; the arrow itself lines up with the left edge of the column. */
-.title-row { display: flex; align-items: center; gap: var(--space-1); }
-.title-row > h1, .title-row > h2 { margin: 0; min-width: 0; } /* a long word breaks beside the arrow with large text (1.4.10, A11Y-65) */
+/* Back, everywhere: "← Back to <where>" on a row of its own above the title of the page or step (Marco, 2026-12-13). */
+.page-title > h1 { margin: 0; min-width: 0; }
 .actions-stack { flex-direction: column; align-items: stretch; } /* the button that goes on last, every one as wide as the column */
 .actions-stack > a.button { justify-content: center; }
-.back-button, .title-row > .back {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target);
-  min-height: var(--target); margin: 0 0 0 calc((1.5rem - var(--target)) / 2); padding: 0;
-}
+button.back { margin: 0 0 var(--space-2); padding-left: 0; padding-right: 0; } /* the arrow on the left edge of the column */
 /* The icon of a tertiary button (the plus of "Add a favourite address") as big as the arrow of Back; in the small variant
    (Close of an address box) as big as the small buttons' icons (Marco, 2026-12-10). */
 .button-tertiary:not(.button-small) > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }

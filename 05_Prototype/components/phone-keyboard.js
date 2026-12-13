@@ -6,7 +6,7 @@
  * Reads: none
  * Reacts to: the focus entering or leaving a text field of the mobile view (in the phone frame, or in the browser's phone
  *   emulation), which shows or hides it at the bottom of the phone; in a dialog, under the dialog, which moves up;
- *   in a dialog taller than the room above the keys, the dialog moves further up so that the field, its error and its
+ *   in a dialog, the dialog fits in the room above the keys and scrolls, so that the field, its error and its
  *   suggestions stay above the keys, also as the commuter types (A11Y-62);
  *   tapping a key, which types into that field (the computer's keyboard works too); "123" and "ABC", which switch
  *   between letters and numbers. Not shown in the app view, for tests on a real phone: the system keyboard comes up.
@@ -82,17 +82,28 @@
       const top = Math.max(r.top + b, 0), bottom = Math.min(r.bottom - b, innerHeight); // the frame, or the screen when it is the whole page
       Object.assign(board.style, { position: "fixed", bottom: "auto", left: (r.left + b) + "px", width: (r.width - 2 * b) + "px", boxSizing: "border-box", borderRadius: b ? "0 0 40px 40px" : "0" });
       board.style.top = (bottom - board.offsetHeight) + "px";
+      // The dialog fits in the room above the keys and scrolls there (Marco, 2026-12-13: it scrolls with the keys up, and
+      // when it has no room; otherwise not, and the suggestions fall outside it). Placed again when it closes.
+      const room = bottom - board.offsetHeight - top - 16;
+      if (!dialog.classList.contains("kb-up")) {
+        dialog.classList.add("kb-up");
+        dialog.addEventListener("close", function () {
+          dialog.classList.remove("kb-up");
+          ["margin", "minHeight", "maxHeight", "top", "left"].forEach(function (k) { dialog.style[k] = ""; });
+        }, { once: true });
+      }
       dialog.style.margin = "0";
-      dialog.style.minHeight = "0"; // only as tall as its content, so that it fits above the keys
+      dialog.style.minHeight = "0";
+      dialog.style.maxHeight = room + "px";
       dialog.style.left = (r.left + b + (r.width - 2 * b - dialog.offsetWidth) / 2) + "px"; // still in the middle, its margin gone
       dialog.style.top = Math.max(top + 8, bottom - board.offsetHeight - dialog.offsetHeight - 8) + "px";
-      // A dialog taller than the room above the keys moves up further, so that the field typed in, its error and its
-      // suggestions, when they fit, are never under the keys (WCAG 2.4.11, Accessibility report A11Y-62).
-      const ir = input.getBoundingClientRect(), list = input.closest("place-field"), box = list && list.querySelector(".place-box");
+      // The field typed in, its error and its suggestions are scrolled into the room above the keys (WCAG 2.4.11, A11Y-62).
+      const ir = input.getBoundingClientRect(), dr = dialog.getBoundingClientRect(), list = input.closest("place-field"), box = list && list.querySelector(".place-box");
       const err = document.getElementById(input.getAttribute("aria-describedby"));
       const low = Math.max(ir.bottom, box && box.offsetHeight ? box.getBoundingClientRect().bottom : 0, err ? err.getBoundingClientRect().bottom : 0);
-      const up = Math.min(low + 8 - (bottom - board.offsetHeight), ir.top - 8);
-      if (up > 0) dialog.style.top = (parseFloat(dialog.style.top) - up) + "px";
+      const down = Math.min(low + 8 - dr.bottom, ir.top - dr.top - 8);
+      if (down > 0) dialog.scrollTop += down;
+      else if (ir.top < dr.top) dialog.scrollTop -= dr.top - ir.top + 8;
       return;
     }
     if (board.parentNode !== device) { board.removeAttribute("style"); device.appendChild(board); }

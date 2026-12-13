@@ -4,7 +4,7 @@
  * Used by: SPEC-01, in <account-entry> (step 5 of the registration) and <setup-flow> (Favourite addresses)
  * Reads: the property `.doors` [{name, place}] set before it is added (none: no box, only "Add a favourite address")
  * Reacts to: "Add a favourite address", which opens a dialog with a name (the first hinted "e.g. Home") and an address
- *   (<place-field>), under Close (top right), the title and a thin line; "Cancel" (secondary) above "Save"; "Save" adds a box with the two under the others (an empty address shows its error under the field),
+ *   (<place-field>; its error goes at the first key typed), under Close (top right), the title and a thin line; "Cancel" (secondary) above "Save"; "Save" adds a box with the two under the others (an empty address shows its error under the field),
  *   "Cancel", "Close" or Esc close it without adding. "Delete" (a bin) on a box removes it (the focus goes to "Add a favourite
  *   address"). The property `.value` gives back the addresses saved, [{name, place}]
  */
@@ -61,10 +61,17 @@
         cancel.addEventListener("click", function () { d.close(); });
         const save = actions.appendChild(P.el("button", "button", S.save));
         save.type = "button";
-        save.addEventListener("click", function () {
-          const place = f.input.value.trim(), old = f.nextElementSibling;
+        // The error goes at the first key typed in the address, as in the steps of the registration (Marco, 2026-12-13).
+        function clear() {
+          const old = f.nextElementSibling;
           if (old && old.classList.contains("field-error")) old.remove();
           f.input.removeAttribute("aria-invalid");
+          f.input.removeAttribute("aria-describedby");
+        }
+        f.input.addEventListener("input", clear);
+        save.addEventListener("click", function () {
+          const place = f.input.value.trim();
+          clear();
           if (!place) { // the error right under the field (Style.md, AGENTS 58)
             const e = fields.insertBefore(P.el("p", "field-error", S.door_place_error), f.nextSibling);
             e.id = "door-place-error";

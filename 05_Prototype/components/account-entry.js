@@ -67,15 +67,14 @@
       function make(text, cls, fn) { const b = P.el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
       function button(text, cls, fn) { return bottom().lastElementChild.appendChild(make(text, cls, fn)); }
       function secondary(text, fn) { const box = bottom(); return box.insertBefore(make(text, "account-secondary", fn), box.lastElementChild); }
-      // Back: the arrow alone, at the top, left of the title "Create an account" (Marco, 2026-12-12; Style.md "Back").
-      function back(fn) {
-        const b = make("", "button-tertiary back-button", fn);
-        b.setAttribute("aria-label", A.back);
-        const arrow = b.appendChild(P.el("span", "back-arrow", "←"));
+      // Back: "← Back to <the step before>", on a row of its own at the top, above the title "Create an account"
+      // (Marco, 2026-12-13; Style.md "Back"). `to`: the number of the step before (0 for the first), or the start.
+      function back(fn, to) {
+        const b = make(to === undefined ? A.back_start : P.fill(S.back_to, { name: A.steps[to] }), "button-tertiary back", fn);
+        const arrow = P.el("span", "back-arrow", "←");
         arrow.setAttribute("aria-hidden", "true");
-        const title = card.querySelector(".account-title"), row = P.el("div", "title-row");
-        title.before(row);
-        row.append(b, title);
+        b.insertBefore(arrow, b.firstChild);
+        card.querySelector(".account-title").before(b);
         return b;
       }
       // An error goes right under its field, in small red type (Marco, 2026-12-02), tied to the field (aria-describedby,
@@ -174,7 +173,7 @@
           dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; prefs(); },
             { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; prefs(); } });
         });
-        back(register);
+        back(register, 0);
         button(A.allow, "button", function () { d.on = true; prefs(); });
       }
       // Steps 3 to 5, the first steps of the set-up, asked here after the position (Marco, 2026-12-02): what the commuter
@@ -199,7 +198,7 @@
         card.appendChild(P.el("p", "meta", S.prefs_note));
         function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
         function keep() { d.prefs = { long: on(long), short: on(short) }; }
-        back(function () { keep(); position(); });
+        back(function () { keep(); position(); }, 1);
         button(A.proceed, "button", function () { keep(); access(); });
       }
       function access() {
@@ -215,7 +214,7 @@
         });
         card.appendChild(P.el("p", "meta", S.access_privacy));
         function keep() { d.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
-        back(function () { keep(); prefs(); });
+        back(function () { keep(); prefs(); }, 2);
         button(A.proceed, "button", function () { keep(); doors(); });
       }
       // The favourite addresses (<door-list>): no box on landing, "Add a favourite address" at the top; each box closed with
@@ -229,7 +228,7 @@
         function keep() { d.doors = list.value; }
         // Skip: as "Not now" of step 2, full width above the row; goes on with no address saved (Marco, 2026-12-10).
         secondary(A.skip, function () { d.doors = []; notify(); });
-        back(function () { keep(); access(); });
+        back(function () { keep(); access(); }, 3);
         button(A.proceed, "button", function () { keep(); notify(); });
       }
       // Then the channels on which news may reach the commuter when the app is closed; none is on until chosen.
@@ -244,7 +243,7 @@
             d.channels = d.channels.filter(function (x) { return x !== c; }).concat(i.checked ? [c] : []);
           });
         });
-        back(doors);
+        back(doors, 4);
         button(A.proceed, "button", pay);
       }
       // Step 4: a way to pay, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
@@ -257,7 +256,7 @@
         card.appendChild(pm);
         pm.addEventListener("payment-add", function (ev) { d.payment = ev.detail; recap(); });
         secondary(A.skip_pay, function () { d.payment = null; recap(); });
-        back(notify);
+        back(notify, 5);
         button(A.proceed, "button", function () { pm.add(); });
       }
       // Step 5: the recap of the name and the email, before the PIN (Marco, 2026-12-02).
@@ -268,14 +267,14 @@
           list.appendChild(P.el("dt", "", r[0]));
           list.appendChild(P.el("dd", "", r[1]));
         });
-        back(pay);
+        back(pay, 6);
         button(A.proceed, "button", choosePin);
       }
       // Step 6, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).
       function choosePin() {
         step(A.pin_title, A.pin_intro, 9);
         const code = pin(A.pin, d.pin);
-        back(recap);
+        back(recap, 7);
         button(A.proceed, "button", function () {
           if (!check([[code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
           d.pin = code.value;
@@ -285,7 +284,7 @@
       function confirmPin() {
         step(A.pin_again_title, A.pin_again_intro, 9);
         const code = pin(A.pin_again);
-        back(choosePin);
+        back(choosePin, 8);
         button(A.proceed, "button", function () {
           if (!check([[code, code.value === d.pin ? "" : A.pin_mismatch]])) return;
           // Everything entered is kept in this browser and shown by the other pages; then Today, with no trip yet (Marco, 2026-12-02).

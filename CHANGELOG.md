@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 16:25
+
+- **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/page-head.js`, `05_Prototype/components/door-list.js`, `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/results.js`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
+- **Change:** Back becomes "← Back to <where>", visible, on a row of its own above the title: the registration ("Back to <the step before>", "Back to the start"), the set-up steps and `<page-head>` (a place alone said "Back to <place>"; Results "Back to the search"); texts `setup.back_to`, `account.back_start`, `ways.back_search`; the arrow-beside-title rules and `.back-button` removed. The address error in `<door-list>` goes at the first key. With the drawn keys up a dialog fits in the room above them and scrolls (`.modal.kb-up`), its styles reset when it closes (it kept `min-height: 0` before). Report Doubts 30 to 34 answered; AGENTS log 66.
+- **Why:** Marco's answers to the accessibility Doubts: "Back to" at the top of the page with "Create an account" under it; the error cleared while typing; the dialog scrolls when it must (keys up, no room) and not otherwise; it may move above the phone when needed; large text left as is for now.
+- **Do not:** go back to the arrow alone beside the title.
+
 ## 2026-12-12 20:01
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/components/phone-keyboard.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/Accessibility_report.md`
