@@ -959,7 +959,7 @@ when-pick { display: block; margin: 0 0 var(--space-1); }
 .modal .when-day-step { display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #000000; }
 .when-day-step svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .when-day-step[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
-.modal button.when-reset { display: flex; width: max-content; margin: var(--space-2) auto; }
+.modal button.when-reset { display: flex; justify-content: center; width: 100%; margin: var(--space-2) 0; padding-left: 0; padding-right: 0; text-align: center; } /* in the middle (Marco, 2026-12-14) */
 .when-actions { display: flex; gap: var(--space-3); }
 .when-actions .button { flex: 1 1 0; margin: 0; }
 .drawer-when { margin: var(--space-1) 0 0; }

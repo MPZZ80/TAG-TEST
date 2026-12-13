@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:14
+
+- **Files:** `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The drawer without a start now says "If you need directions, share your position or search for a starting point in the field above." (and the refusal message points to the same field); "Reset to now" in the When dialog sits in the middle, as wide as the dialog.
+- **Why:** Marco: a message like "if you need indications share your position or search for a starting point in the field above"; Reset to now in the middle.
+
 ## 2026-12-14 00:12
 
 - **Files:** `05_Prototype/components/when-pick.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
