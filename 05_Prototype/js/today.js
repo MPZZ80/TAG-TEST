@@ -67,7 +67,8 @@
       map.route(e.detail.way ? e.detail.way.route : null);
     });
     main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
-    main.addEventListener("when-change", function (e) { if (drawer && drawer.when) drawer.when(e.detail); });
+    // A day or hour chosen: the ways found again for it (common.js moves them), the destination kept.
+    main.addEventListener("when-change", function () { location.href = P.href("today.html", { dest: ends.getAttribute("to") }); });
     // Back from a way opened in the drawer: the destination chosen again (?dest=).
     if (P.params.get("dest")) main.dispatchEvent(new CustomEvent("destination", { detail: { text: P.params.get("dest") } }));
     return;

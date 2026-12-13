@@ -4,7 +4,8 @@
  * Used by: SPEC-01, Today (PG-01), at the top of the map, left of the profile (Marco, 2026-12-13)
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), the day of the scenario
  * Holds: with a trip planned, "Next trip · <day> · <name>", which opens the saved trip (save.html?trip=); with trips saved and none planned, "Saved trips (n)", which opens them in Profile; with none, nothing.
- *   The place for what the commuter should know about that trip before it, such as works on the line (to be designed)
+ *   Under it, what the commuter should know before that trip: the works announced on the railway its way takes
+ *   (`DATA.timing.works`), "Line works from <day>"
  * Reacts to: tapping it
  */
 (function () {
@@ -22,6 +23,13 @@
       if (!next) a.href += "#saved";
       a.classList.add("next-trip");
       a.insertAdjacentHTML("afterbegin", P.icon(next ? "calendar-today" : "star"));
+      // What to know before that trip (Marco, 2026-12-13): works announced on the railway its way takes (timing.js).
+      const way = next && DATA.ways.search.ways.find(function (w) { return w.id === next.t.way; });
+      if (way && DATA.timing && DATA.timing.works && way.route.some(function (p) { return p.line === "rail_vr_mi"; })) {
+        const warn = a.appendChild(P.el("span", "next-warn", P.fill(TD.next_works, { from: DATA.timing.works.from.replace(/^(\w{3})\w*/, "$1") })));
+        warn.insertAdjacentHTML("afterbegin", P.icon("alert"));
+        a.classList.add("has-warn");
+      }
       this.appendChild(a);
     }
   }

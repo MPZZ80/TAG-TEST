@@ -49,7 +49,10 @@
       recenter.setAttribute("aria-label", TD.recenter);
       recenter.insertAdjacentHTML("afterbegin", P.icon("crosshairs-gps"));
 
-      let here = M.here; // where the commuter is: the dataset's, or where the trip under way puts them (`.place`)
+      // Where the commuter is: the real position of the tester when allowed (this visit only), else the dataset's; or
+      // where the trip under way puts them (`.place`).
+      const real = !P.scenario.setup && P.profile.position;
+      let here = (real && P.realHere()) || M.here;
       let z = M.zoom, c = px(here.lat, here.lon, z); // the zoom, and the middle of the view in pixels
       const tiles = {}, self = this;
       let way = null, parts = []; // the stops of the way drawn, if any, and its parts between them, each [lat, lon] in order
@@ -126,6 +129,8 @@
         draw();
       }
       this.place = function (lat, lon) { here = { lat: lat, lon: lon }; draw(); };
+      // Asked again on opening, so that the dot follows the tester; the map moves to it unless a way is drawn.
+      if (real) P.locate(function (h) { here = h; if (!way) c = px(here.lat, here.lon, z); draw(); });
       this.route = function (points) {
         way = points && points.length > 1 ? points : null;
         parts = way ? shape(way) : [];

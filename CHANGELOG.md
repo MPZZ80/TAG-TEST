@@ -4,6 +4,38 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 19:42
+
+- **Files:** `05_Prototype/Accessibility_report.md`, `05_Prototype/css/style.css`, `05_Prototype/components/trip-repeat.js`, `05_Prototype/components/trip-live.js`
+- **Change:** Accessibility pass on the parts added on 2026-12-13 (A11Y-68 to A11Y-74): finished legs of the live view no longer faded (contrast), the errors of the day and month choices focused and tied to their field, the QR row of Tickets wraps at 320px with large text, the Next trip pill with works no longer cuts its text, the row of leg cards a named group. Doubts 35 to 37 for Marco.
+- **Why:** Marco asked to run the accessibility agent on the new components.
+
+## 2026-12-13 19:41
+
+- **Files:** `05_Prototype/components/payment-method.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The card of the step "A way to pay" (and of the set-up) starts empty, with placeholders; Proceed or Save checks the name, the number (13 to 19 digits), the expiry (MM/YY) and the security code (3 or 4 digits), each error under its field; Skip still goes on without.
+- **Why:** Marco: "Metti payment method e lascialo vuoto e fallo compilare all'utente se vuole".
+- **Do not:** prefill the card with the test number again.
+
+## 2026-12-13 19:40
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `AGENTS.md`
+- **Change:** The focus ring shows only when the keyboard is used: `common.js` sets `<html data-input>` to "pointer" on a tap or click and to "keyboard" on Tab, the arrows, Escape, Enter, Space; the style hides the ring on "pointer", on fields and chips too. AGENTS rule 68.
+- **Why:** Marco: the focus showed on the fields even with no keyboard input; take it away when the keyboard is not used.
+
+## 2026-12-13 19:36
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** The scenario Registration clears what was stored only on entering it (a new tab, or coming from another scenario), no longer at every page; a scenario asked for by a link (after registering "none", on logging in the mock commuter) now wins over the one of the page. The steps of the registration are kept as a draft for the visit (no PIN), so a page opened again finds them. Favourite addresses saved on Today are kept even with no registration. With the position allowed at registration, the browser is asked for the real position and the map is centred on it, kept for the visit only (`05_Prototype/components/home-map.js`). AGENTS rule 67, updating 61.
+- **Why:** Marco: remember the choices of a user testing the app, from one screen of the registration to the next, and the addresses and trips saved; with the position allowed, use the real position for that test session only, so the map is not on Verona.
+
+## 2026-12-13 19:27
+
+- **Files:** `05_Prototype/components/trip-book.js`, `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/qr-code.js`, `05_Prototype/html/book.html`, `05_Prototype/js/book.js` (created), `05_Prototype/components/next-trip.js`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/way-list.js`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/tickets.js`, `05_Prototype/html/tickets.html`, `05_Prototype/data/ways.js`, `05_Prototype/data/operators.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Book for <price>" opens Book a trip (PG-24): each leg with its estimated price and what it gives, total, way to pay, "Confirm and pay", then "Booked". Tickets shows the trips booked first: a QR code per leg, big in one tap; for BlaBlaCar the confirmation and "Open in BlaBlaCar". The tab bar is Trips, Tickets, Alerts (Today and Trips in one). "Next trip" says "Line works from Mon 30 Nov" when its way takes the railway with works. The day and hour chosen move the ways (leave after, arrive by; only the car at night). Legs of ways.js get `fare`, `ticket`, `item`.
+- **Why:** Marco: carry out what was left: the booking recap and confirmation, tickets with QR codes, Today and Trips merged in the tab bar, warnings in the banner, results that follow the date and time, and the accessibility check.
+- **Do not:** bring back the yes/no confirmation in place of the booking page, or Today and Trips as two tabs.
+
 ## 2026-12-13 18:51
 
 - **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/saved-trips.js`, `05_Prototype/components/next-trip.js` (created), `05_Prototype/html/save.html`, `05_Prototype/js/save.js` (created), `05_Prototype/components/trip-ends.js`, `05_Prototype/components/trip-repeat.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/profile.js`, `05_Prototype/html/today.html`, `05_Prototype/html/profile.html`, `05_Prototype/data/ways.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`

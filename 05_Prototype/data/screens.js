@@ -26,5 +26,6 @@ DATA.screens = [
   { file: "trips.html", title: "Trips",                     page: "PG-16", specs: "SPEC-17", stage: "Planning" },
   { file: "trip.html", title: "Edit trip",                 page: "PG-22", specs: "SPEC-17", stage: "Planning" },
   { file: "save.html", title: "Save a trip, or a trip saved", page: "PG-23", specs: "SPEC-01", stage: "Planning; from a way of Today" },
+  { file: "book.html", title: "Book a trip", page: "PG-24", specs: "SPEC-01", stage: "Planning; from a way of Today" },
   { file: "alerts.html", title: "Alerts on the usual trip",  page: "PG-13", specs: "SPEC-03", stage: "Before departure, disruption" }
 ];

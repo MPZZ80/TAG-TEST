@@ -137,10 +137,17 @@
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
       }
-      // What the commuter enters, kept while they go back and forth between the steps (Marco, 2026-12-02); not kept after.
+      // What the commuter enters, kept while they go back and forth between the steps (Marco, 2026-12-02), and from one
+      // screen to the next even when the page is opened again (Marco, 2026-12-13): a draft for the visit
+      // (sessionStorage), the PIN left out; gone once registered or when the registration starts again.
       const d = { first: "", last: "", email: "", terms: false, on: false, prefs: { long: [], short: [] }, access: [],
         doors: [],
         channels: [], payment: null, pin: "" };
+      const DRAFT = "commute.reg_draft";
+      if (!edit) { try { Object.assign(d, JSON.parse(sessionStorage.getItem(DRAFT)) || {}); } catch (e) {} }
+      function draft() { if (!edit) { try { sessionStorage.setItem(DRAFT, JSON.stringify(Object.assign({}, d, { pin: "" }))); } catch (e) {} } }
+      addEventListener("pagehide", draft);
+      document.addEventListener("flow-step", draft);
       if (edit) { // what is set up already, to change
         const pr = P.profile;
         Object.assign(d, { first: pr.account.first_name, last: pr.account.last_name, email: pr.account.email, terms: true, on: !!pr.position,
@@ -159,6 +166,8 @@
           channels: d.channels,
           payments: d.payment ? [{ name: d.payment.name, kind: d.payment.kind, first: true }] : []
         });
+        try { sessionStorage.removeItem(DRAFT); } catch (e) {}
+        removeEventListener("pagehide", draft);
         if (edit) toProfile(); else location.href = P.href("today.html", { scenario: "none" });
       }
       // The step after this one; from Profile, Save and back.
@@ -205,11 +214,12 @@
         // Not now: what is lost without it, once, in a dialog over the step, not a page of its own (Marco, 2026-12-02).
         const dialog = card.appendChild(document.createElement("confirm-choice"));
         secondary(A.not_now, function () {
-          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; next(prefs); },
+          dialog.ask(A.position_why_title, A.position_why_text, function () { d.on = true; P.locate(); next(prefs); },
             { note: A.position_why_more, yes: A.allow, no: A.continue_without, onNo: function () { d.on = false; next(prefs); } });
         });
         back(register, 0);
-        button(A.allow, "button", function () { d.on = true; next(prefs); });
+        // Allow: the browser asks for the real position, used on the map for this visit only (Marco, 2026-12-13).
+        button(A.allow, "button", function () { d.on = true; P.locate(); next(prefs); });
       }
       // Steps 3 to 5, the first steps of the set-up, asked here after the position (Marco, 2026-12-02): what the commuter
       // prefers to travel by, what makes a route harder, and the favourite addresses. Every one can be left empty.

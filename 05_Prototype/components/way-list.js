@@ -39,7 +39,7 @@
       if (this.firstChild) return;
       const self = this, means = this.means || { long: P.options.long, short: P.options.short }, only = this.getAttribute("way");
       // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : fits(w, means); }).sort(function (a, b) {
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : !w.night && fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;

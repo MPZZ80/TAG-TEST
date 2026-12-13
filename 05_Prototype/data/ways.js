@@ -11,6 +11,9 @@
  *   searched: what the search found inside another service (ride sharing, shared scooters), and the one chosen
  *   legs minutes and wait_before: each leg's length and the wait before it, for the time axis of the ways found (SPEC-08 rule 10);
  *   legs run: the run of runs.js the leg takes, where the prototype has one (its stops on the trip started, SPEC-01);
+ *   legs fare, ticket, item: the estimated price of the leg when booked, and what booking gives: "qr" a ticket with a QR code in
+ *   Tickets, "app" a booking confirmed by the service and opened in its own app (ride sharing), "spot" paid on the spot in
+ *   the service's app (shared e-scooter); item: what is bought, when it is not a ride (a car park); no fare: nothing to book
  *   legs operator, line, colour: who runs the leg (an id of operators.js), the line name on its badge and the line's colour,
  *   for the chain of means of each way found (SPEC-08 rule 12); a leg with no line shows its minutes instead;
  *   route: approximate points of the way, each with the mode to the next, for its map on Way detail (SPEC-09 rule 6) and on
@@ -33,16 +36,16 @@ DATA.ways = {
       { id: "W1", label: "Car, high-speed train, underground", source: "Schedule",
         modes: ["car", "high_speed", "underground"],
         road: "City roads to Verona Porta Nuova", tolls: [],
-        legs: [{ mode: "car", text: "Car 6 km", minutes: 15 }, { mode: "train", text: "High-speed 9707", run: "HS9707", operator: "trenitalia", line: "FR", colour: "#c8102e", minutes: 73, wait_before: 10 },
-               { mode: "underground", text: "M2", run: "M2-0912", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 14 }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
+        legs: [{ mode: "car", text: "Car 6 km", minutes: 15, fare: "€ 7.30", ticket: "qr", item: "Car park, Verona Porta Nuova, all day" }, { mode: "train", text: "High-speed 9707", run: "HS9707", operator: "trenitalia", line: "FR", colour: "#c8102e", minutes: 73, wait_before: 10, fare: "€ 32.90", ticket: "qr" },
+               { mode: "underground", text: "M2", run: "M2-0912", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 14, fare: "€ 2.20", ticket: "qr" }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "car" }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825, mode: "train", line: "rail_vr_mi" }, { name: "Milano Centrale", lat: 45.4862, lon: 9.2040, mode: "underground" }, { name: "Loreto", lat: 45.4858, lon: 9.2160, mode: "walk" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         dep: "07:20", fare: "€ 42.40", arr_door: "09:23", minutes: 123, price: "€ 42.40 (train 32.90, underground 2.20, car park 7.30)",
         operators: "National rail operator, City transport, Car park operator", back_home: "20:05, with the 18:35 from Centrale",
         fullness: "Seats likely" },
       { id: "W2", label: "Bus, regional train, underground", source: "Schedule",
         modes: ["bus", "regional", "underground"],
-        legs: [{ mode: "bus", text: "Bus 7 km", operator: "atv", line: "11", colour: "#295f84", minutes: 25 }, { mode: "train", text: "Regional 2610", operator: "trenitalia", line: "RV", colour: "#1a6e3a", minutes: 110, wait_before: 10 },
-               { mode: "underground", text: "M2", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 7 }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
+        legs: [{ mode: "bus", text: "Bus 7 km", operator: "atv", line: "11", colour: "#295f84", minutes: 25, fare: "€ 1.70", ticket: "qr" }, { mode: "train", text: "Regional 2610", operator: "trenitalia", line: "RV", colour: "#1a6e3a", minutes: 110, wait_before: 10, fare: "€ 12.25", ticket: "qr" },
+               { mode: "underground", text: "M2", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 7, fare: "€ 2.20", ticket: "qr" }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "bus" }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825, mode: "train", line: "rail_vr_mi" }, { name: "Brescia", lat: 45.5329, lon: 10.2129, mode: "train", line: "rail_vr_mi" }, { name: "Milano Centrale", lat: 45.4862, lon: 9.2040, mode: "underground" }, { name: "Loreto", lat: 45.4858, lon: 9.2160, mode: "walk" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         dep: "07:05", fare: "€ 16.15", arr_door: "09:48", minutes: 163, price: "€ 16.15 (bus 1.70, train 12.25, underground 2.20)",
         operators: "City buses of Verona, Regional rail operator, City transport", back_home: "20:45, with the 18:25 regional",
@@ -58,16 +61,16 @@ DATA.ways = {
         sold_out: true },
       { id: "W4", label: "Bus, coach, underground", source: "Schedule",
         modes: ["bus", "coach", "underground"],
-        legs: [{ mode: "bus", text: "Bus 6 km", operator: "atv", line: "13", colour: "#295f84", minutes: 20 }, { mode: "coach", text: "Coach", operator: "flixbus", minutes: 130, wait_before: 15 },
-               { mode: "underground", text: "M1", operator: "atm", line: "1", colour: "#c8102e", minutes: 10, wait_before: 10 }, { mode: "walk", text: "5 min", minutes: 5 }],
+        legs: [{ mode: "bus", text: "Bus 6 km", operator: "atv", line: "13", colour: "#295f84", minutes: 20, fare: "€ 1.70", ticket: "qr" }, { mode: "coach", text: "Coach", operator: "flixbus", minutes: 130, wait_before: 15, fare: "€ 9.99", ticket: "qr" },
+               { mode: "underground", text: "M1", operator: "atm", line: "1", colour: "#c8102e", minutes: 10, wait_before: 10, fare: "€ 2.20", ticket: "qr" }, { mode: "walk", text: "5 min", minutes: 5 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "bus" }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825, mode: "coach", line: "a4" }, { name: "Brescia", lat: 45.5329, lon: 10.2129, mode: "coach", line: "a4" }, { name: "Lampugnano", lat: 45.4893, lon: 9.1265, mode: "underground" }, { name: "Loreto", lat: 45.4858, lon: 9.2160, mode: "walk" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         dep: "07:05", fare: "€ 13.89", arr_door: "10:15", minutes: 190, price: "€ 13.89 (bus 1.70, coach from 9.99, underground 2.20)",
         operators: "City buses of Verona, Coach operator, City transport", back_home: "21:35, with the 19:00 coach",
         fullness: "Seats likely" },
       { id: "W5", label: "Bus, shared car, underground", source: "Ride-sharing offer",
         modes: ["bus", "ridesharing", "underground"],
-        legs: [{ mode: "bus", text: "Bus 4 km", operator: "atv", line: "21", colour: "#295f84", minutes: 15 }, { mode: "car", text: "BlaBlaCar 150 km", operator: "blablacar", minutes: 110, wait_before: 10 },
-               { mode: "underground", text: "M1", operator: "atm", line: "1", colour: "#c8102e", minutes: 8, wait_before: 7 }, { mode: "walk", text: "5 min", minutes: 5 }],
+        legs: [{ mode: "bus", text: "Bus 4 km", operator: "atv", line: "21", colour: "#295f84", minutes: 15, fare: "€ 1.70", ticket: "qr" }, { mode: "car", text: "BlaBlaCar 150 km", operator: "blablacar", minutes: 110, wait_before: 10, fare: "€ 14.00", ticket: "app" },
+               { mode: "underground", text: "M1", operator: "atm", line: "1", colour: "#c8102e", minutes: 8, wait_before: 7, fare: "€ 2.20", ticket: "qr" }, { mode: "walk", text: "5 min", minutes: 5 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "bus" }, { name: "Verona Sud", lat: 45.4140, lon: 10.9750, mode: "car", line: "a4" }, { name: "Brescia", lat: 45.5329, lon: 10.2129, mode: "car", line: "a4" }, { name: "Lampugnano", lat: 45.4893, lon: 9.1265, mode: "underground" }, { name: "Loreto", lat: 45.4858, lon: 9.2160, mode: "walk" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         searched: { service: "BlaBlaCar", found: 3, pick: "leaves Verona Sud at 07:40, 1 seat left, driver rated 4.8" },
         dep: "07:15", fare: "€ 17.90", arr_door: "09:50", minutes: 155, price: "€ 17.90 (bus 1.70, shared car 14.00 set by the driver, underground 2.20)",
@@ -85,8 +88,8 @@ DATA.ways = {
       // a shared e-scooter found inside its own service, to the station: a leg inside the city (e_scooter, modes.js)
       { id: "W7", label: "E-scooter, regional train, tram", source: "Schedule; e-scooter from the sharing service",
         modes: ["e_scooter", "regional", "tram"],
-        legs: [{ mode: "scooter", text: "E-scooter 3 km", operator: "lime", minutes: 12 }, { mode: "train", text: "Regional 2612", operator: "trenitalia", line: "RV", colour: "#1a6e3a", minutes: 110, wait_before: 8 },
-               { mode: "tram", text: "Tram 5", operator: "atm", line: "5", colour: "#b35f0b", minutes: 15, wait_before: 10 }, { mode: "walk", text: "4 min", minutes: 5 }],
+        legs: [{ mode: "scooter", text: "E-scooter 3 km", operator: "lime", minutes: 12, fare: "about € 3.50", ticket: "spot" }, { mode: "train", text: "Regional 2612", operator: "trenitalia", line: "RV", colour: "#1a6e3a", minutes: 110, wait_before: 8, fare: "€ 12.25", ticket: "qr" },
+               { mode: "tram", text: "Tram 5", operator: "atm", line: "5", colour: "#b35f0b", minutes: 15, wait_before: 10, fare: "€ 2.20", ticket: "qr" }, { mode: "walk", text: "4 min", minutes: 5 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "scooter" }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825, mode: "train", line: "rail_vr_mi" }, { name: "Brescia", lat: 45.5329, lon: 10.2129, mode: "train", line: "rail_vr_mi" }, { name: "Milano Centrale", lat: 45.4862, lon: 9.2040, mode: "tram" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         searched: { service: "Lime", found: 4, pick: "an e-scooter 200 m from home, 80% charged" },
         dep: "06:55", arr_door: "09:35", minutes: 160, fare: "€ 17.95", price: "€ 17.95 (shared e-scooter about 3.50, train 12.25, tram 2.20)",

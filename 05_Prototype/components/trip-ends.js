@@ -64,7 +64,8 @@
       show();
       const ok = dialog.appendChild(P.el("button", "button", TD.update));
       ok.type = "button";
-      let chosen = { when: "now" };
+      let chosen = P.when(); // kept for the visit: the ways, their detail and booking follow it
+      if (chosen.when !== "now") { radios.forEach(function (r) { r.checked = r.value === chosen.when; }); date.value = chosen.date; time.value = chosen.time; show(); }
       function label() {
         when.textContent = "";
         when.insertAdjacentHTML("afterbegin", P.icon("clock-time-four"));
@@ -77,6 +78,7 @@
       ok.addEventListener("click", function () {
         const k = radios.find(function (r) { return r.checked; }).value;
         chosen = k === "now" ? { when: "now" } : { when: k, date: date.value || DATA.clock.iso, time: time.value || P.scenario.now };
+        P.setWhen(chosen);
         label();
         dialog.close();
         self.dispatchEvent(new CustomEvent("when-change", { bubbles: true, detail: chosen }));

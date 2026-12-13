@@ -236,6 +236,10 @@ input[type="checkbox"], input[type="radio"] { flex: none; accent-color: var(--co
 .phone :focus-visible { outline-color: var(--colour-phone-text); }
 /* A heading that takes the focus by script after a step changes (tabindex=-1) is not a control: no ring (WCAG 2.4.7 asks it of controls; A11Y-52). */
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }
+/* The ring only when the keyboard is used (Marco, 2026-12-13): after a tap or a click (<html data-input="pointer">, set by
+   common.js) no ring, on fields too; a key that moves the focus brings it back (WCAG 2.4.7 asks it for the keyboard). */
+html[data-input="pointer"] :focus-visible, html[data-input="pointer"] input[type="time"]:focus,
+html[data-input="pointer"] .chip:has(input:focus-visible) { outline: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
 .actions > a { display: inline-flex; align-items: center; min-height: var(--target); } /* a link beside the buttons, as tall as they are (WCAG 2.5.8) */
 
@@ -954,7 +958,7 @@ trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; displa
 .live-card.wl-ride::after { display: none; }
 .live-card > p { margin: 0; }
 .live-count { font-size: var(--size-small); color: var(--colour-muted); }
-.live-done { opacity: 0.7; }
+/* A leg done is told by its badge "Completed", not faded: at 0.7 its grey text fell to 2.8:1 (1.4.3, A11Y-68). */
 .live-more { margin-top: var(--space-2); }
 .live-more > summary { min-height: var(--target); display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .live-nav { display: flex; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
@@ -982,3 +986,35 @@ trip-save trip-repeat { display: block; }
 .saved-trip > p { margin: 0; }
 .saved-name { font-weight: 600; }
 .saved-actions { display: flex; gap: var(--space-3); margin-top: var(--space-2); }
+
+/* The works on the line under "Next trip" (Marco, 2026-12-13): a second line in the pill, its corners less round. */
+.next-trip.has-warn { flex-wrap: wrap; row-gap: 0; padding: var(--space-1) var(--space-3); border-radius: 1.25rem; white-space: normal; overflow: visible; overflow-wrap: anywhere; } /* never cut with large text (1.4.4, A11Y-71) */
+.next-warn { text-decoration: none; display: flex; align-items: center; gap: var(--space-1); flex-basis: 100%; color: #8a4b00; font-weight: 400; }
+.next-warn svg { width: 1rem; height: 1rem; }
+
+/* Book a trip (PG-24): what is booked, leg by leg, the total, the way to pay; then booked. */
+.book-page > h1 { margin-top: var(--space-2); }
+trip-book way-list { display: block; border-bottom: 1px solid #767676; }
+.book-h { margin: var(--space-4) 0 var(--space-2); font-size: 1.125rem; text-transform: none; }
+.book-legs, .booked-legs, .book-done-list { list-style: none; margin: 0; padding: 0; }
+.book-leg, .booked-leg { padding: var(--space-3) 0; border-bottom: 1px solid var(--colour-line); }
+.book-leg p, .booked-leg p { margin: var(--space-1) 0 0; }
+.book-leg-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.book-price { font-weight: 600; white-space: nowrap; }
+.book-gives { font-size: var(--size-small); }
+.book-total { display: flex; justify-content: space-between; margin: var(--space-3) 0 var(--space-1); font-size: 1.125rem; }
+.book-pay { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.book-pay svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; }
+.book-done { text-align: center; padding-top: var(--space-5); }
+.book-done-icon { width: 4rem; height: 4rem; fill: var(--colour-ok); }
+.book-done-list li { padding: var(--space-1) 0; }
+
+/* The tickets booked here, on Tickets: a small QR code by "Show ticket", big in a dialog. */
+.booked-title { margin: var(--space-3) 0 var(--space-2); text-transform: none; }
+.booked-trip h3 { margin: 0; }
+.booked-qr-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-2); } /* Show ticket goes under the code with large text (1.4.10, A11Y-70) */
+qr-code { display: block; width: 4.5rem; height: 4.5rem; flex: none; }
+qr-code svg { display: block; width: 100%; height: 100%; }
+.booked-leg .button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; margin-left: var(--space-1); vertical-align: middle; }
+.qr-dialog { text-align: center; }
+.qr-dialog qr-code.qr-big { width: min(16rem, 70vw); height: min(16rem, 70vw); margin: var(--space-3) auto; }

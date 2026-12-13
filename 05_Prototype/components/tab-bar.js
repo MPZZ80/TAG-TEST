@@ -9,7 +9,7 @@
   const P = Proto, T = P.T;
 
   // One icon per section, 24 × 24, in the colour of the label.
-  const ICONS = { "today.html": "calendar-today", "trips.html": "map-marker-path", "tickets.html": "ticket-confirmation", "alerts.html": "bell" };
+  const ICONS = { "today.html": "map-marker-path", "tickets.html": "ticket-confirmation", "alerts.html": "bell" };
 
   // <tab-bar>: the sections of the product, always at the bottom; in the mobile view, under it, the phone's home indicator.
   class TabBar extends HTMLElement {

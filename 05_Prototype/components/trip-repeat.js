@@ -85,7 +85,8 @@
       };
       // The error of the part chosen, right under it (Style.md, AGENTS 58), gone at the next change.
       let error = null;
-      function clear() { if (error) { error.remove(); error = null; } perWeek.removeAttribute("aria-invalid"); }
+      let described = null; // the control the error is tied to and focused (A11Y-69)
+      function clear() { if (error) { error.remove(); error = null; } perWeek.removeAttribute("aria-invalid"); if (described) { described.removeAttribute("aria-describedby"); described = null; } }
       box.addEventListener("input", clear);
       box.addEventListener("change", clear);
       this.check = function () {
@@ -97,7 +98,11 @@
         if (!why) return true;
         error = parts[v.kind].appendChild(P.el("p", "field-error", why));
         error.id = "repeat-error";
-        if (v.kind === "week") { perWeek.setAttribute("aria-invalid", "true"); perWeek.setAttribute("aria-describedby", error.id); perWeek.focus(); }
+        if (v.kind === "week") perWeek.setAttribute("aria-invalid", "true");
+        // The focus and the error on the first control of the part at fault, so that it is seen and read (3.3.1, 4.1.3, A11Y-69).
+        described = v.kind === "week" ? perWeek : parts[v.kind].querySelector("input");
+        described.setAttribute("aria-describedby", error.id);
+        described.focus();
         return false;
       };
     }

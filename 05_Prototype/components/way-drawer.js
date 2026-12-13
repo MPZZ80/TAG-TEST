@@ -9,8 +9,8 @@
  *   ticked (Marco, 2026-12-13); the ways found, <way-list>
  *   With the attribute `way` (an id), that way in place of the list (Way detail opened from Today): "← Back to results"
  *   above the drawer, the card of the way (<way-list> with `way`), the way step by step (<way-legs>), then "Start the
- *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html) and "Book for <price>",
- *   asked first (<confirm-choice>; nothing is paid)
+ *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html) and "Book for <price>"
+ *   (book.html, what is booked leg by leg, then pay)
  * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites" and
  *   "Delete from favourites", which add the destination to the favourites or take it away for the visit (with a
  *   registration, in it), with a banner at the top that says so; "Done" of Options, which finds the ways again with the
@@ -57,10 +57,6 @@
     legs.way = w;
     body.appendChild(legs);
     const ctas = body.appendChild(P.el("div", "actions actions-stack drawer-ctas"));
-    const status = body.appendChild(P.el("p", "notice"));
-    status.setAttribute("role", "status");
-    status.hidden = true;
-    const confirm = body.appendChild(document.createElement("confirm-choice"));
     const price = w.price ? w.price.split(" (")[0] : null;
     if (!w.sold_out) {
       // Start the trip: no question, the trip under way at once (Marco, 2026-12-13); kept in the history if not saved.
@@ -71,11 +67,9 @@
       save.classList.add("button", "button-secondary");
     }
     if (!w.sold_out && !w.not_bookable && price) {
-      const book = ctas.appendChild(P.el("button", "button button-secondary", P.fill(P.T.tickets.book_button, { price: price })));
-      book.type = "button";
-      book.addEventListener("click", function () {
-        confirm.ask(P.fill(P.T.tickets.book_q, { way: w.label, price: price }), P.T.tickets.book_confirm, function () { status.hidden = false; status.textContent = P.T.tickets.booked; });
-      });
+      // Book: a page of its own, what is booked leg by leg, then pay (Marco, 2026-12-13).
+      const book = ctas.appendChild(P.link("book.html", P.fill(P.T.tickets.book_button, { price: price }), { way: w.id, dest: to }));
+      book.classList.add("button", "button-secondary");
     }
   }
 
@@ -96,11 +90,9 @@
       body.appendChild(P.el("h2", "drawer-title", to));
       // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
       const whenNote = body.appendChild(P.el("p", "meta drawer-when"));
-      whenNote.hidden = true;
-      this.when = function (c) {
-        whenNote.hidden = c.when === "now";
-        if (c.when !== "now") whenNote.textContent = P.fill(TD.when_note, { when: TD.when[c.when] + " " + c.time + " · " + P.dayName(new Date(c.date + "T12:00:00")) });
-      };
+      const c = P.when();
+      whenNote.hidden = c.when === "now";
+      if (c.when !== "now") whenNote.textContent = P.fill(TD.when_note, { when: TD.when[c.when] + " " + c.time + " · " + P.dayName(new Date(c.date + "T12:00:00")) });
       const actions = body.appendChild(P.el("div", "drawer-actions"));
 
       // Save to favourites, or take away; a banner at the top says what was done, then goes (role status, read aloud).
@@ -125,8 +117,8 @@
         timer = setTimeout(function () { banner.hidden = true; }, 3000);
       }
       function keep(doors) {
-        P.profile.doors = doors; // for the visit; with a registration, kept with it (SPEC-01, Account and first opening)
-        if (P.registered) { P.registered.doors = doors.slice(); P.saveRegistration(P.registered); }
+        P.profile.doors = doors; // kept in this browser with the registration, or alone if there is none (Marco, 2026-12-13)
+        if (!P.scenario.setup) P.saveRegistration(Object.assign({}, P.registered || {}, { doors: doors.slice() }));
       }
       save.addEventListener("click", function () {
         const d = fav();

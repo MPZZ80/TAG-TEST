@@ -30,6 +30,11 @@
   // in the colour of the text (Marco, 2026-11-30, AGENTS.md 55). The path of each SVG file, copied here so that the
   // pages work without a server. To add one, copy the "d" of assets/icons/mdi/<name>.svg under its name.
   const ICONS = {
+    "check-circle": "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z",
+    "qrcode": "M3,11H5V13H3V11M11,5H13V9H11V5M9,11H13V15H11V13H9V11M15,11H17V13H19V11H21V13H19V15H21V19H19V21H17V19H13V21H11V17H15V15H17V13H15V11M19,19V15H17V19H19M15,3H21V9H15V3M17,5V7H19V5H17M3,3H9V9H3V3M5,5V7H7V5H5M3,15H9V21H3V15M5,17V19H7V17H5Z",
+    "open-in-new": "M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z",
+    "credit-card": "M20 4H4A2 2 0 0 0 2 6V18A2 2 0 0 0 4 20H20A2 2 0 0 0 22 18V6A2 2 0 0 0 20 4M20 11H4V8H20Z",
+    "alert": "M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z",
     "walk": "M14.12,10H19V8.2H15.38L13.38,4.87C13.08,4.37 12.54,4.03 11.92,4.03C11.74,4.03 11.58,4.06 11.42,4.11L6,5.8V11H7.8V7.33L9.91,6.67L6,22H7.8L10.67,13.89L13,17V22H14.8V15.59L12.31,11.05L13.04,8.18M14,3.8C15,3.8 15.8,3 15.8,2C15.8,1 15,0.2 14,0.2C13,0.2 12.2,1 12.2,2C12.2,3 13,3.8 14,3.8Z",
     "train": "M12,2C8,2 4,2.5 4,6V15.5A3.5,3.5 0 0,0 7.5,19L6,20.5V21H8.23L10.23,19H14L16,21H18V20.5L16.5,19A3.5,3.5 0 0,0 20,15.5V6C20,2.5 16.42,2 12,2M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M11,10H6V6H11V10M13,10V6H18V10H13M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17Z",
     "subway-variant": "M18,11H13V6H18M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17M11,11H6V6H11M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M12,2C7.58,2 4,2.5 4,6V15.5A3.5,3.5 0 0,0 7.5,19L6,20.5V21H18V20.5L16.5,19A3.5,3.5 0 0,0 20,15.5V6C20,2.5 16.42,2 12,2Z",
@@ -66,6 +71,16 @@
     return '<svg viewBox="0 0 24 24"' + (cls ? ' class="' + cls + '"' : "") + ' aria-hidden="true" focusable="false"><path d="' + (ICONS[name] || "") + '"/></svg>';
   }
 
+  // The focus ring only for the keyboard (Marco, 2026-12-13): <html data-input> says how the tester last moved, "pointer"
+  // (a tap or a click, to start) or "keyboard" (Tab, the arrows, Escape, Enter or Space); the CSS hides the ring on
+  // "pointer". Typing letters in a field does not change it.
+  const root = document.documentElement;
+  root.dataset.input = "pointer";
+  addEventListener("pointerdown", function () { root.dataset.input = "pointer"; }, true);
+  addEventListener("keydown", function (e) {
+    if (/^(Tab|Arrow|Escape|Enter| $|Home|End|Page)/.test(e.key)) root.dataset.input = "keyboard";
+  }, true);
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -76,7 +91,7 @@
   // The address of another screen, keeping what the configurator set and the chosen alternative.
   function href(file, extra) {
     const q = new URLSearchParams(extra || {});
-    q.set("scenario", scenarioKey);
+    if (!q.has("scenario")) q.set("scenario", scenarioKey); // a scenario asked for wins: after registering, "none"
     ["at", "day", "signal", "view"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
     if (params.get("choice") && !q.has("choice") && !(extra && extra.nochoice)) q.set("choice", params.get("choice"));
     q.delete("nochoice");
@@ -269,10 +284,14 @@
 
   // What was entered at registration, kept in this browser (localStorage) so that the other pages show it (Marco,
   // 2026-12-02). Choosing the scenario Registration starts again from nothing; logging in uses the mock commuter.
-  const REG_KEY = "commute.registration";
+  // From nothing only on entering it (Marco, 2026-12-13: what is chosen is remembered from one screen to the next):
+  // when the page before was of another scenario, or the test starts in a new tab; not at every page of the registration.
+  const REG_KEY = "commute.registration", LAST_KEY = "commute.scenario";
+  let fresh = false;
+  try { fresh = scenarioKey === "registration" && sessionStorage.getItem(LAST_KEY) !== "registration"; sessionStorage.setItem(LAST_KEY, scenarioKey); } catch (e) {}
   let registered = null;
   try { registered = JSON.parse(localStorage.getItem(REG_KEY)); } catch (e) { registered = null; }
-  if (scenarioKey === "registration") { try { localStorage.removeItem(REG_KEY); } catch (e) {} registered = null; }
+  if (fresh) { try { localStorage.removeItem(REG_KEY); sessionStorage.removeItem("commute.reg_draft"); } catch (e) {} registered = null; }
   function saveRegistration(data) { try { localStorage.setItem(REG_KEY, JSON.stringify(data)); } catch (e) {} }
   // The profile the pages read: the mock commuter's once set up; with nothing set up, what was registered, or nothing.
   const mock = DATA.profile, r = registered || {};
@@ -283,6 +302,19 @@
     account: r.account || mock.account, preferences: r.preferences || { long: [], short: [] }, access: r.access || [],
     doors: r.doors || [], channels: r.channels || [], position: !!r.position, payments: r.payments || []
   };
+  // The real position of the tester, once the position is allowed at registration (Marco, 2026-12-13: not always Verona):
+  // asked to the browser, kept only for this visit (sessionStorage), never with the registration. Without it, or refused,
+  // the mock position of map.js.
+  const HERE_KEY = "commute.here";
+  function realHere() { try { return JSON.parse(sessionStorage.getItem(HERE_KEY)); } catch (e) { return null; } }
+  function locate(done) {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      const h = { lat: p.coords.latitude, lon: p.coords.longitude };
+      try { sessionStorage.setItem(HERE_KEY, JSON.stringify(h)); } catch (e) {}
+      if (done) done(h);
+    }, function () {}, { maximumAge: 60000, timeout: 10000 });
+  }
   // The trips saved from a way found (Marco, 2026-12-13: "Save to your trips"), kept in this browser as the registration:
   // [{id, way, to, name, repeat}]; repeat as the trips of profile.js, or {kind: "month", month_days[]}.
   const TRIPS_KEY = "commute.trips";
@@ -296,7 +328,7 @@
     const list = [item].concat(history().filter(function (h) { return !(h.way === item.way && h.to === item.to); })).slice(0, 20);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
   }
-  if (scenarioKey === "registration") { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {} }
   // The next day a saved trip is made, from the day of the scenario on (today included); null when it is not known
   // (some days a week, not always the same).
   function nextDay(r) {
@@ -312,6 +344,39 @@
     return null;
   }
   function dayName(d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
+
+  // When the commuter leaves, chosen under From and To on Today (Marco, 2026-12-13): {when: "now"} or {when: "leave_after"
+  // or "arrive_by", date, time}; kept for the visit (sessionStorage), so that the ways, their detail and booking agree.
+  const WHEN_KEY = "commute.when";
+  function when() { try { return JSON.parse(sessionStorage.getItem(WHEN_KEY)) || { when: "now" }; } catch (e) { return { when: "now" }; } }
+  function setWhen(c) { try { if (c.when === "now") sessionStorage.removeItem(WHEN_KEY); else sessionStorage.setItem(WHEN_KEY, JSON.stringify(c)); } catch (e) {} }
+  // The ways of the mock data moved to the time chosen: leaving after it, the earliest way leaves at it; arriving by it, the
+  // latest way arrives at it. At night (23:00 to 05:30) no train, bus or underground runs: those ways are marked `night`
+  // and left out of the list. shortcut: one shift for every way and no other weekday; real timetables replace it.
+  const whenNow = when();
+  if (DATA.ways && whenNow.when !== "now") {
+    const mm = function (s) { const p = s.split(":"); return +p[0] * 60 + +p[1]; };
+    const hm = function (n) { n = ((n % 1440) + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0"); };
+    const ws = DATA.ways.search.ways, t = mm(whenNow.time);
+    const off = whenNow.when === "leave_after" ? t - Math.min.apply(null, ws.map(function (w) { return mm(w.dep); }))
+      : t - Math.max.apply(null, ws.map(function (w) { return mm(w.arr_door); }));
+    ws.forEach(function (w) {
+      const d = ((mm(w.dep) + off) % 1440 + 1440) % 1440;
+      w.dep = hm(mm(w.dep) + off);
+      w.arr_door = hm(mm(w.arr_door) + off);
+      w.night = (d >= 1380 || d < 330) && w.legs.some(function (l) { return ["train", "bus", "coach", "underground", "tram"].indexOf(l.mode) !== -1; });
+      w.legs.forEach(function (l) { delete l.run; }); // the runs of runs.js are those of 07:45: not this hour
+    });
+  }
+  // The day the ways are for: the day chosen, or today.
+  function whenDay() { return whenNow.when === "now" ? DATA.clock.iso : whenNow.date; }
+
+  // The tickets booked in the product (Marco, 2026-12-13), kept in this browser as the trips saved: [{id, way, to, day, dep,
+  // legs[{text, operator, line, colour, fare, ticket, item, dep, arr, from, to, code}], total, paid}].
+  const BOOKED_KEY = "commute.booked";
+  function booked() { try { return JSON.parse(localStorage.getItem(BOOKED_KEY)) || []; } catch (e) { return []; } }
+  function addBooked(b) { try { localStorage.setItem(BOOKED_KEY, JSON.stringify([b].concat(booked()))); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); sessionStorage.removeItem(HERE_KEY); } catch (e) {} }
 
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
   const options = {
@@ -329,5 +394,6 @@
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
-    savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory };
+    savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
+    realHere: realHere, locate: locate, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

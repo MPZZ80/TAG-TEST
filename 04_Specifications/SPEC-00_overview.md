@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 18:51
+date: 2026-12-13 19:27
 method: synthesis
 status: draft
 grade: n/a
@@ -127,6 +127,9 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<trip-save>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<saved-trips>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<next-trip>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<trip-book>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<booked-tickets>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-10](SPEC-10_tickets-that-work-when-needed.md) |
+| `<qr-code>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<leg-timing>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<change-tightness>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<works-note>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
@@ -190,7 +193,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 
 ## Pages
 
-One row per page of the information architecture proposed in [SPEC-01](SPEC-01_foundation.md) (a proposal, to be decided). Navigation: a tab bar always at the bottom with Today, Trips, Tickets, Alerts; Ways and Set-up are reached from Trips.
+One row per page of the information architecture proposed in [SPEC-01](SPEC-01_foundation.md) (a proposal, to be decided). Navigation: a tab bar always at the bottom with Trips (the map of the start page, Today and Trips in one since 2026-12-13), Tickets, Alerts; Ways and Set-up are reached from Trips.
 
 | Page | What it is for | Reached from | Specifications |
 | --- | --- | --- | --- |
@@ -216,6 +219,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-21 **Profile** | Everything entered at registration and in the set-up, each changed in the set-up | The profile icon at the top right of every page | [SPEC-01](SPEC-01_foundation.md) |
 | PG-22 **Edit trip** | One trip: its name, its way and how often, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) |
 | PG-23 **Save a trip** | One way kept among the trips, with a name and a day or a repeat if wanted; a trip saved opened to plan, start or delete it | "Save to your trips" on Way detail; a saved trip in Profile; "Next trip" on Today | [SPEC-01](SPEC-01_foundation.md) |
+| PG-24 **Book a trip** | One way booked leg by leg, estimated prices, one payment; then its tickets in Tickets | "Book for <price>" on Way detail opened from Today | [SPEC-01](SPEC-01_foundation.md) |
 | PG-17 **Alternative** | One way to replace a leg that is late or cancelled: details, a sketch of its route, the trip as it would become, the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 
 ## User stories and specifications

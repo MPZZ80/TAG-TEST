@@ -51,6 +51,7 @@
 
       const track = this.appendChild(P.el("div", "live-track"));
       track.tabIndex = 0; // moved with the arrow keys too (a scroller)
+      track.setAttribute("role", "group"); // a name needs a role (4.1.2, A11Y-72)
       track.setAttribute("aria-label", TD.live_legs);
       let t = min(w.dep);
       const cards = w.legs.map(function (l, n) {
