@@ -6,6 +6,13 @@ This file only tracks file history. It is not a source for the project's analysi
 
 ## 2026-12-14 00:38
 
+- **Files:** `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/js/tickets.js`, `05_Prototype/data/tickets.js`, `05_Prototype/data/operators.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Tickets opens on "Your trips": one card per trip with tickets (day, destination, from → to, means, number of tickets and total), two trips planned in the mock data (Verona – Milan on Thu 19 Nov, Turin – Venice on Tue 24 Nov) plus those booked here. A card opens the trip (`?trip=`; a single trip opens at once): one card per leg with its ticket and price (the bus to the station, the train, the local transport at the destination); a leg's card opens its QR code big. "See your tickets" after booking opens that trip.
+- **Why:** Marco: in Tickets see the trips being made, with date, destination and number of tickets; a trip opens the single tickets of each leg with their price; a ticket opens its QR code; with only one trip, its detail at once. He had asked for it before.
+- **Do not:** go back to one flat list "Booked here" with every leg of every trip.
+
+## 2026-12-14 00:38
+
 - **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** The real position is asked to the browser once, then kept in this browser (`commute.here` moved from sessionStorage to localStorage, cleared on entering the scenario Registration); later pages use it and refresh it only in silence when the permission is already granted.
 - **Why:** Marco: the browser kept asking whether to share the position; once must be enough.
