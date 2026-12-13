@@ -22,7 +22,7 @@ DATA.map = {
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
   ],
   // The hue of the whole map, its light and dark kept (CSS mix-blend-mode: color). For example "#3b6ea8" for blue.
-  tint: "#3b6ea8", // blue (Marco, 2026-12-13)
+  tint: "",
   credit: "© Esri, HERE, Garmin, © OpenStreetMap contributors",
   zoom: 16,
   here: { lat: 45.4386, lon: 10.9925, place: "Verona, Piazza Bra" }

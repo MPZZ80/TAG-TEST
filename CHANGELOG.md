@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 17:03
+
+- **Files:** `05_Prototype/data/map.js`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
+- **Change:** the map of Today is grey again (`tint: ""`).
+- **Why:** Marco: "Riportala in grigio".
+- **Do not:** tint the map blue.
+
 ## 2026-12-13 17:02
 
 - **Files:** `05_Prototype/data/map.js`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
