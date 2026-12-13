@@ -315,10 +315,12 @@
       if (done) done(h);
     }, function () {}, { maximumAge: 60000, timeout: 10000 });
   }
-  // The way on the map from the tester's real position to the destination (Marco, 2026-12-13: not from Verona, the
-  // tester may be anywhere): a gentle arc between the two, in the colour of the way's longest ride. Null without a real
-  // position, or when the destination cannot be placed. shortcut: an arc, not a road or a railway; the legs, times and
-  // stops stay those of the mock ways.
+  // The way on the map, ending at the destination chosen (Marco, 2026-12-14: the map goes to the destination), starting
+  // from the tester's real position when there is one (Marco, 2026-12-13: the tester may not be in Verona), else from
+  // the start of the mock way. A destination where the mock way stops: the way up to there, along its railway or road;
+  // anywhere else, a gentle arc, in the colour of the way's longest ride. Null when the destination cannot be placed
+  // (the mock way is drawn as it is). shortcut: an arc, not a road or a railway; the legs, times and stops stay those
+  // of the mock ways.
   function placeOf(text) {
     const parts = (text || "").split(","), name = parts[0].trim(), city = parts[parts.length - 1].trim();
     let found = null;
@@ -326,8 +328,14 @@
     return found || (DATA.map && DATA.map.cities && DATA.map.cities[city]) || null;
   }
   function realRoute(w, to) {
-    const h = !scenario.setup && profile.position && realHere(), d = placeOf(to);
-    if (!h || !d || !w) return null;
+    const d = placeOf(to), real = !scenario.setup && profile.position && realHere();
+    if (!d || !w) return null;
+    if (!real) {
+      const k = w.route.indexOf(d);
+      if (k === w.route.length - 1) return null;
+      if (k > 0) return w.route.slice(0, k + 1);
+    }
+    const h = real || w.route[0];
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     const main = rides.reduce(function (a, b) { return (b.minutes || 0) > (a.minutes || 0) ? b : a; }, rides[0] || { mode: "car" });
     const dx = d.lon - h.lon, dy = d.lat - h.lat, arc = [];

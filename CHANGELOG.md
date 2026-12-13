@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:03
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/way.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The way on the map always ends at the destination chosen, so the map moves there: up to that stop along the railway when the mock way stops there, else an arc from the start of the mock way (or from the real position) to the destination's station or city centre. Before, without a real position, the map always showed the mock Verona–Milan way.
+- **Why:** Marco: after choosing the destination in Search destination, the map should move to the destination.
+
 ## 2026-12-13 23:55
 
 - **Files:** `05_Prototype/components/home-map.js`, `05_Prototype/data/map.js`, `05_Prototype/data/map_style.js` (created), `05_Prototype/data/map_glyphs.js` (created), `05_Prototype/assets/vendor/maplibre-gl/` (created), `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/assets/README.md`, `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
