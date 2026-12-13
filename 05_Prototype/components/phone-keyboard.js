@@ -9,7 +9,8 @@
  *   in a dialog, the dialog fits in the room above the keys and scrolls, so that the field, its error and its
  *   suggestions stay above the keys, also as the commuter types (A11Y-62);
  *   tapping a key, which types into that field (the computer's keyboard works too); "123" and "ABC", which switch
- *   between letters and numbers. Not shown in the app view, for tests on a real phone: the system keyboard comes up.
+ *   between letters and numbers. Not shown in the app view, nor on a real phone or tablet
+ *   (a touch screen with no hover), where the system keyboard comes up: only on a desktop browser (Marco, 2026-12-13).
  */
 (function () {
   const P = Proto;
@@ -64,9 +65,12 @@
 
   // Shows the keyboard while `input` has the focus, at the bottom of the phone of the mobile view (Marco, 2026-12-12:
   // in the browser's phone emulation too, which has no system keyboard; not in the app view, where the phone has one).
+  // A real phone or tablet (a touch screen with no hover) brings up its own keyboard: the drawn one only on a desktop
+  // browser (Marco, 2026-12-13; the browser's phone emulation counts as a phone now).
+  const touch = navigator.maxTouchPoints > 0 && matchMedia("(hover: none)").matches;
   P.keyboard = function (input, on) {
     const device = document.querySelector(".device");
-    if (!device || P.view !== "mobile") return;
+    if (!device || P.view !== "mobile" || touch) return;
     if (!board) { board = document.createElement("phone-keyboard"); board.hidden = true; }
     target = on ? input : null;
     board.hidden = !on;

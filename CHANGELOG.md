@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 23:29
+
+- **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The drawn phone keyboard shows only on a desktop browser: on a touch screen with no hover (a real phone or tablet, and the browser's phone emulation) it is not drawn, and the system keyboard comes up, on the PIN screen too.
+- **Why:** Marco: on mobile the system keyboard really comes up, so the fake one on the PIN screen goes; the fake keyboard only on a desktop browser.
+- **Do not:** draw the keyboard on a real phone again.
+
 ## 2026-12-13 19:47
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
