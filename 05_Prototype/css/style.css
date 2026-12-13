@@ -406,6 +406,9 @@ way-chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spac
 .way-lane, .way-axis { grid-column: 1 / -1; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .way-lane::-webkit-scrollbar, .way-axis::-webkit-scrollbar { display: none; }
 .way-lane { margin-top: var(--space-2); }
+.tl-hint { grid-column: 1 / -1; display: flex; align-items: center; gap: 2px; margin: var(--space-1) 0 0; font-size: var(--size-caption); color: var(--colour-muted); } /* invites to explore the timeline (Marco, 2026-12-14) */
+.tl-hint[hidden] { display: none; }
+.tl-hint svg { width: 1rem; height: 1rem; fill: currentColor; }
 .way-note { grid-column: -2 / -1; }
 .way-track { position: relative; }
 .way-lane .way-track::before { content: ""; position: absolute; left: 0; top: 50%; width: var(--lead, 0); border-top: 2px dotted var(--colour-line); }

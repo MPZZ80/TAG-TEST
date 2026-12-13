@@ -577,6 +577,7 @@ DATA.ui_text = {
     searched: "Searched in {service}: {found} found; this one {pick}.",
     choose: "Choose",
     fare_unknown: "price unknown",
+    timeline_hint: "Swipe to explore the timeline",
     toll: "{road}: {needs}, {cost}",
     no_toll: "No tolls",
     toll_unknown: "Tolls unknown",

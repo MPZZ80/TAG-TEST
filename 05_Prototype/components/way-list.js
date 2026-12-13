@@ -8,7 +8,8 @@
  * Holds: every way that fits the means kept, in one list (no tabs, Marco, 2026-12-13), the best for the commuter first:
  *   a card with the time it takes and its price, its times and its chain of means; under them its own timeline, each leg
  *   and wait with its name and minutes always written and the time it starts above it, the arrival at the right end;
- *   the timeline scrolls sideways and stops at its end
+ *   the timeline scrolls sideways and stops at its end; under it, when it runs past the card, a small "Swipe to explore
+ *   the timeline" (Marco, 2026-12-14), gone once it is moved
  *   With the attribute `way` (an id), that way alone, its card not a link: the top of its detail (<way-drawer> with `way`)
  * Reacts to: a card, which opens the way divided into legs (way.html?way=&dest=); sends "way-choose" with the first way
  *   (none: null) once drawn, for the map
@@ -86,6 +87,14 @@
           if (l.wait_before) part("key-wait", duration(l.wait_before), l.wait_before);
           part("key-" + l.mode, name(l) + " " + duration(l.minutes || 0), l.minutes || 0, i === w.legs.length - 1);
         });
+        // A small line that invites to explore the timeline (Marco, 2026-12-14), when it runs past the card; gone once
+        // it is moved. Hidden from screen readers, as the timeline is: the legs are read in the chain and the detail.
+        const hint = row.appendChild(P.el("p", "tl-hint", W.timeline_hint));
+        hint.setAttribute("aria-hidden", "true");
+        hint.insertAdjacentHTML("beforeend", P.icon("chevron-right"));
+        hint.hidden = true;
+        requestAnimationFrame(function () { hint.hidden = lane.scrollWidth <= lane.clientWidth + 2; });
+        lane.addEventListener("scroll", function () { hint.hidden = true; }, { once: true, passive: true });
       });
       this.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: ways[0] || null } }));
     }

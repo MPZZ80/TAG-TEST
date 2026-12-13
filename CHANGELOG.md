@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:17
+
+- **Files:** `05_Prototype/components/way-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Under the timeline of each way found, when it runs past the card, a small grey "Swipe to explore the timeline ›", hidden once the timeline is moved.
+- **Why:** Marco: on the timeline of the results, a small line inviting to explore it.
+
 ## 2026-12-14 00:16
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/home-map.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`
