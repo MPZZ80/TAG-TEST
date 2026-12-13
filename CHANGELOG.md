@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 16:28
+
+- **Files:** `CHANGELOG.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/css/style.css`, `06_Design/Style.md`
+- **Change:** The times of the twelve entries of 2026-12-12 from 18:10 to 21:15, estimated by the agent instead of read from the clock, are set to the time of each one's commit (17:59 to 18:44), and the `date` of the prototype instructions with them (18:44). The "Back to" link of `<page-head>` looks as the Back of the registration: not underlined, its arrow 2px in (`a.back`, `:not(.back)` in the underline rule of links). Style.md "Back and the bottom bar".
+- **Why:** Marco: correct the times of the changelog; make every Back as in the registration.
+
 ## 2026-12-13 16:25
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/page-head.js`, `05_Prototype/components/door-list.js`, `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/results.js`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
@@ -17,77 +23,77 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Change:** Ninth accessibility pass on the changes of the day (A11Y-62 to A11Y-67): the dialog with the drawn keys moves further up so the field, its error and its suggestions are not under the keys; scroll padding on the page and the frame so a focused control is not hidden by the sticky band, title row, tab bar or keys (`.place-input` scroll margin removed); in the address dialog an empty suggestion box is not drawn (it hid the error) and the dialog scrolls on screens shorter than 34em; `min-width: 0` on `fieldset` and on the title beside Back, and the "Add a favourite address" button wraps, for 320px with 200% text. Report: findings, changes, Doubts 30 to 34. SPEC-01 and components README, row of `<phone-keyboard>`.
 - **Why:** Agent's initiative on the request to review the changes of 2026-12-12 against WCAG 2.2 AA (2.4.11 Focus Not Obscured, 3.3.1, 1.4.10); the fixes are scoped or strictly accessibility, as AGENTS 65 allows.
 
-## 2026-12-12 21:15
+## 2026-12-12 18:44
 
 - **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, 14 pages of `05_Prototype/html/` (alerts, alternative, claims, connection, index, lockscreen, profile, results, run, splash, tickets, trip, trips, way), `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
-- **Change:** `<phone-keyboard>` comes up on its own in every text field (text, email, password, search, tel, url, number) of the mobile view, the browser's phone emulation included, and never in the app view; a "123" / "ABC" layer of numbers and signs; email and number fields typed at the end; in a dialog on a narrow screen the dialog stays centred. Loaded on every page. Replaces the rule of 20:45 (no drawn keyboard at 440px or less).
+- **Change:** `<phone-keyboard>` comes up on its own in every text field (text, email, password, search, tel, url, number) of the mobile view, the browser's phone emulation included, and never in the app view; a "123" / "ABC" layer of numbers and signs; email and number fields typed at the end; in a dialog on a narrow screen the dialog stays centred. Loaded on every page. Replaces the rule of 18:39 (no drawn keyboard at 440px or less).
 - **Why:** Marco works in Chrome's phone emulation, which shows no system keyboard, and wants the drawn keyboard there in every input field, Name and Address included.
 - **Do not:** hide the drawn keyboard on narrow screens in the mobile view; the real-phone tests use the app view.
 
-## 2026-12-12 20:55
+## 2026-12-12 18:41
 
 - **Files:** `05_Prototype/css/style.css`
 - **Change:** "Delete" on a favourite address box is centred on the height of the box.
 - **Why:** Marco: centre the Delete button on the address box.
 
-## 2026-12-12 20:45
+## 2026-12-12 18:39
 
 - **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
 - **Change:** `<phone-keyboard>`: with a dialog open, the drawn keys go in the dialog, fixed at the bottom of the phone frame, and the dialog moves up above them, as tall as its content (`frameDialogs` keeps it there); on a screen 440px wide or less no keyboard is drawn, so the system keyboard comes up. SPEC-01 row of `<phone-keyboard>`, prototype instructions.
 - **Why:** Marco: with the dialog open the keyboard appeared under it and could not be seen; in the mockup show it with the dialog above it; on a real mobile page, in a browser or on a phone, the system keyboard must come up.
 
-## 2026-12-12 20:25
+## 2026-12-12 18:33
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** Each favourite address box: "Close" becomes "Delete" with the bin icon (`delete`, Material Design Icons, added to the icons of `common.js`); its name for screen readers is "Delete <name>". The Close of the dialog keeps its word through a text of its own (`door_close`). SPEC-01 and the components README.
 - **Why:** Marco: no Close on the address box but a delete button with the bin icon; every address added has the same form, the name given, the address and Delete. (He would rather have an icon to manage the address, later.)
 
-## 2026-12-12 20:10
+## 2026-12-12 18:28
 
 - **Files:** `05_Prototype/css/style.css`, `AGENTS.md`
 - **Change:** In the dialog "Add a favourite address" only, the address field sits 16px under the name field and its label has the weight of the other labels, as in the steps of the registration (`.door-dialog place-field`, `.door-dialog .place-label`); `<place-field>` itself is unchanged. AGENTS log 65.
 - **Why:** Marco: something was wrong with the input fields; bring the proportions and distances back to those of the other registration steps; from now on never change the components unless told explicitly.
 - **Do not:** change a shared component or its shared style to fix one screen.
 
-## 2026-12-12 19:55
+## 2026-12-12 18:25
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** The rule `.fields > place-field { margin: 0 }` of the entry before is removed: the space between Name and Address is as it was. The dialog "Add a favourite address" is taller (at least 34rem, at most 80% of the screen), with Cancel and Save at its bottom; 24px under Close, 32px under the fields.
 - **Why:** Marco: everything looked compressed; keep the distances there were before and make the dialog taller.
 - **Do not:** remove the margin of `<place-field>` inside a form to tighten the fields.
 
-## 2026-12-12 19:40
+## 2026-12-12 18:22
 
 - **Files:** `05_Prototype/components/door-list.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** The dialog "Add a favourite address": Close alone on the top row, right-aligned with the fields; the title on its own row over a thin grey line; Cancel a secondary button above Save, both as wide as the dialog. A `<place-field>` inside `.fields` loses its own margin, so it sits 16px from the field before it as the other fields do.
 - **Why:** Marco: Cancel secondary like Skip, above Save; a light line under the title; Close at the top on the right, then the title, the line, the fields and the buttons.
 
-## 2026-12-12 19:20
+## 2026-12-12 18:17
 
 - **Files:** `05_Prototype/components/account-entry.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/page-head.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `AGENTS.md`
 - **Change:** Fix: on a screen 440px wide or less the frame stretches to the screen (`.device { flex: 1 0 auto }`), so the bottom bar of the registration is pinned at the bottom again. Back becomes the arrow alone (named by its words for screen readers), at the top left of the title: "Create an account" in the registration, the step title in the set-up, the page title in `<page-head>` (title and arrow now in a sticky `.page-title` row). The bottom buttons are stacked, each as wide as the column: Skip above, Proceed / Next last. Address boxes tighter (4px). Style.md "Back and the bottom bar", SPEC-01, AGENTS log 64 (updates 57).
 - **Why:** Marco: Skip, Back and Proceed had moved to the top instead of being pinned at the bottom; after feedback he agrees with, Back goes to the top beside the title as an arrow only, and Skip above Proceed, full width, across the registration and wherever there is a Back; title and arrow both on the left for now.
 - **Do not:** put "Back" with its word among the buttons at the bottom.
 
-## 2026-12-12 18:50
+## 2026-12-12 18:12
 
 - **Files:** `05_Prototype/components/place-field.js`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** `<place-field>`: when the text typed finds nothing and ends with a house number ("via isarco 35", "via isarco, 35a", "35/2"), the street is found by the rest and suggested with the number ("Via Isarco 35, Verona"); only streets take a number. SPEC-01 row of `<place-field>`.
 - **Why:** Marco: typing the house number after "via isarco" removed the suggestion and showed "No place found"; he wants to add any number and keep the right result, as in Google.
 
-## 2026-12-12 18:35
+## 2026-12-12 18:09
 
 - **Files:** `05_Prototype/css/style.css`
 - **Change:** The rule that hides the configurator and the flow bar on a screen 440px wide or less now names their class too (`scenario-switch.config-bar`, `scenario-switch.config-float`, `flow-nav.config-bar`): `.config-bar { display: flex }` won over the tag alone, so they still showed.
 - **Why:** Marco: the configuration still showed in the browser's phone emulation.
 
-## 2026-12-12 18:20
+## 2026-12-12 18:01
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `05_Prototype/instructions/Prototype_Instructions.md`
 - **Change:** On a screen 440px wide or less, `<scenario-switch>` and `<flow-nav>` are hidden in every view. SPEC-01 rows of the two components and the prototype instructions (Scenarios and configurator).
 - **Why:** Marco: the configuration of the prototype must not show on a phone; how to handle it there will be decided later.
 
-## 2026-12-12 18:10
+## 2026-12-12 17:59
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/css/style.css`, `06_Design/Style.md`, `AGENTS.md`
 - **Change:** Dialogs (`.modal`) get 16px corners. In the mobile view every dialog opens centred on the screen of the phone frame and its dark, blurred backdrop is cut to that screen (`frameDialogs` in `common.js`, `--frame-*` and `.modal[data-framed]::backdrop`). Style.md ("Radius", "Dialogs") and AGENTS log 63.

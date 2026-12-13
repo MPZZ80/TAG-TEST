@@ -779,7 +779,7 @@ app-bar { border-bottom: 1px solid #d0d0d0; }
 tab-bar { border-top: 2px solid #000000; }
 
 /* Links are black like the text and of the same weight: underlined, so they are told apart (WCAG 1.4.1). */
-main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underline; text-underline-offset: 0.2em; }
+main a:not(.button):not(.way-row):not(.trip-card-link):not(.back) { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* The lines as discs (route symbols): a circle in the line's colour, the letter or number in the middle. */
 .chain-line {
@@ -801,6 +801,9 @@ main a:not(.button):not(.way-row):not(.trip-card-link) { text-decoration: underl
 .actions-stack { flex-direction: column; align-items: stretch; } /* the button that goes on last, every one as wide as the column */
 .actions-stack > a.button { justify-content: center; }
 button.back { margin: 0 0 var(--space-2); padding-left: 0; padding-right: 0; } /* the arrow on the left edge of the column */
+/* The way back of a page looks as the one of the registration (Marco, 2026-12-13): no underline, the arrow where the
+   button's 2px edge puts it. */
+a.back { padding-left: 2px; }
 /* The icon of a tertiary button (the plus of "Add a favourite address") as big as the arrow of Back; in the small variant
    (Close of an address box) as big as the small buttons' icons (Marco, 2026-12-10). */
 .button-tertiary:not(.button-small) > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }

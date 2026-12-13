@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 16:25
+date: 2026-12-13 16:28
 method: synthesis
 status: draft
 grade: n/a
@@ -240,7 +240,7 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 - **Primary:** black fill, white text, 500, 0.25rem corners, at least 44px high.
 - **Secondary:** white with a 2px black outline.
 - **Tertiary:** the word alone, with its icon before it, no outline and no fill, as big as the others for its touch area (Marco, 2026-12-01). "Back" is no longer one of the buttons at the bottom (Marco, 2026-12-12): see "Back and the bottom bar".
-- **Back and the bottom bar** (Marco, 2026-12-12, after feedback; Back changed on 2026-12-13): wherever there is a way back (the steps of the registration, the steps of the set-up, the head of every page), it is "← Back to <where>", the arrow and the words, a tertiary button or a link on a row of its own at the top, above the title of the page or step: "Back to Getting around", "Back to Trips", "Back to the start". Until 2026-12-13 it was the arrow alone beside the title. In a flow of steps the buttons at the bottom sit in a bar pinned to the bottom of the screen, one under the other, each as wide as the column, 16px apart: a secondary choice ("Skip", "Not now") above, the button that goes on ("Proceed", "Next") last.
+- **Back and the bottom bar** (Marco, 2026-12-12, after feedback; Back changed on 2026-12-13): wherever there is a way back (the steps of the registration, the steps of the set-up, the head of every page), it is "← Back to <where>", the arrow and the words, a tertiary button or a link on a row of its own at the top, above the title of the page or step: "Back to Getting around", "Back to Trips", "Back to the start". It looks the same everywhere, as in the registration: the link of a page is not underlined, unlike the other links, since the arrow and its row of its own tell it apart (Marco, 2026-12-13). Until 2026-12-13 it was the arrow alone beside the title. In a flow of steps the buttons at the bottom sit in a bar pinned to the bottom of the screen, one under the other, each as wide as the column, 16px apart: a secondary choice ("Skip", "Not now") above, the button that goes on ("Proceed", "Next") last.
 - **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus) and for "Follow today" on a trip not followed.
 - **Extra-small:** smaller than the small one, 28px high, text at 0.875rem, an icon at 1rem; its touch area stays 44px high. Secondary (white, black outline) for "Edit", with a pencil, beside the name of a trip.
 - **Round:** white circle, icon only, no shadow (the profile icon on the band).
