@@ -101,7 +101,7 @@ body {
 
 main, .app-bar { max-width: var(--max-width); margin: 0 auto; padding: var(--space-3); }
 /* The page in a column, so that the tab bar sits at the bottom even when the page is short. */
-body { display: flex; flex-direction: column; min-height: 100vh; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } /* the height actually visible on a phone, its bars out (Marco, 2026-12-13: the splash buttons without scrolling) */
 main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
 /* A control reached with Tab stops clear of the sticky band and title at the top and of the tab bar at the bottom (WCAG 2.4.11,
    A11Y-64): the page on a phone, the frame of the mobile view, whose band and tab bar also hold the drawn status bar and home line. */
@@ -609,10 +609,10 @@ polyline { fill: none; }
 
 /* The first opening (SPEC-01, Account and first opening): the splash with a placeholder logo, the payoff and the two ways on (Marco, 2026-12-01). */
 main:has(> .splash) { display: flex; flex-direction: column; }
-.splash { flex: 1; display: flex; flex-direction: column; min-height: 70vh; text-align: center; } /* the two ways on at the bottom of the screen */
+.splash { flex: 1; display: flex; flex-direction: column; text-align: center; } /* the two ways on at the bottom of the screen */
 .splash-top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
 .splash-top p { margin: 0; max-width: 20rem; }
-.splash-actions { justify-content: center; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--colour-line); }
+.splash-actions { justify-content: center; margin: auto calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-4) var(--space-3) var(--space-3); border-top: 1px solid var(--colour-line); position: sticky; bottom: 0; z-index: 5; background: var(--colour-page); } /* pinned at the bottom, never scrolled to (Marco, 2026-12-13), as the bottom bar of the registration */
 .splash-logo { display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; border-radius: 2rem; border: 3px dashed var(--colour-muted); color: var(--colour-muted); font-weight: 700; }
 .splash h1 { margin: 0; }
 .payment-kind { margin-top: var(--space-2); }

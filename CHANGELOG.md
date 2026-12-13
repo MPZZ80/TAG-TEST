@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 19:47
+
+- **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** On the splash, "Create an account" and "Log in" are pinned to the bottom (sticky, as the bottom bar of the registration), and the page is as tall as the screen actually visible on a phone (`100dvh`, with `100vh` as fallback), so they are seen without scrolling; the `min-height: 70vh` of the splash removed.
+- **Why:** Marco: login and create an account at the start sticky at the bottom, with no need to scroll.
+
 ## 2026-12-13 19:45
 
 - **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`
