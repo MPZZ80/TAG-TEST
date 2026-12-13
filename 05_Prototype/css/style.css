@@ -814,9 +814,10 @@ a.back { padding-left: 2px; }
    map app; From, To and Search in a white panel at the top; the button back to the position at the bottom right. */
 main.home { position: relative; max-width: none; padding: var(--space-3); overflow: hidden; min-height: 32rem; }
 home-map { position: absolute; inset: 0; display: block; }
-.map-view { position: absolute; inset: 0; overflow: hidden; background: #e5e3df; touch-action: none; cursor: grab; }
+.map-view { position: absolute; inset: 0; overflow: hidden; background: #e8e8e8; touch-action: none; cursor: grab; }
 .map-view:active { cursor: grabbing; }
 .map-view:focus-visible { outline-offset: -4px; }
+.map-tint { position: absolute; inset: 0; mix-blend-mode: color; pointer-events: none; } /* one colour over the grey map */
 .map-tiles img { position: absolute; left: 0; top: 0; width: 256px; height: 256px; max-width: none; user-select: none; pointer-events: none; }
 /* The commuter: a blue dot with a white edge and a pale halo, as in map apps (blue for now, Marco). */
 .map-here { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #1a73e8; border: 3px solid #ffffff; box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.2), 0 1px 3px rgba(0, 0, 0, 0.4); }

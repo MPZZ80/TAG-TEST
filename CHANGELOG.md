@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 17:00
+
+- **Files:** `05_Prototype/data/map.js`, `05_Prototype/components/home-map.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`, `06_Design/Style.md`
+- **Change:** the map of Today is Esri's Light Gray Canvas (a grey ground, then a layer of names) instead of the OpenStreetMap style; `<home-map>` draws several tile layers and a `tint` from `data/map.js` that turns the map into one colour (`mix-blend-mode: color`), empty for grey. Style.md records the look of the map.
+- **Why:** Marco: the map has too many colours; he wants something more minimal, "alla Google", monochrome, whose colours can be changed, without the brown.
+- **Do not:** bring back the many-coloured OpenStreetMap style for the maps.
+
 ## 2026-12-13 16:55
 
 - **Files:** `05_Prototype/data/map.js`, `05_Prototype/data/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`

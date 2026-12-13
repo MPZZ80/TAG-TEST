@@ -2,7 +2,7 @@
  * Component: <home-map>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01) with no trip in progress, behind <quick-search>
- * Reads: `DATA.map` (the tiles, their credit, the zoom, the commuter's position)
+ * Reads: `DATA.map` (the tile layers, the tint, their credit, the zoom, the commuter's position)
  * Reacts to: dragging, which moves the map; pinching, the wheel and a double click, which zoom; the arrow keys, + and -
  *   when the map has the focus; "Back to your position", the round button at the bottom right, which centres it again on
  *   the blue dot. The map fills the page between the band and the tab bar, as a map app.
@@ -27,6 +27,8 @@
       view.setAttribute("aria-roledescription", "map");
       view.setAttribute("aria-label", TD.map_label);
       const layer = view.appendChild(P.el("div", "map-tiles"));
+      const urls = [].concat(M.tiles); // one layer or several, drawn in order (the ground, then the names)
+      if (M.tint) view.appendChild(P.el("div", "map-tint")).style.background = M.tint;
       const dot = view.appendChild(P.el("span", "map-here"));
       dot.setAttribute("role", "img");
       dot.setAttribute("aria-label", TD.here);
@@ -45,17 +47,20 @@
         for (let tx = Math.floor(x0 / TILE); tx <= Math.floor((x0 + W) / TILE); tx++) {
           for (let ty = Math.max(0, Math.floor(y0 / TILE)); ty <= Math.min(n - 1, Math.floor((y0 + H) / TILE)); ty++) {
             const key = z + "/" + tx + "/" + ty;
-            let img = tiles[key];
-            if (!img) {
-              img = tiles[key] = layer.appendChild(P.el("img"));
-              img.alt = ""; img.draggable = false;
-              img.src = M.tiles.replace("{z}", z).replace("{x}", ((tx % n) + n) % n).replace("{y}", ty);
+            let imgs = tiles[key];
+            if (!imgs) {
+              imgs = tiles[key] = urls.map(function (u) {
+                const img = layer.appendChild(P.el("img"));
+                img.alt = ""; img.draggable = false;
+                img.src = u.replace("{z}", z).replace("{x}", ((tx % n) + n) % n).replace("{y}", ty);
+                return img;
+              });
             }
-            img.style.transform = "translate(" + Math.round(tx * TILE - x0) + "px," + Math.round(ty * TILE - y0) + "px)";
+            imgs.forEach(function (img) { img.style.transform = "translate(" + Math.round(tx * TILE - x0) + "px," + Math.round(ty * TILE - y0) + "px)"; });
             keep[key] = true;
           }
         }
-        Object.keys(tiles).forEach(function (k) { if (!keep[k]) { tiles[k].remove(); delete tiles[k]; } });
+        Object.keys(tiles).forEach(function (k) { if (!keep[k]) { tiles[k].forEach(function (i) { i.remove(); }); delete tiles[k]; } });
         const h = px(M.here.lat, M.here.lon, z);
         dot.style.transform = "translate(" + Math.round(h.x - x0) + "px," + Math.round(h.y - y0) + "px)";
       }
