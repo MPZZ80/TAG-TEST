@@ -18,11 +18,13 @@
       if (!trips.length) return;
       const next = trips.map(function (t) { return { t: t, d: P.nextDay(t.repeat) }; }).filter(function (x) { return x.d; })
         .sort(function (a, b) { return a.d - b.d; })[0];
-      const a = next ? P.link("save.html", P.fill(TD.next_saved, { day: P.dayName(next.d), to: next.t.name }), { trip: next.t.id })
-        : P.link("profile.html", P.fill(TD.saved_count, { n: trips.length }));
+      const a = next ? P.link("save.html", "", { trip: next.t.id }) : P.link("profile.html", "");
       if (!next) a.href += "#saved";
       a.classList.add("next-trip");
-      a.insertAdjacentHTML("afterbegin", P.icon(next ? "calendar-today" : "star"));
+      // The icon and the words in one row that wraps, the icon beside the first words (Marco, 2026-12-13, Doubt 36).
+      const head = a.appendChild(P.el("span", "next-head"));
+      head.insertAdjacentHTML("afterbegin", P.icon(next ? "calendar-today" : "star"));
+      head.appendChild(P.el("span", "", next ? P.fill(TD.next_saved, { day: P.dayName(next.d), to: next.t.name }) : P.fill(TD.saved_count, { n: trips.length })));
       // What to know before that trip (Marco, 2026-12-13): works announced on the railway its way takes (timing.js).
       const way = next && DATA.ways.search.ways.find(function (w) { return w.id === next.t.way; });
       if (way && DATA.timing && DATA.timing.works && way.route.some(function (p) { return p.line === "rail_vr_mi"; })) {

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 19:45
+
+- **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Marco's answers to the accessibility Doubts 35 to 37: finished legs stay unfaded (35a); the "Next trip" pill wraps on as many lines as it needs, never cut, the icon beside its first words (36b, A11Y-71 fixed); the month day chips stay seven a row (37a, A11Y-73 accepted).
+- **Why:** Marco: "1 si, 2 si, 3 7 per riga".
+
 ## 2026-12-13 19:42
 
 - **Files:** `05_Prototype/Accessibility_report.md`, `05_Prototype/css/style.css`, `05_Prototype/components/trip-repeat.js`, `05_Prototype/components/trip-live.js`
