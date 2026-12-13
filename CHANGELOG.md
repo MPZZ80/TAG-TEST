@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 18:51
+
+- **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/saved-trips.js`, `05_Prototype/components/next-trip.js` (created), `05_Prototype/html/save.html`, `05_Prototype/js/save.js` (created), `05_Prototype/components/trip-ends.js`, `05_Prototype/components/trip-repeat.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/profile.js`, `05_Prototype/html/today.html`, `05_Prototype/html/profile.html`, `05_Prototype/data/ways.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Leave now ▾" under From and To (leave at, arrive by, day and time). Start the trip opens at once a live view: legs as cards to swipe above the tab bar from the leg where the commuter is, "More details" with stops and times, "You have arrived" at the end. Save to your trips is a page of its own (PG-23): the way as a result, an optional name, an optional day or repeat (set days, 1–7 days a week, days of the month on a calendar), Save; a saved trip opens there with Delete and Start. Saved trips and the history of trips started and not saved in Profile; "Next trip · day · name" or "Saved trips (n)" at the top of the map. Kept in this browser.
+- **Why:** Marco: change the date and time of the results; start with no question into a live view; no "End trip", delete a trip by opening it; save with no set-up steps, a name and a frequency only if wanted; a day gone by leaves the trip with no day; unsaved trips kept in a history; saved trips in Profile for now, the next one at the top of the map.
+- **Do not:** bring back the confirmation before starting, "Trip of today", "End trip", or the set-up steps and Skip when saving a trip.
+
 ## 2026-12-13 18:05
 
 - **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/way-legs.js`, `05_Prototype/js/way.js`, `05_Prototype/html/way.html`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-09_times-that-can-be-kept.md`, `06_Design/Style.md`

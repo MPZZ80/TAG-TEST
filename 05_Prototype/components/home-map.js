@@ -9,7 +9,7 @@
  * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line}), following
  *   the shape of its railway or road (`DATA.ways.lines`) where the point names one, a pin at its
  *   end, and fits it in the part of the map left free (`.free = {top, bottom}`, in pixels); `.route(null)` takes it away
- *   and centres the map on the commuter again.
+ *   and centres the map on the commuter again; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01).
  */
 (function () {
   const P = Proto, TD = P.T.today, TILE = 256;
@@ -49,7 +49,8 @@
       recenter.setAttribute("aria-label", TD.recenter);
       recenter.insertAdjacentHTML("afterbegin", P.icon("crosshairs-gps"));
 
-      let z = M.zoom, c = px(M.here.lat, M.here.lon, z); // the zoom, and the middle of the view in pixels
+      let here = M.here; // where the commuter is: the dataset's, or where the trip under way puts them (`.place`)
+      let z = M.zoom, c = px(here.lat, here.lon, z); // the zoom, and the middle of the view in pixels
       const tiles = {}, self = this;
       let way = null, parts = []; // the stops of the way drawn, if any, and its parts between them, each [lat, lon] in order
       // From one stop to the next: along the shape of its railway or road when the data has one (`line`), straight otherwise.
@@ -86,7 +87,7 @@
           }
         }
         Object.keys(tiles).forEach(function (k) { if (!keep[k]) { tiles[k].forEach(function (i) { i.remove(); }); delete tiles[k]; } });
-        const h = px(M.here.lat, M.here.lon, z);
+        const h = px(here.lat, here.lon, z);
         dot.style.transform = "translate(" + Math.round(h.x - x0) + "px," + Math.round(h.y - y0) + "px)";
         // The way: a white casing under each line, as in a map app, so that it reads on any colour of the map.
         lines.textContent = "";
@@ -124,10 +125,11 @@
         c = { x: mx, y: my - (f.top - f.bottom) / 2 }; // the middle of the free part, not of the whole map
         draw();
       }
+      this.place = function (lat, lon) { here = { lat: lat, lon: lon }; draw(); };
       this.route = function (points) {
         way = points && points.length > 1 ? points : null;
         parts = way ? shape(way) : [];
-        if (way) fit(); else { z = M.zoom; c = px(M.here.lat, M.here.lon, z); draw(); }
+        if (way) fit(); else { z = M.zoom; c = px(here.lat, here.lon, z); draw(); }
       };
       // One step of zoom, the point under (fx, fy) staying where it is.
       function zoom(dz, fx, fy) {
@@ -170,7 +172,7 @@
         else if (e.key === "+" || e.key === "=") zoom(1);
         else if (e.key === "-") zoom(-1);
       });
-      recenter.addEventListener("click", function () { c = px(M.here.lat, M.here.lon, z); draw(); });
+      recenter.addEventListener("click", function () { c = px(here.lat, here.lon, z); draw(); });
       new ResizeObserver(draw).observe(view);
     }
   }

@@ -865,7 +865,7 @@ dest-search { display: block; }
 
 /* From and To, small, at the top of the map once a destination is chosen (Marco, 2026-12-13): the dots of the way on the
    left, hollow for From and full for To, joined by a dotted line; the labels read, not shown. */
-trip-ends { position: absolute; z-index: 3; top: var(--top); left: var(--space-3); right: var(--space-3); display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); background: #ffffff; border: 1px solid #d0d0d0; border-radius: 1rem; }
+trip-ends { position: absolute; z-index: 3; top: var(--top); left: var(--space-3); right: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); background: #ffffff; border: 1px solid #d0d0d0; border-radius: 1rem; }
 .ends-dots { position: relative; flex: none; width: 1.5rem; }
 .ends-dots::before, .ends-dots::after { content: ""; position: absolute; left: 50%; width: 0.75rem; height: 0.75rem; box-sizing: border-box; border-radius: 50%; transform: translateX(-50%); }
 .ends-dots::before { top: calc(var(--target) / 2 - 0.375rem); border: 3px solid #1a73e8; background: #ffffff; } /* From: hollow, the blue of the position */
@@ -929,3 +929,56 @@ way-legs { display: block; margin-top: var(--space-2); }
 .wl > li.wl-end::after { display: none; }
 .wl-pin { position: absolute; left: calc(0.75rem - 0.75rem); width: 1.5rem; height: 1.5rem; fill: #d93025; }
 .drawer-ctas { margin-top: var(--space-4); }
+
+/* When, under From and To: "Leave now" or the day and time chosen, a small row of its own (Marco, 2026-12-13). */
+.ends-when { flex-basis: 100%; display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0 var(--space-2); border: 0; background: none; font-size: var(--size-small); font-weight: 600; text-align: left; }
+.ends-when svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.ends-when svg:last-child { margin-left: auto; }
+.when-dialog .door-dialog-head, .when-dialog .door-dialog-head button { margin: 0; padding-right: 0; }
+.when-kinds { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.drawer-when { margin: var(--space-1) 0 0; }
+
+/* The next trip saved, or the saved trips: a white pill at the top of the map, left of the profile (Marco, 2026-12-13). */
+next-trip { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: block; }
+main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { display: none; }
+.next-trip { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; min-height: 2.5rem; box-sizing: border-box; padding: 0 var(--space-3); border: 2px solid #000000; border-radius: 999px; background: #ffffff; color: var(--colour-text); font-size: var(--size-small); font-weight: 600; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-trip svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.next-trip::after { content: ""; position: absolute; inset: calc((2.5rem - var(--target)) / 2) 0; } /* 44px to tap */
+
+/* The trip under way (Marco, 2026-12-13): a box above the tab bar, the legs as a carousel, one card in sight. */
+trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: block; padding: var(--space-3) 0 var(--space-2); background: #ffffff; border-top: 2px solid #000000; border-radius: 1rem 1rem 0 0; }
+.live-track { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--space-3); scroll-padding: 0 var(--space-3); }
+.live-track::-webkit-scrollbar { display: none; }
+.live-card { flex: none; width: calc(100% - 2 * var(--space-3)); box-sizing: border-box; scroll-snap-align: start; position: relative; padding: var(--space-3) var(--space-3) var(--space-3) 2.25rem; border: 1px solid #d0d0d0; border-radius: 1rem; background: #ffffff; max-height: 50vh; overflow-y: auto; }
+.live-card.wl-ride::before { left: 0.5rem; top: 1rem; }
+.live-card.wl-ride::after { display: none; }
+.live-card > p { margin: 0; }
+.live-count { font-size: var(--size-small); color: var(--colour-muted); }
+.live-done { opacity: 0.7; }
+.live-more { margin-top: var(--space-2); }
+.live-more > summary { min-height: var(--target); display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.live-nav { display: flex; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
+.live-arrow { display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); padding: 0; border-radius: 50%; }
+.live-arrow svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.live-arrived { position: relative; margin: 0 var(--space-3); padding-left: var(--space-3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.live-arrived h2 { margin: 0; text-transform: none; letter-spacing: normal; font-size: var(--size-title); color: inherit; }
+.live-arrived .wl-pin { position: static; width: 2rem; height: 2rem; }
+
+/* Save a trip (Marco, 2026-12-13): no band; Back and the profile on one row; Save pinned at the bottom. */
+app-bar:has(+ main.bare) .app-bar { display: none; }
+.save-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.save-top .back { margin: 0; text-decoration: none; }
+trip-save > h1 { margin-top: var(--space-2); }
+trip-save way-list { display: block; border-bottom: 1px solid #767676; }
+.save-plan { margin: var(--space-4) 0 var(--space-2); }
+trip-save trip-repeat { display: block; }
+.save-bar { margin: var(--space-4) calc(-1 * var(--space-3)) 0; padding: var(--space-3); background: var(--colour-page); }
+.month-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); }
+.month-days .chip { align-items: center; justify-content: center; min-width: 0; padding: 0; min-height: var(--target); }
+
+/* The saved trips and the history, in Profile. */
+.saved-list { list-style: none; padding: 0; }
+.saved-trip { padding: var(--space-2) 0; border-bottom: 1px solid var(--colour-line); }
+.saved-trip > p { margin: 0; }
+.saved-name { font-weight: 600; }
+.saved-actions { display: flex; gap: var(--space-3); margin-top: var(--space-2); }

@@ -9,7 +9,8 @@
  *   ticked (Marco, 2026-12-13); the ways found, <way-list>
  *   With the attribute `way` (an id), that way in place of the list (Way detail opened from Today): "← Back to results"
  *   above the drawer, the card of the way (<way-list> with `way`), the way step by step (<way-legs>), then "Start the
- *   trip", "Save to your trips" and "Book for <price>", each asked first (<confirm-choice>; nothing is kept or paid)
+ *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html) and "Book for <price>",
+ *   asked first (<confirm-choice>; nothing is paid)
  * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites" and
  *   "Delete from favourites", which add the destination to the favourites or take it away for the visit (with a
  *   registration, in it), with a banner at the top that says so; "Done" of Options, which finds the ways again with the
@@ -62,12 +63,11 @@
     const confirm = body.appendChild(document.createElement("confirm-choice"));
     const price = w.price ? w.price.split(" (")[0] : null;
     if (!w.sold_out) {
-      const start = ctas.appendChild(P.el("button", "button", TD.start_trip));
-      start.type = "button";
-      start.addEventListener("click", function () {
-        confirm.ask(P.fill(W.confirm_title, { way: w.label }), W.confirm_text, function () { status.hidden = false; status.textContent = P.fill(W.today_done, { way: w.label }); });
-      });
-      const save = ctas.appendChild(P.link("setup.html", W.save, { step: "repeat", way: w.id }));
+      // Start the trip: no question, the trip under way at once (Marco, 2026-12-13); kept in the history if not saved.
+      const start = ctas.appendChild(P.link("today.html", TD.start_trip, { live: w.id, dest: to }));
+      start.classList.add("button");
+      start.addEventListener("click", function () { P.addHistory({ way: w.id, to: to, day: DATA.clock.iso }); });
+      const save = ctas.appendChild(P.link("save.html", W.save, { way: w.id, dest: to }));
       save.classList.add("button", "button-secondary");
     }
     if (!w.sold_out && !w.not_bookable && price) {
@@ -94,6 +94,13 @@
       const way = DATA.ways.search.ways.find(function (w) { return w.id === self.getAttribute("way"); });
       if (way) { this.setAttribute("aria-label", way.label); detail(self, body, way, to); return; }
       body.appendChild(P.el("h2", "drawer-title", to));
+      // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
+      const whenNote = body.appendChild(P.el("p", "meta drawer-when"));
+      whenNote.hidden = true;
+      this.when = function (c) {
+        whenNote.hidden = c.when === "now";
+        if (c.when !== "now") whenNote.textContent = P.fill(TD.when_note, { when: TD.when[c.when] + " " + c.time + " · " + P.dayName(new Date(c.date + "T12:00:00")) });
+      };
       const actions = body.appendChild(P.el("div", "drawer-actions"));
 
       // Save to favourites, or take away; a banner at the top says what was done, then goes (role status, read aloud).

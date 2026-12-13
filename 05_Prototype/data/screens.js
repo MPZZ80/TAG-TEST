@@ -4,7 +4,7 @@
  * Used by: index.html, and every screen through common.js (links to screens not built yet are shown as plain text)
  * Fields: screens[{file, title, page, specs, stage}]
  * Source: mock
- * Updated: 2026-12-01
+ * Updated: 2026-12-13
  */
 window.DATA = window.DATA || {};
 DATA.screens = [
@@ -25,5 +25,6 @@ DATA.screens = [
   { file: "profile.html", title: "Profile", page: "PG-21", specs: "SPEC-01", stage: "Any; the icon at the top right" },
   { file: "trips.html", title: "Trips",                     page: "PG-16", specs: "SPEC-17", stage: "Planning" },
   { file: "trip.html", title: "Edit trip",                 page: "PG-22", specs: "SPEC-17", stage: "Planning" },
+  { file: "save.html", title: "Save a trip, or a trip saved", page: "PG-23", specs: "SPEC-01", stage: "Planning; from a way of Today" },
   { file: "alerts.html", title: "Alerts on the usual trip",  page: "PG-13", specs: "SPEC-03", stage: "Before departure, disruption" }
 ];

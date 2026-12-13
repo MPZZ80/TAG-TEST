@@ -5,11 +5,12 @@
  *   that run in runs.js, the same the Run page shows, so that both pages agree.
  * Used by: results.html and setup.html (the ways found, <way-results>), way.html (one way), run.html (ways_out)
  * Fields: search{from, to, day, when ("leave_after" or "arrive_by"), time, back_after,
- *   ways[{id, label, modes[], legs[{mode, text, operator, line, colour, minutes, wait_before}], route[{name, lat, lon, mode}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source,
+ *   ways[{id, label, modes[], legs[{mode, text, run, operator, line, colour, minutes, wait_before}], route[{name, lat, lon, mode}], dep, arr_door, minutes, fare, price, operators, back_home, fullness, sold_out, source,
  *   not_bookable, searched{service, found, pick}, road, tolls[{road, needs, cost}]}]},
  *   modes: the ids of modes.js the way uses (walking left out); fare: the price in short, for the list of ways found;
  *   searched: what the search found inside another service (ride sharing, shared scooters), and the one chosen
  *   legs minutes and wait_before: each leg's length and the wait before it, for the time axis of the ways found (SPEC-08 rule 10);
+ *   legs run: the run of runs.js the leg takes, where the prototype has one (its stops on the trip started, SPEC-01);
  *   legs operator, line, colour: who runs the leg (an id of operators.js), the line name on its badge and the line's colour,
  *   for the chain of means of each way found (SPEC-08 rule 12); a leg with no line shows its minutes instead;
  *   route: approximate points of the way, each with the mode to the next, for its map on Way detail (SPEC-09 rule 6) and on
@@ -32,8 +33,8 @@ DATA.ways = {
       { id: "W1", label: "Car, high-speed train, underground", source: "Schedule",
         modes: ["car", "high_speed", "underground"],
         road: "City roads to Verona Porta Nuova", tolls: [],
-        legs: [{ mode: "car", text: "Car 6 km", minutes: 15 }, { mode: "train", text: "High-speed 9707", operator: "trenitalia", line: "FR", colour: "#c8102e", minutes: 73, wait_before: 10 },
-               { mode: "underground", text: "M2", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 14 }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
+        legs: [{ mode: "car", text: "Car 6 km", minutes: 15 }, { mode: "train", text: "High-speed 9707", run: "HS9707", operator: "trenitalia", line: "FR", colour: "#c8102e", minutes: 73, wait_before: 10 },
+               { mode: "underground", text: "M2", run: "M2-0912", operator: "atm", line: "2", colour: "#1a7f3c", minutes: 3, wait_before: 14 }, { mode: "walk", text: "5 min", minutes: 5, wait_before: 3 }],
         route: [{ name: "Home", lat: 45.4378, lon: 10.9403, mode: "car" }, { name: "Verona Porta Nuova", lat: 45.4290, lon: 10.9825, mode: "train", line: "rail_vr_mi" }, { name: "Milano Centrale", lat: 45.4862, lon: 9.2040, mode: "underground" }, { name: "Loreto", lat: 45.4858, lon: 9.2160, mode: "walk" }, { name: "Milan apartment", lat: 45.4889, lon: 9.2205 }],
         dep: "07:20", fare: "€ 42.40", arr_door: "09:23", minutes: 123, price: "€ 42.40 (train 32.90, underground 2.20, car park 7.30)",
         operators: "National rail operator, City transport, Car park operator", back_home: "20:05, with the 18:35 from Centrale",

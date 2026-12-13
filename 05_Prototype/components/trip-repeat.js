@@ -5,6 +5,10 @@
  * Reads: how often a trip is made, `{kind, days[], n, date}` (profile.trips[].repeat), set with .repeat
  * Reacts to: choosing just once, on set days, some days a week or some days a month, and their day, weekdays or number;
  *   "Every weekday" ticks Monday to Friday. `.value` gives what is chosen (shown, not kept)
+ *   Attributes (Marco, 2026-12-13, saving a trip): `repeating`, no "Just once" (the trip repeats); `calendar`, some days
+ *   a month chosen on a calendar of the days of the month ({kind: "month", month_days[]}) in place of a number.
+ *   `.check()` shows the error of what is missing or wrong under it (no weekday, a number of days a week not 1 to 7, no
+ *   day of the month) and says whether all is right
  */
 (function () {
   const P = Proto, R = P.T.repeat, WD = P.T.weekdays;
@@ -15,21 +19,21 @@
       const r = this.repeat || { kind: "days", days: [] };
       const box = this.appendChild(P.el("fieldset", "repeat"));
       box.appendChild(P.el("legend", "", R.legend));
-      const radios = {}, parts = {};
-      ["once", "days", "week", "month"].forEach(function (k) {
+      const radios = {}, parts = {}, self = this, cal = this.hasAttribute("calendar");
+      (this.hasAttribute("repeating") ? ["days", "week", "month"] : ["once", "days", "week", "month"]).forEach(function (k) {
         const l = box.appendChild(P.el("label", "repeat-kind"));
         const i = l.appendChild(P.el("input"));
         i.type = "radio";
         i.name = "repeat-kind";
         i.value = k;
-        i.checked = r.kind === k;
+        i.checked = r.kind === k || (r.kind === "once" && k === "days" && self.hasAttribute("repeating"));
         l.appendChild(document.createTextNode(" " + R[k]));
         radios[k] = i;
         parts[k] = box.appendChild(P.el("div", "repeat-part"));
         i.addEventListener("change", show);
       });
       // Just once: the day.
-      const date = parts.once.appendChild(P.el("label", "", R.date + " ")).appendChild(P.el("input"));
+      const date = (parts.once || P.el("div")).appendChild(P.el("label", "", R.date + " ")).appendChild(P.el("input"));
       date.type = "date";
       date.value = r.date || DATA.clock.iso;
       // On set days: the weekdays, and Monday to Friday in one tap.
@@ -54,14 +58,47 @@
         return i;
       }
       const perWeek = number(parts.week, R.n_week, r.kind === "week" ? r.n : 2, 7);
-      const perMonth = number(parts.month, R.n_month, r.kind === "month" ? r.n : 1, 31);
+      perWeek.inputMode = "numeric";
+      const perMonth = cal ? null : number(parts.month, R.n_month, r.kind === "month" ? r.n : 1, 31);
+      // Some days a month on a calendar: the days 1 to 31 in weeks, each a chip; the same days every month.
+      const monthDays = [];
+      if (cal) {
+        parts.month.appendChild(P.el("p", "meta", R.month_hint));
+        const grid = parts.month.appendChild(P.el("div", "chips month-days"));
+        for (let d = 1; d <= 31; d++) {
+          const l = grid.appendChild(P.el("label", "chip"));
+          const i = l.appendChild(P.el("input"));
+          i.type = "checkbox"; i.value = d; i.checked = (r.month_days || []).indexOf(d) !== -1;
+          i.setAttribute("aria-label", P.fill(R.month_day, { n: d }));
+          l.appendChild(P.el("span", "", String(d)));
+          monthDays.push(i);
+        }
+      }
       function show() { Object.keys(parts).forEach(function (k) { parts[k].hidden = !radios[k].checked; }); }
       show();
       this._read = function () {
         const kind = Object.keys(radios).find(function (k) { return radios[k].checked; });
         if (kind === "once") return { kind: kind, date: date.value };
         if (kind === "days") return { kind: kind, days: days.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }) };
+        if (kind === "month" && cal) return { kind: kind, month_days: monthDays.filter(function (i) { return i.checked; }).map(function (i) { return Number(i.value); }) };
         return { kind: kind, n: Number(kind === "week" ? perWeek.value : perMonth.value) };
+      };
+      // The error of the part chosen, right under it (Style.md, AGENTS 58), gone at the next change.
+      let error = null;
+      function clear() { if (error) { error.remove(); error = null; } perWeek.removeAttribute("aria-invalid"); }
+      box.addEventListener("input", clear);
+      box.addEventListener("change", clear);
+      this.check = function () {
+        clear();
+        const v = self._read(), n = Number(perWeek.value);
+        const why = v.kind === "days" && !v.days.length ? R.need_days
+          : v.kind === "week" && !(n >= 1 && n <= 7 && n === Math.round(n)) ? R.need_week
+          : v.kind === "month" && cal && !v.month_days.length ? R.need_month : null;
+        if (!why) return true;
+        error = parts[v.kind].appendChild(P.el("p", "field-error", why));
+        error.id = "repeat-error";
+        if (v.kind === "week") { perWeek.setAttribute("aria-invalid", "true"); perWeek.setAttribute("aria-describedby", error.id); perWeek.focus(); }
+        return false;
       };
     }
 

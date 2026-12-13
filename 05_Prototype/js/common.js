@@ -51,6 +51,9 @@
     "star": "M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z",
     "history": "M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3",
     "star-plus": "M5.8 21L7.4 14L2 9.2L9.2 8.6L12 2L14.8 8.6L22 9.2L18.8 12H18C14.9 12 12.4 14.3 12 17.3L5.8 21M17 14V17H14V19H17V22H19V19H22V17H19V14H17Z",
+    "chevron-left": "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z",
+    "chevron-right": "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
+    "chevron-down": "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
     "magnify": "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
     "crosshairs-gps": "M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z",
     "plus": "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
@@ -232,13 +235,14 @@
     if (!r) return R.unknown;
     if (r.kind === "once") return fill(R.text_once, { date: r.date ? new Date(r.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : R.no_date });
     if (r.kind === "days") return r.days.length === 5 && T.weekdays.slice(0, 5).every(function (d) { return r.days.indexOf(d) !== -1; }) ? R.text_weekdays : fill(R.text_days, { days: r.days.join(", ") });
+    if (r.kind === "month" && r.month_days) return fill(R.text_month_days, { days: r.month_days.join(", ") }); // a trip saved (Marco, 2026-12-13)
     return fill(R["text_" + r.kind + (r.n === 1 ? "_one" : "")], { n: r.n });
   }
 
   // The days a trip is expected to be made over 4 weeks, the period of the fare (OQ-25, provisional).
   function repeatDays(r) {
     if (!r) return null;
-    return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.n;
+    return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.month_days ? r.month_days.length : r.n;
   }
 
   // Where the commuter is on a leg with a run, at the hour of the scenario: the stops from boarding to the end of the leg
@@ -279,6 +283,36 @@
     account: r.account || mock.account, preferences: r.preferences || { long: [], short: [] }, access: r.access || [],
     doors: r.doors || [], channels: r.channels || [], position: !!r.position, payments: r.payments || []
   };
+  // The trips saved from a way found (Marco, 2026-12-13: "Save to your trips"), kept in this browser as the registration:
+  // [{id, way, to, name, repeat}]; repeat as the trips of profile.js, or {kind: "month", month_days[]}.
+  const TRIPS_KEY = "commute.trips";
+  function savedTrips() { try { return JSON.parse(localStorage.getItem(TRIPS_KEY)) || []; } catch (e) { return []; } }
+  function saveTrips(list) { try { localStorage.setItem(TRIPS_KEY, JSON.stringify(list)); } catch (e) {} }
+  // The trips started and not saved, newest first, so that they can be found again (Marco, 2026-12-13): [{way, to, day}].
+  const HISTORY_KEY = "commute.history";
+  function history() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch (e) { return []; } }
+  function addHistory(item) {
+    if (savedTrips().some(function (t) { return t.way === item.way && t.to === item.to; })) return; // saved: it is there already
+    const list = [item].concat(history().filter(function (h) { return !(h.way === item.way && h.to === item.to); })).slice(0, 20);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  if (scenarioKey === "registration") { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {} }
+  // The next day a saved trip is made, from the day of the scenario on (today included); null when it is not known
+  // (some days a week, not always the same).
+  function nextDay(r) {
+    if (!r) return null; // saved with no day
+    const today = new Date(DATA.clock.iso + "T12:00:00");
+    for (let n = 0; n < 62; n++) {
+      const d = new Date(today.getTime() + n * 86400000), iso = d.toISOString().slice(0, 10);
+      const ok = r.kind === "once" ? iso === r.date
+        : r.kind === "days" ? (r.days || []).indexOf(T.weekdays[(d.getDay() + 6) % 7]) !== -1
+        : r.kind === "month" ? (r.month_days || []).indexOf(d.getDate()) !== -1 : false;
+      if (ok) return d;
+    }
+    return null;
+  }
+  function dayName(d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
+
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
   const options = {
     long: ["high_speed", "regional", "coach", "ridesharing", "car"],
@@ -294,5 +328,6 @@
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
-    profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName };
+    profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
+    savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory };
 })();

@@ -12,6 +12,23 @@
   const main = document.querySelector("main");
   if (!P.travelDay) document.title = TD.title_off; // the page is the next trip on a day with no travel (SPEC-04)
 
+  // A trip started from a way found (?live=<way>&dest=): the map with the way and the commuter on it, and the legs as a
+  // carousel above the tab bar, the one where the commuter is in sight (Marco, 2026-12-13).
+  const live = P.params.get("live") && DATA.ways.search.ways.find(function (w) { return w.id === P.params.get("live"); });
+  if (live) {
+    document.title = TD.home_title;
+    main.classList.add("home", "routing");
+    main.appendChild(P.el("h1", "visually-hidden", P.fill(TD.live_label, { to: P.params.get("dest") || "" })));
+    const lmap = main.appendChild(document.createElement("home-map"));
+    main.addEventListener("live-at", function (e) { if (e.detail) lmap.place(e.detail.lat, e.detail.lon); });
+    const box = document.createElement("trip-live");
+    box.setAttribute("way", live.id);
+    box.setAttribute("to", P.params.get("dest") || "");
+    main.appendChild(box);
+    requestAnimationFrame(function () { lmap.free = { top: 72, bottom: box.offsetHeight + 16 }; lmap.route(live.route); });
+    return;
+  }
+
   // No trip in progress (for now: nothing set up, as at the end of the registration): the map from the top of the
   // phone, no band, and "Search destination" at the bottom beside the button back to the position (Marco, 2026-12-13).
   // A destination chosen: From and To at the top, the ways found in a drawer from the bottom, the way chosen on the map
@@ -22,6 +39,7 @@
     main.appendChild(P.el("h1", "visually-hidden", TD.home_title));
     const map = main.appendChild(document.createElement("home-map"));
     const search = main.appendChild(document.createElement("dest-search"));
+    main.appendChild(document.createElement("next-trip")); // the next trip saved, or the saved trips, by the profile
     let ends = null, drawer = null;
     function clear() {
       if (ends) ends.remove();
@@ -49,6 +67,7 @@
       map.route(e.detail.way ? e.detail.way.route : null);
     });
     main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
+    main.addEventListener("when-change", function (e) { if (drawer && drawer.when) drawer.when(e.detail); });
     // Back from a way opened in the drawer: the destination chosen again (?dest=).
     if (P.params.get("dest")) main.dispatchEvent(new CustomEvent("destination", { detail: { text: P.params.get("dest") } }));
     return;

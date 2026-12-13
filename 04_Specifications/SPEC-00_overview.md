@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 17:51
+date: 2026-12-13 18:51
 method: synthesis
 status: draft
 grade: n/a
@@ -123,6 +123,10 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<way-drawer>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<way-list>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<way-legs>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
+| `<trip-live>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<trip-save>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<saved-trips>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<next-trip>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<leg-timing>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<change-tightness>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<works-note>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
@@ -211,6 +215,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-20 **Log in or register** | Log in, or create an account and add a way to pay, before the set-up | "Create an account" or "Log in" on the splash | [SPEC-01](SPEC-01_foundation.md) |
 | PG-21 **Profile** | Everything entered at registration and in the set-up, each changed in the set-up | The profile icon at the top right of every page | [SPEC-01](SPEC-01_foundation.md) |
 | PG-22 **Edit trip** | One trip: its name, its way and how often, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) |
+| PG-23 **Save a trip** | One way kept among the trips, with a name and a day or a repeat if wanted; a trip saved opened to plan, start or delete it | "Save to your trips" on Way detail; a saved trip in Profile; "Next trip" on Today | [SPEC-01](SPEC-01_foundation.md) |
 | PG-17 **Alternative** | One way to replace a leg that is late or cancelled: details, a sketch of its route, the trip as it would become, the choice to take it | An alternative on Run | [SPEC-02](SPEC-02_real-state-of-the-run.md) |
 
 ## User stories and specifications
