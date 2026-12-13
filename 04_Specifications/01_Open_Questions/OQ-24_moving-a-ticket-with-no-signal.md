@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-18 19:55
+date: 2026-12-14 00:46
 method: synthesis
 status: draft
 grade: n/a
@@ -20,7 +20,7 @@ One open question of the specifications, listed in [00_Open_questions_index.md](
 | **Marker** | [technology choice open] |
 | **Research support** | ⚠ Not supported by the research: it shows the situation at most, not the answer |
 | **State** | open |
-| **Decision** | none yet |
+| **Decision** | Moving a ticket removed from the prototype on 2026-12-14 (Marco: "too complicated"); whether a ticket shows with no signal stays open |
 | **Decided on** | none yet |
 
 ## Why it is open

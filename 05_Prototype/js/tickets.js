@@ -1,8 +1,8 @@
 /*
  * Script: tickets (page PG-07, Tickets). Shows SPEC-10, the trips with their tickets, first: each ticket shown in one
- * step, also with no signal (moving and entering tickets removed on 2026-12-14, Marco). Below them SPEC-11, the fare
- * that fits the days; with no usual trip, the commuter is led to the set-up.
- * Uses the components <page-head>, <booked-tickets> (the trips with tickets: the mock ones and those booked from Today; ?trip= opens one), <fare-advice> and <missing-setup>.
+ * step, also with no signal. Nothing else (Marco, 2026-12-14): no moving or entering tickets, no "find a way and book
+ * it", no claims link, no fare that fits the days, no "Missing: usual trip".
+ * Uses the components <page-head> and <booked-tickets> (the trips with tickets: the mock ones and those booked from Today; ?trip= opens one).
  */
 (function () {
   const P = Proto, K = P.T.tickets;
@@ -14,11 +14,4 @@
   const booked = document.createElement("booked-tickets");
   if (P.params.get("trip")) booked.setAttribute("trip", P.params.get("trip"));
   main.appendChild(booked);
-  if (P.params.get("trip")) return;
-  if (P.scenario.setup) main.appendChild(document.createElement("fare-advice"));
-  else {
-    const missing = document.createElement("missing-setup");
-    missing.setAttribute("what", "usual_trip"); // set before it is placed: the component reads it when connected
-    main.appendChild(missing);
-  }
 })();

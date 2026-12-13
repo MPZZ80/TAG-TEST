@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-29 23:05
+date: 2026-12-14 00:46
 method: synthesis
 status: draft
 grade: n/a
@@ -58,7 +58,7 @@ Shows the commuter's past trips with a delay and, only where the delay meets the
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Claims** (PG-08): the whole page; **Tickets** (PG-07): a link to the claims of past trips, under the tickets.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Claims** (PG-08): the whole page; **Tickets** (PG-07): a link to the claims of past trips, under the tickets, until 2026-12-14, when it went with the list of tickets held (Marco removed moving and entering tickets); for now Claims is reached from the index of the screens.
 - **Components:**
   - `<claim-list>`: the past trips with a delay, each with its run, date, minutes late and their source, operator and seller, and whether it may give compensation and how much; "Ask for compensation" only where the conditions are met; reads `claims.trips[]`, `claims.operators[]`; reacts to "Ask for compensation", which opens `<claim-conditions>`.
   - `<claim-conditions>`: the modal: the operator's conditions for the trip, the ticket, the message that the commuter will be taken to the operator's website to file the claim, "File claim" (which does nothing in the prototype) and "Close"; reads the trip and its operator.

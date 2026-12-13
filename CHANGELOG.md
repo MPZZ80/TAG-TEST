@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:46
+
+- **Files:** `05_Prototype/js/tickets.js`, `05_Prototype/html/tickets.html`, `05_Prototype/data/tickets.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/ticket-list.js`, `ticket-card.js`, `ticket-move.js`, `ticket-entry.js`, `ticket-show.js` (deleted), `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-10_tickets-that-work-when-needed.md`, `04_Specifications/SPEC-11_the-fare-that-fits-the-days.md`, `04_Specifications/SPEC-12_compensation-from-the-trip.md`, `04_Specifications/01_Open_Questions/OQ-24_moving-a-ticket-with-no-signal.md`
+- **Change:** Tickets shows only the trips with tickets (To Milan, To Venice, and those booked here). Removed: the old ticket boxes and moving a ticket, adding a ticket bought elsewhere, "Find a way and book it as one journey", the link to compensation, the fare that fits the days and "Missing: usual trip". The five ticket components and the single tickets of `tickets.js` deleted; SPEC-10 rules, components, datasets and criteria rewritten; SPEC-11 and SPEC-12 lose their place on Tickets; OQ-24 notes moving is dropped.
+- **Why:** Marco: moving tickets is too complicated; leave only the tickets to see; remove the old boxes, "find a way and book it", "compensation for late trips", "add ticket" and "Missing usual trip, set it up".
+- **Do not:** bring back moving or entering tickets, or the fare advice and the claims link on Tickets.
+
 ## 2026-12-14 00:44
 
 - **Files:** `05_Prototype/components/repeat-pick.js` (created), `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/save.html`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`

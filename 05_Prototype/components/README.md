@@ -17,10 +17,6 @@ The web components of the prototype, one file per component, named after its tag
 | `leg-timing.js` | `<leg-timing>`: each part of the trip, planned and real, with its source | SPEC-09 | SPEC-09 |
 | `change-tightness.js` | `<change-tightness>`: how tight the change is against the commuter's rule, on paper and with the usual delay | SPEC-09 | SPEC-09 |
 | `way-booking.js` | `<way-booking>`: a way booked as one journey, with one price | SPEC-10 | SPEC-10 |
-| `ticket-card.js` | `<ticket-card>`: a ticket held, with `<ticket-show>` and `<ticket-move>` | SPEC-10 | SPEC-10 |
-| `ticket-show.js` | `<ticket-show>`: the ticket ready to show in one step, also with no signal | SPEC-10 | SPEC-10 |
-| `ticket-move.js` | `<ticket-move>`: the runs or days a ticket can be moved to, with the cost, before yes | SPEC-10 | SPEC-10 |
-| `ticket-entry.js` | `<ticket-entry>`: adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `claim-list.js` | `<claim-list>`: the past trips with a delay; "Ask for compensation" only where the operator's conditions are met | SPEC-12 | SPEC-12 |
 | `claim-conditions.js` | `<claim-conditions>`: the modal with the operator's conditions, the message that the claim is filed on the operator's website, and "File claim" (does nothing) | SPEC-12 | SPEC-12 |
 | `stop-track.js` | `<stop-track>`: on the leg in progress of Today, "N stops to <stop>" with a chevron; the stops on the line of the leg with a moving cursor, delays on the names and the minutes to each | SPEC-14 | SPEC-14, SPEC-04 |
@@ -81,7 +77,6 @@ The web components of the prototype, one file per component, named after its tag
 | `phone-keyboard.js` | `<phone-keyboard>`: the phone's keyboard drawn at the bottom of the phone in the mobile view of a desktop browser while any text field has the focus (never on a real phone or tablet, Marco, 2026-12-13), letters and "123" numbers; under a dialog, which moves up, far enough that the field, its error and its suggestions stay above the keys; not in the app view; also `Proto.keyboard` | SPEC-01 | every page, on its own; `<place-field>` |
 | `way-chain.js` | `<way-chain>`: a way as a chain of its legs, as in Google Maps: means icon, operator mark (`data/operators.js`), line badge in the line's colour, the minutes of a leg with no line, "›" between legs | SPEC-01 | SPEC-08 (each row of `<way-results>`), SPEC-09 (`<way-summary>`), SPEC-17 (`<trip-card>`) |
 | `way-results.js` | `<way-results>`: the ways found in three tabs by group of means (public transport first, each with its fastest time), one row each as in Google Maps (total time large with the price under it, times, `<way-chain>`, the strip on the time axis), the best for the commuter first, the means left out leaving their ways out; rows open Way detail, or are picked in the set-up; the road and tolls of a driven way by its price | SPEC-08 | SPEC-08, SPEC-01, SPEC-15 |
-| `ticket-list.js` | `<ticket-list>`: the tickets held, the way to book, adding a ticket bought elsewhere | SPEC-10 | SPEC-10 |
 | `screen-index.js` | `<screen-index>`: the starting notifications and the list of the screens, for review | Prototype_Instructions.md, section 9 | `index.html` |
 | `lock-phone.js` | `<lock-phone>`: the fake phone of the lock screen, holding `<message-preview>` | SPEC-01 | the lock screen |
 

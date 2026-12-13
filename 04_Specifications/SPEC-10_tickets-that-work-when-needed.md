@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:26
+date: 2026-12-14 00:46
 method: synthesis
 status: draft
 grade: n/a
@@ -41,48 +41,42 @@ Concepts and families are references only: the behaviour below comes from the st
 
 ## Description
 
-Lets the commuter buy a way as one journey, hold their tickets, move a ticket to another run or day, and show a valid ticket in one step, up to departure and with no signal. It also lets them enter tickets bought elsewhere.
+Lets the commuter buy a way as one journey, see their tickets trip by trip, and show a valid ticket in one step, also with no signal. Moving a ticket to another run or day and entering a ticket bought elsewhere were removed on 2026-12-14 (Marco, 2026-12-14: moving a ticket and entering one bought elsewhere removed, "too complicated"; Tickets shows the trips and their tickets only).
 
 ## Operating logic
 
-- **Starts when:** The commuter books a way (SPEC-08), opens their tickets, or needs to show or move one.
-- **Needs to know:** The way chosen (SPEC-08); sellers and their conditions (operators, ticket sellers); the commuter's payment [technology choice open]; tickets bought elsewhere, entered by the commuter.
+- **Starts when:** The commuter books a way (SPEC-08), opens their tickets, or needs to show one.
+- **Needs to know:** The way chosen (SPEC-08); sellers and their conditions (operators, ticket sellers); the commuter's payment [technology choice open].
 - **Rules:**
   1. Book every leg of a way as one journey, with one price.
-  2. Keep the tickets held, including those the commuter enters after buying elsewhere.
+  2. Keep the tickets held, grouped by trip: the trips with tickets, soonest first; a trip opens one ticket per leg (`<booked-tickets>`, [SPEC-01](SPEC-01_foundation.md)). Entering a ticket bought elsewhere: removed on 2026-12-14 (Marco).
   3. Show a valid ticket in one step, also with no signal.
-  4. Let the commuter move a ticket to another run or day where its conditions allow, up to departure, and show what moving costs before they confirm.
+  4. Removed on 2026-12-14 (Marco: "too complicated"): moving a ticket to another run or day.
   5. Change nothing on a ticket without the commuter's yes.
   6. Set aside on 2026-11-30 (Marco): choosing among more than one payment method when booking (from his note on the moodboard image 1Jelbi-Payment, 2026-11-23); buying does not interest the prototype for now. The payment methods themselves are entered at registration or in the set-up ([SPEC-01](SPEC-01_foundation.md), Account and first opening).
-- **States:** Ticket: `held` → `used` or `moved` or `expired`.
-- **The user receives:** Inside the product: the tickets held and what each covers.
+- **States:** Ticket: `held` → `used` or `expired`.
+- **The user receives:** Inside the product: the trips with tickets, and for each leg its ticket, price and QR code.
 - **Depends on:** Ways between two places ([SPEC-08](SPEC-08_every-way-door-to-door.md))
 - **Provides:** Tickets held, to [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md), [SPEC-11](SPEC-11_the-fare-that-fits-the-days.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md)
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Tickets** (PG-07): the tickets, first, then adding one bought elsewhere and a link to find a way and book it; **Way detail** (PG-06): buying the way as one journey.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Tickets** (PG-07): the trips with tickets, first, each opening its tickets (`tickets.html?trip=`), and nothing else (Marco, 2026-12-14: no "find a way and book it", no claims link, no fare that fits the days, no "Missing: usual trip"); **Way detail** (PG-06): buying the way as one journey.
 - **Components:**
   - `<way-booking>`: the way bought as one journey: one price, the operators of every leg, "Book for" the price, then `<confirm-choice>` (every leg booked together, or none); a way with nothing to book (the car the whole way) or with an unknown price says so; reads one way of `ways.search.ways[]`; reacts to "Book" (nothing is paid or kept).
-  - `<ticket-list>`: the whole Tickets page: the tickets held as `<ticket-card>`s, `<ticket-entry>` and the link to find a way and book it; reads `tickets[]`, `config.signal`; no events of its own.
-  - `<ticket-card>`: a ticket held: what it covers, the seller, whether it was entered by the commuter, its state; holds `<ticket-show>` and `<ticket-move>`; reads `tickets[]`.
-  - `<ticket-move>`: the runs or days a ticket can be moved to and what each move costs; a seller that does not allow moving is said so before the commuter tries; reads `tickets[].moves[]`, `tickets[].no_move`; reacts to a move being chosen, then `<confirm-choice>` with its cost.
-  - `<ticket-show>`: the ticket ready to show at the gate in one step, also with no signal; reads `tickets[].code`; reacts to "Show ticket".
-  - `<ticket-entry>`: entering a ticket bought elsewhere; reacts to "Add" (what is typed is shown, not kept).
+  - `<booked-tickets>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md)): the trips with tickets and, for one trip, a card per leg that opens its ticket big (QR code, code, the day it is valid), shown with no signal. Replaces `<ticket-list>`, `<ticket-card>`, `<ticket-move>`, `<ticket-show>` and `<ticket-entry>`, removed on 2026-12-14 (Marco).
   - `<confirm-choice>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
 - **Datasets:**
-  - `tickets` (defined in the foundation): `[{id, title, covers, seller, entered, state, code, moves[{to, cost}], no_move}]`.
+  - `tickets` (defined in the foundation): `ticket_trips[{id, from, to, day, total, pay, legs[{text, mode, operator, line, colour, fare, ticket, dep, arr, from, to, code}]}]`, with the trips booked in this browser (`commute.booked`).
   - `config` (defined in the foundation): `signal` (`on`, `off`).
   - `ways` (defined in the foundation): the way bought as one journey; `not_bookable` says why a way has nothing to book.
 - **Simulated events:**
-  - No signal: chosen in the configurator (Signal: On / No signal), not with a control on the page, since Marco asked on 2026-11-21 for no simulating controls on the pages; the ticket still shows, buying and moving wait and say so.
-  - A move confirmed: the ticket shows its new run from the move chosen.
+  - No signal: chosen in the configurator (Signal: On / No signal), not with a control on the page, since Marco asked on 2026-11-21 for no simulating controls on the pages; the ticket still shows, buying waits and says so.
 
 ## When things go wrong
 
-- **No signal:** the ticket is shown from what is kept on the device; buying and moving wait for the signal and say so [technology choice open].
+- **No signal:** the ticket is shown from what is kept on the device; buying waits for the signal and says so [technology choice open].
 - **Payment fails halfway:** no part of the journey is booked, and the commuter is told.
-- **A seller does not allow moving:** the product says so before the commuter tries.
 
 ## Out of scope
 
@@ -92,15 +86,15 @@ Which fare fits the days travelled (SPEC-11); compensation (SPEC-12).
 
 - **Given** a way with three legs from two sellers **when** the commuter books it **then** it is bought as one journey with one price.
 - **Given** no signal in the underground **when** the commuter opens the ticket **then** a valid ticket is shown.
-- **Given** five minutes to departure **when** the commuter moves the ticket to the next train **then** the cost is shown before they confirm.
-- **Given** a ticket bought elsewhere **when** the commuter enters it **then** it is among the tickets held.
+- **Given** two trips with tickets on two days **when** the commuter opens Tickets **then** each trip shows its day, destination and number of tickets, and opens one ticket per leg.
+- **Given** a single trip with tickets **when** the commuter opens Tickets **then** its tickets are shown at once.
 
 ## Open questions
 
 Each question has its own file in [01_Open_Questions/](01_Open_Questions/00_Open_questions_index.md), with its chain to the research.
 
 - **[OQ-23](01_Open_Questions/OQ-23_booking-and-paying-across-sellers.md)** How is a trip with legs from different sellers booked and paid in one step? [technology choice open] Research: ⚠ not supported.
-- **[OQ-24](01_Open_Questions/OQ-24_moving-a-ticket-with-no-signal.md)** Can a ticket be shown and moved to another run when there is no signal? [technology choice open] Research: ⚠ not supported.
+- **[OQ-24](01_Open_Questions/OQ-24_moving-a-ticket-with-no-signal.md)** Can a ticket be shown and moved to another run when there is no signal? [technology choice open] Research: ⚠ not supported. Moving removed on 2026-12-14; showing with no signal stays open.
 
 ## Connections
 
