@@ -9,6 +9,7 @@
  *   a card with the time it takes and its price, its times and its chain of means; under them its own timeline, each leg
  *   and wait with its name and minutes always written and the time it starts above it, the arrival at the right end;
  *   the timeline scrolls sideways and stops at its end
+ *   With the attribute `way` (an id), that way alone, its card not a link: the top of its detail (<way-drawer> with `way`)
  * Reacts to: a card, which opens the way divided into legs (way.html?way=&dest=); sends "way-choose" with the first way
  *   (none: null) once drawn, for the map
  */
@@ -24,23 +25,21 @@
   }
   // The name of a leg without its kilometres or run number: "Car", "High-speed", "M2", "Tram 5" (Marco, 2026-12-13).
   function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, "").replace(/\s+\d{3,}$/, ""); }
-  // Whether a way fits the means kept: its longest ride by a means ticked for long distances, the others by any means
-  // ticked (as <way-results>, SPEC-01 Preferences). Walking always fits; a group with nothing ticked leaves its legs free.
+  // Whether a way fits the means ticked: its longest ride by a means ticked for long distances, the others by any means
+  // ticked (as <way-results>, SPEC-01 Preferences). Walking always fits. Everything is ticked to start (Marco, 2026-12-13).
   function fits(w, m) {
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     let k = 0;
     rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });
-    return w.modes.every(function (id, i) {
-      return i === k ? !m.long.length || m.long.indexOf(id) !== -1 : !m.short.length || m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1;
-    });
+    return w.modes.every(function (id, i) { return i === k ? m.long.indexOf(id) !== -1 : m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1; });
   }
 
   class WayList extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
-      const self = this, means = this.means || P.profile.preferences;
+      const self = this, means = this.means || { long: P.options.long, short: P.options.short }, only = this.getAttribute("way");
       // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
-      const ways = DATA.ways.search.ways.filter(function (w) { return fits(w, means); }).sort(function (a, b) {
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;
@@ -50,9 +49,10 @@
       const list = this.appendChild(P.el("ul", "way-rows"));
       ways.forEach(function (w, n) {
         const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown });
-        const row = list.appendChild(P.el("li")).appendChild(P.link("way.html", "", { way: w.id, dest: self.getAttribute("to") || "" }));
+        // With `way`, the one way at the top of its detail: the same card, not a link, read as it is written.
+        const row = list.appendChild(P.el("li")).appendChild(only ? P.el("div") : P.link("way.html", "", { way: w.id, dest: self.getAttribute("to") || "" }));
         row.classList.add("way-row");
-        row.setAttribute("aria-label", w.label + ", " + said + (n === 0 && !w.sold_out ? ", " + W.best : ""));
+        if (!only) row.setAttribute("aria-label", w.label + ", " + said + (n === 0 && !w.sold_out ? ", " + W.best : ""));
         const h = Math.floor(w.minutes / 60), m = w.minutes % 60;
         const big = row.appendChild(P.el("p", "way-time"));
         if (h) big.appendChild(P.el("span", "way-h", P.fill(W.dur_h, { h: h })));
@@ -60,7 +60,7 @@
         big.appendChild(P.el("span", "way-fare", w.fare || W.fare_unknown));
         const main = row.appendChild(P.el("div", "way-main"));
         const line = main.appendChild(P.el("p", "way-line", P.fill(W.row_times, { dep: w.dep, arr: w.arr_door })));
-        if (n === 0 && !w.sold_out) line.appendChild(P.el("span", "badge badge-active", W.best));
+        if (n === 0 && !w.sold_out && !only) line.appendChild(P.el("span", "badge badge-active", W.best));
         if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
         const chain = document.createElement("way-chain");
         chain.legs = w.legs;

@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 18:05
+
+- **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/way-legs.js`, `05_Prototype/js/way.js`, `05_Prototype/html/way.html`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-09_times-that-can-be-kept.md`, `06_Design/Style.md`
+- **Change:** Options of the drawer: Close at the top, two titles only, every means ticked to start, no "On foot", "Update results". A clearer line between the ways. Way detail opened from Today made as Today: map with the way, drawer with "Back to results" on its edge, the card of the way, the way step by step as in Google Maps (dots and lines, walking and waiting between rides, a pin at the door), then Start the trip, Save to your trips, Book; no band, title, sketch map or box of facts.
+- **Why:** Marco's review of Options and of the detail of a way: the result opens as if the card expanded, with the walking pieces as in Google Maps, and the actions at the bottom.
+- **Do not:** bring back the hints under the titles of Options, "On foot" among them, or "Back to the ways".
+
 ## 2026-12-13 17:51
 
 - **Files:** `05_Prototype/components/way-list.js` (new), `05_Prototype/components/way-legs.js` (new), `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/data/ways.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/today.js`, `05_Prototype/js/way.js`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-09_times-that-can-be-kept.md`, `06_Design/Style.md`

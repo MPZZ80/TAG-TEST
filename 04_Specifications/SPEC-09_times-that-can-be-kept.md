@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 17:51
+date: 2026-12-13 18:05
 method: synthesis
 status: draft
 grade: n/a
@@ -62,7 +62,7 @@ Times every leg and connection of a planned trip at the length it really takes: 
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Way detail** (PG-06): the legs and connections at their real length, and their tightness; reached from "Real times and booking" on a way of the Ways page, and from "How long each leg really takes" in the box of the arrival on Today, for the trip followed today; and from a way of the drawer of Today with no trip in progress, where it shows the way divided into legs (`<way-legs>` of [SPEC-01](SPEC-01_foundation.md), Marco, 2026-12-13) in place of the floating card.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Way detail** (PG-06): the legs and connections at their real length, and their tightness; reached from "Real times and booking" on a way of the Ways page, and from "How long each leg really takes" in the box of the arrival on Today, for the trip followed today; and from a way of the drawer of Today with no trip in progress, where it is made as Today: the map with the way, and the way step by step in a drawer with "Start the trip", "Save to your trips" and "Book" (`<way-drawer>` and `<way-legs>` of [SPEC-01](SPEC-01_foundation.md), Marco, 2026-12-13), in place of this page's parts.
 - **Components:**
   - `<works-note>`: the arrival at the door, planned and expected at real times, and with the works announced on the route and the minutes they add; reads `timing.arrival`, `timing.works`; no events.
   - `<leg-timing>`: each leg and each way through a station at its planned and real length (longer in colour, unknown said so), with the source and a note such as where to board; reads `timing.legs[]`; no events.

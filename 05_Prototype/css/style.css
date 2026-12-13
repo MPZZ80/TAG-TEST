@@ -897,6 +897,35 @@ way-drawer.high { height: 80%; }
 .tl-lane .key { display: flex; align-items: center; gap: 2px; min-height: 2.25rem; padding: 0 var(--space-2); white-space: nowrap; font-size: var(--size-caption); }
 .tl-lane .key-wait { justify-content: center; padding: 0 var(--space-1); color: var(--colour-text); }
 way-list .way-row { padding: var(--space-3) 0; }
-/* Way detail opened from Today: the legs as on Today, the waits between them. */
-way-legs { display: block; margin-top: var(--space-3); }
-.way-legs-wait { margin: var(--space-1) 0 var(--space-1) 3rem; }
+way-list .way-rows li { border-bottom: 1px solid #767676; } /* a clearer line between two ways (Marco, 2026-12-13) */
+way-list[way] .way-rows li { border-bottom: 0; }
+/* Options: Close alone at the top right, as the dialog of a favourite address; "Update results" at the bottom. */
+.drawer-options .door-dialog-head { margin-bottom: 0; }
+.drawer-options .door-dialog-head button { margin: 0; padding-right: 0; }
+/* Way detail opened from Today: "Back to results" over the map, on the top edge of the drawer. */
+.drawer-back { position: absolute; bottom: calc(100% + var(--space-2)); left: var(--space-3); margin: 0; padding: 0 var(--space-3); border-radius: 999px; background: #ffffff; border: 2px solid #000000; text-decoration: none; }
+/* The way step by step, as in Google Maps (Marco, 2026-12-13): a dot at the start of each ride, a line in the colour of
+   its means down to the next step; walking and waiting on a dotted grey line; a red pin at the door. */
+way-legs { display: block; margin-top: var(--space-2); }
+.wl { list-style: none; margin: 0; padding: 0; }
+.wl > li { --leg-colour: var(--colour-muted); position: relative; margin: 0; padding: var(--space-2) 0 var(--space-2) 2.25rem; }
+.wl > li::after { content: ""; position: absolute; left: calc(0.75rem - 1.5px); top: 0; bottom: 0; width: 3px; background: var(--leg-colour); }
+.wl-ride::before { content: ""; position: absolute; z-index: 1; left: calc(0.75rem - 0.5rem); top: 0.85rem; width: 1rem; height: 1rem; box-sizing: border-box; border-radius: 50%; background: #ffffff; border: 3px solid var(--leg-colour); }
+.wl-ride::after { top: 0.85rem; }
+.wl-ride.mode-train { --leg-colour: var(--colour-train); }
+.wl-ride.mode-coach, .wl-ride.mode-bus { --leg-colour: var(--colour-coach); }
+.wl-ride.mode-underground { --leg-colour: var(--colour-underground); }
+.wl-ride.mode-car { --leg-colour: var(--colour-car); }
+.wl-ride.mode-tram { --leg-colour: var(--colour-tram); }
+.wl-ride.mode-scooter { --leg-colour: var(--colour-scooter); }
+.wl-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.wl-count { flex: none; font-size: var(--size-small); color: var(--colour-muted); }
+.wl-name { margin: var(--space-1) 0 0; font-weight: 600; }
+.wl-ride > p { margin: 0; }
+.wl-step { display: flex; align-items: center; gap: var(--space-2); font-size: var(--size-small); color: var(--colour-muted); }
+.wl > li.wl-step::after { background: none; width: 0; border-left: 3px dotted var(--colour-muted); }
+.wl-icon { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.wl-end { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.wl > li.wl-end::after { display: none; }
+.wl-pin { position: absolute; left: calc(0.75rem - 0.75rem); width: 1.5rem; height: 1.5rem; fill: #d93025; }
+.drawer-ctas { margin-top: var(--space-4); }

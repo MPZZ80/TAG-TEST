@@ -1,12 +1,13 @@
 /*
  * Component: <way-legs>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress), a way found opened from the drawer of Today
- * Used by: SPEC-01, on Way detail (PG-06) when opened from Today (way.html?way=&dest=)
+ * Used by: SPEC-01, in <way-drawer> with `way`, on Way detail (PG-06) opened from Today (way.html?way=&dest=)
  * Reads: one way of `DATA.ways.search.ways[]`, set with `.way`: its legs and the points of its route (the names of the
- *   stops); `DATA.operators`
- * Holds: the way divided into legs as the trip of Today (<today-trip>, Marco, 2026-12-13): each ride in a white card
- *   with a line in the colour of its means, walking between the cards on a dotted line; each leg with its means, from
- *   and to, the time it starts and ends and how long it takes, who runs it; the waits between legs; the arrival at the door
+ *   stops); holds a <way-chain> of one leg for the marks of each
+ * Holds: the way step by step as in Google Maps (Marco, 2026-12-13): a dot at the start of each ride, joined to the next
+ *   by a line in the colour of its means; each ride with the icon of its means, its operator and line, its minutes, from
+ *   → to, its times, and "Leg n of N" on the right; between rides, on a dotted line, the minutes on foot to the platform or
+ *   the stop and the wait for the next ride; the walk at the end; a pin with the arrival at the door
  * Reacts to: none
  */
 (function () {
@@ -18,31 +19,55 @@
     const h = Math.floor(m / 60);
     return h ? P.fill(R.alt_duration, { h: h, m: m % 60 }) : P.fill(R.alt_duration_min, { m: m });
   }
+  function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, ""); }
 
   class WayLegs extends HTMLElement {
     connectedCallback() {
-      const w = this.way, self = this;
+      const w = this.way;
       if (!w || this.firstChild) return;
       // The stops of each leg, from the route: the points between two changes of means are passed through.
       const stops = [];
       w.route.forEach(function (p, i) { if (i === 0 || p.mode !== w.route[i - 1].mode || i === w.route.length - 1) stops.push(p.name); });
+      const list = this.appendChild(P.el("ol", "wl"));
       let t = min(w.dep);
+      function step(cls, icon, text) {
+        const li = list.appendChild(P.el("li", "wl-step " + cls));
+        li.insertAdjacentHTML("afterbegin", P.icon(icon, "wl-icon"));
+        li.appendChild(P.el("span", "", text));
+        return li;
+      }
       w.legs.forEach(function (l, n) {
         const from = stops[n] || stops[stops.length - 2], to = stops[n + 1] || stops[stops.length - 1];
+        // Between two rides: on foot to the next one, then the wait. How much of the time between them is walking is
+        // not in the data: shortcut: estimated, up to 5 minutes of it; the operators' station data would give it.
         if (l.wait_before) {
-          self.appendChild(P.el("p", "meta way-legs-wait", P.fill(TD.wait_at, { n: duration(l.wait_before), place: from })));
+          const prev = w.legs[n - 1], walk = l.mode === "walk" || (prev && prev.mode === "walk") ? 0 : Math.min(5, l.wait_before);
+          if (walk) step("wl-walk", "walk", P.fill(prev && prev.mode === "car" ? TD.walk_from_car : TD.walk_to, { n: duration(walk), to: TD.walk_place[l.mode] || TD.walk_place.stop }));
+          if (l.wait_before - walk) {
+            if (l.mode === "walk") step("wl-walk", "walk", P.fill(TD.leave_station, { n: duration(l.wait_before) })); // out of the station, before the last walk
+            else step("wl-wait", "clock-time-four", P.fill(TD.wait_for, { n: duration(l.wait_before - walk), means: name(l) }));
+          }
           t += l.wait_before;
         }
-        const mode = l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, "");
-        const section = self.appendChild(P.el("section", "leg mode-" + l.mode));
-        section.appendChild(P.el("h3", "", P.fill(TD.leg_head, { n: n + 1, total: w.legs.length, mode: mode })));
-        section.appendChild(P.el("p", "meta", P.fill(R.leg_route, { from: from, to: to })));
-        section.appendChild(P.el("p", "", P.fill(TD.leg_times, { dep: hhmm(t), arr: hhmm(t + (l.minutes || 0)), n: duration(l.minutes || 0) })));
-        if (l.operator && DATA.operators[l.operator]) section.appendChild(P.el("p", "meta", P.fill(TD.leg_by, { operator: DATA.operators[l.operator].name })));
+        const times = P.fill(TD.leg_times, { dep: hhmm(t), arr: hhmm(t + (l.minutes || 0)), n: duration(l.minutes || 0) });
         t += l.minutes || 0;
+        if (l.mode === "walk") { // the walk at the end: on a dotted line, no card
+          step("wl-walk", "walk", P.fill(TD.walk_last, { n: duration(l.minutes || 0), to: to }));
+          return;
+        }
+        const li = list.appendChild(P.el("li", "wl-ride mode-" + l.mode));
+        const head = li.appendChild(P.el("div", "wl-head"));
+        const chain = document.createElement("way-chain"); // the icon of the means, its operator and line, its minutes
+        chain.legs = [l];
+        head.appendChild(chain);
+        head.appendChild(P.el("span", "wl-count", P.fill(TD.leg_of, { n: n + 1, total: w.legs.length })));
+        li.appendChild(P.el("p", "wl-name", name(l)));
+        li.appendChild(P.el("p", "meta", P.fill(R.leg_route, { from: from, to: to })));
+        li.appendChild(P.el("p", "", times));
       });
-      const end = this.appendChild(P.el("div", "card"));
-      end.appendChild(P.el("p", "", P.fill(TD.door, { door: stops[stops.length - 1], time: w.arr_door })));
+      const end = list.appendChild(P.el("li", "wl-end"));
+      end.insertAdjacentHTML("afterbegin", P.icon("map-marker", "wl-pin"));
+      end.appendChild(P.el("span", "", P.fill(TD.door, { door: stops[stops.length - 1], time: w.arr_door })));
     }
   }
 
