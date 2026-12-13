@@ -2,11 +2,12 @@
  * Component: <home-map>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01) with no trip in progress, under <dest-search>, <trip-ends> and <way-drawer>
- * Reads: `DATA.map` (the tile layers, the tint, their credit, the zoom, the commuter's position)
+ * Reads: `DATA.map` (the tile layers, the tint, their credit, the zoom, the commuter's position); `DATA.ways.lines`, the shapes of the long legs, when loaded
  * Reacts to: dragging, which moves the map; pinching, the wheel and a double click, which zoom; the arrow keys, + and -
  *   when the map has the focus; "Back to your position", the round button at the bottom right, which centres it again on
  *   the blue dot. The map fills the page from the top of the phone to the tab bar, as a map app.
- * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode}), a pin at its
+ * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line}), following
+ *   the shape of its railway or road (`DATA.ways.lines`) where the point names one, a pin at its
  *   end, and fits it in the part of the map left free (`.free = {top, bottom}`, in pixels); `.route(null)` takes it away
  *   and centres the map on the commuter again.
  */
@@ -50,7 +51,20 @@
 
       let z = M.zoom, c = px(M.here.lat, M.here.lon, z); // the zoom, and the middle of the view in pixels
       const tiles = {}, self = this;
-      let way = null; // the points of the way drawn, if any
+      let way = null, parts = []; // the stops of the way drawn, if any, and its parts between them, each [lat, lon] in order
+      // From one stop to the next: along the shape of its railway or road when the data has one (`line`), straight otherwise.
+      function shape(points) {
+        return points.slice(0, -1).map(function (p, i) {
+          const q = points[i + 1], line = p.line && DATA.ways && DATA.ways.lines && DATA.ways.lines[p.line];
+          let mid = [];
+          if (line) {
+            const near = function (t) { let k = 0, d = Infinity; line.forEach(function (l, j) { const e = Math.pow(l[0] - t.lat, 2) + Math.pow(l[1] - t.lon, 2); if (e < d) { d = e; k = j; } }); return k; };
+            const a = near(p), b = near(q);
+            mid = a <= b ? line.slice(a + 1, b) : line.slice(b + 1, a).reverse();
+          }
+          return { mode: p.mode, pts: [[p.lat, p.lon]].concat(mid, [[q.lat, q.lon]]) };
+        });
+      }
       function draw() {
         const W = view.clientWidth, H = view.clientHeight, n = Math.pow(2, z);
         if (!W) return;
@@ -80,11 +94,11 @@
         if (!way) return;
         const at = way.map(function (p) { const q = px(p.lat, p.lon, z); return [Math.round(q.x - x0), Math.round(q.y - y0)]; });
         ["map-casing", "seg"].forEach(function (cls) {
-          for (let i = 0; i < at.length - 1; i++) {
-            const l = lines.appendChild(document.createElementNS(NS, "line"));
-            l.setAttribute("x1", at[i][0]); l.setAttribute("y1", at[i][1]); l.setAttribute("x2", at[i + 1][0]); l.setAttribute("y2", at[i + 1][1]);
-            l.setAttribute("class", cls === "seg" ? "seg seg-" + (way[i].mode || "walk") : cls);
-          }
+          parts.forEach(function (part) {
+            const l = lines.appendChild(document.createElementNS(NS, "polyline"));
+            l.setAttribute("points", part.pts.map(function (p) { const q = px(p[0], p[1], z); return Math.round(q.x - x0) + "," + Math.round(q.y - y0); }).join(" "));
+            l.setAttribute("class", cls === "seg" ? "seg seg-" + (part.mode || "walk") : cls);
+          });
         });
         at.forEach(function (q, i) {
           if (i === 0 || i === at.length - 1) return;
@@ -98,12 +112,13 @@
         const W = view.clientWidth, H = view.clientHeight, f = self.free || { top: 0, bottom: 0 };
         const room = { w: W - 48, h: H - f.top - f.bottom - 48 };
         if (!W || room.h <= 0) return;
+        const all = [].concat.apply([], parts.map(function (part) { return part.pts; })).map(function (p) { return { lat: p[0], lon: p[1] }; });
         for (z = 17; z > 4; z--) {
-          const a = way.map(function (p) { return px(p.lat, p.lon, z); });
+          const a = all.map(function (p) { return px(p.lat, p.lon, z); });
           const xs = a.map(function (q) { return q.x; }), ys = a.map(function (q) { return q.y; });
           if (Math.max.apply(null, xs) - Math.min.apply(null, xs) <= room.w && Math.max.apply(null, ys) - Math.min.apply(null, ys) <= room.h) break;
         }
-        const a = way.map(function (p) { return px(p.lat, p.lon, z); });
+        const a = all.map(function (p) { return px(p.lat, p.lon, z); });
         const mx = (Math.min.apply(null, a.map(function (q) { return q.x; })) + Math.max.apply(null, a.map(function (q) { return q.x; }))) / 2;
         const my = (Math.min.apply(null, a.map(function (q) { return q.y; })) + Math.max.apply(null, a.map(function (q) { return q.y; }))) / 2;
         c = { x: mx, y: my - (f.top - f.bottom) / 2 }; // the middle of the free part, not of the whole map
@@ -111,6 +126,7 @@
       }
       this.route = function (points) {
         way = points && points.length > 1 ? points : null;
+        parts = way ? shape(way) : [];
         if (way) fit(); else { z = M.zoom; c = px(M.here.lat, M.here.lon, z); draw(); }
       };
       // One step of zoom, the point under (fx, fy) staying where it is.

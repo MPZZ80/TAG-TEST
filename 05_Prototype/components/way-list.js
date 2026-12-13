@@ -1,0 +1,95 @@
+/*
+ * Component: <way-list>
+ * Defined in: SPEC-01 (Start page: Today with no trip in progress), the ways found of SPEC-08 in the drawer of Today
+ * Used by: SPEC-01, in <way-drawer>
+ * Reads: `DATA.ways.search.ways` (the ways of the mock data, whatever the places); the means kept in `.means`
+ *   {long[], short[]}, those of the Options of the drawer (none: every way); the destination in the attribute `to`;
+ *   holds <way-chain>
+ * Holds: every way that fits the means kept, in one list (no tabs, Marco, 2026-12-13), the best for the commuter first:
+ *   a card with the time it takes and its price, its times and its chain of means; under them its own timeline, each leg
+ *   and wait with its name and minutes always written and the time it starts above it, the arrival at the right end;
+ *   the timeline scrolls sideways and stops at its end
+ * Reacts to: a card, which opens the way divided into legs (way.html?way=&dest=); sends "way-choose" with the first way
+ *   (none: null) once drawn, for the map
+ */
+(function () {
+  const P = Proto, W = P.T.ways, TD = P.T.today;
+  const SCALE = 0.3125; // rem per minute: 5px a minute at 100% text, a leg never narrower than its words
+
+  function min(t) { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  function hhmm(v) { return String(Math.floor(v / 60) % 24).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); }
+  function duration(m) {
+    const h = Math.floor(m / 60);
+    return h ? P.fill(P.T.run.alt_duration, { h: h, m: m % 60 }) : P.fill(P.T.run.alt_duration_min, { m: m });
+  }
+  // The name of a leg without its kilometres or run number: "Car", "High-speed", "M2", "Tram 5" (Marco, 2026-12-13).
+  function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, "").replace(/\s+\d{3,}$/, ""); }
+  // Whether a way fits the means kept: its longest ride by a means ticked for long distances, the others by any means
+  // ticked (as <way-results>, SPEC-01 Preferences). Walking always fits; a group with nothing ticked leaves its legs free.
+  function fits(w, m) {
+    const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
+    let k = 0;
+    rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });
+    return w.modes.every(function (id, i) {
+      return i === k ? !m.long.length || m.long.indexOf(id) !== -1 : !m.short.length || m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1;
+    });
+  }
+
+  class WayList extends HTMLElement {
+    connectedCallback() {
+      if (this.firstChild) return;
+      const self = this, means = this.means || P.profile.preferences;
+      // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
+      const ways = DATA.ways.search.ways.filter(function (w) { return fits(w, means); }).sort(function (a, b) {
+        if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
+        const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
+        if (ca !== cb) return ca ? 1 : -1;
+        return a.minutes - b.minutes;
+      });
+      if (!ways.length) this.appendChild(P.el("p", "muted", TD.no_ways));
+      const list = this.appendChild(P.el("ul", "way-rows"));
+      ways.forEach(function (w, n) {
+        const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown });
+        const row = list.appendChild(P.el("li")).appendChild(P.link("way.html", "", { way: w.id, dest: self.getAttribute("to") || "" }));
+        row.classList.add("way-row");
+        row.setAttribute("aria-label", w.label + ", " + said + (n === 0 && !w.sold_out ? ", " + W.best : ""));
+        const h = Math.floor(w.minutes / 60), m = w.minutes % 60;
+        const big = row.appendChild(P.el("p", "way-time"));
+        if (h) big.appendChild(P.el("span", "way-h", P.fill(W.dur_h, { h: h })));
+        big.appendChild(P.el("span", h ? "way-m" : "way-h", P.fill(W.dur_m, { m: m })));
+        big.appendChild(P.el("span", "way-fare", w.fare || W.fare_unknown));
+        const main = row.appendChild(P.el("div", "way-main"));
+        const line = main.appendChild(P.el("p", "way-line", P.fill(W.row_times, { dep: w.dep, arr: w.arr_door })));
+        if (n === 0 && !w.sold_out) line.appendChild(P.el("span", "badge badge-active", W.best));
+        if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
+        const chain = document.createElement("way-chain");
+        chain.legs = w.legs;
+        main.appendChild(chain);
+        // The timeline of this way alone: from its departure to its arrival, nothing before or after.
+        const lane = row.appendChild(P.el("div", "way-lane tl-lane"));
+        lane.setAttribute("aria-hidden", "true");
+        lane.tabIndex = -1;
+        const track = lane.appendChild(P.el("div", "tl-track"));
+        let t = min(w.dep);
+        function part(cls, text, minutes, last) {
+          const col = track.appendChild(P.el("div", "tl-part"));
+          col.style.width = (minutes * SCALE) + "rem";
+          const times = col.appendChild(P.el("p", "tl-times"));
+          times.appendChild(P.el("span", "", hhmm(t)));
+          t += minutes;
+          if (last) times.appendChild(P.el("span", "", w.arr_door)); // the arrival at the door, at the right end
+          const bar = col.appendChild(P.el("span", "key " + cls));
+          if (cls === "key-wait") bar.insertAdjacentHTML("afterbegin", P.icon("clock-time-four", "wait-icon"));
+          bar.appendChild(document.createTextNode(text));
+        }
+        w.legs.forEach(function (l, i) {
+          if (l.wait_before) part("key-wait", duration(l.wait_before), l.wait_before);
+          part("key-" + l.mode, name(l) + " " + duration(l.minutes || 0), l.minutes || 0, i === w.legs.length - 1);
+        });
+      });
+      this.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: ways[0] || null } }));
+    }
+  }
+
+  customElements.define("way-list", WayList);
+})();

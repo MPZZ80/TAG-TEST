@@ -39,7 +39,7 @@
       drawer = document.createElement("way-drawer");
       drawer.setAttribute("to", e.detail.text);
       main.appendChild(drawer);
-      ends.toButton.focus();
+      if (e.detail.kind) ends.toButton.focus(); // chosen in the search, not on coming back
     });
     // The way chosen in the drawer on the map, in the part left free by the box at the top and the drawer.
     main.addEventListener("way-choose", function (e) {
@@ -48,8 +48,9 @@
       map.free = { top: top, bottom: drawer.offsetHeight };
       map.route(e.detail.way ? e.detail.way.route : null);
     });
-    main.addEventListener("ends-close", function () { clear(); search.cta.focus(); });
     main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
+    // Back from a way opened in the drawer: the destination chosen again (?dest=).
+    if (P.params.get("dest")) main.dispatchEvent(new CustomEvent("destination", { detail: { text: P.params.get("dest") } }));
     return;
   }
 

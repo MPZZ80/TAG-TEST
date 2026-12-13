@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 17:28
+date: 2026-12-13 17:51
 method: synthesis
 status: draft
 grade: n/a
@@ -121,6 +121,8 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<dest-search>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<trip-ends>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | `<way-drawer>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
+| `<way-list>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md) |
+| `<way-legs>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<leg-timing>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<change-tightness>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<works-note>` | [SPEC-09](SPEC-09_times-that-can-be-kept.md) | [SPEC-09](SPEC-09_times-that-can-be-kept.md) |

@@ -2,16 +2,18 @@
  * Component: <way-drawer>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress), the ways found of SPEC-08 in a drawer
  * Used by: SPEC-01, Today (PG-01), from the bottom of the map once a destination is chosen
- * Reads: the destination in the attribute `to`; `DATA.ways.search` through <way-results> (the ways of the mock data,
- *   whatever the places), the commuter's preferences through it; the favourite addresses (`Proto.profile.doors`)
- * Holds: a handle; the destination with "Save to favourites"; "Options", a dialog with <mode-picker>, the means to keep
- *   or leave out; the ways found, <way-results> in its `choose` form, the best for the commuter first and chosen
- * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites",
- *   which adds the destination to the favourites for the visit (with a registration, to it); "Options" and "Done", which
- *   find the ways again without the means left out; a way chosen, which sends "way-choose" with the way (from <way-results>)
+ * Reads: the destination in the attribute `to`; the commuter's preferences (`Proto.profile.preferences`), the means of the
+ *   registration (`Proto.options`); the favourite addresses (`Proto.profile.doors`); holds <way-list>
+ * Holds: a handle; the destination with "Save to favourites" (once saved, "Delete from favourites"); "Options", a dialog
+ *   with the means of the registration in two groups, long and short distances, every means in sight, those preferred
+ *   ticked (Marco, 2026-12-13); the ways found, <way-list>
+ * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites" and
+ *   "Delete from favourites", which add the destination to the favourites or take it away for the visit (with a
+ *   registration, in it), with a banner at the top that says so; "Done" of Options, which finds the ways again with the
+ *   means ticked (the profile is not changed)
  */
 (function () {
-  const P = Proto, TD = P.T.today, W = P.T.ways;
+  const P = Proto, TD = P.T.today, S = P.T.setup, W = P.T.ways;
 
   class WayDrawer extends HTMLElement {
     connectedCallback() {
@@ -24,75 +26,93 @@
       handle.setAttribute("aria-label", TD.drawer_more);
       handle.setAttribute("aria-expanded", "false");
       const body = this.appendChild(P.el("div", "drawer-body"));
-      const head = body.appendChild(P.el("div", "drawer-head"));
-      head.appendChild(P.el("h2", "drawer-title", to));
+      body.appendChild(P.el("h2", "drawer-title", to));
       const actions = body.appendChild(P.el("div", "drawer-actions"));
+
+      // Save to favourites, or take away; a banner at the top says what was done, then goes (role status, read aloud).
       const save = actions.appendChild(P.el("button", "drawer-action"));
       save.type = "button";
-      const fav = function () { return P.profile.doors.some(function (d) { return d.place === to; }); };
-      function saved() {
+      const fav = function () { return P.profile.doors.find(function (d) { return d.place === to; }); };
+      function label() {
         save.textContent = "";
-        save.insertAdjacentHTML("afterbegin", P.icon(fav() ? "star" : "star-plus"));
-        save.appendChild(P.el("span", "", fav() ? TD.saved : TD.save));
-        save.setAttribute("aria-pressed", String(fav()));
+        save.insertAdjacentHTML("afterbegin", P.icon(fav() ? "delete" : "star-plus"));
+        save.appendChild(P.el("span", "", fav() ? TD.unsave : TD.save));
       }
-      saved();
+      label();
+      let banner = null, timer = 0;
+      function tell(text) {
+        if (!banner) {
+          banner = self.parentNode.appendChild(P.el("p", "map-banner"));
+          banner.setAttribute("role", "status");
+        }
+        banner.textContent = text;
+        banner.hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(function () { banner.hidden = true; }, 3000);
+      }
+      function keep(doors) {
+        P.profile.doors = doors; // for the visit; with a registration, kept with it (SPEC-01, Account and first opening)
+        if (P.registered) { P.registered.doors = doors.slice(); P.saveRegistration(P.registered); }
+      }
       save.addEventListener("click", function () {
-        if (fav()) return;
-        const door = { name: to.split(",")[0], place: to };
-        P.profile.doors.push(door); // for the visit; with a registration, kept with it (SPEC-01, Account and first opening)
-        if (P.registered) { P.registered.doors = (P.registered.doors || []).concat([door]); P.saveRegistration(P.registered); }
-        saved();
+        const d = fav();
+        if (d) { keep(P.profile.doors.filter(function (x) { return x !== d; })); tell(TD.unsaved_banner); }
+        else { keep(P.profile.doors.concat([{ name: to.split(",")[0], place: to }])); tell(TD.saved_banner); }
+        label();
       });
+
+      // Options: the means of the registration, long and short distances, each means a chip in sight.
       const opts = actions.appendChild(P.el("button", "drawer-action"));
       opts.type = "button";
       opts.setAttribute("aria-haspopup", "dialog");
       opts.insertAdjacentHTML("afterbegin", P.icon("tune-variant"));
       opts.appendChild(P.el("span", "", TD.options));
-
-      // The means to keep or leave out, in a dialog; the ways are found again when it closes.
       const dialog = this.appendChild(P.el("dialog", "modal drawer-options"));
       dialog.setAttribute("aria-labelledby", "drawer-options-title");
       dialog.appendChild(P.el("h2", "", TD.options)).id = "drawer-options-title";
-      const picker = dialog.appendChild(document.createElement("mode-picker"));
+      dialog.appendChild(P.el("p", "meta", TD.options_hint));
+      let means = { long: P.profile.preferences.long.slice(), short: P.profile.preferences.short.slice() };
+      function group(title, hint, ids, chosen) {
+        const box = dialog.appendChild(P.el("fieldset", "account-group"));
+        box.appendChild(P.el("legend", "", title));
+        box.appendChild(P.el("p", "meta", hint));
+        const chips = box.appendChild(P.el("div", "chips"));
+        return ids.map(function (id) {
+          const l = chips.appendChild(P.el("label", "chip"));
+          const i = l.appendChild(P.el("input"));
+          i.type = "checkbox"; i.value = id; i.checked = chosen.indexOf(id) !== -1;
+          l.appendChild(P.el("span", "", P.modeName(id)));
+          return i;
+        });
+      }
+      const long = group(S.prefs_long, S.prefs_long_hint, P.options.long, means.long);
+      const short = group(S.prefs_short, S.prefs_short_hint, P.options.short, means.short);
       const done = dialog.appendChild(P.el("button", "button", W.modes_done));
       done.type = "button";
       done.addEventListener("click", function () { dialog.close(); });
       opts.addEventListener("click", function () { dialog.showModal(); });
-      let exclude = [];
+      function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
       dialog.addEventListener("close", function () {
         opts.focus();
-        const now = picker.excluded;
-        if (now.join() !== exclude.join()) { exclude = now; find(); }
+        const now = { long: on(long), short: on(short) };
+        if (JSON.stringify(now) !== JSON.stringify(means)) { means = now; find(); }
       });
 
-      body.appendChild(P.el("p", "meta", TD.mock_ways));
       let results = null;
       function find() {
         if (results) results.remove();
-        results = document.createElement("way-results");
-        results.setAttribute("choose", "");
-        results.query = { when: DATA.ways.search.when, time: DATA.ways.search.time, exclude: exclude };
+        results = document.createElement("way-list");
+        results.means = means;
+        results.setAttribute("to", to);
         body.appendChild(results);
-        // The first way of the list, the best for the commuter, is chosen at the start (its line on the map).
-        const first = results.querySelector("input[type=radio]:not(:disabled)");
-        if (first) { first.checked = true; first.dispatchEvent(new Event("change", { bubbles: true })); }
-        else self.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: null } }));
       }
       find();
-      // A new tab of means chooses its first way too.
-      body.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".way-tab")) {
-          const first = results.querySelector("input[type=radio]:not(:disabled)");
-          if (first && !results.querySelector("input[type=radio]:checked")) { first.checked = true; first.dispatchEvent(new Event("change", { bubbles: true })); }
-        }
-      });
 
-      // Two heights: low, the first way in sight and the map above it; high, the list, the map still at the top.
-      function raise(on) {
-        self.classList.toggle("high", on);
-        handle.setAttribute("aria-expanded", String(on));
-        handle.setAttribute("aria-label", on ? TD.drawer_less : TD.drawer_more);
+      // Two heights: low, the first ways in sight and the map above them; high, the list, the map still at the top.
+      function raise(up) {
+        self.classList.toggle("high", up);
+        handle.setAttribute("aria-expanded", String(up));
+        handle.setAttribute("aria-label", up ? TD.drawer_less : TD.drawer_more);
         self.style.transform = "";
       }
       let start = null, moved = false;
@@ -110,8 +130,6 @@
       });
       handle.addEventListener("click", function () { if (!moved) raise(!self.classList.contains("high")); moved = false; });
     }
-    // The height the drawer covers, for the map to fit the way above it.
-    get covers() { return this.offsetHeight; }
   }
 
   customElements.define("way-drawer", WayDrawer);
