@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 17:00
+date: 2026-12-13 17:02
 method: synthesis
 status: draft
 grade: n/a
@@ -152,7 +152,7 @@ Each component is a web component in `05_Prototype/components/` when built; the 
 The map that fills the screen behind the content (Principle 2). In the prototype, a static image or simple drawing of the route from the data, with the legs drawn in their line colours, the start and end marked, and round buttons (`--radius-pill`, `--shadow-float`, `--colour-surface`) for close and position at the top right.
 - **Pages:** Today (PG-01), Ways (PG-05), Way detail (PG-06), Run (PG-02), Stop (PG-10), Drive (PG-11).
 - **Source:** Traderepublic_1 note; transit-itinerary, centre; transit-live-activity, right.
-- **The look of the map** (Marco, 2026-12-13: "più minimal… alla Google… monocromatica"): a minimal map of one colour, grey by default, few icons, the names of streets in small grey type; it can take another colour by the `tint` of `data/map.js`, which keeps its light and dark. Not the many colours of the OpenStreetMap style. Built so far in `<home-map>` (Today with no trip in progress).
+- **The look of the map** (Marco, 2026-12-13: "più minimal… alla Google… monocromatica"): a minimal map of one colour, blue (`#3b6ea8`, Marco, 2026-12-13), few icons, the names of streets in small type of the same colour; it takes another colour, or grey, by the `tint` of `data/map.js`, which keeps its light and dark. Not the many colours of the OpenStreetMap style. Built so far in `<home-map>` (Today with no trip in progress).
 
 ### Floating search bar with the choice of means `<trip-search>`
 

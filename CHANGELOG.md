@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 17:02
+
+- **Files:** `05_Prototype/data/map.js`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
+- **Change:** the map of Today is tinted blue (`tint: "#3b6ea8"`).
+- **Why:** Marco: "metti il tint blu".
+
 ## 2026-12-13 17:00
 
 - **Files:** `05_Prototype/data/map.js`, `05_Prototype/components/home-map.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`, `06_Design/Style.md`
