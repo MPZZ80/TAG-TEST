@@ -187,14 +187,21 @@
       // When the commuter leaves, right above the results it changes (Marco, 2026-12-13); with a day or hour chosen, a
       // note that the ways are the mock ones moved to it.
       body.appendChild(document.createElement("when-pick"));
-      if (P.when().when !== "now") body.appendChild(P.el("p", "meta drawer-when", TD.when_note));
-      let results = null;
+      if (P.when().when !== "now" && !P.realSearch()) body.appendChild(P.el("p", "meta drawer-when", TD.when_note)); // the mock ways moved
+      let results = null, ready = !P.realSearch();
       function find() {
+        if (!ready) return;
         if (results) results.remove();
         results = document.createElement("way-list");
         results.means = means;
         results.setAttribute("to", to);
         body.appendChild(results);
+      }
+      // Outside the data scenarios, the real ways from the start to the destination, found first (Marco, 2026-12-14).
+      if (!ready) {
+        const wait = body.appendChild(P.el("p", "meta drawer-finding", TD.finding));
+        wait.setAttribute("role", "status");
+        P.findWays(to).then(function () { wait.remove(); ready = true; find(); }, function () { wait.textContent = TD.find_fail; });
       }
       find();
 

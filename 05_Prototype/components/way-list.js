@@ -2,7 +2,8 @@
  * Component: <way-list>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress), the ways found of SPEC-08 in the drawer of Today
  * Used by: SPEC-01, in <way-drawer>
- * Reads: `DATA.ways.search.ways` (the ways of the mock data, whatever the places); the means kept in `.means`
+ * Reads: `DATA.ways.search.ways`: outside the data scenarios, the real ways of the last search for From and To
+ *   (`Proto.results`, Marco, 2026-12-14), else the ways of the mock data; the means kept in `.means`
  *   {long[], short[]}, those of the Options of the drawer (none: every way); the destination in the attribute `to`;
  *   holds <way-chain>
  * Holds: every way that fits the means kept, in one list (no tabs, Marco, 2026-12-13), the best for the commuter first:
@@ -32,7 +33,9 @@
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     let k = 0;
     rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });
-    return w.modes.every(function (id, i) { return i === k ? m.long.indexOf(id) !== -1 : m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1; });
+    // Inside a city the longest ride is a short-distance means (an underground, a tram): ticked among those, it fits.
+    const city = !w.modes.some(function (id) { return P.options.long.indexOf(id) !== -1; });
+    return w.modes.every(function (id, i) { return i === k && !city ? m.long.indexOf(id) !== -1 : m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1; });
   }
 
   class WayList extends HTMLElement {
@@ -40,7 +43,8 @@
       if (this.firstChild) return;
       const self = this, means = this.means || { long: P.options.long, short: P.options.short }, only = this.getAttribute("way");
       // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : !w.night && fits(w, means); }).sort(function (a, b) {
+      const found = P.realSearch() ? P.results() : null; // the real ways of the last search, outside the data scenarios
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;

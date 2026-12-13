@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:24
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/home-map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Outside the data scenarios the ways found are real: public transport from Transitous (real lines, operators, times, stops and shapes) and the car from OSRM, for the start and destination entered, at the time chosen; places geocoded by Transitous; kept in this browser so that detail, live trip and saving work; no price, so no booking. A ride inside a city now fits the short-distance means. The data scenarios keep the mock ways.
+- **Why:** Marco: the results must depend on the From and To the tester enters (a trip between two places in Milan always said two hours).
+- **Do not:** show the mock Verona–Milan ways for a From and To entered by a tester.
+
 ## 2026-12-14 00:17
 
 - **Files:** `05_Prototype/components/way-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

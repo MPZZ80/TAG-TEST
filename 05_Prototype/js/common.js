@@ -328,6 +328,8 @@
   // way's longest ride. Null when the destination cannot be placed (the mock way is drawn as it is). shortcut: the road
   // a car would take, not the railway of a train; the legs, times and stops stay those of the mock ways.
   function placeOf(text) {
+    const known = readJSON(sessionStorage, "commute.places", {})[text]; // found by the geocoder of the real search
+    if (known) return known;
     const parts = (text || "").split(","), name = parts[0].trim(), city = parts[parts.length - 1].trim();
     let found = null;
     (DATA.ways ? DATA.ways.search.ways : []).forEach(function (w) { w.route.forEach(function (p) { if (!found && p.name === name) found = p; }); });
@@ -335,7 +337,7 @@
   }
   function realRoute(w, to) {
     const d = placeOf(to), typed = !scenario.setup && start(), real = !scenario.setup && !typed && realHere();
-    if (!d || !w) return null;
+    if (!d || !w || w.real) return null; // a real way has its own shape
     if (!real && !typed) {
       const k = w.route.indexOf(d);
       if (k === w.route.length - 1) return null;
@@ -409,6 +411,142 @@
   function addBooked(b) { try { localStorage.setItem(BOOKED_KEY, JSON.stringify([b].concat(booked()))); } catch (e) {} }
   if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); sessionStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
 
+  // Real ways for the From and To the tester enters (Marco, 2026-12-14: the results depend on From and To), outside the
+  // scenarios set up from the data: public transport from Transitous (api.transitous.org, a free router on the open
+  // timetables of Europe, no key), the car from OSRM (router.project-osrm.org); the places from Transitous' geocoder.
+  // Converted into ways of the shape of ways.js, so that the detail, the trip started and saving work on them; kept in
+  // this browser (commute.found) with the mock ways, and the last search for the visit (commute.results). No price is
+  // known: none is said, and none can be booked. shortcut: public demo services for light use; the date is today's
+  // real date (the timetables are real), the hour the mock clock's or the one chosen.
+  const FOUND_KEY = "commute.found", RESULTS_KEY = "commute.results", PLACES_KEY = "commute.places";
+  function realSearch() { return !scenario.setup; }
+  function readJSON(store, k, d) { try { return JSON.parse(store.getItem(k)) || d; } catch (e) { return d; } }
+  function writeJSON(store, k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  const places = readJSON(sessionStorage, PLACES_KEY, {});
+  function geocode(text, near) {
+    if (places[text]) return Promise.resolve(places[text]);
+    return fetch("https://api.transitous.org/api/v1/geocode?text=" + encodeURIComponent(text) + (near ? "&place=" + near.lat + "," + near.lon : ""))
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        const p = list && list[0];
+        if (!p) return null;
+        places[text] = { lat: p.lat, lon: p.lon };
+        writeJSON(sessionStorage, PLACES_KEY, places);
+        return places[text];
+      });
+  }
+  // Google's encoded polyline, at 10^precision.
+  function decode(str, precision) {
+    const f = Math.pow(10, precision || 6), out = [];
+    let i = 0, lat = 0, lon = 0;
+    while (i < str.length) {
+      [0, 1].forEach(function (k) {
+        let r = 0, s = 0, b;
+        do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << s; s += 5; } while (b >= 32);
+        const d = r & 1 ? ~(r >> 1) : r >> 1;
+        if (k) lon += d; else lat += d;
+      });
+      out.push([lat / f, lon / f]);
+    }
+    return out;
+  }
+  // The means of a leg: [mode of the map and the colours, id of modes.js, word before the line].
+  const KIND = { HIGHSPEED_RAIL: ["train", "high_speed", "High-speed"], LONG_DISTANCE: ["train", "high_speed", "Intercity"],
+    NIGHT_RAIL: ["train", "regional", "Night train"], REGIONAL_FAST_RAIL: ["train", "regional", "Regional express"],
+    REGIONAL_RAIL: ["train", "regional", "Regional"], SUBURBAN: ["train", "regional", "Suburban"], RAIL: ["train", "regional", "Train"],
+    SUBWAY: ["underground", "underground", "M"], METRO: ["underground", "underground", "M"], TRAM: ["tram", "tram", "Tram"],
+    BUS: ["bus", "bus", "Bus"], COACH: ["coach", "coach", "Coach"], FERRY: ["bus", "bus", "Ferry"] };
+  function operatorOf(name) {
+    const n = (name || "").toLowerCase();
+    return /trenitalia/.test(n) ? "trenitalia" : /italo|ntv/.test(n) ? "italo" : /^atm\b/.test(n) ? "atm" : /flix/.test(n) ? "flixbus" : /blablacar/.test(n) ? "blablacar" : /^atv\b/.test(n) ? "atv" : undefined;
+  }
+  function clock(iso) { const d = new Date(iso); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function wayOf(it, fromName, toText) {
+    const toName = toText.split(",")[0];
+    let prevEnd = null;
+    const legs = [], route = [];
+    it.legs.forEach(function (l) {
+      const k = KIND[l.mode], mode = l.mode === "WALK" ? "walk" : k ? k[0] : "bus";
+      const minutes = Math.max(1, Math.round(l.duration / 60));
+      const r = l.routeShortName || "", trip = l.tripShortName || "";
+      const leg = { mode: mode, minutes: minutes };
+      if (mode === "walk") leg.text = minutes + " min";
+      else if (mode === "train") leg.text = k[2] + " " + (trip || r);
+      else if (mode === "underground") leg.text = /^\d+$/.test(r) ? "M" + r : r || "Metro";
+      else leg.text = (k ? k[2] : "Bus") + (r ? " " + r : "");
+      if (mode !== "walk") {
+        leg.kind = k ? k[1] : "bus";
+        leg.operator = operatorOf(l.agencyName);
+        leg.agency = l.agencyName;
+        if (r && r.length <= 4) leg.line = r; // a line badge for a short name; a long one stays in the text
+        if (l.routeColor && /^f+$/i.test(l.routeTextColor || "ffffff")) leg.colour = "#" + l.routeColor; // white text on it
+        leg.from = l.from.name; leg.to = l.to.name; leg.dep = clock(l.startTime); leg.arr = clock(l.endTime);
+        if (l.headsign) leg.headsign = l.headsign;
+      }
+      const wait = prevEnd ? Math.round((new Date(l.startTime) - prevEnd) / 60000) : 0;
+      if (wait > 0) leg.wait_before = wait;
+      prevEnd = new Date(l.endTime);
+      legs.push(leg);
+      route.push({ name: l.from.name === "START" ? fromName : l.from.name, lat: l.from.lat, lon: l.from.lon, mode: mode,
+        path: l.legGeometry ? decode(l.legGeometry.points, +l.legGeometry.precision) : null });
+    });
+    const last = it.legs[it.legs.length - 1].to;
+    route.push({ name: toName, lat: last.lat, lon: last.lon });
+    const rides = legs.filter(function (l) { return l.mode !== "walk"; });
+    const modes = []; rides.forEach(function (l) { if (modes.indexOf(l.kind) === -1) modes.push(l.kind); });
+    const ops = []; rides.forEach(function (l) { if (l.agency && ops.indexOf(l.agency) === -1) ops.push(l.agency); });
+    return { id: "R" + hash(fromName + "|" + toText + "|" + it.startTime + "|" + legs.map(function (l) { return l.text; }).join()),
+      real: true, to: toText, source: "Timetable (Transitous)", label: rides.map(function (l) { return l.text; }).join(", ") || T.ways.walk_only,
+      modes: modes, legs: legs, route: route, dep: clock(it.startTime), arr_door: clock(it.endTime), minutes: Math.round(it.duration / 60),
+      fare: null, price: null, operators: ops.join(", "), back_home: null, fullness: null };
+  }
+  function carWay(r, a, b, fromName, toText, at, arriveBy) {
+    const minutes = Math.round(r.duration / 60), km = Math.round(r.distance / 1000);
+    const dep = arriveBy ? new Date(at - minutes * 60000) : at, arr = arriveBy ? at : new Date(+at + minutes * 60000);
+    return { id: "R" + hash("car|" + fromName + "|" + toText + "|" + dep.toISOString()), real: true, to: toText, source: "Roads (OSRM)",
+      label: T.ways.car_only, modes: ["car"], legs: [{ mode: "car", text: "Car " + km + " km", minutes: minutes }],
+      route: [{ name: fromName, lat: a.lat, lon: a.lon, mode: "car", path: r.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }) }, { name: toText.split(",")[0], lat: b.lat, lon: b.lon }],
+      dep: clock(dep), arr_door: clock(arr), minutes: minutes, fare: null, price: null, operators: "", back_home: null, fullness: null };
+  }
+  // The ways from the start (typed, or the position) to `to`, at the time chosen: a promise of their ids, kept for the visit.
+  function findWays(to) {
+    const w = when(), from = start();
+    const key = [from || "here", to, w.when, w.date || "", w.time || ""].join("|");
+    const last = readJSON(sessionStorage, RESULTS_KEY, null);
+    if (last && last.key === key) return Promise.resolve(last.ids);
+    const t = (w.when === "now" ? scenario.now : w.time).split(":").map(Number);
+    const days = w.when === "now" ? 0 : Math.round((new Date(w.date + "T12:00:00") - new Date(DATA.clock.iso + "T12:00:00")) / 864e5);
+    const at = new Date(); at.setDate(at.getDate() + days); at.setHours(t[0], t[1], 0, 0);
+    const arriveBy = w.when === "arrive_by", fromName = from ? from.split(",")[0] : T.place.position;
+    return Promise.resolve(from ? geocode(from) : realHere()).then(function (a) {
+      return geocode(to, a).then(function (b) {
+        if (!a || !b) throw new Error("place");
+        const transit = fetch("https://api.transitous.org/api/v5/plan?fromPlace=" + a.lat + "," + a.lon + "&toPlace=" + b.lat + "," + b.lon +
+          "&time=" + encodeURIComponent(at.toISOString()) + "&arriveBy=" + arriveBy + "&maxPreTransitTime=1800&maxPostTransitTime=1800") // up to 30 min on foot at each end
+          .then(function (r) { return r.json(); }).then(function (j) { return (j.itineraries || []).map(function (it) { return wayOf(it, fromName, to); }); })
+          .catch(function () { return []; });
+        const car = fetch("https://router.project-osrm.org/route/v1/driving/" + a.lon + "," + a.lat + ";" + b.lon + "," + b.lat + "?overview=full&geometries=geojson")
+          .then(function (r) { return r.json(); }).then(function (j) { return j.routes && j.routes[0] ? [carWay(j.routes[0], a, b, fromName, to, at, arriveBy)] : []; })
+          .catch(function () { return []; });
+        return Promise.all([transit, car]);
+      });
+    }).then(function (both) {
+      const ways = both[0].concat(both[1]);
+      if (!ways.length) throw new Error("none");
+      const ids = ways.map(function (x) { return x.id; });
+      const kept = readJSON(localStorage, FOUND_KEY, []).filter(function (x) { return ids.indexOf(x.id) === -1; });
+      writeJSON(localStorage, FOUND_KEY, ways.concat(kept).slice(0, 80));
+      writeJSON(sessionStorage, RESULTS_KEY, { key: key, ids: ids });
+      DATA.ways.search.ways = DATA.ways.search.ways.filter(function (x) { return ids.indexOf(x.id) === -1; }).concat(ways);
+      return ids;
+    });
+  }
+  function results() { const r = readJSON(sessionStorage, RESULTS_KEY, null); return r ? r.ids : []; }
+  // The real ways found before, next to the mock ones, so that a way opened, started or saved is found again by its id.
+  if (DATA.ways && realSearch()) DATA.ways.search.ways = DATA.ways.search.ways.concat(readJSON(localStorage, FOUND_KEY, []));
+  if (fresh) { try { localStorage.removeItem(FOUND_KEY); sessionStorage.removeItem(RESULTS_KEY); sessionStorage.removeItem(PLACES_KEY); } catch (e) {} }
+
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
   const options = {
     long: ["high_speed", "regional", "coach", "ridesharing", "car"],
@@ -426,5 +564,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();
