@@ -35,7 +35,7 @@ Repository layout:
 | `03_Ideation/00_Ideation_Prompts/` | The course prompts for the ideation steps: How-Might-We, ideation, clustering, prioritisation, concept |
 | `03_Ideation/_old/` | The first round of ideation, archived when the process was restarted |
 | `04_Specifications/` | The instructions for writing the specifications from the user stories, and the specifications themselves: the overview, the foundation (architecture, information architecture, start page, initial set-up) and one file per behaviour, with the open questions in `01_Open_Questions/` |
-| `05_Prototype/` | The frontend-only prototype: its instructions in `instructions/Prototype_Instructions.md`, the mock datasets in `data/`, the screens in `html/`, their scripts in `js/`, the web components in `components/`, the style and the assets |
+| `05_Prototype/` | The frontend-only prototype: its instructions in `instructions/Prototype_Instructions.md`, the mock datasets in `data/`, the screens in `html/`, their scripts in `js/`, the web components in `components/`, the style and the assets; `archive/` keeps the pages and components taken out, for later |
 
 Put a new document in the folder it belongs to, not in the root. Create a new folder only when a document fits none of these.
 

@@ -9,7 +9,7 @@
 
   P.shell();
   const main = document.querySelector("main");
-  P.head(main, P.params.get("trip") ? { title: K.title } : { title: K.title, intro: K.intro });
+  P.head(main, { title: K.title }); // no subtitle (Marco, 2026-12-14)
   // The trips with tickets first, each opening its tickets (Marco, 2026-12-14); one trip opened (?trip=), only its tickets.
   const booked = document.createElement("booked-tickets");
   if (P.params.get("trip")) booked.setAttribute("trip", P.params.get("trip"));

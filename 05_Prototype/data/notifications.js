@@ -2,7 +2,7 @@
  * Dataset: notifications
  * What it holds: the messages that reach the commuter when the product is closed,
  *   shown on a fake lock screen of a phone (lockscreen.html), reached from the configurator (instructions, section 9).
- * Used by: lockscreen.html, today.html, tickets.html, claims.html, connection.html, sessions.html
+ * Used by: lockscreen.html, today.html, tickets.html, connection.html, sessions.html
  * Fields: screen{scenario or "any": [{channel, text, page, run}]}; page (and run): where opening the message leads, by default
  *   the page of its screen (SPEC-01, Information architecture). Shown on the lock screen (lockscreen.html) and, for today, on the leg it is about.
  * Source: mock

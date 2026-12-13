@@ -17,8 +17,6 @@ The web components of the prototype, one file per component, named after its tag
 | `leg-timing.js` | `<leg-timing>`: each part of the trip, planned and real, with its source | SPEC-09 | SPEC-09 |
 | `change-tightness.js` | `<change-tightness>`: how tight the change is against the commuter's rule, on paper and with the usual delay | SPEC-09 | SPEC-09 |
 | `way-booking.js` | `<way-booking>`: a way booked as one journey, with one price | SPEC-10 | SPEC-10 |
-| `claim-list.js` | `<claim-list>`: the past trips with a delay; "Ask for compensation" only where the operator's conditions are met | SPEC-12 | SPEC-12 |
-| `claim-conditions.js` | `<claim-conditions>`: the modal with the operator's conditions, the message that the claim is filed on the operator's website, and "File claim" (does nothing) | SPEC-12 | SPEC-12 |
 | `stop-track.js` | `<stop-track>`: on the leg in progress of Today, "N stops to <stop>" with a chevron; the stops on the line of the leg with a moving cursor, delays on the names and the minutes to each | SPEC-14 | SPEC-14, SPEC-04 |
 | `lock-trip-card.js` | `<lock-trip-card>`: on the lock screen, the card of the leg under way: means and line, the stops left to get off or to the change, a bar of progress, arrival and minutes left | SPEC-04 | SPEC-04, SPEC-07 |
 | `way-summary.js` | `<way-summary>`: on Way detail, the card floating over the map of the way, with `<way-chain>`; pulled up, the legs one by one | SPEC-09 | SPEC-09 |
@@ -27,7 +25,6 @@ The web components of the prototype, one file per component, named after its tag
 | `legal-page.js` | `<legal-page>`: the Terms of Use or the Privacy Notice, full screen (over the phone frame in the mobile view), with the title and Close at the top, opened from the links of Your details | SPEC-01 | SPEC-01 |
 | `pin-field.js` | `<pin-field>`: a PIN of 6 characters, one password field drawn as six boxes side by side | SPEC-01 | SPEC-01 |
 | `payment-method.js` | `<payment-method>`: a payment method, a fake card (for now the only one); a fake PayPal login beside it with the attribute `paypal`, kept for later; `inline` for a flow with its own Proceed | SPEC-01 | SPEC-01 |
-| `fare-advice.js` | `<fare-advice>`: the days expected and the days travelled, corrected one day at a time, the cost of each fare for them, the cheapest and the saving against the fare held | SPEC-11 | SPEC-11 |
 | `message-preview.js` | `<message-preview>`: the messages outside the product, as notifications on the lock screen | SPEC-01 | the lock screen, for SPEC-02, SPEC-03, SPEC-05 and later the others |
 | `source-gap.js` | `<source-gap>`: two sources that disagree, and the gap, shown in a dialog | SPEC-02 | SPEC-02 |
 | `today-trip.js` | `<today-trip>`: the trip followed today divided into legs, each a section leading to its detail on Run, with the change, the arrival at the door, and the choice of the run taken today | SPEC-04 | SPEC-04 |

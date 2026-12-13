@@ -5,12 +5,10 @@ One dataset per file. Each adds one property to the global `DATA` object and sta
 | File | What it holds |
 | --- | --- |
 | `alerts.js` | the alert settings of the usual trip (SPEC-03): kinds of event and moments of a travel day,  the alerts sent in each scenario, and the works and strikes announced for coming travel days. |
-| `claims.js` | the commuter's past trips with their real delay, and the compensation conditions of each operator, with its website (SPEC-12). |
 | `clock.js` | the mock day shown on every screen, and the day shown when it is not a travel day; the hour comes from the scenario (scenarios.js). |
 | `config.js` | what the prototype opens on, chosen by hand: the scenario, where the commuter is, whether it is a travel day, whether the phone has a signal; the configurator at the top of every screen changes it for the page shown. A `.js` file because a JSON file cannot be read from `file://`. |
 | `connections.js` | the change on the usual trip and its state in each scenario (SPEC-07): the way between the two runs, the margin against the commuter's own rule, the next connection that holds, and when the commuter is told. |
 | `share.js` | what "Share updates" hands to the share sheet (SPEC-06): the link to the trip, its title, and the apps of the prototype's own sheet. No message: the commuter writes it. |
-| `fares.js` | the fares for the trip followed and the days actually travelled over a period (SPEC-11). |
 | `map_features.js` | the grey background of the map sketches: lakes, rivers, towns, motorway, railway and some streets, approximate shapes of real places (SPEC-02). |
 | `notifications.js` | the messages that reach the commuter when the product is closed, shown on the lock screen (`lockscreen.html`) reached from the configurator (instructions, section 9). |
 | `modes.js` | every means of transport the search may use, in three groups as Citymapper has them (public transport, cars, bikes and scooters), all included unless left out, with the services of that kind as examples (SPEC-08). |

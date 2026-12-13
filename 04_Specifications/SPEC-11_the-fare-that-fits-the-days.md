@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:46
+date: 2026-12-14 00:56
 method: synthesis
 status: draft
 grade: n/a
@@ -59,7 +59,7 @@ Tells the commuter which pass, carnet or single tickets cost least for the days 
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Tickets** (PG-07): the fare that fits the days, below the tickets, until 2026-12-14, when Marco left only the trips and their tickets on Tickets; for now on no page (`<fare-advice>` and `fares` kept, not shown).
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Tickets** (PG-07): the fare that fits the days, below the tickets, until 2026-12-14, when Marco left only the trips and their tickets on Tickets; for now on no page: `<fare-advice>` and `fares` moved to `05_Prototype/archive/` on 2026-12-14 (Marco), for later.
 - **Components:**
   - `<fare-advice>`: the trip it is about, how often it is made and the days that gives, the days travelled over the period with "one day less" and "one day more", the cost of each fare for those days, the cheapest, the fare held, and the saving against it; reads `fares`, `profile.trips[].repeat` of the trip followed; reacts to the two buttons; the costs are worked out in the component from the dataset: single tickets by the ride, a carnet by the ride used, a pass at its price for the period (provisional).
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, for the message that the fare held no longer fits.

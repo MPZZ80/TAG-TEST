@@ -2,8 +2,8 @@
  * Component: <app-bar>
  * Defined in: SPEC-01 (Information architecture)
  * Used by: every screen of the product, at the top, under the configurator (common.js, Proto.shell)
- * Reads: `DATA.clock`, the hour of the scenario, the view set in the configurator; holds the logo placeholder, the name
- *   and the link to the Profile page (PG-21)
+ * Reads: the hour of the scenario, the view set in the configurator; holds only the link to the Profile page (PG-21):
+ *   no logo, name or day (Marco, 2026-12-14)
  * Reacts to: the profile icon, a link to profile.html; it stays on top while the page scrolls
  */
 (function () {
@@ -16,7 +16,6 @@
   // (time, notch, icons), a zone the product does not use; in the desktop view the hour goes beside the day.
   class AppBar extends HTMLElement {
     connectedCallback() {
-      const c = DATA.clock;
       if (P.view === "mobile") {
         const status = this.appendChild(P.el("div", "status-bar"));
         status.setAttribute("aria-hidden", "true"); // the phone's, not the product's
@@ -24,15 +23,9 @@
         status.appendChild(P.el("span", "status-notch"));
         status.appendChild(P.el("span", "status-icons")).innerHTML = ICONS;
       }
-      // The product's mark on the left (a placeholder until the logo is designed), the mock day, and the profile on the
-      // right, where everything entered at registration is found (Marco, 2026-11-30).
+      // Only the profile on the right, where everything entered at registration is found (Marco, 2026-11-30); no logo,
+      // no name and no day (Marco, 2026-12-14; the logo stays on the splash).
       const bar = this.appendChild(P.el("header", "app-bar"));
-      const brand = bar.appendChild(P.el("p", "app-brand"));
-      const logo = brand.appendChild(P.el("span", "app-logo", T.splash.logo));
-      logo.setAttribute("role", "img");
-      logo.setAttribute("aria-label", T.splash.logo_alt);
-      brand.appendChild(P.el("span", "app-name", T.splash.name));
-      bar.appendChild(P.el("p", "meta app-day", P.view === "mobile" ? c.weekday + " " + c.date : P.fill(T.common.clock, { weekday: c.weekday, date: c.date, now: P.scenario.now })));
       const me = bar.appendChild(P.link("profile.html", ""));
       me.classList.add("app-profile");
       me.setAttribute("aria-label", T.profile.title);
