@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:26
+date: 2026-12-14 00:44
 method: synthesis
 status: draft
 grade: n/a
@@ -126,6 +126,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<way-legs>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
 | `<trip-live>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<trip-save>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
+| `<repeat-pick>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<saved-trips>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<next-trip>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |
 | `<trip-book>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md) |

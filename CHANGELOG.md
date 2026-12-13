@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:44
+
+- **Files:** `05_Prototype/components/repeat-pick.js` (created), `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/save.html`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Save to your trips: From (the start typed, or "Your position") and To under the title, in place of "To <place>. Saved trips are in your profile."; a "Date" field with its calendar right under the name, the day of the search to start; the checkbox "Plan this trip" and its radios replaced by "Repeat", a field "Does not repeat ⌄" with a menu (every day, week, month, year, Custom…) and a Custom dialog (start, daily/weekly/monthly/yearly, every 1–12, weekdays, end never or on a day, a sentence that says it, Cancel and Save), as in Microsoft Teams. New repeat `{kind: "rule"}` understood by the next day of a trip and its words.
+- **Why:** Marco: put From and To with the right address, drop the sentence about the profile, the date under the name with a calendar (from Leave now), and a chevron as in Teams in place of the checkbox, with the custom repeat in a dialog like his screenshot.
+- **Do not:** bring back the checkbox "Plan this trip" or "Just once" on Save a trip.
+
 ## 2026-12-14 00:38
 
 - **Files:** `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/js/tickets.js`, `05_Prototype/data/tickets.js`, `05_Prototype/data/operators.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-01_foundation.md`

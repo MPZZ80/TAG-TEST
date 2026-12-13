@@ -251,12 +251,22 @@
     if (r.kind === "once") return fill(R.text_once, { date: r.date ? new Date(r.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : R.no_date });
     if (r.kind === "days") return r.days.length === 5 && T.weekdays.slice(0, 5).every(function (d) { return r.days.indexOf(d) !== -1; }) ? R.text_weekdays : fill(R.text_days, { days: r.days.join(", ") });
     if (r.kind === "month" && r.month_days) return fill(R.text_month_days, { days: r.month_days.join(", ") }); // a trip saved (Marco, 2026-12-13)
+    if (r.kind === "rule") { // a repeat as in a calendar app (Marco, 2026-12-14)
+      const s = new Date(r.start + "T12:00:00"), more = r.every > 1;
+      const on = r.freq === "week" ? (r.days.length === 5 && T.weekdays.slice(0, 5).every(function (d) { return r.days.indexOf(d) !== -1; }) && !more ? R.rule_weekdays
+          : fill(R["rule_week" + (more ? "s" : "")], { n: r.every, days: r.days.join(", ") }))
+        : r.freq === "month" ? fill(R["rule_month" + (more ? "s" : "")], { n: r.every, day: s.getDate() })
+        : r.freq === "year" ? fill(R["rule_year" + (more ? "s" : "")], { n: r.every, date: s.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) })
+        : fill(R["rule_day" + (more ? "s" : "")], { n: r.every });
+      return on + (r.end ? " " + fill(R.rule_until, { date: new Date(r.end + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) }) : "");
+    }
     return fill(R["text_" + r.kind + (r.n === 1 ? "_one" : "")], { n: r.n });
   }
 
   // The days a trip is expected to be made over 4 weeks, the period of the fare (OQ-25, provisional).
   function repeatDays(r) {
     if (!r) return null;
+    if (r.kind === "rule") return Math.max(1, Math.round(r.freq === "day" ? 28 / r.every : r.freq === "week" ? r.days.length * 4 / r.every : 1));
     return r.kind === "once" ? 1 : r.kind === "days" ? r.days.length * 4 : r.kind === "week" ? r.n * 4 : r.month_days ? r.month_days.length : r.n;
   }
 
@@ -371,12 +381,27 @@
   if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {} }
   // The next day a saved trip is made, from the day of the scenario on (today included); null when it is not known
   // (some days a week, not always the same).
+  // Whether a day falls on a repeat of a calendar app: from its start, every n days, weeks (on its weekdays), months (on
+  // the date of its start) or years, until its end if it has one.
+  function onRule(r, d, iso) {
+    if (iso < r.start || (r.end && iso > r.end)) return false;
+    const s = new Date(r.start + "T12:00:00"), days = Math.round((d - s) / 864e5);
+    if (r.freq === "day") return days % r.every === 0;
+    if (r.freq === "week") {
+      const monday = function (x) { return Math.floor((Math.round(x / 864e5) + 3) / 7); }; // weeks from Monday to Sunday
+      return r.days.indexOf(T.weekdays[(d.getDay() + 6) % 7]) !== -1 && (monday(d) - monday(s)) % r.every === 0;
+    }
+    const months = (d.getFullYear() - s.getFullYear()) * 12 + d.getMonth() - s.getMonth();
+    if (r.freq === "month") return d.getDate() === s.getDate() && months % r.every === 0;
+    return d.getDate() === s.getDate() && d.getMonth() === s.getMonth() && (months / 12) % r.every === 0;
+  }
   function nextDay(r) {
     if (!r) return null; // saved with no day
     const today = new Date(DATA.clock.iso + "T12:00:00");
-    for (let n = 0; n < 62; n++) {
+    for (let n = 0; n < (r.kind === "rule" ? 800 : 62); n++) {
       const d = new Date(today.getTime() + n * 86400000), iso = d.toISOString().slice(0, 10);
-      const ok = r.kind === "once" ? iso === r.date
+      const ok = r.kind === "rule" ? onRule(r, d, iso)
+        : r.kind === "once" ? iso === r.date
         : r.kind === "days" ? (r.days || []).indexOf(T.weekdays[(d.getDay() + 6) % 7]) !== -1
         : r.kind === "month" ? (r.month_days || []).indexOf(d.getDate()) !== -1 : false;
       if (ok) return d;

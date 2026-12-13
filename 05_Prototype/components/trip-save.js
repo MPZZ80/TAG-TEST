@@ -5,12 +5,12 @@
  * Used by: SPEC-01, the page Save a trip (PG-23): save.html?way=&dest= (a way to save) or save.html?trip= (a trip saved,
  *   opened from the saved trips)
  * Reads: the way in the attribute `way` (an id of `DATA.ways.search.ways`) and the destination in `to`, or a trip saved in
- *   `trip` (`Proto.savedTrips()`); holds <way-list> with `way` (the card of the way, as in the results) and <trip-repeat>
+ *   `trip` (`Proto.savedTrips()`); holds <way-list> with `way` (the card of the way, as in the results) and <repeat-pick>
  * Holds: "← Back to trip" (or to Profile, for a trip saved) and the profile icon on one row at the top, no band (Marco,
- *   2026-12-13); the title; the card of the way; a name, if the commuter wants one; "Plan this trip", off to start: on,
- *   just once on a day, on set days, some days a week (1 to 7) or some days a month (on a calendar); "Save" at the
+ *   2026-12-13); the title; From (the start typed, or "Your position") and To (Marco, 2026-12-14); the card of the way; a
+ *   name, if the commuter wants one; "Repeat", "Does not repeat ⌄" to start, as in a calendar app (<repeat-pick>); "Save" at the
  *   bottom, no Skip, no other step. Nothing has to be filled: a trip can be saved as it is, with no name and no day
- * Reacts to: "Plan this trip", which shows when; "Save", which keeps the trip in this browser (`Proto.saveTrips`), with
+ * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with
  *   its name or "To <destination>", and when it is made or no day; then the saved trips, in Profile (profile.html#saved).
  *   A trip saved also has "Delete this trip" and "Start the trip" (today.html?live=&dest=, the live view)
  */
@@ -33,7 +33,10 @@
       me.setAttribute("aria-label", P.T.profile.title);
       me.innerHTML = P.icon("account-circle");
       this.appendChild(P.el("h1", "", saved ? saved.name : TD.save_title));
-      this.appendChild(P.el("p", "meta", P.fill(TD.save_intro, { to: to })));
+      // From and To under the title, the start as typed or "Your position" (Marco, 2026-12-14); kept with the trip.
+      const from = saved ? saved.from || P.T.place.position : P.start() || P.T.place.position;
+      const ends = this.appendChild(P.el("dl", "save-ends"));
+      [[TD.from, from], [TD.to, to]].forEach(function (e) { ends.appendChild(P.el("dt", "", e[0])); ends.appendChild(P.el("dd", "", e[1])); });
       // The way as one of the results: where it starts, the means it takes, the times (Marco, 2026-12-13).
       const card = document.createElement("way-list");
       card.setAttribute("way", id);
@@ -46,19 +49,21 @@
       name.autocomplete = "off";
       name.placeholder = P.fill(TD.trip_name, { to: to.split(",")[0] });
       name.value = saved && saved.named ? saved.name : "";
-      // When: nothing to start; a day, or a repeat, if the commuter wants. A day gone by leaves the trip with no day.
+      // The day of the trip, right under the name, with its calendar (Marco, 2026-12-14): the day of the search to start
+      // (today with Leave now); without a repeat, the trip is on that day; with one, it starts from it.
       const r = saved && saved.repeat;
-      const toggle = this.appendChild(P.el("label", "check save-plan"));
-      const on = toggle.appendChild(P.el("input"));
-      on.type = "checkbox";
-      on.checked = !!r;
-      toggle.appendChild(P.el("span", "", TD.plan_trip));
-      const repeat = document.createElement("trip-repeat");
-      repeat.setAttribute("calendar", "");
-      repeat.repeat = r || { kind: "once", date: DATA.clock.iso };
+      const dateLabel = fields.appendChild(P.el("label", "", TD.trip_date));
+      const date = dateLabel.appendChild(P.el("input"));
+      date.type = "date";
+      date.value = r ? r.start || r.date || DATA.clock.iso : P.whenDay();
+      // How often: "Does not repeat ⌄" to start, as in a calendar app (Marco, 2026-12-14): a repeat chosen in its menu,
+      // or Custom… in a dialog.
+      const repeat = document.createElement("repeat-pick");
+      repeat.repeat = r && r.kind === "rule" ? r : null;
+      repeat.start = date.value;
       this.appendChild(repeat);
-      repeat.hidden = !on.checked;
-      on.addEventListener("change", function () { repeat.hidden = !on.checked; });
+      date.addEventListener("change", function () { if (date.value) repeat.start = date.value; });
+      repeat.addEventListener("change", function () { if (repeat.value) date.value = repeat.value.start; }); // Start of Custom
       // A trip saved is deleted from its own page, and started from it like a result (Marco, 2026-12-13).
       if (saved) {
         const del = this.appendChild(P.el("button", "button-tertiary save-delete", TD.delete_this));
@@ -73,9 +78,8 @@
       const save = bar.appendChild(P.el("button", "button", P.T.setup.save));
       save.type = "button";
       save.addEventListener("click", function () {
-        if (on.checked && !repeat.check()) return;
         const own = name.value.trim();
-        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, to: to, name: own || name.placeholder, named: !!own, repeat: on.checked ? repeat.value : null };
+        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
         P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
         location.href = P.href("profile.html", { saved: "1" }) + "#saved";
       });

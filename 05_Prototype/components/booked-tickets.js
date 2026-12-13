@@ -1,7 +1,7 @@
 /*
  * Component: <booked-tickets>
  * Defined in: SPEC-01 (Start page: booking a way of Today, its tickets), SPEC-10 (Tickets)
- * Used by: SPEC-01, SPEC-10, at the top of Tickets (PG-07), before the tickets of the mock data (<ticket-list>)
+ * Used by: SPEC-01, SPEC-10, at the top of Tickets (PG-07), above the fare that fits the days (SPEC-11)
  * Reads: the trips booked in this browser (`Proto.booked()`) and the trips planned of the mock data
  *   (`DATA.ticket_trips`); the attribute `trip`, the id of one of them; `DATA.operators`; holds <way-chain> and <qr-code>
  * Holds (Marco, 2026-12-14): the trips with tickets, soonest first, each a card: the destination, the day, from → to,
