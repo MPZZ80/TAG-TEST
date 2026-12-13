@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:31
+
+- **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The chain of means beside the times and length of each way card shows the means only, no walks; the walks stay in the timeline under it.
+- **Why:** Marco: "subito di fianco all'orario e alla durata metti solamente i mezzi, senza mettere tutti quanti i momenti a piedi"; keep the walks only in the timeline.
+
 ## 2026-12-14 00:26
 
 - **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-10_tickets-that-work-when-needed.md`, `05_Prototype/components/README.md`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/legal.js`, `05_Prototype/data/payments.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/welcome.html`, `05_Prototype/js/book.js`, `05_Prototype/js/welcome.js`

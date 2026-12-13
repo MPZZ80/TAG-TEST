@@ -7,7 +7,7 @@
  *   {long[], short[]}, those of the Options of the drawer (none: every way); the destination in the attribute `to`;
  *   holds <way-chain>
  * Holds: every way that fits the means kept, in one list (no tabs, Marco, 2026-12-13), the best for the commuter first:
- *   a card with the time it takes and its price, its times and its chain of means; under them its own timeline, each leg
+ *   a card with the time it takes and its price, its times and its chain of means (no walks: they are in the timeline); under them its own timeline, each leg
  *   and wait with its name and minutes always written and the time it starts above it, the arrival at the right end;
  *   the timeline scrolls sideways and stops at its end; under it, when it runs past the card, a small "Swipe to explore
  *   the timeline" (Marco, 2026-12-14), gone once it is moved
@@ -68,7 +68,8 @@
         if (n === 0 && !w.sold_out && !only) line.appendChild(P.el("span", "badge badge-active", W.best));
         if (w.sold_out) line.appendChild(P.el("span", "badge", W.sold_out));
         const chain = document.createElement("way-chain");
-        chain.legs = w.legs;
+        // Only the means beside the times; the walks stay in the timeline below (Marco, 2026-12-14).
+        chain.legs = w.legs.filter(function (l) { return l.mode !== "walk"; });
         main.appendChild(chain);
         // The timeline of this way alone: from its departure to its arrival, nothing before or after.
         const lane = row.appendChild(P.el("div", "way-lane tl-lane"));
