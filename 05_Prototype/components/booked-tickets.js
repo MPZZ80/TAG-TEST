@@ -1,73 +1,114 @@
 /*
  * Component: <booked-tickets>
- * Defined in: SPEC-01 (Start page: booking a way of Today, its tickets)
- * Used by: SPEC-01, at the top of Tickets (PG-07), before the tickets of the mock data (<ticket-list>, SPEC-10)
- * Reads: the trips booked in this browser (`Proto.booked()`); `DATA.operators`; holds <way-chain> and <qr-code>
- * Holds: one card per trip booked: the destination, the day, the total; then each leg booked: its means and line, where
- *   and when, and its ticket: a QR code (a train, a coach, a bus, the underground, a car park), shown big in one tap; or,
- *   for a ride shared, the booking confirmed by the driver with "Open in <service>" (Marco, 2026-12-13). Nothing when
- *   nothing is booked.
- * Reacts to: "Show ticket", which opens the QR code big with its code (a dialog); "Open in <service>", a link to the service
+ * Defined in: SPEC-01 (Start page: booking a way of Today, its tickets), SPEC-10 (Tickets)
+ * Used by: SPEC-01, SPEC-10, at the top of Tickets (PG-07), before the tickets of the mock data (<ticket-list>)
+ * Reads: the trips booked in this browser (`Proto.booked()`) and the trips planned of the mock data
+ *   (`DATA.ticket_trips`); the attribute `trip`, the id of one of them; `DATA.operators`; holds <way-chain> and <qr-code>
+ * Holds (Marco, 2026-12-14): the trips with tickets, soonest first, each a card: the destination, the day, from → to,
+ *   the means, how many tickets and what they cost; a card opens that trip. With `trip`, or with a single trip, that
+ *   trip: its title, day and price, then one card per leg: its means and line, from → to and the times, its price; a
+ *   card opens its ticket big: the QR code with its code, the day it is valid; for a ride shared, the booking confirmed
+ *   by the driver with "Open in <service>". Nothing when there is no trip.
+ * Reacts to: a trip's card (tickets.html?trip=); a leg's card, which opens its ticket (a dialog); "Back to your trips"
  */
 (function () {
   const P = Proto, TD = P.T.today, K = P.T.tickets;
 
+  function trips() {
+    return P.booked().concat(DATA.ticket_trips || []).sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : 0; });
+  }
+  function day(t) { return P.dayName(new Date(t.day + "T12:00:00")); }
+  function city(s) { return (s || "").split(",")[0]; }
+  function chain(legs) {
+    const c = document.createElement("way-chain");
+    c.legs = legs;
+    return c;
+  }
+  function name(l) { return l.text.replace(/\s+[\d.]+\s*km$/, ""); }
+
+  // The trips with tickets, each opening its own tickets.
+  function list(self, all) {
+    self.appendChild(P.el("h2", "tickets-head", K.trips_title));
+    const ul = self.appendChild(P.el("ul", "ticket-trips"));
+    all.forEach(function (t) {
+      const a = ul.appendChild(P.el("li")).appendChild(P.link("tickets.html", "", { trip: t.id }));
+      a.className = "card ticket-trip";
+      a.appendChild(P.el("span", "ticket-trip-day", day(t)));
+      a.appendChild(P.el("strong", "ticket-trip-to", P.fill(K.trip_to, { to: city(t.to) })));
+      if (t.from) a.appendChild(P.el("span", "meta", P.fill(K.trip_route, { from: t.from, to: city(t.to) })));
+      a.appendChild(chain(t.legs));
+      a.appendChild(P.el("span", "meta", P.fill(t.legs.length === 1 ? K.trip_count_one : K.trip_count, { n: t.legs.length, price: t.total })));
+    });
+  }
+
+  // One trip: a card per leg, each opening its ticket.
+  function detail(self, t, back) {
+    if (back) {
+      const b = self.appendChild(P.link("tickets.html", K.back_trips));
+      b.className = "button-tertiary back";
+      b.insertBefore(P.el("span", "back-arrow", "←"), b.firstChild).setAttribute("aria-hidden", "true");
+    }
+    self.appendChild(P.el("h2", "tickets-head", P.fill(K.trip_to, { to: city(t.to) })));
+    self.appendChild(P.el("p", "meta", day(t) + (t.from ? " · " + P.fill(K.trip_route, { from: t.from, to: city(t.to) }) : "")));
+    self.appendChild(P.el("p", "meta", P.fill(K.trip_paid, { price: t.total, pay: t.pay })));
+    const ul = self.appendChild(P.el("ul", "booked-legs"));
+    t.legs.forEach(function (l) {
+      const li = ul.appendChild(P.el("li"));
+      const op = DATA.operators[l.operator];
+      const card = li.appendChild(P.el(l.ticket === "app" ? "div" : "button", "card booked-leg"));
+      if (l.ticket !== "app") {
+        card.type = "button";
+        card.setAttribute("aria-label", K.open_ticket + ": " + name(l));
+      }
+      const top = card.appendChild(P.el("span", "booked-leg-top"));
+      top.appendChild(chain([l]));
+      if (l.fare) top.appendChild(P.el("span", "booked-leg-fare", l.fare));
+      card.appendChild(P.el("span", "wl-name", name(l)));
+      if (l.from) card.appendChild(P.el("span", "meta", P.fill(K.leg_times, { from: l.from, to: l.to, dep: l.dep, arr: l.arr })));
+      if (l.ticket === "app") {
+        card.appendChild(P.el("p", "", P.fill(TD.booked_app, { service: op ? op.name : "" })));
+        card.appendChild(P.el("p", "meta", P.fill(TD.booked_ref, { code: l.code })));
+        const open = card.appendChild(P.el("a", "button button-secondary", P.fill(TD.open_in, { service: op ? op.name : "" })));
+        open.href = (op && op.url) || "#";
+        open.rel = "noopener";
+        open.insertAdjacentHTML("beforeend", P.icon("open-in-new"));
+        return;
+      }
+      const small = document.createElement("qr-code");
+      small.setAttribute("code", l.code);
+      small.setAttribute("aria-hidden", "true");
+      top.insertBefore(small, top.firstChild);
+      // The ticket big, for the gate or the conductor.
+      const d = li.appendChild(P.el("dialog", "modal qr-dialog"));
+      d.setAttribute("aria-label", name(l));
+      const x = d.appendChild(P.el("div", "door-dialog-head")).appendChild(P.el("button", "button-tertiary", K.close));
+      x.type = "button";
+      x.addEventListener("click", function () { d.close(); });
+      d.appendChild(P.el("h2", "", name(l)));
+      if (l.from) d.appendChild(P.el("p", "meta", P.fill(K.leg_times, { from: l.from, to: l.to, dep: l.dep, arr: l.arr })));
+      const big = document.createElement("qr-code");
+      big.setAttribute("code", l.code);
+      big.setAttribute("label", P.fill(TD.qr_label, { what: name(l) }));
+      big.className = "qr-big";
+      d.appendChild(big);
+      d.appendChild(P.el("p", "ticket-code", l.code));
+      d.appendChild(P.el("p", "state-on-time", t.day === DATA.clock.iso ? K.valid_now : P.fill(K.valid_on, { day: day(t) })));
+      if (l.fare) d.appendChild(P.el("p", "meta", l.fare + (op ? " · " + op.name : "")));
+      d.appendChild(P.el("p", "meta", K.from_device));
+      card.addEventListener("click", function () { d.showModal(); });
+      d.addEventListener("close", function () { card.focus(); });
+    });
+  }
+
   class BookedTickets extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
-      const list = P.booked();
-      if (!list.length) return;
+      const all = trips();
+      if (!all.length) return;
       this.id = "booked";
-      this.appendChild(P.el("h2", "booked-title", TD.booked_title));
-      list.forEach(function (b) {
-        const card = this.appendChild(P.el("section", "card booked-trip"));
-        card.appendChild(P.el("h3", "", P.fill(TD.booked_head, { to: b.to.split(",")[0], day: P.dayName(new Date(b.day + "T12:00:00")) })));
-        card.appendChild(P.el("p", "meta", P.fill(TD.booked_paid, { price: b.total, pay: b.pay })));
-        const ul = card.appendChild(P.el("ul", "booked-legs"));
-        b.legs.forEach(function (l) {
-          const li = ul.appendChild(P.el("li", "booked-leg"));
-          const chain = document.createElement("way-chain");
-          chain.legs = [l];
-          li.appendChild(chain);
-          li.appendChild(P.el("p", "wl-name", l.text.replace(/\s+[\d.]+\s*km$/, "")));
-          if (l.mode !== "car" || l.ticket === "app") li.appendChild(P.el("p", "meta", P.fill(P.T.run.leg_route, { from: l.from, to: l.to }) + " · " + l.dep + " – " + l.arr));
-          const op = DATA.operators[l.operator];
-          if (l.ticket === "app") {
-            li.appendChild(P.el("p", "", P.fill(TD.booked_app, { service: op ? op.name : "" })));
-            li.appendChild(P.el("p", "meta", P.fill(TD.booked_ref, { code: l.code })));
-            const open = li.appendChild(P.el("a", "button button-secondary", P.fill(TD.open_in, { service: op ? op.name : "" })));
-            open.href = (op && op.url) || "#";
-            open.rel = "noopener";
-            open.insertAdjacentHTML("beforeend", P.icon("open-in-new"));
-            return;
-          }
-          // A ticket with a QR code: small in the card, big in one tap for the gate or the conductor.
-          const row = li.appendChild(P.el("div", "booked-qr-row"));
-          const small = document.createElement("qr-code");
-          small.setAttribute("code", l.code);
-          small.setAttribute("label", P.fill(TD.qr_label, { what: l.text }));
-          row.appendChild(small);
-          const show = row.appendChild(P.el("button", "button", K.show));
-          show.type = "button";
-          const d = li.appendChild(P.el("dialog", "modal qr-dialog"));
-          d.setAttribute("aria-label", l.text);
-          const x = d.appendChild(P.el("div", "door-dialog-head")).appendChild(P.el("button", "button-tertiary", K.close));
-          x.type = "button";
-          x.addEventListener("click", function () { d.close(); });
-          d.appendChild(P.el("h2", "", l.text.replace(/\s+[\d.]+\s*km$/, "")));
-          const big = document.createElement("qr-code");
-          big.setAttribute("code", l.code);
-          big.setAttribute("label", P.fill(TD.qr_label, { what: l.text }));
-          big.className = "qr-big";
-          d.appendChild(big);
-          d.appendChild(P.el("p", "ticket-code", l.code));
-          d.appendChild(P.el("p", "state-on-time", K.valid_now));
-          d.appendChild(P.el("p", "meta", K.from_device));
-          show.addEventListener("click", function () { d.showModal(); });
-          d.addEventListener("close", function () { show.focus(); });
-        });
-      }, this);
-      if (location.hash === "#booked") this.scrollIntoView();
+      const t = all.find(function (x) { return x.id === this.getAttribute("trip"); }, this) || (all.length === 1 ? all[0] : null);
+      if (t) detail(this, t, all.length > 1);
+      else list(this, all);
     }
   }
 

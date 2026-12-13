@@ -7,7 +7,7 @@
  * Fields: {id: {name, mark, bg, fg, url}}; name: what a screen reader says; mark: the short text on the tile; bg, fg: its colours;
  *   url: where a booking made with the service is opened ("Open in <service>" on Tickets)
  * Source: mock; colours approximate the operators' own, by eye.
- * Updated: 2026-11-30
+ * Updated: 2026-12-14 (GTT and ACTV, for the trip Turin – Venice on Tickets)
  */
 window.DATA = window.DATA || {};
 DATA.operators = {
@@ -17,5 +17,7 @@ DATA.operators = {
   atv:        { name: "ATV Verona", mark: "ATV",   bg: "#004f9f", fg: "#ffffff" },
   flixbus:    { name: "FlixBus",    mark: "FLIX",  bg: "#73d700", fg: "#1c1c1e" },
   blablacar:  { name: "BlaBlaCar",  mark: "Bla",   bg: "#054752", fg: "#ffffff", url: "https://www.blablacar.it/" },
-  lime:       { name: "Lime",       mark: "lime",  bg: "#00c43a", fg: "#1c1c1e" }
+  lime:       { name: "Lime",       mark: "lime",  bg: "#00c43a", fg: "#1c1c1e" },
+  gtt:        { name: "GTT Torino", mark: "GTT",   bg: "#f39200", fg: "#1c1c1e" },
+  actv:       { name: "ACTV Venezia", mark: "ACTV", bg: "#00529b", fg: "#ffffff" }
 };

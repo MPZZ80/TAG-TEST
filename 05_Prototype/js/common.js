@@ -303,17 +303,24 @@
     doors: r.doors || [], channels: r.channels || [], position: !!r.position, payments: r.payments || []
   };
   // The real position of the tester, once the position is allowed at registration (Marco, 2026-12-13: not always Verona):
-  // asked to the browser, kept only for this visit (sessionStorage), never with the registration. Without it, or refused,
-  // the mock position of map.js.
+  // asked to the browser once (Marco, 2026-12-14: the browser kept asking at every page), then kept in this browser
+  // (localStorage, like the registration; cleared on entering the scenario Registration) and only refreshed in silence,
+  // when the browser already grants it. Without it, or refused, the start is asked (SPEC-01).
   const HERE_KEY = "commute.here";
-  function realHere() { try { return JSON.parse(sessionStorage.getItem(HERE_KEY)); } catch (e) { return null; } }
-  function locate(done, fail) {
+  function realHere() { try { return JSON.parse(localStorage.getItem(HERE_KEY)); } catch (e) { return null; } }
+  function ask(done, fail) {
     if (!navigator.geolocation) { if (fail) fail(); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       const h = { lat: p.coords.latitude, lon: p.coords.longitude };
-      try { sessionStorage.setItem(HERE_KEY, JSON.stringify(h)); } catch (e) {}
+      try { localStorage.setItem(HERE_KEY, JSON.stringify(h)); } catch (e) {}
       if (done) done(h);
     }, function () { if (fail) fail(); }, { maximumAge: 60000, timeout: 10000 });
+  }
+  function locate(done, fail) {
+    const known = realHere();
+    if (!known) { ask(done, fail); return; } // the only time the browser asks
+    if (done) done(known);
+    if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(function (s) { if (s.state === "granted") ask(); }, function () {});
   }
   // Where the tester starts when they typed it in From, for the visit (Marco, 2026-12-14: without the position, the
   // start is asked, or the way cannot be made). needStart: no start known, outside the scenarios set up from the data.
@@ -409,7 +416,7 @@
   const BOOKED_KEY = "commute.booked";
   function booked() { try { return JSON.parse(localStorage.getItem(BOOKED_KEY)) || []; } catch (e) { return []; } }
   function addBooked(b) { try { localStorage.setItem(BOOKED_KEY, JSON.stringify([b].concat(booked()))); } catch (e) {} }
-  if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); sessionStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); localStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
 
   // Real ways for the From and To the tester enters (Marco, 2026-12-14: the results depend on From and To), outside the
   // scenarios set up from the data: public transport from Transitous (api.transitous.org, a free router on the open

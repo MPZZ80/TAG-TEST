@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:38
+
+- **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The real position is asked to the browser once, then kept in this browser (`commute.here` moved from sessionStorage to localStorage, cleared on entering the scenario Registration); later pages use it and refresh it only in silence when the permission is already granted.
+- **Why:** Marco: the browser kept asking whether to share the position; once must be enough.
+- **Do not:** ask the browser for the position at every page.
+
 ## 2026-12-14 00:34
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/way.js`, `05_Prototype/js/today.js`, `05_Prototype/html/way.html`, `04_Specifications/SPEC-01_foundation.md`
