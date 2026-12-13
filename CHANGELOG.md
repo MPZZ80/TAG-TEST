@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 16:55
+
+- **Files:** `05_Prototype/data/map.js`, `05_Prototype/data/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`
+- **Change:** the map of Today takes its tiles from the German community server of OpenStreetMap (tile.openstreetmap.de) instead of tile.openstreetmap.org; Esri World Street Map noted in `map.js` as the fallback. The documents that named the tile server say so.
+- **Why:** Marco: "Non si vede la mappa". In his Chrome the main OpenStreetMap server answered "Access blocked" (403) because a page opened from a file sends no referrer; CARTO asks for a key.
+
 ## 2026-12-13 16:49
 
 - **Files:** `05_Prototype/components/home-map.js`, `05_Prototype/components/quick-search.js`, `05_Prototype/data/map.js`, `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/01_Open_Questions/OQ-36_the-map-of-a-route.md`

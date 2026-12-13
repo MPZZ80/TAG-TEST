@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 16:49
+date: 2026-12-13 16:55
 method: synthesis
 status: draft
 grade: n/a
@@ -124,7 +124,7 @@ The product helps a person who commutes, often between cities and on more than o
 How the product is built for testing UX, UI and flows. Stories: all 24. Used by: every specification.
 
 - **Pages:** the pages of the information architecture (below); each specification names those it uses.
-- **Frontend only.** No backend, no API, no server-side code. The product does not compute, store or fetch anything for real (one exception: the map of the start page shows map tiles from the OpenStreetMap tile server, which needs a connection; Marco, 2026-12-13): it shows the interface, the flows and the interactions so that they can be tested. What the commuter types is shown on the page, not kept; to change what the prototype starts from, change the datasets.
+- **Frontend only.** No backend, no API, no server-side code. The product does not compute, store or fetch anything for real (one exception: the map of the start page shows map tiles from the German community server of OpenStreetMap (openstreetmap.de), which needs a connection; Marco, 2026-12-13): it shows the interface, the flows and the interactions so that they can be tested. What the commuter types is shown on the page, not kept; to change what the prototype starts from, change the datasets.
 - **Web components.** Every part of the interface is a web component, the head of a page included: a page only places components, and an element that has none gets a new one (Marco, 2026-11-23). The components two or more specifications share:
 
 | Component | What it shows | Data it reads | Events it reacts to | Used by |
