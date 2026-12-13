@@ -1,6 +1,6 @@
 ---
 source: Marco
-date: 2026-12-13 17:00
+date: 2026-12-13 23:55
 method: generated
 status: draft
 grade: n/a
@@ -22,13 +22,14 @@ How an agent builds the prototype of the product in `05_Prototype/`. Read this f
 ### Not allowed
 
 - No backend.
-- No API calls, no `fetch` to remote services. One exception: the map of the start page (`<home-map>`) shows map images (tiles) from Esri's Light Gray Canvas, a grey map that `data/map.js` can tint in one colour (the main OpenStreetMap server blocks pages opened from a file, CARTO asks for a key), as `<img>`, and needs a connection; the address of the tiles is in `data/map.js` (Marco, 2026-12-13: a minimal map "alla Google", of one colour). Without a connection the map is a grey ground; everything else works.
+- No API calls, no `fetch` to remote services. One exception: the map of the start page (`<home-map>`) loads OpenFreeMap's vector tiles of OpenStreetMap (free, no key; style Positron, light grey) and needs a connection; the style is in `data/map_style.js`. Without a connection the map is a pale ground; everything else works.
 - No server-side code, and no local server needed to open the prototype.
 
 ## 2. Stack
 
 - Plain **HTML, CSS and JavaScript**, kept as simple as possible.
 - Do not use frameworks, libraries, build tools, package managers, preprocessors or other languages unless they are truly necessary. If something seems necessary, ask Marco first and record why.
+- The one library so far: **MapLibre GL JS 5.24.1** (BSD-3-Clause), in `assets/vendor/maplibre-gl/`, loaded by `<script>` with no build, for `<home-map>`. Why: the labels of a map made of pictures cannot change font; a vector map draws them as text, in Schibsted Grotesk (Marco, 2026-12-13, who chose it among the options). Its letters are made once from the font (`data/map_glyphs.js`).
 - The prototype opens by double-clicking `html/index.html` in a browser (`file://`). For this reason the data are JavaScript files loaded with `<script>`, not JSON files read with `fetch`, which browsers block on `file://`.
 
 ## 3. Folder structure

@@ -827,23 +827,21 @@ app-bar:has(+ main.home :is(.dest-page:not([hidden]), trip-ends)) .app-bar { dis
 main.home { --top: var(--space-3); position: relative; max-width: none; padding: 0; overflow: hidden; min-height: 32rem; }
 .device main.home { --top: calc(47px + var(--space-2)); } /* under the drawn status bar */
 home-map { position: absolute; inset: 0; display: block; }
-.map-view { position: absolute; inset: 0; overflow: hidden; background: #e8e8e8; touch-action: none; cursor: grab; }
-.map-view:active { cursor: grabbing; }
-.map-view:focus-visible { outline-offset: -4px; }
-.map-tint { position: absolute; inset: 0; mix-blend-mode: color; pointer-events: none; } /* one colour over the grey map */
-.map-tiles img { position: absolute; left: 0; top: 0; width: 256px; height: 256px; max-width: none; user-select: none; pointer-events: none; }
+.map-view { position: absolute; inset: 0; overflow: hidden; background: #f2f3f0; }
+.map-view canvas:focus-visible { outline: 3px solid #000000; outline-offset: -4px; }
+.map-marker-box { width: 0; height: 0; } /* a MapLibre marker: the dot or the pin drawn around its point */
 /* The commuter: a blue dot with a white edge and a pale halo, as in map apps (blue for now, Marco). */
 .map-here { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #1a73e8; border: 3px solid #ffffff; box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.2), 0 1px 3px rgba(0, 0, 0, 0.4); }
-.map-credit { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0 var(--space-1); font-size: var(--size-caption); background: rgba(255, 255, 255, 0.85); }
+.map-credit { position: absolute; left: var(--space-1); bottom: var(--space-1); max-width: calc(100% - 2 * var(--space-1) - var(--target)); margin: 0; font-size: var(--size-caption); } /* behind "ⓘ" (Marco, 2026-12-13) */
+.map-credit > summary { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; list-style: none; border-radius: 50%; background: rgba(255, 255, 255, 0.85); font-size: 1rem; line-height: 1; cursor: pointer; }
+.map-credit > summary::-webkit-details-marker { display: none; }
+.map-credit[open] { padding: 0 var(--space-1) 0 0; border-radius: 12px; background: rgba(255, 255, 255, 0.9); }
+.map-credit[open] > summary { float: left; margin-right: var(--space-1); }
+.map-credit > span { display: block; padding: 2px 0; }
 .map-recenter { position: absolute; right: var(--space-3); bottom: var(--space-4); display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border-radius: 50%; background: #ffffff; }
 .map-recenter svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 main.routing .map-recenter, main.routing .dest-cta { display: none; }
 /* The way chosen: a line per means on a white casing, a dot at each change, a red pin at the end. */
-.map-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke: var(--colour-muted); }
-.map-route { fill: none; }
-.map-route .map-casing { stroke: #ffffff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.map-route .seg { stroke-width: 4.5; }
-.map-stop { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
 .map-pin { position: absolute; left: -18px; top: -36px; width: 36px; height: 36px; pointer-events: none; }
 .map-pin svg { width: 100%; height: 100%; fill: #d93025; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
 

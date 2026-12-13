@@ -168,6 +168,7 @@ DATA.ui_text = {
     // The start page with no trip in progress: the map, then From and To of a destination (Marco, 2026-12-13).
     home_title: "Today",
     map_label: "Map around you",
+    map_credit: "Credit of the map",
     here: "You are here",
     recenter: "Back to your position",
     from: "From", to: "To",

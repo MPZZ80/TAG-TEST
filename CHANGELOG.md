@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 23:55
+
+- **Files:** `05_Prototype/components/home-map.js`, `05_Prototype/data/map.js`, `05_Prototype/data/map_style.js` (created), `05_Prototype/data/map_glyphs.js` (created), `05_Prototype/assets/vendor/maplibre-gl/` (created), `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/assets/README.md`, `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
+- **Change:** The map is now a vector map drawn by MapLibre GL JS 5.24.1 (the prototype's first library, in `assets/vendor/`) from OpenFreeMap's Positron tiles, with its labels in Schibsted Grotesk (glyphs made from the font with fontTools and fontnik, in `data/map_glyphs.js`); Esri's image tiles and the tint removed. The credit moved behind a small "ⓘ" at the bottom left.
+- **Why:** Marco: the map in the same font as the app (he chose the vector map among the options); hide the copyright, which OpenStreetMap's licence does not allow removing.
+- **Do not:** go back to image tiles, whose labels cannot take the font of the app.
+
 ## 2026-12-13 23:49
 
 - **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`
