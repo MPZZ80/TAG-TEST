@@ -195,7 +195,7 @@
           body.appendChild(P.el("p", "meta", S.position_hint));
           return function () { state.position = i.checked; };
         },
-        // A way to pay, if it was skipped at registration, or another one (SPEC-01, Account and first opening).
+        // A payment method, if it was skipped at registration, or another one (SPEC-01, Account and first opening).
         payment: function () {
           body.appendChild(P.el("p", "", S.payment_intro));
           const pm = document.createElement("payment-method");

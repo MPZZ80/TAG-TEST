@@ -628,7 +628,7 @@ account-entry { flex: 1; display: flex; flex-direction: column; }
 /* The buttons stay at the bottom of the screen while a long step scrolls under them (Marco, 2026-12-09). */
 .account-bottom { margin-top: auto; position: sticky; bottom: 0; z-index: 5; margin-left: calc(-1 * var(--space-3)); margin-right: calc(-1 * var(--space-3)); margin-bottom: calc(-1 * var(--space-3)); padding: var(--space-3); background: var(--colour-page); }
 .account-bottom > .actions { margin-top: 0; }
-/* The details of a way to pay in a box: a thin edge, the fields 16px apart (Marco, 2026-12-02). */
+/* The details of a payment method in a box: a thin edge, the fields 16px apart (Marco, 2026-12-02). */
 account-entry .payment-card, account-entry .payment-paypal { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3); border: 1px solid #d0d0d0; border-radius: var(--radius-pill); }
 account-entry .payment-card[hidden], account-entry .payment-paypal[hidden] { display: none; }
 account-entry .payment-card p, account-entry .payment-paypal p { margin: 0; }
@@ -1023,7 +1023,7 @@ trip-save trip-repeat { display: block; }
 .next-warn { text-decoration: none; display: flex; align-items: center; gap: var(--space-1); flex-basis: 100%; color: #8a4b00; font-weight: 400; }
 .next-warn svg { width: 1rem; height: 1rem; }
 
-/* Book a trip (PG-24): what is booked, leg by leg, the total, the way to pay; then booked. */
+/* Book a trip (PG-24): what is booked, leg by leg, the total, the payment method; then booked. */
 .book-page > h1 { margin-top: var(--space-2); }
 trip-book way-list { display: block; border-bottom: 1px solid #767676; }
 .book-h { margin: var(--space-4) 0 var(--space-2); font-size: 1.125rem; text-transform: none; }

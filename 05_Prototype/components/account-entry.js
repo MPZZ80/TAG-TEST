@@ -7,14 +7,14 @@
  * Reacts to: the step chosen on the splash or on <flow-nav> (?step=, kept in the address at every step, with a "flow-step" event); "Back", which returns to the splash or to the screen before, with what
  *   was entered still there; the registration in nine steps: the details (first name, last name, email, terms, with links to the Terms of Use and the Privacy Notice; Proceed
  *   looks off until all are filled), the position (Allow, or Not now: what is lost, in a dialog, <confirm-choice>),
- *   preferences, getting around, favourite addresses (<place-field>), the channels for news, the way to pay, saved or
+ *   preferences, getting around, favourite addresses (<place-field>), the channels for news, the payment method, saved or
  *   skipped, the recap of name and email, the PIN chosen and then confirmed; then Today, nothing set up. What is entered
  *   is kept in this browser (Proto.saveRegistration) and shown by the other pages; logging in opens the mock commuter
  */
 (function () {
   const P = Proto, A = P.T.account, S = P.T.setup;
 
-  // <account-entry>: log in or register, as chosen on the splash; after registering, a way to pay (or later), then the set-up of doors and trips.
+  // <account-entry>: log in or register, as chosen on the splash; after registering, a payment method (or later), then the set-up of doors and trips.
   class AccountEntry extends HTMLElement {
     connectedCallback() {
       const acc = DATA.profile.account;
@@ -291,7 +291,7 @@
         back(doors, 4);
         button(A.proceed, "button", function () { next(pay); });
       }
-      // Step 4: a way to pay, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
+      // Step 4: a payment method, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
       // full-width secondary button (Marco, 2026-12-02). Then the recap.
       function pay() {
         step(null, null, 7);

@@ -13,7 +13,7 @@
 (function () {
   const P = Proto, Y = P.T.payment;
 
-  // <payment-method>: a way to pay, a card or PayPal, entered with fake data; it can be skipped by whoever holds it.
+  // <payment-method>: a payment method, a card or PayPal, entered with fake data; it can be skipped by whoever holds it.
   class PaymentMethod extends HTMLElement {
     connectedCallback() {
       const self = this;

@@ -29,7 +29,7 @@ DATA.legal = {
     updated: "Last updated: 1 December 2026",
     sections: [
       { heading: "1. Who we are", text: "Commute is responsible for the personal data described in this notice. You can reach our data protection officer at privacy@commute.example." },
-      { heading: "2. What we collect", text: "The details you give at registration (name, email, PIN), your favourite addresses and usual trips, your travel preferences and needs, the ways to pay you add, and, only if you allow it, the position of your phone." },
+      { heading: "2. What we collect", text: "The details you give at registration (name, email, PIN), your favourite addresses and usual trips, your travel preferences and needs, the payment methods you add, and, only if you allow it, the position of your phone." },
       { heading: "3. Why we use it", text: "To show the state of your trips and warn you when something changes, to find ways from door to door that suit you, to sell and show your tickets, and to keep your account safe. We do not sell your data and do not use it for advertising." },
       { heading: "4. Your position", text: "Your position is used only while a trip is in progress, to know which leg you are on and to warn you before your stop. You can turn it off at any time in your phone settings; the app keeps working without it, with fewer automatic updates." },
       { heading: "5. Needs for getting around", text: "What you tell us about your needs, for example step-free access, is used only to choose the ways we suggest. It is never shared with operators unless you ask us to book assistance for you." },

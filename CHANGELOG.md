@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 00:26
+
+- **Files:** `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-10_tickets-that-work-when-needed.md`, `05_Prototype/components/README.md`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/components/setup-flow.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/css/style.css`, `05_Prototype/data/README.md`, `05_Prototype/data/legal.js`, `05_Prototype/data/payments.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/README.md`, `05_Prototype/html/welcome.html`, `05_Prototype/js/book.js`, `05_Prototype/js/welcome.js`
+- **Change:** "A way to pay" renamed "Payment method" everywhere in the prototype and the specifications: the step of the registration and its stepper, the texts of booking and of the set-up ("Add a payment method in Profile", "Payment methods you hold"), the comments, the READMEs, SPEC-00, SPEC-01, SPEC-10. History files (CHANGELOG, accessibility report) left as they were.
+- **Why:** Marco: change "a way to pay" to "payment method" everywhere.
+
 ## 2026-12-14 00:24
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/home-map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`

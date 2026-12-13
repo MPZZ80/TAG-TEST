@@ -125,7 +125,7 @@ DATA.ui_text = {
       least_walking: "I prefer to walk as little as possible"
     },
     access_privacy: "Optional. Used only to plan your trips, never shown to anyone, and changed or removed here at any time.",
-    payment_intro: "A way to pay for the tickets you book here. You can skip it and add it later.",
+    payment_intro: "A payment method for the tickets you book here. You can skip it and add it later.",
     step_of: "Step {n} of {total}",
     doors_intro: "The places you go to most: home, work, school, the gym.",
     door_name: "Name", door_name_hint: "e.g. Home", door_remove: "Delete", door_remove_label: "Delete {name}", door_close: "Close", door_place: "Address",
@@ -217,8 +217,8 @@ DATA.ui_text = {
     book_total: "Total",
     book_estimate: "Estimated prices: each service confirms its own before you are charged.",
     book_pay: "Pay with",
-    book_no_pay: "Add a way to pay in Profile",
-    book_need_pay: "A way to pay is needed to book.",
+    book_no_pay: "Add a payment method in Profile",
+    book_need_pay: "A payment method is needed to book.",
     book_pay_button: "Confirm and pay {price}",
     book_asking: "Confirming with the services…",
     book_done: "Booked",
@@ -427,7 +427,7 @@ DATA.ui_text = {
     login: "Log in",
     login_title: "Log in",
     register_title: "Create an account",
-    steps: ["Your details", "Position", "Preferences", "Getting around", "Favourite addresses", "Notifications", "A way to pay", "Recap", "Your PIN"],
+    steps: ["Your details", "Position", "Preferences", "Getting around", "Favourite addresses", "Notifications", "Payment method", "Recap", "Your PIN"],
     recap_title: "Is this right?",
     recap_intro: "Your name and email. To change them, go back to the first step.",
     proceed: "Proceed",
@@ -448,7 +448,7 @@ DATA.ui_text = {
     skip_pay: "Skip, add it later"
   },
   payment: {
-    held: "Ways to pay you hold",
+    held: "Payment methods you hold",
     first: "used first",
     add: "Select payment method",
     card: "Credit or debit card",

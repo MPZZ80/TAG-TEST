@@ -3,11 +3,11 @@
  * Defined in: SPEC-01 (Start page: Today with no trip in progress), "Book for <price>" of a way opened from Today
  * Used by: SPEC-01, the page Book a trip (PG-24): book.html?way=&dest=
  * Reads: the way in the attribute `way` (an id of `DATA.ways.search.ways`) and the destination in `to`; the day and hour
- *   chosen on Today (`Proto.when`); the way to pay of the profile (`Proto.profile.payments`); the signal (configurator)
+ *   chosen on Today (`Proto.when`); the payment method of the profile (`Proto.profile.payments`); the signal (configurator)
  * Holds: "← Back to trip" and the profile on one row at the top, no band (as Save a trip); the title, the destination and
  *   the day; the card of the way (<way-list> with `way`); what is booked, leg by leg, with its estimated price and what
  *   booking gives (a ticket with a QR code, a booking confirmed in the service's own app, or nothing booked here: paid on
- *   the spot); the total; the way to pay; "Confirm and pay <total>" at the bottom. Then, once the services confirm:
+ *   the spot); the total; the payment method; "Confirm and pay <total>" at the bottom. Then, once the services confirm:
  *   "Booked", the legs booked, "See your tickets" and "Start the trip" (Marco, 2026-12-13)
  * Reacts to: "Confirm and pay", which asks the services (a moment, said aloud), then keeps the booking in this browser
  *   (`Proto.addBooked`: the tickets of Tickets) and shows that it is booked. Nothing is paid
@@ -77,7 +77,7 @@
       sum.appendChild(P.el("strong", "", "€ " + total));
       page.appendChild(P.el("p", "meta", TD.book_estimate));
 
-      // The way to pay entered at registration; with none, it is added in Profile first.
+      // The payment method entered at registration; with none, it is added in Profile first.
       const pay = P.profile.payments.find(function (p) { return p.first; }) || P.profile.payments[0];
       page.appendChild(P.el("h2", "book-h", TD.book_pay));
       const payRow = page.appendChild(P.el("p", "book-pay"));

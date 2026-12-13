@@ -1,6 +1,6 @@
 /*
  * Script: book (page PG-24, Book a trip). Shows SPEC-01: "Book for <price>" of a way opened from Today: what is booked,
- * leg by leg, with its estimated price, the way to pay, "Confirm and pay"; then booked, and the tickets in Tickets.
+ * leg by leg, with its estimated price, the payment method, "Confirm and pay"; then booked, and the tickets in Tickets.
  * The way: ?way=&dest= (a way of ways.js, to the destination chosen on Today).
  * Uses the component <trip-book>, which holds <way-list>. No band: Back and the profile on one row.
  */

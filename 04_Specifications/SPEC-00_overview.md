@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 23:35
+date: 2026-12-14 00:26
 method: synthesis
 status: draft
 grade: n/a
@@ -16,7 +16,7 @@ related: [Spec_instructions.md, SPEC-01_foundation.md, SPEC-02_real-state-of-the
 Read [SPEC-01_foundation.md](SPEC-01_foundation.md) first: its Architecture names the shared components and datasets, its Start page and Initial set-up are where the commuter begins and enters what every other behaviour relies on. Then open only the specification you need.
 
 
-**Final completeness check, 2026-11-30.** Every story has a specification; every element under "Depends on" is provided; every reference link opens; every [not traced] or [technology choice open] item has its open question. SPEC-13 and SPEC-16 are paused, not built. Specified on 2026-11-23 from Marco's moodboard notes and built on 2026-11-30: the card of the leg under way on the lock screen (SPEC-04 rule 12), the stops left before the change (SPEC-07 rule 6), the ways found on one time axis (SPEC-08 rule 10), the map with the floating card on Way detail (SPEC-09 rule 6); the ways to pay (SPEC-10 rule 6) set aside, as buying does not interest the prototype for now. Components used by two specifications but defined in one of them instead of the foundation: `<way-results>`, `<mode-picker>` and `modes` (SPEC-08, used by the set-up), `<way-search>` (SPEC-08, on Today), `<share-updates>` (SPEC-06), `<route-map>` (SPEC-02, for SPEC-09).
+**Final completeness check, 2026-11-30.** Every story has a specification; every element under "Depends on" is provided; every reference link opens; every [not traced] or [technology choice open] item has its open question. SPEC-13 and SPEC-16 are paused, not built. Specified on 2026-11-23 from Marco's moodboard notes and built on 2026-11-30: the card of the leg under way on the lock screen (SPEC-04 rule 12), the stops left before the change (SPEC-07 rule 6), the ways found on one time axis (SPEC-08 rule 10), the map with the floating card on Way detail (SPEC-09 rule 6); the payment methods (SPEC-10 rule 6) set aside, as buying does not interest the prototype for now. Components used by two specifications but defined in one of them instead of the foundation: `<way-results>`, `<mode-picker>` and `modes` (SPEC-08, used by the set-up), `<way-search>` (SPEC-08, on Today), `<share-updates>` (SPEC-06), `<route-map>` (SPEC-02, for SPEC-09).
 ## Map of the references
 
 | ID | What it is | File |
@@ -216,7 +216,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-16 **Trips** | The commuter's trips door to door, as a free list, and the one followed today | The navigation; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) |
 | PG-18 **Ways found** | The ways found by a search, one compact row each, the best for the commuter first | "Search" on Ways or on Today when nothing is set up | [SPEC-08](SPEC-08_every-way-door-to-door.md) |
 | PG-19 **Splash** | The logo, the payoff, and "Create an account" or "Log in" | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) |
-| PG-20 **Log in or register** | Log in, or create an account and add a way to pay, before the set-up | "Create an account" or "Log in" on the splash | [SPEC-01](SPEC-01_foundation.md) |
+| PG-20 **Log in or register** | Log in, or create an account and add a payment method, before the set-up | "Create an account" or "Log in" on the splash | [SPEC-01](SPEC-01_foundation.md) |
 | PG-21 **Profile** | Everything entered at registration and in the set-up, each changed in the set-up | The profile icon at the top right of every page | [SPEC-01](SPEC-01_foundation.md) |
 | PG-22 **Edit trip** | One trip: its name, its way and how often, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) |
 | PG-23 **Save a trip** | One way kept among the trips, with a name and a day or a repeat if wanted; a trip saved opened to plan, start or delete it | "Save to your trips" on Way detail; a saved trip in Profile; "Next trip" on Today | [SPEC-01](SPEC-01_foundation.md) |

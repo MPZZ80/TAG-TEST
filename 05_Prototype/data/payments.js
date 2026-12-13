@@ -1,6 +1,6 @@
 /*
  * Dataset: payments
- * What it holds: the ways to pay of the mock commuter (SPEC-01, Account and first opening), entered at registration
+ * What it holds: the payment methods of the mock commuter (SPEC-01, Account and first opening), entered at registration
  *   or later in the set-up: fake data, nothing is charged. With nothing set up, there are none.
  * Used by: welcome.html (<account-entry> with <payment-method>), setup.html (<setup-flow>, step Payment)
  * Fields: [{id, kind ("card" or "paypal"), name, first}]
