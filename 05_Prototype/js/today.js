@@ -20,12 +20,14 @@
     main.classList.add("home", "routing");
     main.appendChild(P.el("h1", "visually-hidden", P.fill(TD.live_label, { to: P.params.get("dest") || "" })));
     const lmap = main.appendChild(document.createElement("home-map"));
-    main.addEventListener("live-at", function (e) { if (e.detail) lmap.place(e.detail.lat, e.detail.lon); });
+    // From the real position, the dot stays where the tester is; otherwise it goes to the leg of the mock way.
+    const real = P.realRoute(live, P.params.get("dest"));
+    main.addEventListener("live-at", function (e) { if (e.detail && !real) lmap.place(e.detail.lat, e.detail.lon); });
     const box = document.createElement("trip-live");
     box.setAttribute("way", live.id);
     box.setAttribute("to", P.params.get("dest") || "");
     main.appendChild(box);
-    requestAnimationFrame(function () { lmap.free = { top: 72, bottom: box.offsetHeight + 16 }; lmap.route(live.route); });
+    requestAnimationFrame(function () { lmap.free = { top: 72, bottom: box.offsetHeight + 16 }; lmap.route(real || live.route); });
     return;
   }
 
@@ -64,7 +66,7 @@
       if (!drawer) return;
       const top = ends ? ends.offsetTop + ends.offsetHeight : 0;
       map.free = { top: top, bottom: drawer.offsetHeight };
-      map.route(e.detail.way ? e.detail.way.route : null);
+      map.route(e.detail.way ? P.realRoute(e.detail.way, ends.getAttribute("to")) || e.detail.way.route : null); // from the real position, when there is one
     });
     main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
     // A day or hour chosen: the ways found again for it (common.js moves them), the destination kept.

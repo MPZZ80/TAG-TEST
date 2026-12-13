@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 23:35
+
+- **Files:** `05_Prototype/components/when-pick.js` (created), `05_Prototype/components/trip-ends.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/home-map.js`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/js/way.js`, `05_Prototype/data/map.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/today.html`, `05_Prototype/html/way.html`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Leave now ▾" moved from under From and To into the drawer, right above the results (new `<when-pick>`). From and To lose their white box: dots and fields straight on the map, the fields with a light shadow. With the tester's real position, the way on the map goes from there to the destination (an arc; the destination on its station or in the middle of its city, `map.cities`), on Today, Way detail and the trip started; the legs stay the mock ones.
+- **Why:** Marco: Leave now near the results, the top as clean as possible with only dots and fields; draw from the user's real position to the destination, not from Verona, since the tester may not be in Verona.
+- **Do not:** put the box back around From and To, or Leave now under them.
+
 ## 2026-12-13 23:29
 
 - **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`

@@ -89,10 +89,6 @@
       if (way) { this.setAttribute("aria-label", way.label); detail(self, body, way, to); return; }
       body.appendChild(P.el("h2", "drawer-title", to));
       // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
-      const whenNote = body.appendChild(P.el("p", "meta drawer-when"));
-      const c = P.when();
-      whenNote.hidden = c.when === "now";
-      if (c.when !== "now") whenNote.textContent = P.fill(TD.when_note, { when: TD.when[c.when] + " " + c.time + " · " + P.dayName(new Date(c.date + "T12:00:00")) });
       const actions = body.appendChild(P.el("div", "drawer-actions"));
 
       // Save to favourites, or take away; a banner at the top says what was done, then goes (role status, read aloud).
@@ -172,6 +168,10 @@
       });
       dialog.addEventListener("close", function () { opts.focus(); });
 
+      // When the commuter leaves, right above the results it changes (Marco, 2026-12-13); with a day or hour chosen, a
+      // note that the ways are the mock ones moved to it.
+      body.appendChild(document.createElement("when-pick"));
+      if (P.when().when !== "now") body.appendChild(P.el("p", "meta drawer-when", TD.when_note));
       let results = null;
       function find() {
         if (results) results.remove();

@@ -24,7 +24,7 @@
     drawer.setAttribute("way", way.id);
     drawer.setAttribute("to", dest);
     main.appendChild(drawer);
-    requestAnimationFrame(function () { map.free = { top: 72, bottom: drawer.offsetHeight + 56 }; map.route(way.route); });
+    requestAnimationFrame(function () { map.free = { top: 72, bottom: drawer.offsetHeight + 56 }; map.route(P.realRoute(way, dest) || way.route); }); // from the real position, when there is one
     return;
   }
   P.head(main, {

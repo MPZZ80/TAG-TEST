@@ -60,7 +60,7 @@
       function shape(points) {
         return points.slice(0, -1).map(function (p, i) {
           const q = points[i + 1], line = p.line && DATA.ways && DATA.ways.lines && DATA.ways.lines[p.line];
-          let mid = [];
+          let mid = p.arc ? p.arc.slice() : []; // an arc given point by point (Proto.realRoute)
           if (line) {
             const near = function (t) { let k = 0, d = Infinity; line.forEach(function (l, j) { const e = Math.pow(l[0] - t.lat, 2) + Math.pow(l[1] - t.lon, 2); if (e < d) { d = e; k = j; } }); return k; };
             const a = near(p), b = near(q);

@@ -315,6 +315,28 @@
       if (done) done(h);
     }, function () {}, { maximumAge: 60000, timeout: 10000 });
   }
+  // The way on the map from the tester's real position to the destination (Marco, 2026-12-13: not from Verona, the
+  // tester may be anywhere): a gentle arc between the two, in the colour of the way's longest ride. Null without a real
+  // position, or when the destination cannot be placed. shortcut: an arc, not a road or a railway; the legs, times and
+  // stops stay those of the mock ways.
+  function placeOf(text) {
+    const parts = (text || "").split(","), name = parts[0].trim(), city = parts[parts.length - 1].trim();
+    let found = null;
+    (DATA.ways ? DATA.ways.search.ways : []).forEach(function (w) { w.route.forEach(function (p) { if (!found && p.name === name) found = p; }); });
+    return found || (DATA.map && DATA.map.cities && DATA.map.cities[city]) || null;
+  }
+  function realRoute(w, to) {
+    const h = !scenario.setup && profile.position && realHere(), d = placeOf(to);
+    if (!h || !d || !w) return null;
+    const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
+    const main = rides.reduce(function (a, b) { return (b.minutes || 0) > (a.minutes || 0) ? b : a; }, rides[0] || { mode: "car" });
+    const dx = d.lon - h.lon, dy = d.lat - h.lat, arc = [];
+    for (let i = 1; i < 16; i++) {
+      const t = i / 16, bend = 0.15 * 4 * t * (1 - t); // up to 15% of the distance, to the left of the way
+      arc.push([h.lat + dy * t + dx * bend, h.lon + dx * t - dy * bend]);
+    }
+    return [{ lat: h.lat, lon: h.lon, mode: main.mode, arc: arc }, { lat: d.lat, lon: d.lon }];
+  }
   // The trips saved from a way found (Marco, 2026-12-13: "Save to your trips"), kept in this browser as the registration:
   // [{id, way, to, name, repeat}]; repeat as the trips of profile.js, or {kind: "month", month_days[]}.
   const TRIPS_KEY = "commute.trips";
@@ -395,5 +417,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
+    realHere: realHere, locate: locate, realRoute: realRoute, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

@@ -185,7 +185,7 @@ DATA.ui_text = {
     when_title: "When",
     when: { now: "Leave now", leave_after: "Leave at", arrive_by: "Arrive by" },
     when_date: "Day", when_time: "Time",
-    when_note: "{when}. The ways of the mock data, moved to that hour; at night only the car.",
+    when_note: "The ways of the mock data, moved to that hour; at night only the car.",
     carousel: "carousel", slide: "leg",
     live_label: "Your trip to {to}, leg by leg",
     live_legs: "The legs of the trip: swipe, or use the arrows",
