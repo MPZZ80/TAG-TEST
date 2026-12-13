@@ -1,7 +1,7 @@
 /*
  * Script: today (page PG-01, Today, the start page). Shows SPEC-04, the trip of the day; with nothing set up,
- * the start page of SPEC-01: the map around the commuter with From, To and Search (no trip in progress).
- * Uses the components <home-map> and <quick-search> (nothing set up), <page-head>, <today-trip> (with <share-updates> in the box of the arrival),
+ * the start page of SPEC-01: the map around the commuter, the search of a destination and the ways to it (no trip in progress).
+ * Uses the components <home-map>, <dest-search>, <trip-ends> and <way-drawer> (nothing set up), <page-head>, <today-trip> (with <share-updates> in the box of the arrival),
  * <trip-list> and <first-trip-cta>.
  * Above the trip, only the day of the next trip on a day with no travel; the news of a run is on its leg.
  */
@@ -12,14 +12,44 @@
   const main = document.querySelector("main");
   if (!P.travelDay) document.title = TD.title_off; // the page is the next trip on a day with no travel (SPEC-04)
 
-  // No trip in progress (for now: nothing set up, as at the end of the registration): the map around the commuter,
-  // From, To and Search over it, nothing else (Marco, 2026-12-13); the title for screen readers only.
+  // No trip in progress (for now: nothing set up, as at the end of the registration): the map from the top of the
+  // phone, no band, and "Search destination" at the bottom beside the button back to the position (Marco, 2026-12-13).
+  // A destination chosen: From and To at the top, the ways found in a drawer from the bottom, the way chosen on the map
+  // between them. The title for screen readers only.
   if (!P.scenario.setup) {
     document.title = TD.home_title;
     main.classList.add("home");
     main.appendChild(P.el("h1", "visually-hidden", TD.home_title));
-    main.appendChild(document.createElement("home-map"));
-    main.appendChild(document.createElement("quick-search"));
+    const map = main.appendChild(document.createElement("home-map"));
+    const search = main.appendChild(document.createElement("dest-search"));
+    let ends = null, drawer = null;
+    function clear() {
+      if (ends) ends.remove();
+      if (drawer) drawer.remove();
+      ends = drawer = null;
+      main.classList.remove("routing");
+      map.route(null);
+    }
+    main.addEventListener("destination", function (e) {
+      clear();
+      main.classList.add("routing");
+      ends = document.createElement("trip-ends");
+      ends.setAttribute("to", e.detail.text);
+      main.appendChild(ends);
+      drawer = document.createElement("way-drawer");
+      drawer.setAttribute("to", e.detail.text);
+      main.appendChild(drawer);
+      ends.toButton.focus();
+    });
+    // The way chosen in the drawer on the map, in the part left free by the box at the top and the drawer.
+    main.addEventListener("way-choose", function (e) {
+      if (!drawer) return;
+      const top = ends ? ends.offsetTop + ends.offsetHeight : 0;
+      map.free = { top: top, bottom: drawer.offsetHeight };
+      map.route(e.detail.way ? e.detail.way.route : null);
+    });
+    main.addEventListener("ends-close", function () { clear(); search.cta.focus(); });
+    main.addEventListener("ends-to", function (e) { search.open(e.detail.button); });
     return;
   }
 

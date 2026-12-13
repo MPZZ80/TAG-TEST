@@ -158,14 +158,22 @@ DATA.ui_text = {
     unknown: "how often not said"
   },
   today: {
-    // The start page with no trip in progress: the map, From and To, Search (Marco, 2026-12-13).
+    // The start page with no trip in progress: the map, then From and To of a destination (Marco, 2026-12-13).
     home_title: "Today",
     map_label: "Map around you",
     here: "You are here",
     recenter: "Back to your position",
     from: "From", to: "To",
-    search: "Search",
-    to_missing: "Enter where you are going.",
+    // The search of a destination and the ways to it, in a drawer (Marco, 2026-12-13).
+    dest_cta: "Search destination",
+    dest_label: "Where are you going?",
+    the_map: "the map",
+    favourites: "Favourites", recent: "Recent", places: "Places",
+    change_to: "Change the destination",
+    drawer: "Ways found", drawer_more: "Show more of the ways found", drawer_less: "Show more of the map",
+    save: "Save to favourites", saved: "In your favourites",
+    options: "Options",
+    mock_ways: "In this prototype the ways are those of the mock data, Verona to Milan, whatever the places chosen.",
     title: "Today's trip",
     title_off: "Next trip",
     intro: "The trip you are about to make, first, with nothing in front of it.",

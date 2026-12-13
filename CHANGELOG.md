@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-13 17:28
+
+- **Files:** `05_Prototype/components/dest-search.js` (new), `05_Prototype/components/trip-ends.js` (new), `05_Prototype/components/way-drawer.js` (new), `05_Prototype/data/recents.js` (new), `05_Prototype/components/quick-search.js` (deleted), `05_Prototype/components/home-map.js`, `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/html/today.html`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`, `06_Design/Style.md`
+- **Change:** Today with no trip in progress has no band: the map from under the status bar, the profile a round button. "Search destination" at the bottom beside the button back to the position opens a search page (favourites, recent destinations, places typed) that grows out of it. A destination chosen shows From and To in a small box at the top, the ways found in a drawer from the bottom (Save to favourites, Options with the means, the best first by the preferences), and the way chosen drawn on the map. `<quick-search>` removed.
+- **Why:** Marco: remove the band and the From/To panel; a single "Search destination" at the bottom as Safari's address bar, opening a search page with a micro animation, favourites and recents as Google; on a destination, the map on it, save to favourites, the ways by the preferences in a drawer with Options to filter, From changeable at the top, the route of the way chosen on the map.
+- **Do not:** bring back the band or the From, To and Search panel on Today with no trip in progress.
+
 ## 2026-12-13 17:03
 
 - **Files:** `05_Prototype/data/map.js`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`

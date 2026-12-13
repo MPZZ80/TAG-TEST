@@ -810,9 +810,18 @@ a.back { padding-left: 2px; }
    (Close of an address box) as big as the small buttons' icons (Marco, 2026-12-10). */
 .button-tertiary:not(.button-small) > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 
-/* Today with no trip in progress (Marco, 2026-12-13): the map fills the page between the band and the tab bar, as in a
-   map app; From, To and Search in a white panel at the top; the button back to the position at the bottom right. */
-main.home { position: relative; max-width: none; padding: var(--space-3); overflow: hidden; min-height: 32rem; }
+/* Today with no trip in progress (Marco, 2026-12-13): the map from the top of the phone to the tab bar, under the phone's
+   status bar, no band (only the profile, a round button at the top right); "Search destination" at the bottom beside
+   the button back to the position, as the address bar of Safari. */
+.device:has(> main.home), body:has(> main.home) { position: relative; }
+app-bar:has(+ main.home) { position: absolute; top: 0; left: 0; right: 0; z-index: 6; background: none; border: 0; pointer-events: none; }
+app-bar:has(+ main.home) .status-bar { background: none; }
+app-bar:has(+ main.home) .app-bar { justify-content: flex-end; max-width: none; background: none; }
+app-bar:has(+ main.home) :is(.app-brand, .app-day) { display: none; }
+app-bar:has(+ main.home) .app-profile { pointer-events: auto; background: #ffffff; }
+app-bar:has(+ main.home :is(.dest-page:not([hidden]), trip-ends)) .app-bar { display: none; } /* not over the search or the box of From and To */
+main.home { --top: var(--space-3); position: relative; max-width: none; padding: 0; overflow: hidden; min-height: 32rem; }
+.device main.home { --top: calc(47px + var(--space-2)); } /* under the drawn status bar */
 home-map { position: absolute; inset: 0; display: block; }
 .map-view { position: absolute; inset: 0; overflow: hidden; background: #e8e8e8; touch-action: none; cursor: grab; }
 .map-view:active { cursor: grabbing; }
@@ -824,8 +833,54 @@ home-map { position: absolute; inset: 0; display: block; }
 .map-credit { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0 var(--space-1); font-size: var(--size-caption); background: rgba(255, 255, 255, 0.85); }
 .map-recenter { position: absolute; right: var(--space-3); bottom: var(--space-4); display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border-radius: 50%; background: #ffffff; }
 .map-recenter svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
-main.home quick-search { position: relative; z-index: 2; display: block; padding: var(--space-3); background: #ffffff; border: 1px solid #d0d0d0; border-radius: 1rem; }
-quick-search .fields { margin: 0; }
-.quick-go { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; margin-top: var(--space-3); }
-.quick-go svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
-quick-search place-field { margin: 0; } /* 16px apart, as the fields of the registration */
+main.routing .map-recenter, main.routing .dest-cta { display: none; }
+/* The way chosen: a line per means on a white casing, a dot at each change, a red pin at the end. */
+.map-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke: var(--colour-muted); }
+.map-route .map-casing { stroke: #ffffff; stroke-width: 8; stroke-linecap: round; }
+.map-route .seg { stroke-width: 4.5; }
+.map-stop { fill: #ffffff; stroke: #1a1a1a; stroke-width: 2; }
+.map-pin { position: absolute; left: -18px; top: -36px; width: 36px; height: 36px; pointer-events: none; }
+.map-pin svg { width: 100%; height: 100%; fill: #d93025; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
+
+/* "Search destination": a white pill at the bottom, left of the button back to the position (Marco, 2026-12-13). */
+dest-search { display: block; }
+.dest-cta { position: absolute; z-index: 2; left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border-radius: 999px; font-weight: 600; text-align: left; }
+.dest-cta svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
+/* The page of the search grows out of the button: from the bottom, 200 ms (none with reduced motion). */
+.dest-page { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; padding: var(--top) var(--space-3) 0; background: var(--colour-page); opacity: 0; transform: translateY(2rem) scale(0.96); transform-origin: 50% 100%; transition: opacity 200ms ease-out, transform 200ms ease-out; }
+.dest-page.open { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .dest-page { transition: none; } }
+.dest-label { font-weight: 600; margin-bottom: 2px; }
+.dest-input { width: 100%; box-sizing: border-box; }
+.dest-lists { flex: 1; overflow-y: auto; margin: 0 calc(-1 * var(--space-3)); padding: 0 var(--space-3) var(--space-3); }
+.device:has(> phone-keyboard:not([hidden])) .dest-lists { padding-bottom: 256px; } /* the last places above the drawn keys */
+.dest-list { list-style: none; margin: 0; padding: 0; }
+.dest-group { margin: var(--space-4) 0 var(--space-1); font-size: var(--size-small); font-weight: 600; color: var(--colour-muted); }
+.dest-option { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target); padding: var(--space-2) 0; border-bottom: 1px solid var(--colour-line); cursor: pointer; }
+.dest-option > svg { flex: none; width: 1.5rem; height: 1.5rem; fill: var(--colour-muted); }
+.dest-words { display: flex; flex-direction: column; min-width: 0; }
+.dest-option:hover, .dest-option[aria-selected="true"] { background: var(--colour-field); }
+.dest-option[aria-selected="true"] { outline: 3px solid var(--colour-text); outline-offset: -3px; }
+
+/* From and To, small, at the top of the map once a destination is chosen. */
+trip-ends { position: absolute; z-index: 3; top: var(--top); left: var(--space-3); right: var(--space-3); display: block; padding: 0 var(--space-3) var(--space-2); background: #ffffff; border: 1px solid #d0d0d0; border-radius: 1rem; }
+trip-ends button.back { margin: 0; }
+.ends-box { display: flex; flex-direction: column; gap: var(--space-2); }
+trip-ends place-field, .ends-to { display: grid; grid-template-columns: 2.75rem 1fr; align-items: center; column-gap: var(--space-2); margin: 0; }
+trip-ends .place-label { margin: 0; }
+trip-ends .place-box { grid-column: 1 / -1; }
+.ends-to .place-label { font-weight: 600; }
+.ends-to-button { min-width: 0; padding: var(--space-2) var(--space-3); overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--colour-field-border); background: var(--colour-field); font-weight: 500; }
+
+/* The ways found, in a drawer from the bottom: low, the first ways under the map; high, most of the screen. */
+way-drawer { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; height: 45%; background: #ffffff; border-top: 2px solid #000000; border-radius: 1rem 1rem 0 0; transition: height 250ms ease-out; }
+way-drawer.high { height: 80%; }
+@media (prefers-reduced-motion: reduce) { way-drawer { transition: none; } }
+.drawer-handle { flex: none; display: flex; align-items: center; justify-content: center; width: 100%; border: 0; border-radius: 1rem 1rem 0 0; background: none; touch-action: none; cursor: grab; }
+.drawer-handle::before { content: ""; width: 2.5rem; height: 5px; border-radius: 3px; background: #767676; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 0 var(--space-3) var(--space-3); }
+.drawer-title { margin: 0; font-size: var(--size-text); font-weight: 600; text-transform: none; letter-spacing: normal; color: inherit; }
+.drawer-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.drawer-action { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border-radius: 999px; }
+.drawer-action svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.drawer-options .mode-filter { margin: 0; padding: 0; } /* the icon alone, as on Ways, not the padding of the buttons of a dialog */
