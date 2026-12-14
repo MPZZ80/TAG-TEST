@@ -313,6 +313,14 @@
     account: r.account || mock.account, preferences: r.preferences || { long: [], short: [] }, access: r.access || [],
     doors: r.doors || [], channels: r.channels || [], position: !!r.position, payments: r.payments || []
   };
+  // The profile icon: the initials of the first and last name, when both are there, or the icon alone; no ring around
+  // it (Marco, 2026-12-14).
+  function avatar(link) {
+    const a = profile.account || {}, ini = ((a.first_name || "").trim().charAt(0) + (a.last_name || "").trim().charAt(0)).toUpperCase();
+    if (ini.length < 2) { link.innerHTML = icon("account-circle"); return; }
+    link.textContent = "";
+    link.appendChild(el("span", "app-initials", ini)).setAttribute("aria-hidden", "true"); // the link's label says "Profile"
+  }
   // The real position of the tester, once the position is allowed at registration (Marco, 2026-12-13: not always Verona):
   // asked to the browser once (Marco, 2026-12-14: the browser kept asking at every page), then kept in this browser
   // (localStorage, like the registration; cleared on entering the scenario Registration) and only refreshed in silence,
@@ -608,7 +616,7 @@
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
-    profile: profile, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
+    profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
     realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

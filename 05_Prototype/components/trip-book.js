@@ -46,7 +46,7 @@
       const me = top.appendChild(P.link("profile.html", ""));
       me.classList.add("app-profile");
       me.setAttribute("aria-label", P.T.profile.title);
-      me.innerHTML = P.icon("account-circle");
+      P.avatar(me);
       const page = this.appendChild(P.el("div", "book-page"));
       const h1 = page.appendChild(P.el("h1", "", TD.book_title));
       h1.tabIndex = -1;

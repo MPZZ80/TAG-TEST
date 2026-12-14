@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-13 23:55
+date: 2026-12-14 15:13
 method: synthesis
 status: draft
 grade: n/a
@@ -56,7 +56,7 @@ Translations, in the same order:
 ## Principles
 
 1. **White and flat, black signs.** A white page; every block is a flat panel with a thin grey outline and a black band at its top, as the sign plates of the NYCTA manual; square corners, no shadow. Colour carries the line, the means and the state; black is the main action; green only for what is on time. (NYCTA manual; until 2026-11-30, "white and soft" after transit-itinerary)
-2. **A white band on top.** The product's band is white with dark text and a thin grey line under it (Marco, 2026-12-01; black until then): the logo placeholder and the name, the day, the profile icon, outlined; it stays on top, and in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in black (Marco, 2026-11-30). (NYCTA manual; the green band of transit-itinerary until 2026-11-30)
+2. **A white band on top.** The product's band is white with dark text and a thin grey line under it (Marco, 2026-12-01; black until then): the logo placeholder and the name, the day, the profile icon with no ring around it, the initials of the first and last name when both are entered (Marco, 2026-12-14); it stays on top, and in the mobile view the phone's status bar sits on it. The navigation is a white tab bar always at the bottom, icon and label, the section open in black (Marco, 2026-11-30). (NYCTA manual; the green band of transit-itinerary until 2026-11-30)
 3. **The map is always there.** On every page that shows a trip, a way or a leg, the map fills the width behind the content, and a card floats over its bottom; at least its top stays visible. (Traderepublic_1 note; transit-itinerary, centre)
 4. **Time is a length.** Ways and legs are rows of segments: walking and waiting in grey with an icon, rides in the colour of their line with its badge. (transit-itinerary, left)
 5. **The legs on a line.** A ride is a card with a line in its colour and hollow rings at its stops; walking between cards is a dotted grey line with the minutes. (transit-itinerary, right)
@@ -246,7 +246,7 @@ The card of Principle 1: `--colour-surface`, `--radius`, `--shadow-float`, `--sp
 - **Back and the bottom bar** (Marco, 2026-12-12, after feedback; Back changed on 2026-12-13): wherever there is a way back (the steps of the registration, the steps of the set-up, the head of every page), it is "← Back to <where>", the arrow and the words, a tertiary button or a link on a row of its own at the top, above the title of the page or step: "Back to Getting around", "Back to Trips", "Back to the start". It looks the same everywhere, as in the registration: the link of a page is not underlined, unlike the other links, since the arrow and its row of its own tell it apart (Marco, 2026-12-13). Until 2026-12-13 it was the arrow alone beside the title. In a flow of steps the buttons at the bottom sit in a bar pinned to the bottom of the screen, one under the other, each as wide as the column, 16px apart: a secondary choice ("Skip", "Not now") above, the button that goes on ("Proceed", "Next") last.
 - **Small:** the primary or secondary, 32px high, text at 0.9375rem, an optional icon at text size before the label; its touch area stays 44px high. Used for the one action of a page beside the line under the title ("Add a trip" on Trips, with a plus) and for "Follow today" on a trip not followed.
 - **Extra-small:** smaller than the small one, 28px high, text at 0.875rem, an icon at 1rem; its touch area stays 44px high. Secondary (white, black outline) for "Edit", with a pencil, beside the name of a trip.
-- **Round:** white circle, icon only, no shadow (the profile icon on the band).
+- **Round:** white circle, icon only, no shadow. The profile icon has no circle around it: the icon alone, or the initials in a dark disc (Marco, 2026-12-14).
 - **Navigation:** the tab bar at the bottom, the section open in black, a 2px black line above it.
 - **Source:** transit-itinerary.
 

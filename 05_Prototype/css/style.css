@@ -141,9 +141,9 @@ app-bar { position: sticky; top: 0; z-index: 10; background: var(--colour-brand)
 .app-brand { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 700; color: var(--colour-brand-text); }
 .app-logo { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.5rem; border: 2px dashed currentColor; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
 .app-day { flex: 1; text-align: center; font-size: var(--size-small); }
-.app-profile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border-radius: 50%; background: var(--colour-surface); color: var(--colour-text); box-shadow: var(--shadow-float); }
+.app-profile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); border-radius: 50%; color: var(--colour-text); } /* the icon or the initials alone, no ring (Marco, 2026-12-14) */
+.app-initials { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--colour-text); color: #ffffff; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; }
 .app-profile svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
-.app-profile[aria-current] { outline: 2px solid var(--colour-brand-text); outline-offset: 2px; }
 /* The focus must look different from the mark of the current page (WCAG 2.4.7, A11Y-44). */
 .app-profile:focus-visible { outline: 3px solid var(--colour-brand-text); outline-offset: 5px; }
 /* The phone's status bar, iPhone 12–14 (390 × 844 pt): safe area 47pt at the top, the notch in the middle (about
@@ -787,11 +787,10 @@ button { border: 2px solid #000000; background: #ffffff; }
 button.button-tertiary { border-color: transparent; background: none; box-shadow: none; display: inline-flex; align-items: center; gap: 0.3em; }
 .steps button[aria-current], .chip:has(input:checked) { background: #000000; color: #ffffff; }
 
-/* The band: white, dark text, a thin grey line under it; the profile icon outlined, or it would vanish on the white (Marco, 2026-12-01). */
+/* The band: white, dark text, a thin grey line under it (Marco, 2026-12-01); the profile icon with no ring (Marco, 2026-12-14). */
 app-bar { border-bottom: 1px solid #d0d0d0; }
 .app-bar .meta, .app-brand { color: var(--colour-brand-text); }
 .status-bar { background: var(--colour-brand); color: var(--colour-brand-text); }
-.app-profile { box-shadow: none; border: 2px solid var(--colour-brand-text); }
 
 /* Tabs and the tab bar: black for what is open. */
 .way-tab { border: 0; border-bottom: 3px solid transparent; } /* tabs, not buttons: no black box (Doubt 21) */
@@ -837,7 +836,7 @@ app-bar:has(+ main.home) { position: absolute; top: 0; left: 0; right: 0; z-inde
 app-bar:has(+ main.home) .status-bar { background: none; }
 app-bar:has(+ main.home) .app-bar { justify-content: flex-end; max-width: none; background: none; }
 app-bar:has(+ main.home) :is(.app-brand, .app-day) { display: none; }
-app-bar:has(+ main.home) .app-profile { pointer-events: auto; background: #ffffff; }
+app-bar:has(+ main.home) .app-profile { pointer-events: auto; filter: drop-shadow(0 0 2px #ffffff); } /* seen on the map, with no disc */
 app-bar:has(+ main.home :is(.dest-page:not([hidden]), trip-ends)) .app-bar { display: none; } /* not over the search or the box of From and To */
 main.home { --top: var(--space-3); position: relative; max-width: none; padding: 0; overflow: hidden; min-height: 32rem; }
 .device main.home { --top: calc(47px + var(--space-2)); } /* under the drawn status bar */

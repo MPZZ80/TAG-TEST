@@ -32,7 +32,7 @@
       const me = top.appendChild(P.link("profile.html", ""));
       me.classList.add("app-profile");
       me.setAttribute("aria-label", P.T.profile.title);
-      me.innerHTML = P.icon("account-circle");
+      P.avatar(me);
       this.appendChild(P.el("h1", "", saved ? saved.name : TD.save_title));
       // From and To under the title, the start as typed or "Your position" (Marco, 2026-12-14); kept with the trip.
       const from = saved ? saved.from || P.T.place.position : P.start() || P.T.place.position;

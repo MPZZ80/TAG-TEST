@@ -30,7 +30,7 @@
       me.classList.add("app-profile");
       me.setAttribute("aria-label", T.profile.title);
       if (/profile\.html/.test(location.pathname)) me.setAttribute("aria-current", "page");
-      me.innerHTML = P.icon("account-circle");
+      P.avatar(me);
     }
   }
 
