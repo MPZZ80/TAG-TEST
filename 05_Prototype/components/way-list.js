@@ -52,8 +52,7 @@
       function rides(w) {
         return w.legs.some(function (l) { return gone.some(function (g) { return (g.run && l.run === g.run) || (l.mode === g.mode && l.text === g.text && !!g.dep && l.dep === g.dep); }); });
       }
-      const line = P.params.get("line"), after = P.params.get("after"); // "Take the next <bus>": only the ways on a later run of it
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && !rides(w) && (!line || P.laterRun({ mode: "bus", text: line, dep: after }, w)) && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && !rides(w) && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;

@@ -203,7 +203,8 @@
           const alts = { dest: to, exclude: w.id, switch: "active" };
           box.appendChild(P.link("today.html", TD.search_alts, alts)).className = "button button-small button-secondary";
           if (l.mode === "bus" && p.state === "cancelled" && l.dep && P.laterRun(l)) {
-            box.appendChild(P.link("today.html", P.fill(TD.take_next, { line: l.text }), Object.assign({ line: l.text, after: l.dep }, alts))).className = "button button-small button-secondary";
+            if (!self.ask) self.ask = self.appendChild(document.createElement("confirm-choice"));
+            box.appendChild(P.takeNextButton(w, n, "active", DATA.clock.iso, self.ask));
           }
         });
       }

@@ -58,7 +58,7 @@
       // The icon and the words in one row that wraps, the icon beside the first words (Marco, 2026-12-13, Doubt 36).
       const head = a.appendChild(P.el("span", "next-head"));
       head.insertAdjacentHTML("afterbegin", P.icon("calendar-today"));
-      head.appendChild(P.el("span", "", P.fill(TD.next_saved, { day: P.dayName(next.d), to: next.t.name })));
+      head.appendChild(P.el("span", "", P.fill(TD.next_saved, { day: next.t.done ? TD.next_week : P.dayName(next.d), to: next.t.name })));
       this.appendChild(a);
       // A problem on a leg of that trip: a second pill right under it, with a yellow triangle, which opens the trip of
       // that day, where alternatives are searched (Marco, 2026-12-14). Its own pill, not a line inside the trip's.

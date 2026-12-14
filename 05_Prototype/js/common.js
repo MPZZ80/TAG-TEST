@@ -437,24 +437,24 @@
     const leg = l.text.replace(/\s+[\d.]+\s*km$/, "");
     return { state: s.state, delay: s.delay, text: s.state === "late" ? fill(T.today.leg_late, { leg: leg, n: s.delay }) : fill(T.today.leg_cancelled, { leg: leg }) };
   }
-  // End of the trip under way: no trip under way, and a saved trip to the same place planned for today is made for today,
-  // so that Next trip shows its next day, not the trip just made (Marco, 2026-12-14).
+  // End of the trip under way: no trip under way, and the saved trips to the same place are made: Next trip says "Next
+  // week" for them, not the day of the trip just made (Marco, 2026-12-14).
   function endTrip() {
     const a = activeTrip();
     setActive(null);
     if (!a) return;
     const iso = DATA.clock.iso;
-    saveTrips(savedTrips().map(function (t) {
-      const d = nextDay(t.repeat, t.done);
-      if (t.to === a.dest && d && d.toISOString().slice(0, 10) === iso) t.done = iso;
-      return t;
-    }));
+    saveTrips(savedTrips().map(function (t) { if (t.to === a.dest) t.done = iso; return t; })); // whatever its day
   }
   // A later run of the same line as leg l: in way w, or in any way found (the next bus, Marco, 2026-12-14).
   function laterRun(l, w) {
     // shortcut: times compared as "HH:MM", so a run after midnight is not later; fine for a trip of the day.
-    const has = function (x) { return x.legs.some(function (k) { return k.mode === l.mode && k.text === l.text && k.dep && k.dep > l.dep; }); };
-    return w ? has(w) : DATA.ways.search.ways.some(has);
+    // The earliest such leg, or null.
+    let best = null;
+    (w ? [w] : DATA.ways.search.ways).forEach(function (x) {
+      x.legs.forEach(function (k) { if (k.mode === l.mode && k.text === l.text && k.dep && k.dep > l.dep && (!best || k.dep < best.dep)) best = k; });
+    });
+    return best;
   }
   // The search of alternatives for a trip of a day keeps, from page to page, which trip and which way it replaces.
   // A trip by its id: a saved trip, or "active", the trip under way as a trip of today (the test, Marco, 2026-12-14).
@@ -463,7 +463,7 @@
     const a = activeTrip();
     return a && { id: "active", way: a.way, to: a.dest, from: a.from || "", name: fill(T.today.trip_name, { to: a.dest.split(",")[0] }), repeat: { kind: "once", date: DATA.clock.iso } };
   }
-  function withSwitch(o) { ["switch", "exclude", "line", "after"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
+  function withSwitch(o) { ["switch", "exclude"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
   // The trip under way, once started (Marco, 2026-12-14): {way, dest}; Today opens on the search and says it is under
   // way, with a way into it.
   const ACTIVE_KEY = "commute.active";
@@ -693,6 +693,44 @@
       return ids;
     });
   }
+  // "Take the next <bus>" (Marco, 2026-12-14): the same way, its leg k on the next run of the line, the legs after it
+  // later by as much; kept as a way found, and switched to for that day: the trip under way goes on by it, or the saved
+  // trip takes it on that day. Returns the page of the trip of that day.
+  function takeNext(w, k, trip, day) {
+    const l = w.legs[k], next = laterRun(l), mm = function (s) { const p = s.split(":"); return +p[0] * 60 + +p[1]; };
+    if (!next) return null;
+    const off = mm(next.dep) - mm(l.dep);
+    const hm = function (s) { if (!s) return s; const n = (mm(s) + off + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0"); };
+    const c = JSON.parse(JSON.stringify(w));
+    c.id = w.id + "n" + next.dep.replace(":", "");
+    c.arr_door = hm(c.arr_door); c.arr = hm(c.arr); c.minutes = (c.minutes || 0) + off;
+    c.legs[k].wait_before = (c.legs[k].wait_before || 0) + off; // a longer wait for the next run
+    delete c.legs[k].run; // not the run cancelled any more
+    c.legs.slice(k).forEach(function (x) { x.dep = hm(x.dep); x.arr = hm(x.arr); (x.stops || []).forEach(function (s) { s.time = hm(s.time); }); });
+    c.real = true;
+    writeJSON(localStorage, FOUND_KEY, [c].concat(readJSON(localStorage, FOUND_KEY, []).filter(function (x) { return x.id !== c.id; })).slice(0, 80));
+    DATA.ways.search.ways = DATA.ways.search.ways.filter(function (x) { return x.id !== c.id; }).concat([c]);
+    if (trip === "active") {
+      const a = activeTrip();
+      setActive({ way: c.id, dest: a.dest, from: a.from, started: Date.now(), simulate: test });
+    } else saveTrips(savedTrips().map(function (t) { return t.id === trip ? Object.assign(t, { switch: { day: day, way: c.id } }) : t; }));
+    return href("save.html", { trip: trip, on: day, from: trip === "active" ? "" : "map" });
+  }
+  // The button "Take the next <bus>" by leg k of way w, asked first in a dialog, then the trip of that day with the new
+  // times (Marco, 2026-12-14). `ask` is a <confirm-choice> on the page.
+  function takeNextButton(w, k, trip, day, ask) {
+    const l = w.legs[k], next = laterRun(l), TD = T.today;
+    const b = el("button", "button button-small button-secondary leg-alts", fill(TD.take_next, { line: l.text }));
+    b.type = "button";
+    b.addEventListener("click", function () {
+      const mm = function (s) { const p = s.split(":"); return +p[0] * 60 + +p[1]; };
+      ask.ask(fill(TD.take_next_q, { line: l.text }), fill(TD.take_next_text, { dep: next.dep, n: mm(next.dep) - mm(l.dep), day: trip === "active" ? TD.day_today : dayName(new Date(day + "T12:00:00")) }), function () {
+        const go = takeNext(w, k, trip, day);
+        if (go) location.href = go;
+      }, { yes: TD.take_next_yes, no: TD.cancel });
+    });
+    return b;
+  }
   function results() { const r = readJSON(sessionStorage, RESULTS_KEY, null); return r ? r.ids : []; }
   // The real ways found before, next to the mock ones, so that a way opened, started or saved is found again by its id.
   // In every scenario (Marco, 2026-12-14: a trip in progress or saved on a real way opened from a scenario set up); the
@@ -735,7 +773,7 @@
   }
   scheduleProblem();
 
-  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

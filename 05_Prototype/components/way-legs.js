@@ -76,8 +76,10 @@
           if (self.alternatives) li.appendChild(P.link("today.html", TD.search_alts, self.alternatives)).className = "button button-small button-secondary leg-alts";
           // A bus cancelled: the next run of the same line is soon, so "Take the next <bus>" too, to the ways that ride
           // it; not for a train or a coach, whose next run may be hours away (Marco, 2026-12-14). Only when one is found.
+          // Asked first, then the same trip on the next run, its times moved (Marco, 2026-12-14).
           if (self.alternatives && l.mode === "bus" && l.problem.state === "cancelled" && l.dep && P.laterRun(l)) {
-            li.appendChild(P.link("today.html", P.fill(TD.take_next, { line: l.text }), Object.assign({}, self.alternatives, { line: l.text, after: l.dep }))).className = "button button-small button-secondary leg-alts";
+            if (!self.ask) self.ask = self.appendChild(document.createElement("confirm-choice"));
+            li.appendChild(P.takeNextButton(w, n, self.alternatives.switch, P.params.get("on") || DATA.clock.iso, self.ask));
           }
         }
       });
