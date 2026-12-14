@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:26
+
+- **Files:** `05_Prototype/test_prototype/` (created: `manifest.webmanifest`, `icon-180.png`, `icon-192.png`, `icon-512.png`; edited: the seven pages, `README.md`), `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The test prototype is a web app: manifest (`standalone`, start at `index.html`), placeholder icon, the `*-web-app-capable` lines; added to the home screen it opens without the browser's bars.
+- **Why:** Marco: "fai in modo che quando si clicca il link si apre … senza barre degli indirizzi, deve sembrare un'app".
+
 ## 2026-12-14 17:21
 
 - **Files:** `05_Prototype/test_prototype/` (created: `index.html`, `test.js`, `README.md`, copies of `splash`, `welcome`, `today`, `way`, `save`, `profile`), `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/account-entry.js`, `next-trip.js`, `profile-summary.js`, `tab-bar.js`, `trip-live.js`, `trip-save.js`, `way-drawer.js`, `way-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/README.md`, `04_Specifications/SPEC-01_foundation.md`
