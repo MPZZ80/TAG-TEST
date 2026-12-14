@@ -49,7 +49,7 @@ DATA.ui_text = {
     // Today and Trips are one section, "Trips", the map (Marco, 2026-12-13); the pages of both stay marked under it.
     { file: "today.html", label: "Trips", also: ["run.html", "connection.html", "alternative.html", "trips.html", "ways.html", "results.html", "way.html", "trip.html", "save.html", "book.html"] },
     { file: "tickets.html", label: "Tickets" },
-    { file: "alerts.html", label: "Alerts" }
+    { file: "alerts.html", label: "Alerts", label_test: "Notifications" } // "Notifications" in the test prototype (Marco, 2026-12-14)
   ],
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   channel_options: ["Notification", "Email"],

@@ -24,7 +24,7 @@
       T.nav.filter(function (n) { return !P.test || n.file !== "tickets.html"; }).forEach(function (n) {
         const a = P.link(n.file, "");
         a.innerHTML = P.icon(ICONS[n.file]);
-        a.appendChild(P.el("span", "", (!P.travelDay && n.label_off) || n.label));
+        a.appendChild(P.el("span", "", (P.test && n.label_test) || (!P.travelDay && n.label_off) || n.label));
         // The page of the section itself, or a page reached from it (the section stays marked).
         if (n.file === here) a.setAttribute("aria-current", "page");
         else if ((n.also || []).indexOf(here) !== -1) a.setAttribute("aria-current", "true");
