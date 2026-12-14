@@ -13,7 +13,7 @@ window.DATA = window.DATA || {};
 DATA.operators = {
   trenitalia: { name: "Trenitalia", mark: "FS",    bg: "#ffffff", fg: "#c8102e" },
   italo:      { name: "Italo",      mark: "italo", bg: "#9b1b30", fg: "#ffffff" },
-  atm:        { name: "ATM Milano", mark: "M",     bg: "#e3001b", fg: "#ffffff" },
+  atm:        { name: "ATM Milano", mark: "ATM",   bg: "#e3001b", fg: "#ffffff" }, // not "M", read as the underground (Marco, 2026-12-14)
   atv:        { name: "ATV Verona", mark: "ATV",   bg: "#004f9f", fg: "#ffffff" },
   flixbus:    { name: "FlixBus",    mark: "FLIX",  bg: "#73d700", fg: "#1c1c1e" },
   blablacar:  { name: "BlaBlaCar",  mark: "Bla",   bg: "#054752", fg: "#ffffff", url: "https://www.blablacar.it/" },

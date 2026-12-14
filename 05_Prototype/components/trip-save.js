@@ -14,7 +14,8 @@
  *   its name or "To <destination>", and when it is made or no day; then back to the way it was saved from, with a banner
  *   "Trip saved" (way.html?way=&dest=&saved=1, Marco, 2026-12-14), or, for a trip saved, to the saved trips of Profile
  *   (profile.html?show=trips). A trip saved has no Save: "Start the trip" (today.html?live=&dest=, the live view), then
- *   "Delete this trip", red, with a bin; what is changed on it is kept at each change (Marco, 2026-12-14)
+ *   "Delete this trip", red, with a bin, asked first in a dialog (<confirm-choice>); planned on a day or repeated, "The
+ *   trip will start automatically on <next day>" above them; what is changed on it is kept at each change (Marco, 2026-12-14)
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -75,14 +76,21 @@
       // A trip saved: "Start the trip" first, then "Delete this trip" in place of Save, red with a bin: it is saved already
       // (Marco, 2026-12-14); what is changed on it is kept as it is changed.
       if (saved) {
+        // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
+        const next = P.nextDay(saved.repeat);
+        if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
         bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "trip", trip: saved.id })).className = "button";
         const del = bar.appendChild(P.el("button", "button button-danger"));
         del.type = "button";
         del.innerHTML = P.icon("delete");
         del.appendChild(P.el("span", "", TD.delete_this));
+        // Asked first, in a dialog (Marco, 2026-12-14).
+        const ask = this.appendChild(document.createElement("confirm-choice"));
         del.addEventListener("click", function () {
-          P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
-          location.href = P.href("profile.html", { show: "trips" });
+          ask.ask(P.fill(TD.delete_this_q, { name: saved.name }), TD.delete_this_text, function () {
+            P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
+            location.href = P.href("profile.html", { show: "trips" });
+          }, { yes: TD.delete_trip, no: TD.cancel });
         });
         [name, date, repeat].forEach(function (f) { f.addEventListener("change", keep); });
         return;

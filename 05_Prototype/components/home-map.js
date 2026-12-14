@@ -14,7 +14,8 @@
  * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line, road}),
  *   following the shape of its railway or road (`DATA.ways.lines`) where the point names one, a pin at its end, and fits
  *   it in the part of the map left free (`.free = {top, bottom}`, in pixels); `.route(null)` takes it away and centres
- *   the map on the commuter again; `.route([point])`, the destination alone, its pin; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01).
+ *   the map on the commuter again; `.route([point])`, the destination alone, its pin; `.place(lat, lon)` moves the blue dot (the trip under way, SPEC-01);
+ *   `.fit([[lon, lat], …])` zooms on those points in the free part, the way kept as drawn (the leg in sight of a trip under way, Marco, 2026-12-14).
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -125,8 +126,20 @@
         map.addLayer({ id: "way-stops", type: "circle", source: "stops", paint: { "circle-radius": 4, "circle-color": "#ffffff", "circle-stroke-color": "#1a1a1a", "circle-stroke-width": 2 } });
         ready = true;
         if (pending) { self.route(pending.p); }
+        if (fitLater) { self.fit(fitLater); }
       });
 
+      let fitLater = null;
+      this.fit = function (pts) {
+        if (!pts || !pts.length) return;
+        if (!ready) { fitLater = pts; return; }
+        fitLater = null;
+        const b = new maplibregl.LngLatBounds();
+        pts.forEach(function (x) { b.extend(x); });
+        const f = self.free || { top: 0, bottom: 0 };
+        map.fitBounds(b, { padding: { top: f.top + 24, bottom: f.bottom + 24, left: 32, right: 32 }, maxZoom: 17,
+          duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600 });
+      };
       this.place = function (lat, lon) { here = { lat: lat, lon: lon }; dot.mk.setLngLat([lon, lat]).addTo(map); };
       // Asked again on opening, so that the dot follows the tester; the map moves to it unless a way is drawn.
       if (real) P.locate(function (h) { self.place(h.lat, h.lon); if (!way) map.jumpTo({ center: [h.lon, h.lat] }); });

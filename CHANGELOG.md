@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 15:57
+
+- **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/components/home-map.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/data/operators.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/save.html`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Trip under way: the leg nearest to the real position becomes the leg under way, those before done; "More details" only on legs with stops, listing the leg's stops (kept from the timetable) in a card that grows upwards and scrolls, then "Less details"; the map zooms on the leg in sight. Line badges: ATM bus with its number alone, underground "M2", other ATM services with the mark "ATM". "Back to search" not underlined. Saved trip with a day or repeat: "The trip will start automatically on <day>" above Start; Delete asked in a dialog.
+- **Why:** Marco: legs that complete themselves with the position; stops in More details; the "M" before the bus 56 confuses; zoom on the leg swiped to; a planned trip says when it starts; delete confirmed first.
+
 ## 2026-12-14 15:28
 
 - **Files:** `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/components/next-trip.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

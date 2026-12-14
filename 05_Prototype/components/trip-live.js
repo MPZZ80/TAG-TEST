@@ -10,8 +10,13 @@
  *   state, the marks of its means (<way-chain> of one leg), its name, from → to, its times; "More details", which opens
  *   the run's departure, arrival, platform and stops with their planned and expected times, where the prototype has
  *   them. The card in sight is the leg where the commuter is (at home, the first); after the last, "You have arrived"
- * Reacts to: swiping, or a dot, which shows its leg; "More details". Sends "live-at" with the
- *   point where the commuter is (the start of their leg, or the door), for the blue dot of the map
+ *   "More details" only on a leg with stops (not on foot, not by car): the card grows upwards and its stops, from where
+ *   the leg starts to where it ends, scroll inside it, those passed in grey; then "Less details" (Marco, 2026-12-14)
+ * Reacts to: swiping, or a dot, which shows its leg, and sends "live-leg" with its number, for the map to zoom on it
+ *   (`.legPoints(n)`); "More details"; the phone's position, where the browser already grants it: the leg nearest to it
+ *   becomes the leg under way, those before it done (Marco, 2026-12-14: they complete themselves as the commuter moves).
+ *   Sends "live-at" with the point where the commuter is (the start of their leg, or the door, or the real position
+ *   with `real`), for the blue dot of the map
  */
 (function () {
   const P = Proto, TD = P.T.today, R = P.T.run;
@@ -21,6 +26,18 @@
   function duration(m) {
     const h = Math.floor(m / 60);
     return h ? P.fill(R.alt_duration, { h: h, m: m % 60 }) : P.fill(R.alt_duration_min, { m: m });
+  }
+  // Distances in metres, near enough for a city: from a point to another, and to the nearest part of a leg's line.
+  function metres(a, b) { const k = Math.cos(a.lat * Math.PI / 180); return Math.hypot((a.lat - b.lat) * 111320, (a.lon - b.lon) * 111320 * k); }
+  function far(p, pts) { // pts: [lon, lat], in order along the leg
+    let d = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const a = { lat: pts[i][1], lon: pts[i][0] }, b = pts[i + 1] ? { lat: pts[i + 1][1], lon: pts[i + 1][0] } : a;
+      const k = Math.cos(p.lat * Math.PI / 180), ax = (a.lon - p.lon) * k, ay = a.lat - p.lat, bx = (b.lon - p.lon) * k, by = b.lat - p.lat;
+      const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy, t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+      d = Math.min(d, Math.hypot(ax + t * dx, ay + t * dy) * 111320);
+    }
+    return d;
   }
   function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, ""); }
 
@@ -33,7 +50,7 @@
       // The stops between legs, as in <way-legs>: the points between two changes of means are passed through.
       const stops = [];
       w.route.forEach(function (p, i) { if (i === 0 || p.mode !== w.route[i - 1].mode || i === w.route.length - 1) stops.push(p); });
-      const at = P.at === "after" ? w.legs.length : P.at === "before" ? 0 : Math.min(w.legs.length - 1, parseInt(P.at.split("-")[1], 10) - 1);
+      let at = P.at === "after" ? w.legs.length : P.at === "before" ? 0 : Math.min(w.legs.length - 1, parseInt(P.at.split("-")[1], 10) - 1);
       this.setAttribute("role", "region");
       this.setAttribute("aria-roledescription", TD.carousel);
       this.setAttribute("aria-label", P.fill(TD.live_label, { to: to }));
@@ -62,31 +79,63 @@
         const from = stops[n] || stops[stops.length - 2], dest = stops[n + 1] || stops[stops.length - 1];
         const state = n < at ? "done" : n === at ? "active" : "todo";
         const card = track.appendChild(P.el("section", "live-card wl-ride mode-" + l.mode + " live-" + state));
+        card.leg = l;
         card.setAttribute("role", "group");
         card.setAttribute("aria-roledescription", TD.slide);
         card.setAttribute("aria-label", P.fill(TD.leg_of, { n: n + 1, total: w.legs.length }));
         const head = card.appendChild(P.el("div", "wl-head"));
         head.appendChild(P.el("span", "live-count", P.fill(TD.leg_of, { n: n + 1, total: w.legs.length })));
-        head.appendChild(P.el("span", "badge badge-" + state, R.leg_states[state]));
+        card.badge = head.appendChild(P.el("span", "badge badge-" + state, R.leg_states[state]));
         const chain = document.createElement("way-chain");
         chain.legs = [l];
         card.appendChild(chain);
         card.appendChild(P.el("p", "wl-name", name(l)));
         card.appendChild(P.el("p", "meta", P.fill(R.leg_route, { from: from.name, to: dest.name })));
         card.appendChild(P.el("p", "", P.fill(TD.leg_times, { dep: hhmm(dep), arr: hhmm(arr), n: duration(l.minutes || 0) })));
-        // More details: the run's times and platform, its stops with planned and expected times (SPEC-14).
-        const more = card.appendChild(P.el("details", "live-more"));
-        more.appendChild(P.el("summary", "", TD.more_details));
+        // More details: the run's times and platform, its stops with planned and expected times (SPEC-14); on a real way,
+        // the stops of the leg from the timetable. None on foot or by car, which have no stops (Marco, 2026-12-14).
         const s = l.run && DATA.runs[l.run] ? P.runState(l.run) : null;
-        if (s) {
+        if (!s && !l.stops) return card;
+        const more = card.appendChild(P.el("details", "live-more"));
+        const sum = more.appendChild(P.el("summary", "", TD.more_details));
+        more.addEventListener("toggle", function () { sum.textContent = more.open ? TD.less_details : TD.more_details; });
+        if (l.stops) {
+          const list = more.appendChild(P.el("ol", "live-stops"));
+          [{ name: l.from || from.name, time: l.dep }].concat(l.stops, [{ name: l.to || dest.name, time: l.arr }]).forEach(function (x) {
+            const li = list.appendChild(P.el("li"));
+            li.appendChild(P.el("span", "", x.name));
+            if (x.time) li.appendChild(P.el("span", "meta", x.time));
+          });
+          card.stopsList = list;
+        } else if (s) {
           more.appendChild(P.el("p", "", P.fill(TD.run_times, { from: s.run.from, dep: s.exp_dep || s.run.dep, to: s.run.to, arr: s.exp_arr || s.run.arr })));
           if (s.platform || s.run.platform_dep) more.appendChild(P.el("p", "meta", P.fill(TD.platform, { platform: s.platform || s.run.platform_dep })));
           const stopsOf = document.createElement("stop-track");
           stopsOf.leg = { run: l.run, from: from.name, to: dest.name };
           more.appendChild(stopsOf);
-        } else more.appendChild(P.el("p", "meta", TD.no_stops));
+        }
         return card;
       });
+      // The leg under way: those before it done, those after it to come.
+      function setAt(k) {
+        at = k;
+        cards.forEach(function (c, n) {
+          const st = n < k ? "done" : n === k ? "active" : "todo";
+          c.classList.remove("live-done", "live-active", "live-todo");
+          c.classList.add("live-" + st);
+          c.badge.className = "badge badge-" + st;
+          c.badge.textContent = R.leg_states[st];
+        });
+      }
+      // The line of leg n, [lon, lat] in order: its start, its shape where known, its end; with its stops, what the map
+      // zooms on.
+      function line(n) {
+        const a = w.route[n], b = w.route[n + 1];
+        if (!a || !b) return [];
+        return [[a.lon, a.lat]].concat((a.path || []).map(function (q) { return [q[1], q[0]]; }), [[b.lon, b.lat]]);
+      }
+      function points(n) { return line(n).concat((w.legs[n].stops || []).map(function (q) { return [q.lon, q.lat]; })); }
+      this.legPoints = points;
 
       // Small dots under the cards, one per leg, the one in sight marked (Marco, 2026-12-13: no big arrows); each a
       // button that shows its leg, for whoever does not swipe (24px to tap, WCAG 2.5.8).
@@ -101,13 +150,39 @@
         b.addEventListener("click", function () { go(k); });
         return b;
       });
+      let shown = -1;
       function mark() {
         const i = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (cards[0].offsetWidth + 8))));
         dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+        if (i === shown) return;
+        shown = self.current = i;
+        self.dispatchEvent(new CustomEvent("live-leg", { bubbles: true, detail: i })); // the map zooms on it
       }
       track.addEventListener("scroll", mark, { passive: true });
       requestAnimationFrame(function () { track.scrollLeft = cards[at].offsetLeft - track.offsetLeft; mark(); });
+      this.current = at;
       this.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[Math.min(at, stops.length - 1)] }));
+      // The real position, where the browser already grants it (never asked here): the nearest leg is the leg under way,
+      // the card in sight follows it, the stops passed go grey (Marco, 2026-12-14). shortcut: the nearest leg, not the
+      // order of the legs, so a way that comes back near itself may jump; fine for a prototype.
+      if (P.scenario.setup || !navigator.geolocation || !navigator.permissions) return;
+      navigator.permissions.query({ name: "geolocation" }).then(function (perm) {
+        if (perm.state !== "granted") return;
+        navigator.geolocation.watchPosition(function (pos) {
+          const here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          self.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: { lat: here.lat, lon: here.lon, real: true } }));
+          let best = at, bestD = Infinity;
+          cards.forEach(function (c, n) { const d = far(here, line(n)); if (d < bestD) { bestD = d; best = n; } });
+          if (best !== at) { setAt(best); go(best); }
+          const l = cards[best].leg, list = cards[best].stopsList;
+          if (list && l.stops) { // the stops before the nearest one are passed
+            const all = [l.from_at].concat(l.stops, [l.to_at]);
+            let k = 0, kd = Infinity;
+            all.forEach(function (q, j) { if (q) { const d = metres(here, q); if (d < kd) { kd = d; k = j; } } });
+            Array.prototype.forEach.call(list.children, function (li, j) { li.classList.toggle("stop-passed", j < k); });
+          }
+        }, function () {}, { enableHighAccuracy: true, maximumAge: 10000 });
+      }, function () {});
     }
   }
 

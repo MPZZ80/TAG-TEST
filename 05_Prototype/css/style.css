@@ -1003,6 +1003,12 @@ trip-live .live-track { padding-bottom: var(--space-1); }
 /* A leg done is told by its badge "Completed", not faded: at 0.7 its grey text fell to 2.8:1 (1.4.3, A11Y-68). */
 .live-more { margin-top: var(--space-2); }
 .live-more > summary { min-height: var(--target); display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+/* More details open: the card grows upwards, the others stay as they are, and its stops scroll inside it (Marco, 2026-12-14). */
+.live-track { align-items: flex-end; }
+.live-stops { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); max-height: 40vh; overflow-y: auto; border-left: 3px solid var(--colour-line); }
+.live-stops li { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) 0; }
+.live-stops .stop-passed { color: var(--colour-muted); }
+a.next-trip.live-back, a.next-trip.live-back:hover { text-decoration: none; } /* no underline (Marco, 2026-12-14) */
 .live-dots { display: flex; width: max-content; margin: var(--space-1) auto 0; padding: 0 var(--space-1); border-radius: 999px; background: rgba(255, 255, 255, 0.9); }
 .live-dot { position: relative; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; } /* 24px to tap, the dot drawn small inside */
 .live-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: #767676; transform: translate(-50%, -50%); transition: width 0.2s; }
@@ -1021,6 +1027,7 @@ trip-save way-list { display: block; border-bottom: 1px solid #767676; }
 .save-plan { margin: var(--space-4) 0 var(--space-2); }
 trip-save trip-repeat { display: block; }
 .save-bar { margin: var(--space-4) calc(-1 * var(--space-3)) 0; padding: var(--space-3); background: var(--colour-page); }
+.save-auto { margin: 0; text-align: center; } /* "The trip will start automatically on …", above Start the trip */
 .month-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); }
 .month-days .chip { align-items: center; justify-content: center; min-width: 0; padding: 0; min-height: var(--target); }
 

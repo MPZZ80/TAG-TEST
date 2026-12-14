@@ -32,12 +32,18 @@
     // From a start typed or the real position, the dot stays there; otherwise it goes to the leg of the mock way.
     const real = P.realRoute(live, P.params.get("dest")), here = !P.scenario.setup && (P.start() ? P.placeOf(P.start()) : P.realHere());
     if (here) requestAnimationFrame(function () { lmap.place(here.lat, here.lon); });
-    main.addEventListener("live-at", function (e) { if (e.detail && !here) lmap.place(e.detail.lat, e.detail.lon); });
+    main.addEventListener("live-at", function (e) { if (e.detail && (e.detail.real || !here)) lmap.place(e.detail.lat, e.detail.lon); });
+    // The leg in sight, zoomed on (Marco, 2026-12-14); not when the way drawn is a road to a place the mock way does not reach.
+    main.addEventListener("live-leg", function (e) { if (!real) lmap.fit(box.legPoints(e.detail)); });
     const box = document.createElement("trip-live");
     box.setAttribute("way", live.id);
     box.setAttribute("to", P.params.get("dest") || "");
     main.appendChild(box);
-    requestAnimationFrame(function () { lmap.free = { top: 72, bottom: box.offsetHeight + 16 }; lmap.route(real || live.route); });
+    requestAnimationFrame(function () {
+      lmap.free = { top: 72, bottom: box.offsetHeight + 16 };
+      lmap.route(real || live.route);
+      if (!real && box.legPoints) lmap.fit(box.legPoints(box.current)); // the leg under way first
+    });
     return;
   }
 

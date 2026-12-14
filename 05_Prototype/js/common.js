@@ -537,6 +537,9 @@
         if (l.routeColor && /^f+$/i.test(l.routeTextColor || "ffffff")) leg.colour = "#" + l.routeColor; // white text on it
         leg.from = l.from.name; leg.to = l.to.name; leg.dep = clock(l.startTime); leg.arr = clock(l.endTime);
         if (l.headsign) leg.headsign = l.headsign;
+        // The stops in between, for "More details" of the trip under way (Marco, 2026-12-14).
+        leg.stops = (l.intermediateStops || []).map(function (s) { return { name: s.name, lat: s.lat, lon: s.lon, time: clock(s.arrival || s.departure) }; });
+        leg.from_at = { lat: l.from.lat, lon: l.from.lon }; leg.to_at = { lat: l.to.lat, lon: l.to.lon };
       }
       const wait = prevEnd ? Math.round((new Date(l.startTime) - prevEnd) / 60000) : 0;
       if (wait > 0) leg.wait_before = wait;

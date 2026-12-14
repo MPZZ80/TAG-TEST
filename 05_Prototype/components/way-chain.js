@@ -27,14 +27,17 @@
         if (i) this.appendChild(P.el("span", "chain-sep", "›"));
         const item = this.appendChild(P.el("span", "chain-leg"));
         item.insertAdjacentHTML("beforeend", P.icon(ICONS[l.mode] || "walk", "chain-icon"));
-        const op = DATA.operators && DATA.operators[l.operator];
+        // City transport (ATM): a bus has its icon and its number, the underground "M2", no mark "M" in front of them, which
+        // would read as the underground; the mark only on its other services, a tram (Marco, 2026-12-14).
+        const own = l.operator === "atm" && (l.mode === "bus" || l.mode === "underground");
+        const op = !own && DATA.operators && DATA.operators[l.operator];
         if (op) {
           const mark = item.appendChild(P.el("span", "chain-mark", op.mark));
           mark.style.background = op.bg;
           mark.style.color = op.fg;
         }
         if (l.line) {
-          const badge = item.appendChild(P.el("span", "chain-line key-" + l.mode, l.line));
+          const badge = item.appendChild(P.el("span", "chain-line key-" + l.mode, l.mode === "underground" && /^\d+$/.test(l.line) ? "M" + l.line : l.line));
           // The line's own colour from the data, with white text (every line colour of the data keeps 4.5:1 on it);
           // without one, the colour of its means and the text colour that goes with it (style.css).
           if (l.colour) { badge.style.background = l.colour; badge.style.color = "#ffffff"; }
