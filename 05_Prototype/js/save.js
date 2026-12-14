@@ -10,7 +10,7 @@
   const main = document.querySelector("main");
   main.classList.add("bare");
   const save = document.createElement("trip-save");
-  ["way", "trip"].forEach(function (k) { if (P.params.get(k)) save.setAttribute(k, P.params.get(k)); });
+  ["way", "trip", "on"].forEach(function (k) { if (P.params.get(k)) save.setAttribute(k, P.params.get(k)); });
   save.setAttribute("to", P.params.get("dest") || "");
   main.appendChild(save);
 })();

@@ -44,7 +44,8 @@
       const self = this, means = this.means || { long: P.options.long, short: P.options.short }, only = this.getAttribute("way");
       // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
       const found = P.realSearch() ? P.results() : null; // the real ways of the last search, outside the data scenarios
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
+      const exclude = P.params.get("exclude"); // the way being replaced, in the search of alternatives (Marco, 2026-12-14)
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;
@@ -55,7 +56,7 @@
       ways.forEach(function (w, n) {
         const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown });
         // With `way`, the one way at the top of its detail: the same card, not a link, read as it is written.
-        const row = list.appendChild(P.el("li")).appendChild(only ? P.el("div") : P.link("way.html", "", { way: w.id, dest: self.getAttribute("to") || "" }));
+        const row = list.appendChild(P.el("li")).appendChild(only ? P.el("div") : P.link("way.html", "", P.withSwitch({ way: w.id, dest: self.getAttribute("to") || "" })));
         row.classList.add("way-row");
         if (!only) row.setAttribute("aria-label", w.label + ", " + said + (n === 0 && !w.sold_out ? ", " + W.best : ""));
         const h = Math.floor(w.minutes / 60), m = w.minutes % 60;

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:03
+
+- **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/way-legs.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/js/common.js`, `05_Prototype/js/save.js`, `05_Prototype/html/save.html`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** A second pill under Next trip when a leg of that trip has a problem (Late, Cancelled), with a yellow triangle; it opens the trip of that day (`save.html?trip=&on=`): the card with a triangle by the leg, the problem under it, the legs one after the other, "Search for alternatives" by the leg (the results without that way); an alternative has "Switch to this for <day>", which makes it the way of that trip for that day. Late keeps "Start the trip", cancelled does not. The works line removed from the pill.
+- **Why:** Marco: the trip pill had no note of the problem; a separate alert pill, a trip-of-the-day page with the alert by the leg, alternatives in a drawer as the results, switch for that day or keep the late one; a cancelled one only allows another.
+
 ## 2026-12-14 16:51
 
 - **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`

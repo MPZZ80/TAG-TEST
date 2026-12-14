@@ -21,7 +21,7 @@
       this.setAttribute("role", "img");
       this.setAttribute("aria-label", legs.map(function (l) {
         const op = DATA.operators && DATA.operators[l.operator];
-        return l.text + (op ? " (" + op.name + ")" : "");
+        return l.text + (op ? " (" + op.name + ")" : "") + (l.problem ? ", " + l.problem.text : "");
       }).join(", "));
       legs.forEach(function (l, i) {
         if (i) this.appendChild(P.el("span", "chain-sep", "›"));
@@ -42,6 +42,8 @@
           // without one, the colour of its means and the text colour that goes with it (style.css).
           if (l.colour) { badge.style.background = l.colour; badge.style.color = "#ffffff"; }
         } else if (l.minutes) item.appendChild(P.el("sub", "chain-min", String(l.minutes)));
+        // A leg with a problem on the trip of a day (`problem`, Proto.legProblem): a yellow triangle by it (Marco, 2026-12-14).
+        if (l.problem) item.insertAdjacentHTML("beforeend", P.icon("alert", "chain-alert"));
       }, this);
     }
   }

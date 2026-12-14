@@ -400,6 +400,18 @@
     const list = [item].concat(history().filter(function (h) { return !(h.way === item.way && h.to === item.to); })).slice(0, 20);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
   }
+  // The way a saved trip takes on a day: the one switched to for that day, if any (Marco, 2026-12-14), or its own.
+  function tripWay(t, iso) { return t.switch && t.switch.day === iso ? t.switch.way : t.way; }
+  // A problem on a leg of the next trip, from the scenario (Late, Cancelled), on a day with no travel too, as news
+  // announced for that trip (Marco, 2026-12-14): {state: "late"|"cancelled", delay, text}, or null.
+  function legProblem(l) {
+    const r = l && l.run && DATA.runs && DATA.runs[l.run], s = r && r.by_scenario[scenario.data || scenarioKey];
+    if (!s || (s.state !== "late" && s.state !== "cancelled")) return null;
+    const leg = l.text.replace(/\s+[\d.]+\s*km$/, "");
+    return { state: s.state, delay: s.delay, text: s.state === "late" ? fill(T.today.leg_late, { leg: leg, n: s.delay }) : fill(T.today.leg_cancelled, { leg: leg }) };
+  }
+  // The search of alternatives for a trip of a day keeps, from page to page, which trip and which way it replaces.
+  function withSwitch(o) { ["switch", "exclude"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
   // The trip under way, once started (Marco, 2026-12-14): {way, dest}; Today opens on the search and says it is under
   // way, with a way into it.
   const ACTIVE_KEY = "commute.active";
@@ -655,6 +667,6 @@
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
-    savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
+    savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
     realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

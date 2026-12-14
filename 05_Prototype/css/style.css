@@ -980,9 +980,16 @@ when-pick { display: block; margin: 0 0 var(--space-1); }
 .drawer-when { margin: var(--space-1) 0 0; }
 
 /* The next trip saved, or the saved trips: a white pill at the top of the map, left of the profile (Marco, 2026-12-13). */
-next-trip { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: block; }
+next-trip { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+/* The pill of a problem on the next trip, under it (Marco, 2026-12-14): the yellow triangle, the same white pill. */
+.next-alert .next-head svg, .leg-alert svg, .chain-alert { fill: #b26a00; }
+.chain-alert { flex: none; width: 1.125rem; height: 1.125rem; margin-left: 2px; }
+.leg-alert { display: flex; align-items: center; gap: var(--space-1); margin: var(--space-1) 0 0; font-weight: 600; }
+.leg-alert svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.leg-alts { margin-top: var(--space-2); }
+.day-alerts { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
 main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { display: none; }
-.next-trip { display: inline-flex; flex-direction: column; justify-content: center; max-width: 100%; min-height: 2.5rem; box-sizing: border-box; padding: var(--space-1) var(--space-3); border: 2px solid #000000; border-radius: 1.25rem; background: #ffffff; color: var(--colour-text); font-size: var(--size-small); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; } /* it wraps, never cut (Marco, 2026-12-13, Doubt 36) */
+.next-trip { position: relative; display: inline-flex; flex-direction: column; justify-content: center; max-width: 100%; min-height: 2.5rem; box-sizing: border-box; padding: var(--space-1) var(--space-3); border: 2px solid #000000; border-radius: 1.25rem; background: #ffffff; color: var(--colour-text); font-size: var(--size-small); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; } /* it wraps, never cut (Marco, 2026-12-13, Doubt 36) */
 .next-head { display: flex; align-items: flex-start; gap: var(--space-2); }
 .next-head svg { margin-top: calc((1lh - 1.25rem) / 2); }
 .next-trip svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }

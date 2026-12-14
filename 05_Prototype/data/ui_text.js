@@ -256,6 +256,8 @@ DATA.ui_text = {
     trip_date: "Date",
     plan_trip: "Plan this trip: a day, or a repeat",
     back_results: "Back to results",
+    leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", search_alts: "Search for alternatives",
+    switch_today: "Switch to this for {day}", switched: "Switched for {day}",
     start_trip: "Start the trip",
     leg_of: "Leg {n} of {total}",
     walk_to: "{n} on foot to {to}",

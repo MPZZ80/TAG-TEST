@@ -8,6 +8,8 @@
  *   by a line in the colour of its means; each ride with the icon of its means, its operator and line, its minutes, from
  *   → to, its times, and "Leg n of N" on the right; between rides, on a dotted line, the minutes on foot to the platform or
  *   the stop and the wait for the next ride; the walk at the end; a pin with the arrival at the door
+ *   A leg with `problem` (the trip of a day): a yellow triangle and what happens; with `.alternatives`, "Search for
+ *   alternatives" by it, to the results without that way (Marco, 2026-12-14)
  * Reacts to: none
  */
 (function () {
@@ -23,7 +25,7 @@
 
   class WayLegs extends HTMLElement {
     connectedCallback() {
-      const w = this.way;
+      const w = this.way, self = this;
       if (!w || this.firstChild) return;
       // The stops of each leg, from the route: the points between two changes of means are passed through.
       const stops = [];
@@ -64,6 +66,14 @@
         li.appendChild(P.el("p", "wl-name", name(l)));
         li.appendChild(P.el("p", "meta", P.fill(R.leg_route, { from: from, to: to })));
         li.appendChild(P.el("p", "", times));
+        // A leg with a problem on the trip of a day: the triangle and what happens, and, with `.alternatives` (the
+        // address of the search), "Search for alternatives" by it (Marco, 2026-12-14).
+        if (l.problem) {
+          const warn = li.appendChild(P.el("p", "leg-alert"));
+          warn.insertAdjacentHTML("afterbegin", P.icon("alert"));
+          warn.appendChild(P.el("span", "", l.problem.text));
+          if (self.alternatives) li.appendChild(P.link("today.html", TD.search_alts, self.alternatives)).className = "button button-small button-secondary leg-alts";
+        }
       });
       const end = list.appendChild(P.el("li", "wl-end"));
       end.insertAdjacentHTML("afterbegin", P.icon("map-marker", "wl-pin"));

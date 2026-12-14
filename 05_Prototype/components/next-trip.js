@@ -6,8 +6,9 @@
  * Holds: on a travel day, with a trip under way (`Proto.activeTrip()`), in place of the rest, "Trip in progress · <destination>", which
  *   opens it (today.html?live=&dest=, its Back to the search; Marco, 2026-12-14); with a trip planned, "Next trip · <day> · <name>", which opens that saved trip (save.html?trip=); with none planned,
  *   nothing: the saved trips are in Profile (Marco, 2026-12-14).
- *   Under it, in the scenario Late only (Marco, 2026-12-14), what the commuter should know before that trip: the works announced on the railway its way takes
- *   (`DATA.timing.works`), "Line works from <day>"
+ *   Under it, a second pill, with a yellow triangle, when a leg of that trip has a problem in the scenario (Late,
+ *   Cancelled): "High-speed 9707 late 18 min", which opens the trip of that day (save.html?trip=&on=; Marco, 2026-12-14);
+ *   switched to another way for that day, the trip pill opens the trip of that day too
  * Reacts to: tapping it
  */
 (function () {
@@ -33,21 +34,28 @@
       // The next trip planned, which opens that trip, its way with its own runs (save.html?trip=); with none planned,
       // nothing: the saved trips are in Profile (Marco, 2026-12-14).
       if (!next) return;
-      const a = P.link("save.html", "", { trip: next.t.id, from: "map" }); // its Back comes back to the map (Marco, 2026-12-14)
+      // The trip of that day: its way (or the one switched to for that day) and the problems on its legs.
+      const iso = next.d.toISOString().slice(0, 10);
+      const way = DATA.ways.search.ways.find(function (w) { return w.id === P.tripWay(next.t, iso); });
+      const problems = way ? way.legs.map(P.legProblem).filter(Boolean) : [];
+      const dayPage = { trip: next.t.id, on: iso, from: "map" }; // the trip of that day, its Back to the map
+      // Switched for that day: the trip of that day; otherwise the trip saved (Marco, 2026-12-14).
+      const a = P.link("save.html", "", next.t.switch && next.t.switch.day === iso ? dayPage : { trip: next.t.id, from: "map" });
       a.classList.add("next-trip");
       // The icon and the words in one row that wraps, the icon beside the first words (Marco, 2026-12-13, Doubt 36).
       const head = a.appendChild(P.el("span", "next-head"));
       head.insertAdjacentHTML("afterbegin", P.icon("calendar-today"));
       head.appendChild(P.el("span", "", P.fill(TD.next_saved, { day: P.dayName(next.d), to: next.t.name })));
-      // What to know before that trip (Marco, 2026-12-13): works announced on the railway its way takes (timing.js).
-      const way = DATA.ways.search.ways.find(function (w) { return w.id === next.t.way; });
-      // Only in the scenario Late (Marco, 2026-12-14: not On time).
-      if (P.scenarioKey === "late" && way && DATA.timing && DATA.timing.works && way.route.some(function (p) { return p.line === "rail_vr_mi"; })) {
-        const warn = a.appendChild(P.el("span", "next-warn", P.fill(TD.next_works, { from: DATA.timing.works.from.replace(/^(\w{3})\w*/, "$1") })));
-        warn.insertAdjacentHTML("afterbegin", P.icon("alert"));
-        a.classList.add("has-warn");
-      }
       this.appendChild(a);
+      // A problem on a leg of that trip: a second pill right under it, with a yellow triangle, which opens the trip of
+      // that day, where alternatives are searched (Marco, 2026-12-14). Its own pill, not a line inside the trip's.
+      if (problems.length) {
+        const alert = this.appendChild(P.link("save.html", "", dayPage));
+        alert.classList.add("next-trip", "next-alert");
+        const row = alert.appendChild(P.el("span", "next-head"));
+        row.insertAdjacentHTML("afterbegin", P.icon("alert"));
+        row.appendChild(P.el("span", "", problems.map(function (x) { return x.text; }).join(" · ")));
+      }
     }
   }
 

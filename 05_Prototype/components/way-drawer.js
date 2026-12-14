@@ -13,6 +13,8 @@
  *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html; once the way is saved to this destination, "Delete from saved trips", with a
  *   banner, and with ?saved=1 the banner "Trip saved", Marco, 2026-12-14) and "Book for <price>"
  *   (book.html, what is booked leg by leg, then pay)
+ *   With ?switch=<trip>&exclude=<way> (the alternatives to a trip of a day): "← Back to trip" above the list, the way
+ *   replaced left out, and on a way opened only "Switch to this for <day>" (Marco, 2026-12-14)
  * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites" and
  *   "Delete from favourites", which add the destination to the favourites or take it away for the visit (with a
  *   registration, in it), with a banner at the top that says so; "Done" of Options, which finds the ways again with the
@@ -62,7 +64,7 @@
   }
 
   function detail(self, body, w, to) {
-    const back = self.insertBefore(P.link("today.html", TD.back_results, { dest: to }), self.firstChild);
+    const back = self.insertBefore(P.link("today.html", TD.back_results, P.withSwitch({ dest: to })), self.firstChild);
     back.classList.add("back", "drawer-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
     const top = document.createElement("way-list");
@@ -72,6 +74,20 @@
     legs.way = w;
     body.appendChild(legs);
     const ctas = body.appendChild(P.el("div", "actions actions-stack drawer-ctas"));
+    // An alternative to a trip of a day (?switch=<trip>): only "Switch to this for <day>", which makes it the way of that
+    // trip on that day, then the trip of that day (Marco, 2026-12-14).
+    const sw = P.params.get("switch") && P.savedTrips().find(function (t) { return t.id === P.params.get("switch"); });
+    const swDay = sw && P.nextDay(sw.repeat);
+    if (swDay && !w.sold_out) {
+      const iso = swDay.toISOString().slice(0, 10);
+      const b = ctas.appendChild(P.el("button", "button", P.fill(TD.switch_today, { day: P.dayName(swDay) })));
+      b.type = "button";
+      b.addEventListener("click", function () {
+        P.saveTrips(P.savedTrips().map(function (t) { return t.id === sw.id ? Object.assign(t, { switch: { day: iso, way: w.id } }) : t; }));
+        location.href = P.href("save.html", { trip: sw.id, on: iso, from: "map" });
+      });
+      return;
+    }
     const price = w.price ? w.price.split(" (")[0] : null;
     if (!w.sold_out) {
       // Start the trip: no question, the trip under way at once (Marco, 2026-12-13); kept in the history if not saved.
@@ -123,6 +139,14 @@
       grip(self, handle);
       const way = DATA.ways.search.ways.find(function (w) { return w.id === self.getAttribute("way"); });
       if (way) { this.setAttribute("aria-label", way.label); detail(self, body, way, to); return; }
+      // The alternatives to a trip of a day: "← Back to trip" above the drawer, to the trip of that day (Marco, 2026-12-14).
+      const sw = P.params.get("switch") && P.savedTrips().find(function (t) { return t.id === P.params.get("switch"); });
+      const swDay = sw && P.nextDay(sw.repeat);
+      if (swDay) {
+        const back = self.insertBefore(P.link("save.html", TD.back_trip, { trip: sw.id, on: swDay.toISOString().slice(0, 10), from: "map" }), self.firstChild);
+        back.classList.add("back", "drawer-back");
+        back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
+      }
       body.appendChild(P.el("h2", "drawer-title", to));
       // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
       const actions = body.appendChild(P.el("div", "drawer-actions"));
