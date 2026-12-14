@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 19:01
+
+- **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Switch to this for <day>" pinned at the bottom of the way drawer, above the tab bar.
+- **Why:** Marco: "metti il bottone switch for today sticky sopra la bottom bar".
+
 ## 2026-12-14 18:58
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/next-trip.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

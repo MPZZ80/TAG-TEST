@@ -1159,3 +1159,5 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 .next-ok::after { content: none; } /* not a link: no touch area */
 .ok-dot { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #1e8e3e; }
 .live-ok { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); }
+/* "Switch to this for <day>" pinned at the bottom of the drawer, the legs scrolling under it (Marco, 2026-12-14). */
+.drawer-ctas.drawer-pinned { position: sticky; z-index: 2; bottom: calc(-1 * var(--space-3)); margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-3); background: #ffffff; border-top: 1px solid #d0d0d0; }

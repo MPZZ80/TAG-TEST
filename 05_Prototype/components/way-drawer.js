@@ -81,6 +81,7 @@
     if (swDay && !w.sold_out) {
       const iso = swDay.toISOString().slice(0, 10);
       const label = sw.id === "active" ? TD.day_today : P.dayName(swDay); // the trip under way: "today", not the mock date
+      ctas.classList.add("drawer-pinned"); // always in sight at the bottom of the drawer, over the tab bar (Marco, 2026-12-14)
       const b = ctas.appendChild(P.el("button", "button", P.fill(TD.switch_today, { day: label })));
       b.type = "button";
       // Asked first, in a dialog (Marco, 2026-12-14).
