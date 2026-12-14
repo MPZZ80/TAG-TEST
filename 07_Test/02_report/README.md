@@ -1,6 +1,6 @@
 # Report
 
-The report of the user test, from the human session (`../session_01/`) and the agent run (`../agent/`).
+The report of the user test, from the human session (`../01_test/01_Human/`) and the agent run (`../01_test/02_Agent/`).
 
 | File | What it is |
 | --- | --- |

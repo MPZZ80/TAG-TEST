@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 21:11
+date: 2026-12-14 21:18
 method: generated
 status: draft
 grade: n/a
@@ -129,7 +129,7 @@ The specifications promise these, but the tester build cannot show them. No task
 ## Connections
 
 - [02_script_it.md](02_script_it.md): the Italian version of this script, for Italian testers.
-- [01_session_01_notes.md](session_01/01_session_01_notes.md): Marco's notes from session 1, run with this script.
+- [01_session_01_notes.md](01_Human/01_session_01_notes.md): Marco's notes from session 1, run with this script.
 - [SPEC-01_foundation.md](../../04_Specifications/SPEC-01_foundation.md): the start page, Save a trip, the trip started, and the test prototype that this script runs on.
 - [SPEC-05_ways-out-when-the-trip-breaks.md](../../04_Specifications/SPEC-05_ways-out-when-the-trip-breaks.md): the ways out when a leg breaks, tested in Tasks 3 and 4.
 - [SPEC-17_trips.md](../../04_Specifications/SPEC-17_trips.md): keeping more than one trip and how often each is made, partly tested in Tasks 1 and 2.

@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 21:11
+date: 2026-12-14 21:18
 method: generated
 status: draft
 grade: n/a
@@ -862,15 +862,15 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 - OQ-38_city-traffic-on-the-legs-in-a-city.md — [design, desk, questions, disruption, mode-choice, first-last-mile · draft · n/a · n/a]
 - OQ-39_own-or-shared-bike-and-scooter.md — [design, desk, questions, mode-choice, first-last-mile · draft · n/a · n/a]
 
-## 07_Test/test
+## 07_Test/01_test
 - 01_script.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
 - 02_script_it.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
 
-## 07_Test/test/session_01
+## 07_Test/01_test/01_Human
 - 01_session_01_notes.md — [design, interview, notes, planning, disruption · draft · n/a · low]
 
-## 07_Test/test/report
+## 07_Test/02_report
 - 01_report.md — [design, interview, output, planning, disruption, usual-trip · draft · n/a · low]
 
-## 07_Test/test/agent
+## 07_Test/01_test/02_Agent
 - 01_log.md — [unknown · unknown · unknown · unknown]

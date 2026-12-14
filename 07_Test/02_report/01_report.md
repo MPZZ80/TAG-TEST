@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 21:15
+date: 2026-12-14 21:18
 method: synthesis
 status: draft
 grade: n/a
@@ -11,7 +11,7 @@ related: [01_session_01_notes.md, 02_session_01_transcript.md, 01_log.md, 01_scr
 
 # Test Report: Session 1
 
-The user test of [01_script.md](../01_script.md): one human tester (session 1, run with [02_script_it.md](../02_script_it.md)) and one agent run as a tester ([agent/01_log.md](../agent/01_log.md)). The designer's note, [01_session_01_notes.md](../session_01/01_session_01_notes.md), sets the order. The evidence comes from the transcript, [02_session_01_transcript.md](../session_01/02_session_01_transcript.md), and from the agent log.
+The user test of [01_script.md](../01_test/01_script.md): one human tester (session 1, run with [02_script_it.md](../01_test/02_script_it.md)) and one agent run as a tester ([02_Agent/01_log.md](../01_test/02_Agent/01_log.md)). The designer's note, [01_session_01_notes.md](../01_test/01_Human/01_session_01_notes.md), sets the order. The evidence comes from the transcript, [02_session_01_transcript.md](../01_test/01_Human/02_session_01_transcript.md), and from the agent log.
 
 **How to read the evidence**
 - A time such as "— 10:43" is where the speaker's turn starts in the transcript. A long turn can hold several quotes.
@@ -96,7 +96,7 @@ No finding has source BOTH. Every problem was found by only one of the two teste
 
 ## Connections
 
-- [01_session_01_notes.md](../session_01/01_session_01_notes.md): the designer's note that leads this report.
-- [02_session_01_transcript.md](../session_01/02_session_01_transcript.md): the transcript the human evidence is quoted from.
-- [01_log.md](../agent/01_log.md): the agent log the agent evidence is quoted from.
-- [01_script.md](../01_script.md), [02_script_it.md](../02_script_it.md): the script both testers followed, in English and in Italian.
+- [01_session_01_notes.md](../01_test/01_Human/01_session_01_notes.md): the designer's note that leads this report.
+- [02_session_01_transcript.md](../01_test/01_Human/02_session_01_transcript.md): the transcript the human evidence is quoted from.
+- [01_log.md](../01_test/02_Agent/01_log.md): the agent log the agent evidence is quoted from.
+- [01_script.md](../01_test/01_script.md), [02_script_it.md](../01_test/02_script_it.md): the script both testers followed, in English and in Italian.

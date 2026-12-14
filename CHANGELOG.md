@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:18
+
+- **Files:** `07_Test/test/` → `07_Test/01_test/` (`session_01/` → `01_Human/`, `agent/` → `02_Agent/`), `07_Test/test/report/` → `07_Test/02_report/`, `07_Test/03_Backlog/README.md` (created); `07_Test/README.md`, `07_Test/01_test/README.md`, `07_Test/02_report/README.md`, `01_script.md`, `02_script_it.md`, `01_report.md`, `Index.md`
+- **Change:** After Marco renamed the folders of `07_Test/`: the relative links of the scripts and the report fixed, the README rows and the Index groups renamed, `07_Test/README.md` rewritten for the three folders, a README for the empty `03_Backlog/` so that Git keeps it. The agent log and the transcript keep their text.
+- **Why:** Marco: "ho rinominato le cartelle di test, fai un check e aggiorna i soliti file".
+
 ## 2026-12-14 21:15
 
 - **Files:** `07_Test/test/report/01_report.md`
