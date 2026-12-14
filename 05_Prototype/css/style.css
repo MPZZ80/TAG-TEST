@@ -712,6 +712,10 @@ place-field { position: relative; display: block; margin: var(--space-3) 0; }
 /* The phone's keyboard, drawn at the bottom of the frame of the mobile view while a field has the focus (prototype only). */
 phone-keyboard { position: sticky; bottom: 0; z-index: 40; display: block; padding: 6px 3px 30px; background: #d1d3d9; font-family: system-ui, sans-serif; user-select: none; }
 phone-keyboard[hidden] { display: none; }
+/* Over the page, the sticky bottom bar included, not under it: the keys take no room in the frame, so nothing is pushed
+   up above them (Marco, 2026-12-14). 248px is the height of the keys; in a dialog they are placed by <phone-keyboard>. */
+.device > phone-keyboard { margin-top: -248px; }
+.kb-key svg { width: 24px; height: 24px; fill: currentColor; }
 .kb-row { display: flex; justify-content: center; gap: 6px; margin: 0 0 11px; }
 .kb-key { flex: 0 1 32px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #898a8d; font-size: 22px; color: #000; cursor: pointer; }
 .kb-wide { flex: 0 1 44px; background: #abb0ba; font-size: 16px; }

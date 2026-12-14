@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 14:42
+
+- **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The drawn keyboard covers the page and its sticky bottom bar instead of pushing it up (no room taken in the phone frame); a new key (icon `keyboard-close`) in the bottom row hides it by taking the focus off the field.
+- **Why:** Marco: when the fake keyboard comes up in Chrome it must cover the sticky part, not move it up, and it needs an element that hides it.
+
 ## 2026-12-14 14:40
 
 - **Files:** `05_Prototype/components/tab-bar.js`, `04_Specifications/SPEC-01_foundation.md`

@@ -9,15 +9,16 @@
  *   in a dialog, the dialog fits in the room above the keys and scrolls, so that the field, its error and its
  *   suggestions stay above the keys, also as the commuter types (A11Y-62);
  *   tapping a key, which types into that field (the computer's keyboard works too); "123" and "ABC", which switch
- *   between letters and numbers. Not shown in the app view, nor on a real phone or tablet
+ *   between letters and numbers; the key with the keyboard and the arrow, which hides it (the field loses the focus);
+ *   the keys cover the page and its sticky bottom bar, not push them up (Marco, 2026-12-14). Not shown in the app view, nor on a real phone or tablet
  *   (a touch screen with no hover), where the system keyboard comes up: only on a desktop browser (Marco, 2026-12-13).
  */
 (function () {
   const P = Proto;
   const LETTERS = [["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"], ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
-    ["⇧", "z", "x", "c", "v", "b", "n", "m", "⌫"], ["123", " ", "search"]];
+    ["⇧", "z", "x", "c", "v", "b", "n", "m", "⌫"], ["123", "hide", " ", "search"]];
   const NUMBERS = [["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], ["-", "/", ":", ";", "(", ")", "€", "&", "@"],
-    [".", ",", "?", "!", "'", "⌫"], ["ABC", " ", "search"]];
+    [".", ",", "?", "!", "'", "⌫"], ["ABC", "hide", " ", "search"]];
   const TEXT = ["text", "email", "password", "search", "tel", "url", "number"]; // not date and time: they have pickers
   let target = null, upper = false, board = null;
 
@@ -25,6 +26,7 @@
     if (!target) return;
     if (key === "⇧") { upper = !upper; board.classList.toggle("kb-upper", upper); return; }
     if (key === "123" || key === "ABC") { board.classList.toggle("kb-numbers", key === "123"); return; }
+    if (key === "hide") { target.blur(); return; } // the focus leaves the field, and the keys go with it (Marco, 2026-12-14)
     if (key === "search") { target.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return; }
     const v = target.value;
     // email and number fields have no caret position to read: the keys write at the end there
@@ -54,7 +56,8 @@
           const row = box.appendChild(P.el("div", "kb-row"));
           r.forEach(function (k) {
             const key = row.appendChild(P.el("span", "kb-key" + (k.length > 1 || k === "⇧" || k === "⌫" ? " kb-wide" : "") + (k === " " ? " kb-space" : ""),
-              k === " " ? P.T.place.space : k === "search" ? P.T.place.go : k));
+              k === " " ? P.T.place.space : k === "search" ? P.T.place.go : k === "hide" ? "" : k));
+            if (k === "hide") key.innerHTML = P.icon("keyboard-close");
             key.addEventListener("mousedown", function (e) { e.preventDefault(); type(k); }); // keeps the focus in the field
           });
         });
