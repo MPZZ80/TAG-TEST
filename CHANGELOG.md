@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 15:09
+
+- **Files:** `05_Prototype/components/trip-save.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/saved-trips.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/payment-method.js`, `05_Prototype/components/way-actions.js`, `05_Prototype/js/profile.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-08_every-way-door-to-door.md`
+- **Change:** Save a trip goes back to the way with the banner "Trip saved", and "Save to your trips" there becomes "Delete from saved trips". Profile: saved trips and favourite addresses as counts, with "Manage" (the saved trips on `profile.html?show=trips`); "Manage" in place of "Change"; no intro and no prototype note; cards renamed (Your data, Means of transport with getting around on the same page, Notifications, Payment method); Position managed with a "Share position" switch and "Save". The status notices "Trip saved" in Profile, "Added" after a payment method and "Trip of today" after "Take this way today" removed.
+- **Why:** Marco: stay on the trip after saving it, with a banner; no more notices with the yellow line, only what the elements of the interface do; a simpler Profile.
+- **Do not:** open the saved trips in Profile after saving a trip; bring back the yellow-line confirmation notices.
+
 ## 2026-12-14 14:42
 
 - **Files:** `05_Prototype/components/phone-keyboard.js`, `05_Prototype/css/style.css`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`

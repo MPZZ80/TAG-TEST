@@ -25,6 +25,8 @@
       // ?edit=<step>: one step of the registration opened from Profile, to change what it holds (Marco, 2026-12-13): it
       // starts from the profile, its Back goes to Profile, its button that goes on is "Save", which keeps it and goes back.
       const edit = KEYS.indexOf(P.params.get("edit")) !== -1 && P.params.get("edit") !== "recap" ? P.params.get("edit") : null;
+      // From Profile, the title is the name of its card (Marco, 2026-12-14).
+      const PF = P.T.profile, EDIT_TITLE = { register: PF.account, position: PF.position, prefs: PF.means, access: PF.means, doors: PF.doors, notify: PF.notify, pay: PF.payment, pin: PF.pin };
       function step(title, intro, n) {
         card.textContent = "";
         // The step in the address and to <flow-nav>, the bar for testing outside the frame (Marco, 2026-12-09).
@@ -35,7 +37,7 @@
         if (edit) {
           // Opened from Profile: the same screen, with no "Create an account" and no stepper; the name of the step as
           // its title, then the step's own question, if any (Marco, 2026-12-13).
-          h = card.appendChild(P.el("h1", "account-title", title === A.pin_again_title ? title : A.steps[n - 1]));
+          h = card.appendChild(P.el("h1", "account-title", title === A.pin_again_title ? title : EDIT_TITLE[edit]));
           if (title && title !== A.pin_again_title) card.appendChild(P.el("h2", "account-question", title)); // looks as the h3 of the registration
         } else if (n) {
           card.appendChild(P.el("h1", "account-title", A.register_title));
@@ -210,6 +212,20 @@
       }
       // After the details: the position, asked with what it is for; if not now, once more what is lost; never forced.
       function position() {
+        // From Profile: no question, a switch "Share position" as chosen at registration, the same text, and Save (Marco, 2026-12-14).
+        if (edit) {
+          step(null, A.position_text, 2);
+          const l = group("fields").appendChild(P.el("label", "switch"));
+          l.appendChild(P.el("span", "", PF.share_position));
+          const sw = l.appendChild(P.el("input"));
+          sw.type = "checkbox"; sw.setAttribute("role", "switch"); sw.checked = d.on;
+          const state = l.appendChild(P.el("span", "switch-state", d.on ? PF.yes : PF.no));
+          state.setAttribute("aria-hidden", "true"); // the switch says on or off itself
+          sw.addEventListener("change", function () { state.textContent = sw.checked ? PF.yes : PF.no; });
+          back(register, 0);
+          button(A.proceed, "button", function () { d.on = sw.checked; if (d.on) P.locate(); finish(); });
+          return;
+        }
         step(A.position_title, A.position_text, 2);
         // Not now: what is lost without it, once, in a dialog over the step, not a page of its own (Marco, 2026-12-02).
         const dialog = card.appendChild(document.createElement("confirm-choice"));
@@ -241,13 +257,21 @@
         const long = group(S.prefs_long, S.prefs_long_hint, P.options.long, d.prefs.long);
         const short = group(S.prefs_short, S.prefs_short_hint, P.options.short, d.prefs.short);
         card.appendChild(P.el("p", "meta", S.prefs_note));
+        // From Profile, getting around on the same page (Marco, 2026-12-14).
+        const ways = edit ? accessBoxes() : null;
         function on(list) { return list.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
-        function keep() { d.prefs = { long: on(long), short: on(short) }; }
+        function keep() { d.prefs = { long: on(long), short: on(short) }; if (ways) d.access = on(ways); }
         back(function () { keep(); position(); }, 1);
         button(A.proceed, "button", function () { keep(); next(access); });
       }
       function access() {
         step(null, S.access_intro, 4);
+        const boxes = accessBoxes();
+        function keep() { d.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+        back(function () { keep(); prefs(); }, 2);
+        button(A.proceed, "button", function () { keep(); next(doors); });
+      }
+      function accessBoxes() {
         const box = card.appendChild(P.el("fieldset", "account-group"));
         box.appendChild(P.el("legend", "", S.access_legend));
         const boxes = P.options.access.map(function (k) {
@@ -258,9 +282,7 @@
           return i;
         });
         card.appendChild(P.el("p", "meta", S.access_privacy));
-        function keep() { d.access = boxes.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
-        back(function () { keep(); prefs(); }, 2);
-        button(A.proceed, "button", function () { keep(); next(doors); });
+        return boxes;
       }
       // The favourite addresses (<door-list>): no box on landing, "Add a favourite address" at the top; each box closed with
       // "Close"; only the ones filled in are kept; or Skip (SPEC-01, Initial set-up; Marco, 2026-12-10).

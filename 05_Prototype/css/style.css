@@ -222,6 +222,14 @@ label > input:not([type="checkbox"]):not([type="radio"]), label > select { width
 .field-error { margin: 0; font-size: var(--size-caption); color: var(--colour-bad); }
 input[aria-invalid="true"] { border-color: var(--colour-bad); }
 .fields > .field-error { margin-top: calc(2px - var(--space-3)); }
+/* A switch, on or off (Marco, 2026-12-14: Share position in Profile): the text on the left, the switch and Yes or No on the right. */
+label.switch { display: flex; align-items: center; min-height: var(--target); gap: var(--space-2); }
+label.switch > span:first-child { flex: 1; }
+label.switch > input[role="switch"] { appearance: none; margin: 0; width: 51px; height: 31px; border-radius: 16px; background: #767676; position: relative; cursor: pointer; transition: background 0.2s; }
+label.switch > input[role="switch"]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+label.switch > input[role="switch"]:checked { background: var(--colour-ok); }
+label.switch > input[role="switch"]:checked::before { transform: translateX(20px); }
+.switch-state { min-width: 2em; }
 label.check + .field-error { padding-left: calc(1.25rem + var(--space-2)); } /* under the text of the checkbox */
 /* A checkbox or radio on the left of its text, the text wrapping beside it. */
 label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: var(--target); flex-wrap: nowrap; }

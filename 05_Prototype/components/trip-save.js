@@ -11,8 +11,9 @@
  *   name, if the commuter wants one; "Repeat", "Does not repeat ⌄" to start, as in a calendar app (<repeat-pick>); "Save" at the
  *   bottom, no Skip, no other step. Nothing has to be filled: a trip can be saved as it is, with no name and no day
  * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with
- *   its name or "To <destination>", and when it is made or no day; then the saved trips, in Profile (profile.html#saved).
- *   A trip saved also has "Delete this trip" and "Start the trip" (today.html?live=&dest=, the live view)
+ *   its name or "To <destination>", and when it is made or no day; then back to the way it was saved from, with a banner
+ *   "Trip saved" (way.html?way=&dest=&saved=1, Marco, 2026-12-14), or, for a trip saved, to the saved trips of Profile
+ *   (profile.html?show=trips). A trip saved also has "Delete this trip" and "Start the trip" (today.html?live=&dest=, the live view)
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -25,7 +26,7 @@
       const w = DATA.ways.search.ways.find(function (x) { return x.id === id; });
       if (!w) return;
       const top = this.appendChild(P.el("div", "save-top"));
-      const back = top.appendChild(saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: P.T.profile.title })) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
+      const back = top.appendChild(saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
       back.classList.add("back");
       back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       const me = top.appendChild(P.link("profile.html", ""));
@@ -70,7 +71,7 @@
         del.type = "button";
         del.addEventListener("click", function () {
           P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
-          location.href = P.href("profile.html") + "#saved";
+          location.href = P.href("profile.html", { show: "trips" });
         });
       }
       const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
@@ -81,7 +82,9 @@
         const own = name.value.trim();
         const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
         P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
-        location.href = P.href("profile.html", { saved: "1" }) + "#saved";
+        // A way just saved: back to it, in place of this page in the history (Marco, 2026-12-14).
+        if (saved) location.href = P.href("profile.html", { show: "trips" });
+        else location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));
       });
     }
   }

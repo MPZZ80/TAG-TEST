@@ -9,7 +9,8 @@
  *   ticked (Marco, 2026-12-13); the ways found, <way-list>
  *   With the attribute `way` (an id), that way in place of the list (Way detail opened from Today): "← Back to results"
  *   above the drawer, the card of the way (<way-list> with `way`), the way step by step (<way-legs>), then "Start the
- *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html) and "Book for <price>"
+ *   trip" (the trip under way at once, today.html?live=), "Save to your trips" (save.html; once the way is saved to this destination, "Delete from saved trips", with a
+ *   banner, and with ?saved=1 the banner "Trip saved", Marco, 2026-12-14) and "Book for <price>"
  *   (book.html, what is booked leg by leg, then pay)
  * Reacts to: the handle, tapped or dragged, which raises the drawer or lowers it (two heights); "Save to favourites" and
  *   "Delete from favourites", which add the destination to the favourites or take it away for the visit (with a
@@ -46,6 +47,19 @@
 
   // The way opened from the list, at the top of the drawer and step by step under it, then what can be done with it:
   // start the trip, save it among the trips, book it (Marco, 2026-12-13). "Back to results" sits above the drawer.
+  // A banner at the top of the map that says what was done, then goes (role status, read aloud).
+  function tell(self, text) {
+    let banner = self.parentNode.querySelector(".map-banner");
+    if (!banner) {
+      banner = self.parentNode.appendChild(P.el("p", "map-banner"));
+      banner.setAttribute("role", "status");
+    }
+    banner.textContent = text;
+    banner.hidden = false;
+    clearTimeout(banner.timer);
+    banner.timer = setTimeout(function () { banner.hidden = true; }, 3000);
+  }
+
   function detail(self, body, w, to) {
     const back = self.insertBefore(P.link("today.html", TD.back_results, { dest: to }), self.firstChild);
     back.classList.add("back", "drawer-back");
@@ -63,8 +77,29 @@
       const start = ctas.appendChild(P.link("today.html", TD.start_trip, { live: w.id, dest: to }));
       start.classList.add("button");
       start.addEventListener("click", function () { P.addHistory({ way: w.id, to: to, day: DATA.clock.iso }); });
-      const save = ctas.appendChild(P.link("save.html", W.save, { way: w.id, dest: to }));
-      save.classList.add("button", "button-secondary");
+      // Save, or, once saved, delete from the saved trips (Marco, 2026-12-14).
+      const mine = function () { return P.savedTrips().filter(function (t) { return t.way === w.id && t.to === to; }); };
+      let save = null;
+      const draw = function () {
+        const fresh = mine().length ? P.el("button", "button button-secondary", TD.unsave_trip) : P.link("save.html", W.save, { way: w.id, dest: to });
+        fresh.classList.add("button", "button-secondary");
+        if (fresh.tagName === "BUTTON") {
+          fresh.type = "button";
+          fresh.addEventListener("click", function () {
+            P.saveTrips(P.savedTrips().filter(function (t) { return !(t.way === w.id && t.to === to); }));
+            draw();
+            save.focus();
+            tell(self, TD.unsaved_banner_trip);
+          });
+        }
+        if (save) save.replaceWith(fresh); else ctas.appendChild(fresh);
+        save = fresh;
+      };
+      draw();
+      if (P.params.get("saved")) {
+        history.replaceState(null, "", P.href("way.html", { way: w.id, dest: to })); // not again on reload
+        setTimeout(function () { tell(self, TD.saved_banner_trip); }, 0); // once the drawer is on the page
+      }
     }
     if (!w.sold_out && !w.not_bookable && price) {
       // Book: a page of its own, what is booked leg by leg, then pay (Marco, 2026-12-13).
@@ -101,25 +136,14 @@
         save.appendChild(P.el("span", "", fav() ? TD.unsave : TD.save));
       }
       label();
-      let banner = null, timer = 0;
-      function tell(text) {
-        if (!banner) {
-          banner = self.parentNode.appendChild(P.el("p", "map-banner"));
-          banner.setAttribute("role", "status");
-        }
-        banner.textContent = text;
-        banner.hidden = false;
-        clearTimeout(timer);
-        timer = setTimeout(function () { banner.hidden = true; }, 3000);
-      }
       function keep(doors) {
         P.profile.doors = doors; // kept in this browser with the registration, or alone if there is none (Marco, 2026-12-13)
         if (!P.scenario.setup) P.saveRegistration(Object.assign({}, P.registered || {}, { doors: doors.slice() }));
       }
       save.addEventListener("click", function () {
         const d = fav();
-        if (d) { keep(P.profile.doors.filter(function (x) { return x !== d; })); tell(TD.unsaved_banner); }
-        else { keep(P.profile.doors.concat([{ name: to.split(",")[0], place: to }])); tell(TD.saved_banner); }
+        if (d) { keep(P.profile.doors.filter(function (x) { return x !== d; })); tell(self, TD.unsaved_banner); }
+        else { keep(P.profile.doors.concat([{ name: to.split(",")[0], place: to }])); tell(self, TD.saved_banner); }
         label();
       });
 

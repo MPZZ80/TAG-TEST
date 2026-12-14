@@ -63,12 +63,8 @@
       paypal.appendChild(inline ? P.el("p", "", Y.paypal_note) : login);
       // With `inline`, the flow's own button ("Proceed") saves the card or logs in with PayPal (Marco, 2026-12-02).
       this.add = function () { (kinds.card.checked ? saveCard : login).click(); };
-      const status = this.appendChild(P.el("p", "notice"));
-      status.setAttribute("role", "status");
-      status.hidden = true;
+      // No notice "Added" (Marco, 2026-12-14): the flow goes on.
       function done(m) {
-        status.hidden = false;
-        status.textContent = P.fill(Y.added, { name: m.name });
         self.dispatchEvent(new CustomEvent("payment-add", { bubbles: true, detail: m }));
       }
       // Each field checked on Save (or Proceed): its error right under it, tied to it, gone when it is typed again.

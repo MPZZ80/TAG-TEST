@@ -4,8 +4,9 @@
  * Used by: SPEC-01, the Profile page (PG-21), first, under the anchor #saved (Marco, 2026-12-13: "al momento mettilo
  *   dentro il profilo")
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), their ways in `DATA.ways.search.ways`
- * Holds: one row per trip: its name, how often it is made and the next day, or "No day set" (saved with no day, or once
- *   on a day gone by); "Open", which opens the trip (save.html?trip=), and "Delete"; with ?saved=1, a banner "Trip saved";
+ * Holds: on Profile, the count only ("2 trips saved") and "Manage" (profile.html?show=trips, Marco, 2026-12-14); with the
+ *   attribute `list`, one row per trip: its name, how often it is made and the next day, or "No day set" (saved with no day, or once
+ *   on a day gone by); "Open", which opens the trip (save.html?trip=), and "Delete"; no banner;
  *   then History, the trips started and not saved (`Proto.history()`), each with "Open" (the way) and "Save"
  * Reacts to: "Delete", which takes the trip away (the focus to the title)
  */
@@ -18,12 +19,16 @@
       const self = this;
       this.id = "saved";
       const card = this.appendChild(P.el("section", "card profile-card"));
-      const h = card.appendChild(P.el("h2", "", TD.saved_trips));
-      h.tabIndex = -1;
-      if (P.params.get("saved")) {
-        const b = card.appendChild(P.el("p", "notice", TD.saved_banner_trip));
-        b.setAttribute("role", "status");
+      if (!this.hasAttribute("list")) {
+        const PF = P.T.profile, n = P.savedTrips().length;
+        const head = card.appendChild(P.el("div", "profile-head"));
+        head.appendChild(P.el("h2", "", TD.saved_trips));
+        head.appendChild(P.link("profile.html", PF.manage, { show: "trips" })).setAttribute("aria-label", PF.manage + ": " + TD.saved_trips);
+        card.appendChild(P.el("ul", "profile-values")).appendChild(P.el("li", n ? "" : "muted", !n ? PF.trips_none : n === 1 ? PF.trips_one : P.fill(PF.trips_many, { n: n })));
+        return;
       }
+      const h = card.appendChild(P.el("h2", "visually-hidden", TD.saved_trips)); // the page has the title already
+      h.tabIndex = -1;
       const list = card.appendChild(P.el("ul", "profile-values saved-list"));
       function draw() {
         list.textContent = "";

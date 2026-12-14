@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:50
+date: 2026-12-14 15:09
 method: synthesis
 status: draft
 grade: n/a
@@ -77,7 +77,7 @@ Shows every way of making a trip door to door, for a given day and time, side by
   - `<mode-picker>` (defined here): the three groups of `modes` as checkboxes, all on, each turned on or off at once, partly on ("2 of 3") when some means are left out; beside each, a filter button (sliders icon, named "Choose the means of <group>") that opens a modal with the group's means as checkboxes and "Done"; reads `modes`; sends the means left out. Used by `<way-search>` and the trip step of the set-up.
   - `<way-results>` (defined here): the ways found in three tabs, public transport first (rule 16), one row each (rule 12): total time large with the short price under it, departure – arrival, `<way-chain>`, `<way-strip>` on the time axis, "Best for you" with why, "Arrives after" or "Sold out", what was found in another service; the means left out leave their ways out, and the number left out is said; reads `ways.search`, `profile.own_rules.max_changes` once set up, the search; each row opens its Way detail; with the attribute `choose` (the set-up), each row is selected instead and sends "way-choose".
   - `<way-facts>` (defined here): on Way detail, what the compact row leaves out: departure, arrival at the door, total time, the full price (unknown when not known), what was found in another service, who runs it, how full (unknown when not known), when it brings the commuter back home at the end of the working day, its source.
-  - `<way-actions>` (defined here): on Way detail, "Take this way today" (asked first, with `<confirm-choice>`, said so and not kept) and "Save to your trips", which opens Save a trip (`save.html?way=&dest=`) with the way; nothing for a sold-out way.
+  - `<way-actions>` (defined here): on Way detail, "Take this way today" (asked first, with `<confirm-choice>`, not kept, and no notice after it: Marco, 2026-12-14) and "Save to your trips", which opens Save a trip (`save.html?way=&dest=`) with the way; nothing for a sold-out way.
   - `<way-chain>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in each row of `<way-results>`, above the strip (rule 12).
   - `<way-strip>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in each row of `<way-results>` under `<way-chain>`, placed on one long time axis from the earliest departure to the latest arrival (rule 10), scrolled sideways together with the axis and the other rows: it starts at the way's departure, after a dotted lead-in, and is as long as it takes, each segment as long as its leg, the waits in grey; the times of the axis, every half hour, are written above the rows.
   - `<confirm-choice>`: defined in the foundation; asks before a way becomes the trip of today.
