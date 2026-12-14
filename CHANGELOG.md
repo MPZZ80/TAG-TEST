@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:05
+
+- **Files:** `07_Test/test/session_01_notes.md`
+- **Change:** Task 4 notes added: only car alternatives, the same problem at every switch in an endless loop, and Marco's decision that the alternatives must not be car only; his words added verbatim to the original notes.
+- **Why:** Marco: "Aggiungi nelle mie note per il task 4".
+
 ## 2026-12-14 20:59
 
 - **Files:** `07_Test/test/Chiamata con Belluz, Camilla (Bip Red - Sketchin).docx` (removed from Git, kept on disk), `.gitignore`

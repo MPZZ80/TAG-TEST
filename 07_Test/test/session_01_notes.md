@@ -1,6 +1,6 @@
 ---
 source: Marco
-date: 2026-12-14 20:58
+date: 2026-12-14 21:05
 method: interview
 status: draft
 grade: n/a
@@ -27,9 +27,10 @@ Marco's notes from one session of the user test in [script.md](script.md), taken
 
 - The cancellation alert is too small. The tester says she is a user who does not read, so it needs to be more visible.
 
-## Task 4
+## Task 4: Choose another way
 
-- No notes.
+- The tester got only car ways as alternatives, and at every switch the same problem came back, in an endless loop.
+- Decision: the alternatives must not be car only. The app is built on public transport; the car is only a workaround and must not be the only alternative.
 
 ## Original notes (verbatim, Italian)
 
@@ -45,6 +46,10 @@ Marco's notes from one session of the user test in [script.md](script.md), taken
 > Task 3
 >
 > Il messaggio di cancellazione alert è troppo piccolo, dice di essere un utente che non legge e quindi dobbiamo è necessario più evidente
+>
+> Task 4
+>
+> praticamente a lei venivano solo alternative via auto e ad ogni swirchsi presentava lo stesso problema in un loop infinito. Facciamo in modo che non ci siano SOLO alternative via auto, la base dell'app è l'utilizzo dei mezzi pubblic, l'auto è solo un workaroundnon deve essere l'unica alternativa
 
 ## Connections
 
