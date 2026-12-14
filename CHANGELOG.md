@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 15:17
+
+- **Files:** `05_Prototype/components/saved-trips.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Saved trips list: the name, "From <start> to <destination>" under it, and "See more" with an eye on the right; no day and no Delete. A saved trip's page: no Save; "Start the trip" as the main button, then "Delete this trip", secondary in red with a bin; changes to it kept as they are made.
+- **Why:** Marco: a name chosen may not say where the trip goes; a saved trip cannot be saved again, so Delete takes the place of Save.
+- **Do not:** show Save on a trip already saved; put Delete or the day in the list of saved trips.
+
 ## 2026-12-14 15:13
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/app-bar.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`

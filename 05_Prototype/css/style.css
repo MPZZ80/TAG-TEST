@@ -1028,6 +1028,11 @@ trip-save trip-repeat { display: block; }
 .saved-trip > p { margin: 0; }
 .saved-name { font-weight: 600; }
 .saved-actions { display: flex; gap: var(--space-3); margin-top: var(--space-2); }
+.saved-row { display: flex; align-items: center; gap: var(--space-2); } /* the name and its trip on the left, "See more" on the right */
+.saved-text { flex: 1; min-width: 0; }
+/* Delete, a secondary button in red with a bin (Marco, 2026-12-14); red on white 4.8:1 (WCAG 1.4.3). */
+.button.button-danger { border-color: var(--colour-bad); color: var(--colour-bad); background: var(--colour-page); }
+.button-danger svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
 /* The works on the line under "Next trip" (Marco, 2026-12-13): a second line in the pill, its corners less round. */
 

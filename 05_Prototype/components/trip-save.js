@@ -13,7 +13,8 @@
  * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with
  *   its name or "To <destination>", and when it is made or no day; then back to the way it was saved from, with a banner
  *   "Trip saved" (way.html?way=&dest=&saved=1, Marco, 2026-12-14), or, for a trip saved, to the saved trips of Profile
- *   (profile.html?show=trips). A trip saved also has "Delete this trip" and "Start the trip" (today.html?live=&dest=, the live view)
+ *   (profile.html?show=trips). A trip saved has no Save: "Start the trip" (today.html?live=&dest=, the live view), then
+ *   "Delete this trip", red, with a bin; what is changed on it is kept at each change (Marco, 2026-12-14)
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -65,26 +66,33 @@
       this.appendChild(repeat);
       date.addEventListener("change", function () { if (date.value) repeat.start = date.value; });
       repeat.addEventListener("change", function () { if (repeat.value) date.value = repeat.value.start; }); // Start of Custom
-      // A trip saved is deleted from its own page, and started from it like a result (Marco, 2026-12-13).
+      function keep() {
+        const own = name.value.trim();
+        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
+        P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
+      }
+      const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
+      // A trip saved: "Start the trip" first, then "Delete this trip" in place of Save, red with a bin: it is saved already
+      // (Marco, 2026-12-14); what is changed on it is kept as it is changed.
       if (saved) {
-        const del = this.appendChild(P.el("button", "button-tertiary save-delete", TD.delete_this));
+        bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to })).className = "button";
+        const del = bar.appendChild(P.el("button", "button button-danger"));
         del.type = "button";
+        del.innerHTML = P.icon("delete");
+        del.appendChild(P.el("span", "", TD.delete_this));
         del.addEventListener("click", function () {
           P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
           location.href = P.href("profile.html", { show: "trips" });
         });
+        [name, date, repeat].forEach(function (f) { f.addEventListener("change", keep); });
+        return;
       }
-      const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
-      if (saved) bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to })).className = "button button-secondary";
       const save = bar.appendChild(P.el("button", "button", P.T.setup.save));
       save.type = "button";
       save.addEventListener("click", function () {
-        const own = name.value.trim();
-        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
-        P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
+        keep();
         // A way just saved: back to it, in place of this page in the history (Marco, 2026-12-14).
-        if (saved) location.href = P.href("profile.html", { show: "trips" });
-        else location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));
+        location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));
       });
     }
   }

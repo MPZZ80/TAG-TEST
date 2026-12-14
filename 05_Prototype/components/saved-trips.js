@@ -5,10 +5,11 @@
  *   dentro il profilo")
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), their ways in `DATA.ways.search.ways`
  * Holds: on Profile, the count only ("2 trips saved") and "Manage" (profile.html?show=trips, Marco, 2026-12-14); with the
- *   attribute `list`, one row per trip: its name, how often it is made and the next day, or "No day set" (saved with no day, or once
- *   on a day gone by); "Open", which opens the trip (save.html?trip=), and "Delete"; no banner;
+ *   attribute `list`, one row per trip: its name, "From <start> to <destination>" under it, and on the right "See more"
+ *   with an eye, which opens the trip (save.html?trip=); no day and no Delete there: it is deleted on its own page
+ *   (Marco, 2026-12-14); no banner;
  *   then History, the trips started and not saved (`Proto.history()`), each with "Open" (the way) and "Save"
- * Reacts to: "Delete", which takes the trip away (the focus to the title)
+ * Reacts to: "See more"
  */
 (function () {
   const P = Proto, TD = P.T.today;
@@ -35,22 +36,16 @@
         const trips = P.savedTrips();
         if (!trips.length) list.appendChild(P.el("li", "muted", TD.saved_none));
         trips.forEach(function (t) {
-          const li = list.appendChild(P.el("li", "saved-trip"));
-          li.appendChild(P.el("p", "saved-name", t.name));
-          // Once on a day gone by, the trip stays saved with no day (Marco, 2026-12-13).
-          const next = P.nextDay(t.repeat), gone = t.repeat && t.repeat.kind === "once" && !next;
-          li.appendChild(P.el("p", "meta", !t.repeat || gone ? TD.no_day : P.repeatText(t.repeat) + (next ? " · " + P.fill(TD.next_on, { day: P.dayName(next) }) : "")));
-          const row = li.appendChild(P.el("div", "saved-actions"));
-          const open = row.appendChild(P.link("save.html", TD.open_trip, { trip: t.id }));
+          // The name, then where it goes, as a name chosen may not say it (Marco, 2026-12-14); "See more" on the right.
+          const li = list.appendChild(P.el("li", "saved-trip saved-row"));
+          const text = li.appendChild(P.el("div", "saved-text"));
+          text.appendChild(P.el("p", "saved-name", t.name));
+          text.appendChild(P.el("p", "meta", P.fill(TD.from_to, { from: (t.from || P.T.place.position).split(",")[0], to: t.to.split(",")[0] })));
+          const open = li.appendChild(P.link("save.html", "", { trip: t.id }));
           open.classList.add("button", "button-small", "button-secondary");
-          const del = row.appendChild(P.el("button", "button-tertiary button-small", TD.delete_trip));
-          del.type = "button";
-          del.setAttribute("aria-label", TD.delete_trip + ": " + t.name);
-          del.addEventListener("click", function () {
-            P.saveTrips(P.savedTrips().filter(function (x) { return x.id !== t.id; }));
-            draw();
-            h.focus();
-          });
+          open.innerHTML = P.icon("eye");
+          open.appendChild(P.el("span", "", TD.see_more));
+          open.setAttribute("aria-label", TD.see_more + ": " + t.name);
         });
       }
       draw();

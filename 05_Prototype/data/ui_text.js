@@ -245,7 +245,7 @@ DATA.ui_text = {
     open_in: "Open in {service}",
     qr_label: "QR code of the ticket: {what}",
     saved_count: "Saved trips ({n})",
-    open_trip: "Open",
+    open_trip: "Open", see_more: "See more", from_to: "From {from} to {to}",
     delete_trip: "Delete",
     delete_this: "Delete this trip",
     next_on: "next {day}",
