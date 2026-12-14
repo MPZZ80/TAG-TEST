@@ -98,7 +98,7 @@
           }
           P.saveTrips(P.savedTrips().map(function (t) { return t.id === sw.id ? Object.assign(t, { switch: { day: iso, way: w.id } }) : t; }));
           location.href = P.href("save.html", { trip: sw.id, on: iso, from: "map" });
-        }, { yes: TD.switch_yes, no: TD.cancel_switch });
+        }, { yes: TD.switch_yes, no: TD.cancel_switch, yesRight: true });
       });
       return;
     }

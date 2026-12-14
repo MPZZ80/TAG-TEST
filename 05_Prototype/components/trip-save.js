@@ -96,7 +96,7 @@
             ask.ask(P.fill(TD.switch_back_q, { day: day }), P.fill(TD.switch_back_text, { trip: saved.name, day: day }), function () {
               P.saveTrips(P.savedTrips().map(function (t) { if (t.id === saved.id) delete t.switch; return t; }));
               location.replace(P.href("save.html", { trip: saved.id, on: on, from: P.params.get("from") || "" }));
-            }, { yes: TD.switch_back_yes, no: TD.cancel_switch });
+            }, { yes: TD.switch_back_yes, no: TD.cancel_switch, yesRight: true });
           });
         }
         return;

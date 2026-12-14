@@ -2,8 +2,8 @@
  * Component: <confirm-choice>
  * Defined in: SPEC-01 (Architecture)
  * Used by: SPEC-02 (choosing an alternative for a leg), SPEC-01 (the position at registration), and later SPEC-05, SPEC-10, SPEC-15
- * Reads: the title and text set with .ask(title, text, onYes, more); more, optional: {note, yes, no, onNo}, a line under
- *   the text, the words of the two buttons, and what "no" does
+ * Reads: the title and text set with .ask(title, text, onYes, more); more, optional: {note, yes, no, onNo, yesRight}, a
+ *   line under the text, the words of the two buttons, what "no" does, and "yes" on the right
  * Reacts to: yes (runs onYes), no (runs more.onNo, if any) and closing (nothing changes)
  */
 (function () {
@@ -29,9 +29,11 @@
       const no = P.el("button", "", more.no || T.common.no);
       no.type = "button";
       no.addEventListener("click", function () { d.close(); if (more.onNo) more.onNo(); });
-      d.appendChild(yes);
+      // more.yesRight: "no" on the left, "yes" on the right (Marco, 2026-12-14: the switch).
+      const order = more.yesRight ? [no, yes] : [yes, no];
+      d.appendChild(order[0]);
       d.appendChild(document.createTextNode(" "));
-      d.appendChild(no);
+      d.appendChild(order[1]);
       d.showModal();
     }
   }

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 19:11
+
+- **Files:** `05_Prototype/components/confirm-choice.js`, `way-drawer.js`, `trip-save.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** In the dialogs of the switch and of the switch back, Cancel on the left and Switch on the right (`<confirm-choice>` option `yesRight`).
+- **Why:** Marco: "nella modale per confermare lo switch metti switch a destra e cancel a sinistra".
+
 ## 2026-12-14 19:01
 
 - **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
