@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-11-21 18:19
+date: 2026-12-14 20:53
 method: generated
 status: draft
 grade: n/a
@@ -10,7 +10,7 @@ tags: [research, internal, synthesis]
 
 # Index
 
-One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/` and `04_Specifications/` folders, grouped by folder and ordered by the date in the metadata block, oldest first. Format: `filename — [tags · status · grade · confidence]`. The tags are in the order phase, origin (the activity: `desk`, `interview` or `internal`), type, topics; see section 8 of `00_Intro/Metadata/metadata_schema.md`. `unknown` means the field, or the whole metadata block, is missing.
+One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`, `04_Specifications/` and `07_Test/` folders, grouped by folder and ordered by the date in the metadata block, oldest first. Format: `filename — [tags · status · grade · confidence]`. The tags are in the order phase, origin (the activity: `desk`, `interview`, `survey` or `internal`), type, topics; see section 8 of `00_Intro/Metadata/metadata_schema.md`. `unknown` means the field, or the whole metadata block, is missing.
 
 ## 01_Research/01_Questions
 
@@ -861,3 +861,11 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 - OQ-37_legs-moving-on-without-position.md — [design, internal, questions, information · draft · n/a · n/a]
 - OQ-38_city-traffic-on-the-legs-in-a-city.md — [design, desk, questions, disruption, mode-choice, first-last-mile · draft · n/a · n/a]
 - OQ-39_own-or-shared-bike-and-scooter.md — [design, desk, questions, mode-choice, first-last-mile · draft · n/a · n/a]
+
+## 07_Test/test
+- Test-belluz.md — [design, interview, notes, planning, disruption · draft · n/a · low]
+- script.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
+- script_it.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
+
+## 07_Test/test/agent
+- log.md — [unknown · unknown · unknown · unknown]

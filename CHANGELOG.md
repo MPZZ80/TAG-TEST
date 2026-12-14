@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 20:53
+
+- **Files:** `07_Test/test/script.md`, `07_Test/test/script_it.md`, `07_Test/test/Test-belluz.md`, `07_Test/test/Test-belluz.txt` (removed), `07_Test/README.md`, `07_Test/test/README.md`, `07_Test/test/agent/README.md`, `Index.md`, `AGENTS.md`
+- **Change:** File created: the user test script (`script.md`, created 19:09, link to the test prototype added 19:20) and its Italian version (`script_it.md`, 19:35). Marco's session notes converted from `Test-belluz.txt` to `Test-belluz.md`: metadata block, English translation, the Italian original kept verbatim; the .txt removed. READMEs created for `07_Test/`, `test/` and `agent/`. `Index.md` lists the files of `07_Test/`; `AGENTS.md` widens the Index to `07_Test/`, adds the folder to the layout table and records instruction 70. The scripts link to each other and to the notes.
+- **Why:** Marco asked for a user test script in `07_Test/test/script.md`, then "inserisci il link dentro allo script", "fai una versione dello script in italiano in un altro file", "aggiorna Index, CHANGELOG e README" and "trasforma questo file in md"; the Index, CHANGELOG and READMEs had been left out at first because he asked to change only the script.
+
 ## 2026-12-14 20:31
 
 - **Files:** `07_Test/test/agent/log.md`, `07_Test/test/agent/screenshots/`

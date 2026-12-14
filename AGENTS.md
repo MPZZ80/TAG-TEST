@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-14 14:29
+date: 2026-12-14 20:53
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -16,7 +16,7 @@ Repository layout:
 
 | Location | What it holds |
 | --- | --- |
-| Repository root | Only the files that tools or conventions expect there: `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `.mcp.json` (the MCP servers of the project, such as Figma), and `Index.md`, the list of the files in `01_Research/`, `02_Analysis/`, `03_Ideation/` and `04_Specifications/` with their tags (see "Index" below) |
+| Repository root | Only the files that tools or conventions expect there: `AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `.mcp.json` (the MCP servers of the project, such as Figma), and `Index.md`, the list of the files in `01_Research/`, `02_Analysis/`, `03_Ideation/`, `04_Specifications/` and `07_Test/` with their tags (see "Index" below) |
 | `00_Intro/` | The project brief and the metadata schema |
 | `00_Intro/Brief/` | The project brief |
 | `00_Intro/Metadata/` | The metadata schema: the block every file starts with and its allowed values |
@@ -36,12 +36,13 @@ Repository layout:
 | `03_Ideation/_old/` | The first round of ideation, archived when the process was restarted |
 | `04_Specifications/` | The instructions for writing the specifications from the user stories, and the specifications themselves: the overview, the foundation (architecture, information architecture, start page, initial set-up) and one file per behaviour, with the open questions in `01_Open_Questions/` |
 | `05_Prototype/` | The frontend-only prototype: its instructions in `instructions/Prototype_Instructions.md`, the mock datasets in `data/`, the screens in `html/`, their scripts in `js/`, the web components in `components/`, the style and the assets; `archive/` keeps the pages and components taken out, for later |
+| `07_Test/` | The user tests of the prototype: one folder per test, with the moderator's script (and its translations), the notes of each session and the logs of agents run as testers |
 
 Put a new document in the folder it belongs to, not in the root. Create a new folder only when a document fits none of these.
 
 ### Index
 
-`Index.md` in the repository root has one line for every Markdown file in the `01_Research/`, `02_Analysis/`, `03_Ideation/` and `04_Specifications/` folders and their subfolders. Files outside them are not listed, and neither are the `README.md` files, the interview transcripts and the lists of sources (`*_candidates.md`, `*_to_obtain.md`). It exists so that an agent can connect and find things quickly without searching the whole repository.
+`Index.md` in the repository root has one line for every Markdown file in the `01_Research/`, `02_Analysis/`, `03_Ideation/`, `04_Specifications/` and `07_Test/` folders and their subfolders. Files outside them are not listed, and neither are the `README.md` files, the interview transcripts and the lists of sources (`*_candidates.md`, `*_to_obtain.md`). It exists so that an agent can connect and find things quickly without searching the whole repository.
 
 - **Format of a line, exactly:** `- filename — [tags · status · grade · confidence]`. The tags include the activity (`desk`, `interview`, `survey` or `internal`).
 - **One line per file.** No summaries, no commentary, no interpretation.
@@ -165,6 +166,7 @@ This section is the running list of the standing instructions Marco gives during
 | 67 | 2026-12-13 | While the prototype is tested, remember what the commuter chooses from one screen to the next: the steps of the registration as they are filled, the favourite addresses and the trips saved (also the history and the bookings), kept in the browser; start again from nothing only on entering the scenario Registration, not at each page. Updates 61. Details in `04_Specifications/SPEC-01_foundation.md` (Account and first opening, Data). | Not stated |
 | 68 | 2026-12-13 | Show the focus ring only when the keyboard is used: not after a tap or a click, on fields too. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
 | 69 | 2026-12-14 | After every change, commit and push to GitHub, so that the prototype on GitHub Pages is always up to date. Replaces 49. Commit messages as in 56. | So that the prototype on GitHub Pages updates without Marco pushing from his PC |
+| 70 | 2026-12-14 | List the Markdown files of `07_Test/` in `Index.md` too, as those of the research, analysis, ideation and specifications folders. Details under "Index" above. | Not stated; Marco asked to update the Index for the test files |
 
 ### Language
 
