@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 14:40
+
+- **Files:** `05_Prototype/components/tab-bar.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The tab of the section already open does nothing also on the pages reached from it (Trips on a way opened from the results); the link of Trips back to the results (`?dest=`) removed.
+- **Why:** Marco: if he taps Trips while already in Trips, nothing must happen; the results are reached with "Back to results".
+- **Do not:** make Trips in the bottom bar go back to the results.
+
 ## 2026-12-14 14:38
 
 - **Files:** `05_Prototype/components/tab-bar.js`, `04_Specifications/SPEC-01_foundation.md`
