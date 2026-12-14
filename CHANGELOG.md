@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:29
+
+- **Files:** `05_Prototype/js/profile.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Profile has "← Back" to the page it was opened from; Saved trips (the list) has no dark line under its title, as Profile.
+- **Why:** Marco: "quando sono dentro profile, mettiamo un back per tornare dovunque ero"; "l'intestazione di save trips … come quella di your data, cioè senza filetti".
+
 ## 2026-12-14 18:25
 
 - **Files:** `05_Prototype/components/trip-save.js`, `04_Specifications/SPEC-01_foundation.md`

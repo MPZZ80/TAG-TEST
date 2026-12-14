@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 18:25
+date: 2026-12-14 18:29
 method: synthesis
 status: draft
 grade: n/a
@@ -229,7 +229,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-18 | **Ways found** | The ways found by a search, one compact row each, the best for the commuter first | "Search" on Ways; "Search" on Today when nothing is set up | [SPEC-08](SPEC-08_every-way-door-to-door.md) the whole page (Marco, 2026-11-29) |
 | PG-19 | **Splash** | The logo, the payoff, and "Create an account" or "Log in" | Opening the product, every time | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
 | PG-20 | **Log in or register** | Log in, or create an account and add a payment method; not shown again once logged in, except one step at a time to change it from Profile | "Create an account" or "Log in" on the splash; "Change" on a card of Profile (that step) | [SPEC-01](SPEC-01_foundation.md) (Account and first opening) |
-| PG-21 | **Profile** | Everything entered at registration, and the saved trips (a count, "Manage" for the list): your data, means of transport, favourite addresses, own rules, notifications, position, payment method, PIN, each managed on its screen of the registration (PG-20); own rules shown, not changed (no set-up, 2026-12-14) | The profile icon at the top right of every page (Marco, 2026-11-30) | [SPEC-01](SPEC-01_foundation.md) (`<profile-summary>`) |
+| PG-21 | **Profile** | "← Back" above the title, to the page it was opened from (Trips if not known), and no dark line under the title, nor under Saved trips (Marco, 2026-12-14). Everything entered at registration, and the saved trips (a count, "Manage" for the list): your data, means of transport, favourite addresses, own rules, notifications, position, payment method, PIN, each managed on its screen of the registration (PG-20); own rules shown, not changed (no set-up, 2026-12-14) | The profile icon at the top right of every page (Marco, 2026-11-30) | [SPEC-01](SPEC-01_foundation.md) (`<profile-summary>`) |
 | PG-22 | **Edit trip** | One trip: its name, its way and how often it is made, changed in one place; deleting it at the bottom, asked first | "Edit" by the name of a trip on Trips | [SPEC-17](SPEC-17_trips.md) the whole page |
 | PG-23 | **Save a trip** | One way kept among the commuter's trips, with a name if wanted and, if wanted, a day or a repeat; the same page opens a trip saved, to plan, start or delete it (Marco, 2026-12-13) | "Save to your trips" on Way detail; "Open" by a saved trip in Profile; "Next trip" on Today | [SPEC-01](SPEC-01_foundation.md) (`<trip-save>`) |
 | PG-24 | **Book a trip** | One way booked, leg by leg, with its estimated prices and one payment; then booked, its tickets in Tickets (Marco, 2026-12-13) | "Book for <price>" on Way detail opened from Today | [SPEC-01](SPEC-01_foundation.md) (`<trip-book>`) |
