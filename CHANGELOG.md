@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 14:38
+
+- **Files:** `05_Prototype/components/tab-bar.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The tab of the section already open no longer reloads the page (the tap does nothing), so a search on Trips is kept; Trips from a way opened from the results goes back to those results (`?dest=`).
+- **Why:** Marco: on Trips, while searching, tapping Trips in the bottom bar refreshed the page.
+
 ## 2026-12-14 14:29
 
 - **Files:** `AGENTS.md`
