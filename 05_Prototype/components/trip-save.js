@@ -8,7 +8,7 @@
  *   `trip` (`Proto.savedTrips()`); holds <way-list> with `way` (the card of the way, as in the results) and <repeat-pick>
  * With `on` (a day) and a trip saved: the trip of that day (Marco, 2026-12-14): title, From and To, the card of its way
  *   that day (the one switched to, if any), a yellow triangle by each leg with a problem and, under the card, what it is
- *   ("High-speed 9707 late 18 min"); the legs one after the other (<way-legs>), "Search for alternatives" by the leg with
+ *   ("High-speed 9707 late 18 min"); switched for that day, "Switch back to original trip"; the legs one after the other (<way-legs>), "Search for alternatives" by the leg with
  *   the problem (today.html?dest=&exclude=&switch=); "Start the trip", not when a leg is cancelled. No name, date or repeat
  * Holds: "← Back to trip" (for a trip saved, "← Back to Saved trips", or "← Back" to the map when opened from Next trip) and the profile icon on one row at the top, no band (Marco,
  *   2026-12-13); the title; From (the start typed, or "Your position") and To (Marco, 2026-12-14); the card of the way; a
@@ -70,7 +70,8 @@
           li.insertAdjacentHTML("afterbegin", P.icon("alert"));
           li.appendChild(P.el("span", "", l.problem.text));
         });
-        if (saved.switch && saved.switch.day === on) this.appendChild(P.el("p", "meta", P.fill(TD.switched, { day: P.dayName(new Date(on + "T12:00:00")) })));
+        const switched = saved.switch && saved.switch.day === on;
+        if (switched) this.appendChild(P.el("p", "meta", P.fill(TD.switched, { day: P.dayName(new Date(on + "T12:00:00")) })));
         const legs = document.createElement("way-legs");
         legs.way = w;
         legs.alternatives = { dest: to, exclude: id, switch: saved.id };
@@ -78,6 +79,16 @@
         if (!problems.some(function (l) { return l.problem.state === "cancelled"; })) {
           const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
           bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {}))).className = "button";
+        }
+        // Switched for that day: back to the way saved, the switch undone (Marco, 2026-12-14).
+        if (switched) {
+          const box = this.querySelector(".save-bar") || this.appendChild(P.el("div", "actions actions-stack save-bar"));
+          const undo = box.appendChild(P.el("button", "button button-secondary", TD.switch_back));
+          undo.type = "button";
+          undo.addEventListener("click", function () {
+            P.saveTrips(P.savedTrips().map(function (t) { if (t.id === saved.id) delete t.switch; return t; }));
+            location.replace(P.href("save.html", { trip: saved.id, on: on, from: P.params.get("from") || "" }));
+          });
         }
         return;
       }

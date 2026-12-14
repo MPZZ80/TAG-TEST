@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:05
+
+- **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Switch to this for <day>" asks first in a dialog; the trip of a day switched to another way has "Switch back to original trip", which undoes the switch.
+- **Why:** Marco: ask for confirmation before switching, and a way to undo the switch.
+
 ## 2026-12-14 17:03
 
 - **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/way-legs.js`, `05_Prototype/components/way-list.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/js/common.js`, `05_Prototype/js/save.js`, `05_Prototype/html/save.html`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

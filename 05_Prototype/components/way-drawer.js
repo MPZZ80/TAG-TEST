@@ -82,9 +82,14 @@
       const iso = swDay.toISOString().slice(0, 10);
       const b = ctas.appendChild(P.el("button", "button", P.fill(TD.switch_today, { day: P.dayName(swDay) })));
       b.type = "button";
+      // Asked first, in a dialog (Marco, 2026-12-14).
+      const ask = self.appendChild(document.createElement("confirm-choice"));
       b.addEventListener("click", function () {
-        P.saveTrips(P.savedTrips().map(function (t) { return t.id === sw.id ? Object.assign(t, { switch: { day: iso, way: w.id } }) : t; }));
-        location.href = P.href("save.html", { trip: sw.id, on: iso, from: "map" });
+        const day = P.dayName(swDay);
+        ask.ask(P.fill(TD.switch_q, { day: day }), P.fill(TD.switch_text, { trip: sw.name, day: day }), function () {
+          P.saveTrips(P.savedTrips().map(function (t) { return t.id === sw.id ? Object.assign(t, { switch: { day: iso, way: w.id } }) : t; }));
+          location.href = P.href("save.html", { trip: sw.id, on: iso, from: "map" });
+        }, { yes: TD.switch_yes, no: TD.cancel_switch });
       });
       return;
     }
