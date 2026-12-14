@@ -45,7 +45,14 @@
       // The best first: not sold out, not the car the whole way, the shortest; then the others by length; sold out last.
       const found = P.realSearch() ? P.results() : null; // the real ways of the last search, outside the data scenarios
       const exclude = P.params.get("exclude"); // the way being replaced, in the search of alternatives (Marco, 2026-12-14)
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
+      // Nor any way that rides the leg cancelled on it: the same run, or the same service at the same time (Marco,
+      // 2026-12-14: bus 56 cancelled, then offered again among the alternatives).
+      const was = exclude && DATA.ways.search.ways.find(function (w) { return w.id === exclude; });
+      const gone = was ? was.legs.filter(function (l, i) { const p = P.legProblem(l, i, was.legs); return p && p.state === "cancelled"; }) : [];
+      function rides(w) {
+        return w.legs.some(function (l) { return gone.some(function (g) { return (g.run && l.run === g.run) || (l.mode === g.mode && l.text === g.text && !!g.dep && l.dep === g.dep); }); });
+      }
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && !rides(w) && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;

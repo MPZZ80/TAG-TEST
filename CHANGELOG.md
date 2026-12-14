@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:14
+
+- **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The search of alternatives leaves out every way that rides the cancelled leg (same run, or same service at the same departure), not only the way replaced.
+- **Why:** Marco: bus 56 was cancelled and then offered among the alternatives; "se una leg viene cancellata, fa in modo di non propormela nei risultati delle alternative".
+
 ## 2026-12-14 18:09
 
 - **Files:** `05_Prototype/components/way-drawer.js`, `04_Specifications/SPEC-01_foundation.md`
