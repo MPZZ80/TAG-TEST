@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:43
+
+- **Files:** `05_Prototype/components/next-trip.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The previous change reversed: the pill shows "Next trip · <day> · <name>" again, the first trip coming, and opens that trip (`save.html?trip=`); with no trip planned it shows nothing ("Saved trips (n)" removed).
+- **Why:** Marco: he wants the next trip and, tapping it, the card of that one trip with its bus and train, not the results of a search; all the saved trips are in Profile. The previous request had been misread as replacing it with "Saved trips".
+- **Do not:** show "Saved trips (n)" in the pill.
+
 ## 2026-12-14 16:39
 
 - **Files:** `05_Prototype/components/next-trip.js`, `04_Specifications/SPEC-01_foundation.md`
