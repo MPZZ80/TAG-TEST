@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:52
+
+- **Files:** `05_Prototype/components/update-banner.js` (created), `05_Prototype/test_prototype/sw.js`, `version.json`, `alerts.html` (created), `05_Prototype/test_prototype/test.js`, `index.html`, `README.md`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Test prototype: tab bar with Trips and Alerts; the map page as tall as the phone's screen (profile, search, position always in sight); the app opens on the start page once registered; a banner "The app has been updated." with "Update" when a new version is out, keeping what was entered.
+- **Why:** Marco, testing on the phone: "vorrei vedere notification comunque in basso", "facciamo sticky anche … search destination e il bottone per pinpointare", "il profilo deve essere accessibile"; "quando c'è un upgrade del codice … un banner … così non devo rifare tutto dall'inizio".
+
 ## 2026-12-14 17:45
 
 - **Files:** `05_Prototype/components/install-app.js` (created), `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `05_Prototype/test_prototype/test.js`, `05_Prototype/test_prototype/splash.html`, `05_Prototype/test_prototype/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`

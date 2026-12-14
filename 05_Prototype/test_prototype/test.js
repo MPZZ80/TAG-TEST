@@ -19,4 +19,15 @@
       return own.apply(this, args);
     };
   });
+  // A new version: the banner with "Update" on every page, and the service worker that loads the new files (Marco,
+  // 2026-12-14). Not from a file on the computer, where neither works.
+  if (location.protocol !== "file:") {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+  const here = document.currentScript.src;
+  document.addEventListener("DOMContentLoaded", function () {
+    const s = document.head.appendChild(document.createElement("script"));
+    s.src = new URL("../components/update-banner.js", here).href;
+    document.body.appendChild(document.createElement("update-banner"));
+  });
 })();

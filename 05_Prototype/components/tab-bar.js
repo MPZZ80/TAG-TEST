@@ -20,8 +20,8 @@
       const nav = this.appendChild(P.el("nav", "tab-bar"));
       nav.setAttribute("aria-label", T.common.sections);
       const ul = nav.appendChild(P.el("ul"));
-      // The test has only Trips: the map with the search (Marco, 2026-12-14); the profile from its icon.
-      T.nav.filter(function (n) { return !P.test || n.file === "today.html"; }).forEach(function (n) {
+      // The test has Trips and Alerts, nothing to buy (Marco, 2026-12-14); the profile from its icon.
+      T.nav.filter(function (n) { return !P.test || n.file !== "tickets.html"; }).forEach(function (n) {
         const a = P.link(n.file, "");
         a.innerHTML = P.icon(ICONS[n.file]);
         a.appendChild(P.el("span", "", (!P.travelDay && n.label_off) || n.label));

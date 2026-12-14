@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Entry of the test prototype (Marco, 2026-12-14): it forgets what an earlier tester entered, then opens the splash. -->
+<!-- Entry of the test prototype (Marco, 2026-12-14): the start page once registered; otherwise, or with ?reset, a clean start on the splash. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -12,11 +12,15 @@
   <meta name="apple-mobile-web-app-title" content="Commute">
   <title>Commute · test</title>
   <script>
-    // The keys of the test only ("test:"), in both storages; the main prototype keeps its own.
-    [localStorage, sessionStorage].forEach(function (s) {
-      Object.keys(s).filter(function (k) { return k.indexOf("test:") === 0; }).forEach(function (k) { s.removeItem(k); });
-    });
-    location.replace("splash.html?scenario=registration");
+    // Registered already: the app opens where the registration ends, nothing entered again (Marco, 2026-12-14).
+    // Otherwise, or with ?reset, what an earlier tester entered is forgotten (the test: keys only) and the splash opens.
+    if (localStorage.getItem("test:commute.registration") && !/[?&]reset/.test(location.search)) location.replace("today.html?scenario=none");
+    else {
+      [localStorage, sessionStorage].forEach(function (s) {
+        Object.keys(s).filter(function (k) { return k.indexOf("test:") === 0; }).forEach(function (k) { s.removeItem(k); });
+      });
+      location.replace("splash.html?scenario=registration");
+    }
   </script>
 </head>
 <body></body>

@@ -32,6 +32,7 @@ The web components of the prototype, one file per component, named after its tag
 | `map-base.js` | `MapBase`, a helper (not a component): the grey background of the maps, from `data/map_features.js` | SPEC-02 | `<leg-map>`, `<route-map>` |
 | `run-stops.js` | `<run-stops>`: the stops of a run, with planned and expected times | SPEC-02 | SPEC-02 |
 | `route-map.js` | `<route-map>`: a sketch of a route from approximate points: an alternative, or a whole way on Way detail | SPEC-02 | SPEC-02, SPEC-09 |
+| `update-banner.js` | `<update-banner>`: in the test prototype, a banner "The app has been updated." with "Update" when `test_prototype/version.json` changes; what was entered stays | SPEC-01 | SPEC-01 (every page of the test prototype, placed by `test.js`) |
 | `install-app.js` | `<install-app>`: on a phone, in the browser, a dialog that asks at once to install the test as an app ("Install" on Chrome for Android; on the iPhone, how to add it to the home screen), not shown once installed | SPEC-01 | SPEC-01 (the splash of the test prototype) |
 | `confirm-choice.js` | `<confirm-choice>`: asks yes or no in a dialog before anything changes; the words of the buttons can be given | SPEC-01 | SPEC-01 (position at registration), SPEC-02, later SPEC-05, SPEC-10, SPEC-15 |
 | `trip-card.js` | `<trip-card>`: one trip door to door, its legs as a `<way-chain>`, leading to its runs | SPEC-01 | SPEC-02, SPEC-17 |

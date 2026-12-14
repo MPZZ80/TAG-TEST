@@ -1125,3 +1125,11 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .repeat-on .field-error[hidden] { display: none; }
 .live-alert { position: absolute; z-index: 7; top: calc(var(--top) + var(--target) + var(--space-2)); left: var(--space-3); right: var(--space-3); width: fit-content; } /* under Back (Marco, 2026-12-14) */
 a.next-trip.live-alert, a.next-trip.live-alert:hover { text-decoration: none; }
+/* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
+   search and the button back to the position always over the tab bar (Marco, 2026-12-14). */
+body:has(> main.home) { height: 100vh; height: 100dvh; overflow: hidden; }
+body > main.home { flex: 1 1 auto; min-height: 0; }
+/* The test prototype: a new version is out (<update-banner>, Marco, 2026-12-14). */
+.update-banner { position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + var(--space-2)); left: var(--space-3); right: var(--space-3); display: flex; align-items: center; gap: var(--space-3); max-width: 30rem; margin: 0 auto; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border-radius: 1rem; background: #1c1c1e; color: #ffffff; font-weight: 600; }
+.update-banner p { flex: 1; margin: 0; }
+.update-banner .button { flex: none; background: #ffffff; color: #000000; }
