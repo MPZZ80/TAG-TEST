@@ -34,7 +34,12 @@
     function alertPill() {
       if (main.querySelector(".live-alert")) return;
       const problem = live.legs.map(P.legProblem).filter(Boolean)[0];
-      if (!problem) return;
+      const ok = main.querySelector(".live-ok");
+      if (!problem) { // no problem: "On time" in its place (Marco, 2026-12-14)
+        if (!ok) main.appendChild(P.onTimeBadge()).classList.add("live-ok");
+        return;
+      }
+      if (ok) ok.remove();
       const a = main.appendChild(P.link("save.html", "", { trip: "active", on: DATA.clock.iso }));
       a.classList.add("next-trip", "next-alert", "live-alert");
       const row = a.appendChild(P.el("span", "next-head"));

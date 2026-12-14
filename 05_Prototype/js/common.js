@@ -745,6 +745,13 @@
     } else saveTrips(savedTrips().map(function (t) { return t.id === trip ? Object.assign(t, { switch: { day: day, way: c.id } }) : t; }));
     return href("save.html", { trip: trip, on: day, from: trip === "active" ? "" : "map" });
   }
+  // "On time", a badge with a green dot under the pill of a trip with no problem (Marco, 2026-12-14).
+  function onTimeBadge() {
+    const b = el("span", "next-trip next-ok");
+    b.appendChild(el("span", "ok-dot")).setAttribute("aria-hidden", "true");
+    b.appendChild(el("span", "", T.today.on_time));
+    return b;
+  }
   // The button "Take the next <bus>" by leg k of way w, asked first in a dialog, then the trip of that day with the new
   // times (Marco, 2026-12-14). `ask` is a <confirm-choice> on the page.
   function takeNextButton(w, k, trip, day, ask) {
@@ -802,7 +809,7 @@
   }
   scheduleProblem();
 
-  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, lookup: lookup, lookedUp: lookedUp, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, onTimeBadge: onTimeBadge, lookup: lookup, lookedUp: lookedUp, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

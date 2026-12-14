@@ -1154,3 +1154,8 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 .live-more summary .more-alert { width: 1.125rem; height: 1.125rem; margin-right: 0.3em; vertical-align: -0.2em; fill: #b26a00; }
 .live-problem { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
 .live-problem p { flex: 1 0 100%; margin: 0; font-weight: 600; }
+/* "On time": a badge with a green dot, under the pill of a trip with no problem (Marco, 2026-12-14). */
+.next-ok { flex-direction: row; align-items: center; gap: var(--space-1); }
+.next-ok::after { content: none; } /* not a link: no touch area */
+.ok-dot { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #1e8e3e; }
+.live-ok { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); }

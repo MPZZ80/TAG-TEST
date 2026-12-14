@@ -37,7 +37,7 @@
           const r = alert.appendChild(P.el("span", "next-head"));
           r.insertAdjacentHTML("afterbegin", P.icon("alert"));
           r.appendChild(P.el("span", "", problem.text));
-        }
+        } else this.appendChild(P.onTimeBadge()); // no problem: "On time" (Marco, 2026-12-14)
         return;
       }
       const trips = P.savedTrips();
@@ -68,7 +68,7 @@
         const row = alert.appendChild(P.el("span", "next-head"));
         row.insertAdjacentHTML("afterbegin", P.icon("alert"));
         row.appendChild(P.el("span", "", problems.map(function (x) { return x.text; }).join(" · ")));
-      }
+      } else this.appendChild(P.onTimeBadge()); // no problem: "On time" (Marco, 2026-12-14)
     }
   }
 
