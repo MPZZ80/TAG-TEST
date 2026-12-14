@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:37
+
+- **Files:** `07_Test/02_report/01_report.md`
+- **Change:** The video of the screen sharing added as a third source of evidence, by minute. New findings: the same broken car offered as its own alternative (#2), the switch lost on changing the time, which made the loop (#3), the trip saved with "Does not repeat" (#8). Rewritten: the car-only ways, now with their cause, the means ticked at registration without the local bus (#1); the stuck app, now the loop and the registration again (#9); what the tester closed twice, "More details" with the alert and "Search for alternatives" (#10). "Recent" places and the date become BOTH. Findings renumbered (24); Task 1 of the human now FAIL; the idea of the loop now CONFIRMED; the lists updated. The tester used a computer, not a phone.
+- **Why:** Marco: "sì, aggiorna il report con il video".
+
 ## 2026-12-14 21:26
 
 - **Files:** `.gitignore`, `07_Test/01_test/01_Human/README.md`
