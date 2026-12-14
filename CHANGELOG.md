@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:51
+
+- **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The works warning under Next trip only in the scenario Late. A saved trip opened from Next trip has "← Back" to the map (kept through Start the trip and its "Back to trip details"); opened from Profile, "← Back to Saved trips".
+- **Why:** Marco: no alert in On time, the alert in Late; Back must return to where the trip was opened from, the map or the saved trips.
+
 ## 2026-12-14 16:44
 
 - **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`

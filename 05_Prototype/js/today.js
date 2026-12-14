@@ -21,7 +21,7 @@
     // Back to where the trip was started (Marco, 2026-12-14): the trip saved or the way it was started from ("Back to
     // trip details"), otherwise the search ("Back to search", from the pill of the trip in progress).
     const from = P.params.get("from"), dest = P.params.get("dest") || "";
-    const back = main.appendChild(from === "trip" ? P.link("save.html", TD.back_details, { trip: P.params.get("trip") })
+    const back = main.appendChild(from === "trip" ? P.link("save.html", TD.back_details, Object.assign({ trip: P.params.get("trip") }, P.params.get("via") === "map" ? { from: "map" } : {}))
       : from === "way" ? P.link("way.html", TD.back_details, { way: live.id, dest: dest }) : P.link("today.html", TD.back_search));
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");

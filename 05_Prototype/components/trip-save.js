@@ -6,7 +6,7 @@
  *   opened from the saved trips)
  * Reads: the way in the attribute `way` (an id of `DATA.ways.search.ways`) and the destination in `to`, or a trip saved in
  *   `trip` (`Proto.savedTrips()`); holds <way-list> with `way` (the card of the way, as in the results) and <repeat-pick>
- * Holds: "← Back to trip" (or to Profile, for a trip saved) and the profile icon on one row at the top, no band (Marco,
+ * Holds: "← Back to trip" (for a trip saved, "← Back to Saved trips", or "← Back" to the map when opened from Next trip) and the profile icon on one row at the top, no band (Marco,
  *   2026-12-13); the title; From (the start typed, or "Your position") and To (Marco, 2026-12-14); the card of the way; a
  *   name, if the commuter wants one; "Repeat", "Does not repeat ⌄" to start, as in a calendar app (<repeat-pick>); "Save" at the
  *   bottom, no Skip, no other step. Nothing has to be filled: a trip can be saved as it is, with no name and no day
@@ -29,7 +29,9 @@
       const w = DATA.ways.search.ways.find(function (x) { return x.id === id; });
       if (!w) return;
       const top = this.appendChild(P.el("div", "save-top"));
-      const back = top.appendChild(saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
+      // A trip saved goes back to where it was opened from: the map ("Back", from Next trip) or the saved trips (Marco, 2026-12-14).
+      const map = saved && P.params.get("from") === "map";
+      const back = top.appendChild(map ? P.link("today.html", P.T.setup.back) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
       back.classList.add("back");
       back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       const me = top.appendChild(P.link("profile.html", ""));
@@ -85,7 +87,7 @@
         // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
         const next = P.nextDay(saved.repeat);
         if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
-        const go = bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "trip", trip: saved.id }));
+        const go = bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {})));
         go.className = "button";
         // From the start it was saved with, not from where the commuter is now (Marco, 2026-12-14).
         go.addEventListener("click", function () { if (saved.from && saved.from !== P.T.place.position) { P.rememberPlace(saved.from, saved.from_at); P.setStart(saved.from); } });
