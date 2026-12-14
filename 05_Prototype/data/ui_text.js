@@ -433,7 +433,7 @@ DATA.ui_text = {
     login: "Log in"
   },
   // The test prototype: a new version is out (Marco, 2026-12-14).
-  update: { text: "The app has been updated.", button: "Update" },
+  update: { text: "The app has been updated.", button: "Update", search: "Search for updates", updating: "Updating…", version: "Version {v}" },
   // The test prototype, in the browser of a phone: install it as an app (Marco, 2026-12-14).
   install: {
     title: "Install the app",

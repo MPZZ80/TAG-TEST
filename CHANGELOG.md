@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:06
+
+- **Files:** `05_Prototype/components/update-banner.js`, `05_Prototype/components/README.md`, `05_Prototype/test_prototype/test.js`, `05_Prototype/test_prototype/README.md`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Test prototype: "Search for updates" and the version at the bottom of Profile (`<update-check>`); it and "Update" of the banner now ask the server again for every file of the test before loading the page again.
+- **Why:** Marco: reloading the page on the phone did not update it; "inserisci dentro il profilo un bottone che si chiama Search for Updates, che triggera questo update".
+
 ## 2026-12-14 18:02
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/profile.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

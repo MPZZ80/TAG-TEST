@@ -29,5 +29,10 @@
     const s = document.head.appendChild(document.createElement("script"));
     s.src = new URL("../components/update-banner.js", here).href;
     document.body.appendChild(document.createElement("update-banner"));
+    // Profile: "Search for updates" at the bottom (Marco, 2026-12-14).
+    if (/\/profile\.html$/.test(location.pathname) && !/[?&]show=/.test(location.search)) s.addEventListener("load", function () {
+      const main = document.querySelector("main");
+      if (main) main.appendChild(document.createElement("update-check"));
+    });
   });
 })();
