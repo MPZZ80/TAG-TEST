@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 18:06
+date: 2026-12-14 18:21
 method: synthesis
 status: draft
 grade: n/a
@@ -90,6 +90,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<fact-line>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-12](SPEC-12_compensation-from-the-trip.md), [SPEC-13](SPEC-13_the-station-ahead.md) |
 | `<run-card>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-07](SPEC-07_the-connection-ahead.md) |
 | `<usual-delay>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-09](SPEC-09_times-that-can-be-kept.md) |
+| `<trip-notices>` | [SPEC-01](SPEC-01_foundation.md) | SPEC-01 (Notifications of the test prototype only) |
 | `<update-check>` | [SPEC-01](SPEC-01_foundation.md) | SPEC-01 (Profile of the test prototype only) |
 | `<update-banner>` | [SPEC-01](SPEC-01_foundation.md) | SPEC-01 (the test prototype only) |
 | `<install-app>` | [SPEC-01](SPEC-01_foundation.md) | SPEC-01 (the test prototype only) |

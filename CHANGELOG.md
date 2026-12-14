@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:21
+
+- **Files:** `05_Prototype/components/trip-notices.js` (created), `05_Prototype/components/tab-bar.js`, `trip-live.js`, `trip-save.js`, `way-legs.js`, `05_Prototype/components/README.md`, `05_Prototype/js/alerts.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/test_prototype/alerts.html`, `README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Test prototype: when a leg is cancelled, a red dot on the Notifications bell; Notifications lists "On your trip to <destination>" with the leg cancelled, opening the trip of today scrolled to that leg; on the live card of that leg, the triangle on More details, with what happened, "Search for alternatives" and, for a bus, "Take the next".
+- **Why:** Marco: "aggiungi uno rosso … sulla campanella delle notifiche … una notifica correlata alla trip … autoscroll … sulla leg che ha la notifica … sulla card della leg … l'iconcina con l'alert … more details … search for alternatives lo mettiamo direttamente lì dentro".
+
 ## 2026-12-14 18:18
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/way-legs.js`, `way-list.js`, `next-trip.js`, `trip-live.js`, `trip-save.js`, `way-drawer.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

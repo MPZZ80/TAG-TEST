@@ -58,6 +58,7 @@
           return;
         }
         const li = list.appendChild(P.el("li", "wl-ride mode-" + l.mode));
+        li.dataset.leg = n; // the trip of a day opened on this leg (?leg=, from a notification)
         const head = li.appendChild(P.el("div", "wl-head"));
         const chain = document.createElement("way-chain"); // the icon of the means, its operator and line, its minutes
         chain.legs = [l];

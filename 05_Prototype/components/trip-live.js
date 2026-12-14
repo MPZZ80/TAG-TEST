@@ -187,6 +187,24 @@
           warn.insertAdjacentHTML("afterbegin", P.icon("alert"));
           warn.appendChild(P.el("span", "", p.text));
           cards[n].querySelector(".wl-name").before(warn);
+          // In More details (made for a leg with none): the triangle on it, what happened, and the way out, "Search for
+          // alternatives", and for a bus "Take the next <bus>" (Marco, 2026-12-14).
+          let more = cards[n].querySelector(".live-more");
+          if (!more) {
+            more = cards[n].appendChild(P.el("details", "live-more"));
+            const s = more.appendChild(P.el("summary", "", TD.more_details));
+            more.addEventListener("toggle", function () { s.textContent = more.open ? TD.less_details : TD.more_details; });
+          }
+          more.querySelector("summary").insertAdjacentHTML("afterbegin", P.icon("alert", "more-alert"));
+          more.addEventListener("toggle", function () { const s = more.querySelector("summary"); if (!s.querySelector(".more-alert")) s.insertAdjacentHTML("afterbegin", P.icon("alert", "more-alert")); });
+          const box = P.el("div", "live-problem");
+          more.querySelector("summary").after(box);
+          box.appendChild(P.el("p", "", p.text));
+          const alts = { dest: to, exclude: w.id, switch: "active" };
+          box.appendChild(P.link("today.html", TD.search_alts, alts)).className = "button button-small button-secondary";
+          if (l.mode === "bus" && p.state === "cancelled" && l.dep && P.laterRun(l)) {
+            box.appendChild(P.link("today.html", P.fill(TD.take_next, { line: l.text }), Object.assign({ line: l.text, after: l.dep }, alts))).className = "button button-small button-secondary";
+          }
         });
       }
       flag();

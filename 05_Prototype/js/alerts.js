@@ -8,6 +8,13 @@
 
   P.shell();
   const main = document.querySelector("main");
+  // The test: the notifications of the trip under way (Marco, 2026-12-14).
+  if (P.test) {
+    document.title = A.test_title;
+    P.head(main, { title: A.test_title });
+    main.appendChild(document.createElement("trip-notices"));
+    return;
+  }
   const setup = P.scenario.setup;
   P.head(main, { title: A.title, notes: setup ? [
     ["", P.fill(A.for_trip, { trip: P.followedTrip().name, days: P.repeatText(P.followedTrip().repeat) })],

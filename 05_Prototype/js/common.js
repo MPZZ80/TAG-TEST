@@ -727,6 +727,8 @@
       if (k < 0) k = w.legs.findIndex(function (l) { return l.mode !== "walk"; });
       if (k < 0) return;
       now.cancelled = k;
+      now.problem_at = Date.now(); // the time of the notification (Marco, 2026-12-14)
+      now.seen = false; // a red dot on Notifications until they are opened
       setActive(now);
       document.dispatchEvent(new CustomEvent("trip-problem"));
     }, Math.max(0, a.started + 10000 - Date.now()));

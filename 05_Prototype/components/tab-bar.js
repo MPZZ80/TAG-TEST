@@ -25,6 +25,17 @@
         const a = P.link(n.file, "");
         a.innerHTML = P.icon(ICONS[n.file]);
         a.appendChild(P.el("span", "", (P.test && n.label_test) || (!P.travelDay && n.label_off) || n.label));
+        // The test: a red dot on the bell while a notification of the trip under way is unread (Marco, 2026-12-14).
+        if (P.test && n.file === "alerts.html") {
+          const dot = function () {
+            const act = P.activeTrip(), on = !!(act && act.cancelled != null && !act.seen);
+            a.querySelectorAll(".tab-dot, .tab-new").forEach(function (x) { x.remove(); });
+            if (on) { a.appendChild(P.el("span", "tab-dot")); a.appendChild(P.el("span", "visually-hidden tab-new", ", " + P.T.alerts.new_one)); }
+          };
+          dot();
+          document.addEventListener("trip-problem", dot);
+          document.addEventListener("trip-seen", dot); // read in Notifications
+        }
         // The page of the section itself, or a page reached from it (the section stays marked).
         if (n.file === here) a.setAttribute("aria-current", "page");
         else if ((n.also || []).indexOf(here) !== -1) a.setAttribute("aria-current", "true");

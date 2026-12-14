@@ -77,6 +77,9 @@
         legs.way = w;
         legs.alternatives = { dest: to, exclude: id, switch: saved.id };
         this.appendChild(legs);
+        // From a notification (?leg=): the page scrolled to that leg (Marco, 2026-12-14).
+        const leg = P.params.get("leg");
+        if (leg !== null) setTimeout(function () { const li = legs.querySelector('[data-leg="' + leg + '"]'); if (li) li.scrollIntoView({ block: "center" }); }, 300);
         if (!active && !problems.some(function (l) { return l.problem.state === "cancelled"; })) {
           const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
           bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {}))).className = "button";
