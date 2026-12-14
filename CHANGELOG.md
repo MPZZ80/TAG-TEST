@@ -6,6 +6,12 @@ This file only tracks file history. It is not a source for the project's analysi
 
 ## 2026-12-14 18:32
 
+- **Files:** `05_Prototype/data/ui_text.js`
+- **Change:** Empty Notifications of the test: "All clear. Nothing to report on your trips right now: if anything changes, you'll find it here."
+- **Why:** Marco: "quando notifications è vuoto … metti un messaggino che dice everything is fine … scrivilo meglio, come fosse il copy di un'app realistica".
+
+## 2026-12-14 18:32
+
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/way-legs.js`, `trip-live.js`, `way-list.js`, `next-trip.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/today.html`, `05_Prototype/test_prototype/today.html`, `04_Specifications/SPEC-01_foundation.md`
 - **Change:** "Take the next <bus>" asks for confirmation and switches the trip to the next run of that bus (same way, times moved), then shows the trip of that day; no search. After End trip, Next trip says "Next week" for the trips to that place.
 - **Why:** Marco: "se clicco take the next bus mi refreshi la pagina del dettaglio … chiedimi conferma, è come se fosse uno switch … automatico, senza dover cercare"; "dopo aver premuto … end trip … vedo sempre il pill. Facciamo che metti invece della data tipo next week".

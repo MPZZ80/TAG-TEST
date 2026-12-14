@@ -521,7 +521,7 @@ DATA.ui_text = {
   },
   alerts: {
     // The test prototype (Marco, 2026-12-14): the notifications of the trip under way.
-    test_title: "Notifications", on_trip: "On your trip to {to}", none_yet: "No notifications yet. When something changes on your trip, it comes here.", new_one: "new",
+    test_title: "Notifications", on_trip: "On your trip to {to}", none_yet: "All clear. Nothing to report on your trips right now: if anything changes, you'll find it here.", new_one: "new",
     title: "Alerts on the usual trip",
     intro: "Told on your days of travel, only when something changes, early enough to change when you leave.",
     for_trip: "For {trip}, made {days}.",
