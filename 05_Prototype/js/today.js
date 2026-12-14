@@ -17,7 +17,11 @@
     document.title = TD.home_title;
     main.classList.add("home", "routing");
     main.appendChild(P.el("h1", "visually-hidden", P.fill(TD.live_label, { to: P.params.get("dest") || "" })));
-    P.setActive({ way: live.id, dest: P.params.get("dest") || "" }); // under way: Today says so, with a way back into it
+    // Under way: Today says so, with a way back into it. The same trip opened again keeps what is known of it (when it
+    // started, a leg cancelled in the test, a way switched to); another starts again (Marco, 2026-12-14).
+    const was = P.activeTrip();
+    if (!was || was.way !== live.id || was.dest !== (P.params.get("dest") || "")) P.setActive({ way: live.id, dest: P.params.get("dest") || "", from: P.start(), started: Date.now() });
+    P.scheduleProblem(); // the test: a leg cancelled 10 seconds after the start
     // Back to where the trip was started (Marco, 2026-12-14): the trip saved or the way it was started from ("Back to
     // trip details"), otherwise the search ("Back to search", from the pill of the trip in progress).
     const from = P.params.get("from"), dest = P.params.get("dest") || "";
@@ -25,6 +29,20 @@
       : from === "way" ? P.link("way.html", TD.back_details, { way: live.id, dest: dest }) : P.link("today.html", TD.back_search));
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
+    // A leg that can no longer be made: a pill with a yellow triangle under Back, to the trip of today with its
+    // alternatives (Marco, 2026-12-14: the test, a leg cancelled 10 seconds after the start).
+    function alertPill() {
+      if (main.querySelector(".live-alert")) return;
+      const problem = live.legs.map(P.legProblem).filter(Boolean)[0];
+      if (!problem) return;
+      const a = main.appendChild(P.link("save.html", "", { trip: "active", on: DATA.clock.iso }));
+      a.classList.add("next-trip", "next-alert", "live-alert");
+      const row = a.appendChild(P.el("span", "next-head"));
+      row.insertAdjacentHTML("afterbegin", P.icon("alert"));
+      row.appendChild(P.el("span", "", problem.text));
+    }
+    alertPill();
+    document.addEventListener("trip-problem", alertPill);
     const lmap = main.appendChild(document.createElement("home-map"));
     // From the real position, the dot stays where the tester is; otherwise it goes to the leg of the mock way.
     // From a start typed or the real position, the dot stays there; otherwise it goes to the leg of the mock way.

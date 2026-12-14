@@ -22,6 +22,9 @@
       // n: the step of the registration (1 to 9); the title "Create an account", its stepper, then "Step n / 9" and its name
       // in small type, then the step's own question, if any (Marco, 2026-12-01). Without n (Log in), a plain title.
       const KEYS = ["register", "position", "prefs", "access", "doors", "notify", "pay", "recap", "pin"];
+      // The test has no payment step (Marco, 2026-12-14): the steps shown and their names, without it.
+      const SHOWN = P.test ? KEYS.filter(function (k) { return k !== "pay"; }) : KEYS;
+      const NAMES = A.steps.filter(function (s, i) { return SHOWN.indexOf(KEYS[i]) !== -1; });
       // ?edit=<step>: one step of the registration opened from Profile, to change what it holds (Marco, 2026-12-13): it
       // starts from the profile, its Back goes to Profile, its button that goes on is "Save", which keeps it and goes back.
       const edit = KEYS.indexOf(P.params.get("edit")) !== -1 && P.params.get("edit") !== "recap" ? P.params.get("edit") : null;
@@ -43,8 +46,9 @@
           card.appendChild(P.el("h1", "account-title", A.register_title));
           const bar = card.appendChild(P.el("ol", "stepper"));
           bar.setAttribute("aria-hidden", "true"); // the label below says the same in words
-          A.steps.forEach(function (s, i) { bar.appendChild(P.el("li", i < n ? "stepper-done" : "")); });
-          h = card.appendChild(P.el("h2", "stepper-label", P.fill(A.step_of, { n: n, total: A.steps.length, name: A.steps[n - 1] })));
+          const d = SHOWN.indexOf(KEYS[n - 1]) + 1; // the number shown, without the steps left out
+          NAMES.forEach(function (s, i) { bar.appendChild(P.el("li", i < d ? "stepper-done" : "")); });
+          h = card.appendChild(P.el("h2", "stepper-label", P.fill(A.step_of, { n: d, total: NAMES.length, name: NAMES[d - 1] })));
           if (title) card.appendChild(P.el("h3", "", title));
         } else h = card.appendChild(P.el("h1", "account-title", title));
         h.setAttribute("tabindex", "-1");
@@ -130,12 +134,14 @@
       function welcome() { location.href = P.href("splash.html"); }
       function login() {
         step(A.login_title);
-        const email = input(A.email, "email", acc.email, "email");
-        const code = pin(A.pin, "Tr4in!", "current-password");
+        // Empty in the test, which has no account to log in to (Marco, 2026-12-14); "← Back" goes to the splash.
+        const email = input(A.email, "email", P.test ? "" : acc.email, "email");
+        const code = pin(A.pin, P.test ? "" : "Tr4in!", "current-password");
         watch(email, emailError);
         back(welcome);
         button(A.login, "button", function () {
           if (!check([[email, emailError(email)], [code, PIN_OK.test(code.value) ? "" : A.pin_invalid]])) return;
+          if (P.test) { mark(email, A.no_account); email.focus(); return; } // no account yet: create one
           location.href = P.href("today.html", { scenario: "on_time" }); // the mock commuter, set up (shown, not checked)
         });
       }
@@ -311,7 +317,7 @@
           });
         });
         back(doors, 4);
-        button(A.proceed, "button", function () { next(pay); });
+        button(A.proceed, "button", function () { next(P.test ? recap : pay); });
       }
       // Step 4: a payment method, the details in a box; "Proceed" saves it, "Skip, add it later" goes on without it, as a
       // full-width secondary button (Marco, 2026-12-02). Then the recap.
@@ -334,7 +340,7 @@
           list.appendChild(P.el("dt", "", r[0]));
           list.appendChild(P.el("dd", "", r[1]));
         });
-        back(pay, 6);
+        if (P.test) back(notify, 5); else back(pay, 6);
         button(A.proceed, "button", choosePin);
       }
       // Step 6, on two screens: the PIN chosen, then typed again to confirm it; then the set-up (Marco, 2026-12-01).

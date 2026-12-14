@@ -54,7 +54,7 @@
       if (!ways.length) this.appendChild(P.el("p", "muted", TD.no_ways));
       const list = this.appendChild(P.el("ul", "way-rows"));
       ways.forEach(function (w, n) {
-        const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: w.fare || W.fare_unknown });
+        const said = P.fill(W.row, { dep: w.dep, arr: w.arr_door, minutes: duration(w.minutes), fare: P.test ? "" : w.fare || W.fare_unknown }).replace(/ · $/, "");
         // With `way`, the one way at the top of its detail: the same card, not a link, read as it is written.
         const row = list.appendChild(P.el("li")).appendChild(only ? P.el("div") : P.link("way.html", "", P.withSwitch({ way: w.id, dest: self.getAttribute("to") || "" })));
         row.classList.add("way-row");
@@ -63,7 +63,7 @@
         const big = row.appendChild(P.el("p", "way-time"));
         if (h) big.appendChild(P.el("span", "way-h", P.fill(W.dur_h, { h: h })));
         big.appendChild(P.el("span", h ? "way-m" : "way-h", P.fill(W.dur_m, { m: m })));
-        big.appendChild(P.el("span", "way-fare", w.fare || W.fare_unknown));
+        if (!P.test) big.appendChild(P.el("span", "way-fare", w.fare || W.fare_unknown)); // no prices in the test (Marco, 2026-12-14)
         const main = row.appendChild(P.el("div", "way-main"));
         const line = main.appendChild(P.el("p", "way-line", P.fill(W.row_times, { dep: w.dep, arr: w.arr_door })));
         if (n === 0 && !w.sold_out && !only) line.appendChild(P.el("span", "badge badge-active", W.best));

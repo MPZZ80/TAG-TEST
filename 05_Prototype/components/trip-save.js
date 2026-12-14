@@ -28,7 +28,8 @@
   class TripSave extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
-      const saved = P.savedTrips().find(function (t) { return t.id === this.getAttribute("trip"); }, this);
+      const saved = P.tripById(this.getAttribute("trip")); // a saved trip, or "active", the trip under way (the test)
+      const active = saved && saved.id === "active";
       // ?on=<day>: the trip of that day (Marco, 2026-12-14): its way that day, with its problems, no name, day or repeat.
       const on = saved && this.getAttribute("on");
       const id = saved ? (on ? P.tripWay(saved, on) : saved.way) : this.getAttribute("way"), to = saved ? saved.to : this.getAttribute("to") || "";
@@ -37,7 +38,7 @@
       const top = this.appendChild(P.el("div", "save-top"));
       // A trip saved goes back to where it was opened from: the map ("Back", from Next trip) or the saved trips (Marco, 2026-12-14).
       const map = saved && P.params.get("from") === "map";
-      const back = top.appendChild(map ? P.link("today.html", P.T.setup.back) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
+      const back = top.appendChild(active ? P.link("today.html", TD.back_trip, { live: saved.way, dest: saved.to }) : map ? P.link("today.html", P.T.setup.back) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
       back.classList.add("back");
       back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       const me = top.appendChild(P.link("profile.html", ""));
@@ -55,7 +56,7 @@
       const here = !saved && !P.start() && P.realHere();
       const ready = here ? P.addressOf(here).then(function (a) { if (a) { from = a; fromAt = here; dds[0].textContent = a; } }) : Promise.resolve();
       // The way as one of the results: where it starts, the means it takes, the times (Marco, 2026-12-13).
-      if (on) w.legs.forEach(function (l) { l.problem = P.legProblem(l); }); // the triangles of the card and of the legs
+      if (on) w.legs.forEach(function (l, i, legs) { l.problem = P.legProblem(l, i, legs); }); // the triangles of the card and of the legs
       const card = document.createElement("way-list");
       card.setAttribute("way", id);
       this.appendChild(card);
@@ -76,7 +77,7 @@
         legs.way = w;
         legs.alternatives = { dest: to, exclude: id, switch: saved.id };
         this.appendChild(legs);
-        if (!problems.some(function (l) { return l.problem.state === "cancelled"; })) {
+        if (!active && !problems.some(function (l) { return l.problem.state === "cancelled"; })) {
           const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
           bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {}))).className = "button";
         }

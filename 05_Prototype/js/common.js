@@ -7,12 +7,17 @@
   const T = DATA.ui_text;
   const params = new URLSearchParams(location.search);
   // What the prototype shows: from the address if the configurator set it, otherwise from config.js.
-  const scenarioKey = DATA.scenarios.list[params.get("scenario")] ? params.get("scenario") : DATA.config.scenario;
+  // The test prototype (05_Prototype/test_prototype/, test.js sets PROTO_TEST; Marco, 2026-12-14): a tester registers and
+  // uses the real search, with no configurator, no payment and no prices; nothing set up from the mock data.
+  const test = !!window.PROTO_TEST;
+  const scenarioKey = DATA.scenarios.list[params.get("scenario")] ? params.get("scenario") : test ? "none" : DATA.config.scenario;
   const at = params.get("at") || DATA.config.at;
   const travelDay = (params.get("day") || DATA.config.day) !== "off";
   const signal = (params.get("signal") || DATA.config.signal) !== "off";
   // "app": the pages alone, with no configurator and no frame, for testing on a real phone.
-  const view = ["desktop", "app"].indexOf(params.get("view") || DATA.config.view) !== -1 ? (params.get("view") || DATA.config.view) : "mobile";
+  // In the test, a phone shows the pages alone, a computer the phone frame (Marco, 2026-12-14).
+  const asked = params.get("view") || (test ? (matchMedia("(hover: none)").matches ? "app" : "mobile") : DATA.config.view);
+  const view = ["desktop", "app"].indexOf(asked) !== -1 ? asked : "mobile";
   if (!travelDay) Object.assign(DATA.clock, DATA.clock.off_day);
   // On a day with no travel the next trip has no live facts yet: its runs show as planned, from the on-time data.
   const base = DATA.scenarios.list[scenarioKey];
@@ -155,6 +160,15 @@
   // In the mobile view the page goes inside a phone frame (.device) under the configurator; called before the page is drawn.
   function configBar() {
     if (view === "app") return;
+    if (test) { // the frame only: no configurator, no bar of the registration flow
+      if (view === "mobile") {
+        const box = el("div", "device");
+        while (document.body.firstChild) box.appendChild(document.body.firstChild);
+        document.body.appendChild(box);
+        frameDialogs(box);
+      }
+      return;
+    }
     if (view === "mobile") {
       const device = el("div", "device");
       while (document.body.firstChild) device.appendChild(document.body.firstChild);
@@ -404,13 +418,27 @@
   function tripWay(t, iso) { return t.switch && t.switch.day === iso ? t.switch.way : t.way; }
   // A problem on a leg of the next trip, from the scenario (Late, Cancelled), on a day with no travel too, as news
   // announced for that trip (Marco, 2026-12-14): {state: "late"|"cancelled", delay, text}, or null.
-  function legProblem(l) {
+  // In the test, the leg cancelled 10 seconds after the trip is started (`cancelled` of the trip under way), on that
+  // way only; `i` and `legs`, as given by legs.map(legProblem), tell which leg it is.
+  function legProblem(l, i, legs) {
+    if (test) {
+      const a = activeTrip(), w = a && a.cancelled != null && DATA.ways && DATA.ways.search.ways.find(function (x) { return x.id === a.way; });
+      if (!w || legs !== w.legs || i !== a.cancelled) return null;
+      const name = l.text.replace(/\s+[\d.]+\s*km$/, "");
+      return { state: "cancelled", text: fill(l.mode === "car" ? T.today.leg_closed : T.today.leg_cancelled, { leg: name }) };
+    }
     const r = l && l.run && DATA.runs && DATA.runs[l.run], s = r && r.by_scenario[scenario.data || scenarioKey];
     if (!s || (s.state !== "late" && s.state !== "cancelled")) return null;
     const leg = l.text.replace(/\s+[\d.]+\s*km$/, "");
     return { state: s.state, delay: s.delay, text: s.state === "late" ? fill(T.today.leg_late, { leg: leg, n: s.delay }) : fill(T.today.leg_cancelled, { leg: leg }) };
   }
   // The search of alternatives for a trip of a day keeps, from page to page, which trip and which way it replaces.
+  // A trip by its id: a saved trip, or "active", the trip under way as a trip of today (the test, Marco, 2026-12-14).
+  function tripById(id) {
+    if (id !== "active") return savedTrips().find(function (t) { return t.id === id; });
+    const a = activeTrip();
+    return a && { id: "active", way: a.way, to: a.dest, from: a.from || "", name: fill(T.today.trip_name, { to: a.dest.split(",")[0] }), repeat: { kind: "once", date: DATA.clock.iso } };
+  }
   function withSwitch(o) { ["switch", "exclude"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
   // The trip under way, once started (Marco, 2026-12-14): {way, dest}; Today opens on the search and says it is under
   // way, with a way into it.
@@ -660,7 +688,28 @@
   // The name of a means; walk is not in modes.js, so it is "On foot" from the interface texts.
   function modeName(id) { let n = T.modes[id] || id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
 
-  window.Proto = { T: T, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  // The test (Marco, 2026-12-14): 10 seconds after the trip is started, one of its legs can no longer be made, the
+  // first ride after the first leg (else the first ride, else the car); the pages showing it are told ("trip-problem").
+  let problemSet = false;
+  function scheduleProblem() {
+    const a = test && DATA.ways && activeTrip();
+    if (problemSet || !a || !a.started || a.cancelled != null || a.simulate) return;
+    problemSet = true;
+    setTimeout(function () {
+      const now = activeTrip(), w = now && now.way === a.way && DATA.ways.search.ways.find(function (x) { return x.id === a.way; });
+      if (!w || now.cancelled != null) return;
+      const ride = function (l, n) { return l.mode !== "walk" && n >= 1; };
+      let k = w.legs.findIndex(ride);
+      if (k < 0) k = w.legs.findIndex(function (l) { return l.mode !== "walk"; });
+      if (k < 0) return;
+      now.cancelled = k;
+      setActive(now);
+      document.dispatchEvent(new CustomEvent("trip-problem"));
+    }, Math.max(0, a.started + 10000 - Date.now()));
+  }
+  scheduleProblem();
+
+  window.Proto = { T: T, test: test, tripById: tripById, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

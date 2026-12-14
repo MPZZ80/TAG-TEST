@@ -178,6 +178,40 @@
       requestAnimationFrame(function () { track.scrollLeft = cards[at].offsetLeft - track.offsetLeft; mark(); });
       this.current = at;
       this.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[Math.min(at, stops.length - 1)] }));
+      // A leg that can no longer be made (the test): the triangle and what happens on its card (Marco, 2026-12-14).
+      function flag() {
+        w.legs.forEach(function (l, n) {
+          const p = P.legProblem(l, n, w.legs);
+          if (!p || cards[n].querySelector(".leg-alert")) return;
+          const warn = P.el("p", "leg-alert");
+          warn.insertAdjacentHTML("afterbegin", P.icon("alert"));
+          warn.appendChild(P.el("span", "", p.text));
+          cards[n].querySelector(".wl-name").before(warn);
+        });
+      }
+      flag();
+      document.addEventListener("trip-problem", flag);
+      // The test, after the switch (Marco, 2026-12-14): 3 seconds later the dot moves by itself along the way, leg by
+      // leg, the card in sight following it, then "You have arrived" and "End trip". No real position then.
+      const act = P.activeTrip();
+      if (P.test && act && act.simulate && act.way === w.id) {
+        const frames = [];
+        w.legs.forEach(function (l, n) {
+          const pts = line(n), step = Math.max(1, Math.floor(pts.length / 8)); // about 8 moves a leg
+          for (let k = 0; k < pts.length; k += step) frames.push({ n: n, lon: pts[k][0], lat: pts[k][1] });
+        });
+        const end = w.route[w.route.length - 1];
+        frames.push({ n: w.legs.length - 1, lon: end.lon, lat: end.lat });
+        let f = 0;
+        setTimeout(function tick() {
+          if (f >= frames.length) { arrive(); return; }
+          const fr = frames[f++];
+          if (fr.n !== at) { setAt(fr.n); go(fr.n); }
+          self.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: { lat: fr.lat, lon: fr.lon, real: true } }));
+          setTimeout(tick, 450);
+        }, 3000);
+        return;
+      }
       // The real position, where the browser already grants it (never asked here): the legs follow it in their order, the
       // card in sight with them, the stops passed go grey; at the end of the last leg, arrived (Marco, 2026-12-14).
       if (P.scenario.setup || !navigator.geolocation || !navigator.permissions) return;

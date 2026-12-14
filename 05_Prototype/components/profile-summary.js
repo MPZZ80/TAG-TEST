@@ -37,6 +37,7 @@
         [PF.pin, set || P.registered ? ["••••••"] : [], "pin"]
       ];
       cards.forEach(function (c) {
+        if (P.test && c[2] === "pay") return; // no payment in the test (Marco, 2026-12-14)
         if (c[2] === "rules" && !c[1].length) return; // no set-up any more (Marco, 2026-12-14): own rules only from the data
         const card = this.appendChild(P.el("section", "card profile-card"));
         const head = card.appendChild(P.el("div", "profile-head"));

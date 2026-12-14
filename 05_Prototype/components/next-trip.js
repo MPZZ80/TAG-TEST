@@ -17,6 +17,9 @@
   class NextTrip extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
+      const self = this;
+      // Drawn again when a leg of the trip under way is cancelled (the test, Marco, 2026-12-14).
+      if (!this.listening) { this.listening = true; document.addEventListener("trip-problem", function () { self.textContent = ""; self.connectedCallback(); }); }
       // On a day with no travel, the next trip, never a trip in progress (Marco, 2026-12-14).
       const active = P.travelDay && P.activeTrip();
       if (active) {
@@ -25,6 +28,16 @@
         const row = go.appendChild(P.el("span", "next-head"));
         row.insertAdjacentHTML("afterbegin", P.icon("map-marker-path"));
         row.appendChild(P.el("span", "", P.fill(TD.active_trip, { to: active.dest.split(",")[0] })));
+        // A leg of it that can no longer be made (the test): the alert pill under it, to the trip of today.
+        const w = DATA.ways.search.ways.find(function (x) { return x.id === active.way; });
+        const problem = w && w.legs.map(function (l, i, legs) { return P.legProblem(l, i, legs); }).filter(Boolean)[0];
+        if (problem) {
+          const alert = this.appendChild(P.link("save.html", "", { trip: "active", on: DATA.clock.iso }));
+          alert.classList.add("next-trip", "next-alert");
+          const r = alert.appendChild(P.el("span", "next-head"));
+          r.insertAdjacentHTML("afterbegin", P.icon("alert"));
+          r.appendChild(P.el("span", "", problem.text));
+        }
         return;
       }
       const trips = P.savedTrips();
@@ -37,7 +50,7 @@
       // The trip of that day: its way (or the one switched to for that day) and the problems on its legs.
       const iso = next.d.toISOString().slice(0, 10);
       const way = DATA.ways.search.ways.find(function (w) { return w.id === P.tripWay(next.t, iso); });
-      const problems = way ? way.legs.map(P.legProblem).filter(Boolean) : [];
+      const problems = way ? way.legs.map(function (l, i, legs) { return P.legProblem(l, i, legs); }).filter(Boolean) : [];
       const dayPage = { trip: next.t.id, on: iso, from: "map" }; // the trip of that day, its Back to the map
       // Switched for that day: the trip of that day; otherwise the trip saved (Marco, 2026-12-14).
       const a = P.link("save.html", "", next.t.switch && next.t.switch.day === iso ? dayPage : { trip: next.t.id, from: "map" });

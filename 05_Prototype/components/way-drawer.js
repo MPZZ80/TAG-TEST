@@ -76,17 +76,25 @@
     const ctas = body.appendChild(P.el("div", "actions actions-stack drawer-ctas"));
     // An alternative to a trip of a day (?switch=<trip>): only "Switch to this for <day>", which makes it the way of that
     // trip on that day, then the trip of that day (Marco, 2026-12-14).
-    const sw = P.params.get("switch") && P.savedTrips().find(function (t) { return t.id === P.params.get("switch"); });
-    const swDay = sw && P.nextDay(sw.repeat);
+    const sw = P.params.get("switch") && P.tripById(P.params.get("switch")); // a saved trip, or the trip under way
+    const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat));
     if (swDay && !w.sold_out) {
       const iso = swDay.toISOString().slice(0, 10);
-      const b = ctas.appendChild(P.el("button", "button", P.fill(TD.switch_today, { day: P.dayName(swDay) })));
+      const label = sw.id === "active" ? TD.day_today : P.dayName(swDay); // the trip under way: "today", not the mock date
+      const b = ctas.appendChild(P.el("button", "button", P.fill(TD.switch_today, { day: label })));
       b.type = "button";
       // Asked first, in a dialog (Marco, 2026-12-14).
       const ask = self.appendChild(document.createElement("confirm-choice"));
       b.addEventListener("click", function () {
-        const day = P.dayName(swDay);
-        ask.ask(P.fill(TD.switch_q, { day: day }), P.fill(TD.switch_text, { trip: sw.name, day: day }), function () {
+        const day = label;
+        ask.ask(P.fill(TD.switch_q, { day: day }), P.fill(sw.id === "active" ? TD.switch_text_live : TD.switch_text, { trip: sw.name, day: day }), function () {
+          // The trip under way goes on by this way, from now: its live view, the dot moving along it (the test).
+          if (sw.id === "active") {
+            const a = P.activeTrip();
+            P.setActive({ way: w.id, dest: to, from: a ? a.from : "", started: Date.now(), simulate: P.test });
+            location.href = P.href("today.html", { live: w.id, dest: to });
+            return;
+          }
           P.saveTrips(P.savedTrips().map(function (t) { return t.id === sw.id ? Object.assign(t, { switch: { day: iso, way: w.id } }) : t; }));
           location.href = P.href("save.html", { trip: sw.id, on: iso, from: "map" });
         }, { yes: TD.switch_yes, no: TD.cancel_switch });
@@ -123,7 +131,7 @@
         setTimeout(function () { tell(self, TD.saved_banner_trip); }, 0); // once the drawer is on the page
       }
     }
-    if (!w.sold_out && !w.not_bookable && price) {
+    if (!w.sold_out && !w.not_bookable && price && !P.test) { // nothing to buy in the test (Marco, 2026-12-14)
       // Book: a page of its own, what is booked leg by leg, then pay (Marco, 2026-12-13).
       const book = ctas.appendChild(P.link("book.html", P.fill(P.T.tickets.book_button, { price: price }), { way: w.id, dest: to }));
       book.classList.add("button", "button-secondary");
@@ -145,10 +153,10 @@
       const way = DATA.ways.search.ways.find(function (w) { return w.id === self.getAttribute("way"); });
       if (way) { this.setAttribute("aria-label", way.label); detail(self, body, way, to); return; }
       // The alternatives to a trip of a day: "← Back to trip" above the drawer, to the trip of that day (Marco, 2026-12-14).
-      const sw = P.params.get("switch") && P.savedTrips().find(function (t) { return t.id === P.params.get("switch"); });
-      const swDay = sw && P.nextDay(sw.repeat);
+      const sw = P.params.get("switch") && P.tripById(P.params.get("switch")); // a saved trip, or the trip under way
+      const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat));
       if (swDay) {
-        const back = self.insertBefore(P.link("save.html", TD.back_trip, { trip: sw.id, on: swDay.toISOString().slice(0, 10), from: "map" }), self.firstChild);
+        const back = self.insertBefore(P.link("save.html", TD.back_trip, Object.assign({ trip: sw.id, on: swDay.toISOString().slice(0, 10) }, sw.id === "active" ? {} : { from: "map" })), self.firstChild);
         back.classList.add("back", "drawer-back");
         back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       }

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:21
+
+- **Files:** `05_Prototype/test_prototype/` (created: `index.html`, `test.js`, `README.md`, copies of `splash`, `welcome`, `today`, `way`, `save`, `profile`), `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/account-entry.js`, `next-trip.js`, `profile-summary.js`, `tab-bar.js`, `trip-live.js`, `trip-save.js`, `way-drawer.js`, `way-list.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/README.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** A test prototype in its own folder, on the same code: splash first, empty login, registration without payment, search and Profile only, real ways with no fares or booking, a leg cancelled 10 seconds after the start with an alert, the switch to an alternative "for today", then the dot moving by itself to the arrival and End trip. Its storage is kept apart (`test:` keys).
+- **Why:** Marco: "ora prepariamo lo scenario di test… sfrutta tutto il codice che abbiamo già usato… però vorrei che fosse in una cartella diversa… test prototype".
+
 ## 2026-12-14 17:06
 
 - **Files:** `05_Prototype/components/trip-save.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
