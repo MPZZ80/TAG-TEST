@@ -4,8 +4,9 @@
  * Used by: SPEC-01, Today (PG-01), at the top of the map, left of the profile (Marco, 2026-12-13)
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), the day of the scenario
  * Holds: on a travel day, with a trip under way (`Proto.activeTrip()`), in place of the rest, "Trip in progress · <destination>", which
- *   opens it (today.html?live=&dest=, its Back to the search; Marco, 2026-12-14); with a trip planned, "Next trip · <day> · <name>", which opens the saved trip (save.html?trip=); with trips saved and none planned, "Saved trips (n)", which opens them in Profile (profile.html?show=trips); with none, nothing.
- *   Under it, what the commuter should know before that trip: the works announced on the railway its way takes
+ *   opens it (today.html?live=&dest=, its Back to the search; Marco, 2026-12-14); with trips saved, "Saved trips (n)", which opens them (profile.html?show=trips), also when one is planned (Marco,
+ *   2026-12-14: no "Next trip · <day> · <name>"); with none, nothing.
+ *   Under it, what the commuter should know before the next trip planned: the works announced on the railway its way takes
  *   (`DATA.timing.works`), "Line works from <day>"
  * Reacts to: tapping it
  */
@@ -29,13 +30,14 @@
       if (!trips.length) return;
       const next = trips.map(function (t) { return { t: t, d: P.nextDay(t.repeat) }; }).filter(function (x) { return x.d; })
         .sort(function (a, b) { return a.d - b.d; })[0];
-      const a = next ? P.link("save.html", "", { trip: next.t.id }) : P.link("profile.html", "", { show: "trips" });
+      // "Saved trips (n)", to the saved trips, also when one is planned (Marco, 2026-12-14: not "Next trip · <day> · <name>").
+      const a = P.link("profile.html", "", { show: "trips" });
       a.classList.add("next-trip");
       // The icon and the words in one row that wraps, the icon beside the first words (Marco, 2026-12-13, Doubt 36).
       const head = a.appendChild(P.el("span", "next-head"));
-      head.insertAdjacentHTML("afterbegin", P.icon(next ? "calendar-today" : "star"));
-      head.appendChild(P.el("span", "", next ? P.fill(TD.next_saved, { day: P.dayName(next.d), to: next.t.name }) : P.fill(TD.saved_count, { n: trips.length })));
-      // What to know before that trip (Marco, 2026-12-13): works announced on the railway its way takes (timing.js).
+      head.insertAdjacentHTML("afterbegin", P.icon("star"));
+      head.appendChild(P.el("span", "", P.fill(TD.saved_count, { n: trips.length })));
+      // What to know before the next trip planned (Marco, 2026-12-13): works announced on the railway its way takes (timing.js).
       const way = next && DATA.ways.search.ways.find(function (w) { return w.id === next.t.way; });
       if (way && DATA.timing && DATA.timing.works && way.route.some(function (p) { return p.line === "rail_vr_mi"; })) {
         const warn = a.appendChild(P.el("span", "next-warn", P.fill(TD.next_works, { from: DATA.timing.works.from.replace(/^(\w{3})\w*/, "$1") })));

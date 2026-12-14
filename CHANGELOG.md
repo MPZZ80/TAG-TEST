@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:39
+
+- **Files:** `05_Prototype/components/next-trip.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The pill at the top of the map shows "Saved trips (n)", to the saved trips page, also when a trip is planned, in place of "Next trip · <day> · <name>"; the works ahead stay under it. "Trip in progress" on a travel day is unchanged.
+- **Why:** Marco: "Mostra Saved Trips e non Next trip · Tue 24 Nov · Verona to Milan apartment".
+- **Do not:** show "Next trip · <day> · <name>" in the pill.
+
 ## 2026-12-14 16:36
 
 - **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
