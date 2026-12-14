@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:44
+
+- **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The usual trip of the mock commuter (T1) is added once to the saved trips in the scenarios set up even when other trips are already saved (flag `commute.seeded`, cleared with the scenario Registration).
+- **Why:** Marco saw nothing at the top: with a trip of his already saved, T1 had never been added, and his own trip was on a day gone by, so no next trip showed.
+
 ## 2026-12-14 16:43
 
 - **Files:** `05_Prototype/components/next-trip.js`, `04_Specifications/SPEC-01_foundation.md`

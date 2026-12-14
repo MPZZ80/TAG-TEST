@@ -383,10 +383,14 @@
   // The mock commuter of the scenarios set up has its usual trip saved and planned, so that Trips shows it at the top as
   // the next trip (Marco, 2026-12-14: no page of the trip of today any more); once, then it is the commuter's to change
   // or delete. The way of the trip is that of timing.js (W1).
-  if (scenario.setup && localStorage.getItem(TRIPS_KEY) === null) {
+  // Added next to the trips already saved, once per browser (Marco, 2026-12-14: with other trips saved, it was never added
+  // and no next trip showed); a flag, so that once deleted it stays deleted.
+  const SEED_KEY = "commute.seeded";
+  if (scenario.setup && !localStorage.getItem(SEED_KEY)) {
     const t = followedTrip();
-    saveTrips([{ id: t.id, way: DATA.timing ? DATA.timing.way : "W1", from: doorName(t.from), to: doorName(t.to), name: t.name, named: true,
-      repeat: t.repeat && t.repeat.kind === "days" ? { kind: "rule", freq: "week", every: 1, days: t.repeat.days, start: DATA.clock.iso, end: null } : t.repeat }]); // as the repeat picker writes it
+    try { localStorage.setItem(SEED_KEY, "1"); } catch (e) {}
+    saveTrips(savedTrips().filter(function (x) { return x.id !== t.id; }).concat([{ id: t.id, way: DATA.timing ? DATA.timing.way : "W1", from: doorName(t.from), to: doorName(t.to), name: t.name, named: true,
+      repeat: t.repeat && t.repeat.kind === "days" ? { kind: "rule", freq: "week", every: 1, days: t.repeat.days, start: DATA.clock.iso, end: null } : t.repeat }])); // as the repeat picker writes it
   }
   // The trips started and not saved, newest first, so that they can be found again (Marco, 2026-12-13): [{way, to, day}].
   const HISTORY_KEY = "commute.history";
@@ -401,7 +405,7 @@
   const ACTIVE_KEY = "commute.active";
   function activeTrip() { try { return JSON.parse(localStorage.getItem(ACTIVE_KEY)); } catch (e) { return null; } }
   function setActive(t) { try { localStorage.setItem(ACTIVE_KEY, JSON.stringify(t)); } catch (e) {} }
-  if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); localStorage.removeItem(ACTIVE_KEY); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); localStorage.removeItem(ACTIVE_KEY); localStorage.removeItem("commute.seeded"); } catch (e) {} }
   // The next day a saved trip is made, from the day of the scenario on (today included); null when it is not known
   // (some days a week, not always the same).
   // Whether a day falls on a repeat of a calendar app: from its start, every n days, weeks (on its weekdays), months (on
