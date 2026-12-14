@@ -432,6 +432,16 @@ DATA.ui_text = {
     register: "Create an account",
     login: "Log in"
   },
+  // The test prototype, in the browser of a phone: install it as an app (Marco, 2026-12-14).
+  install: {
+    title: "Install the app",
+    text: "This test runs as an app, without the browser's bars. Install it, then open Commute from your home screen.",
+    android: "This test runs as an app. In Chrome, open the menu ⋮ and choose \"Add to Home screen\" or \"Install app\", then open Commute from your home screen.",
+    ios: "This test runs as an app. In Safari, tap Share, then \"Add to Home Screen\", then open Commute from your home screen.",
+    done: "Installed. Close the browser and open Commute from your home screen.",
+    install: "Install",
+    later: "Continue in the browser"
+  },
   account: {
     position_title: "Can we use your position?",
     position_text: "With it, we follow your trip as you make it: we tell you when your stop is coming, show the ways out from where you are, and move your trip on leg by leg. Shared anonymously, it also tells other travellers how late a bus or train really is when the operator gives no live data.",

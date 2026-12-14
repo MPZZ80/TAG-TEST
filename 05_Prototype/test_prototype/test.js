@@ -5,6 +5,12 @@
  */
 (function () {
   window.PROTO_TEST = true;
+  // Chrome's offer to install the test as an app, kept for <install-app> on the splash (Marco, 2026-12-14).
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    window.installPrompt = e;
+    window.dispatchEvent(new Event("install-ready"));
+  });
   ["getItem", "setItem", "removeItem"].forEach(function (m) {
     const own = Storage.prototype[m];
     Storage.prototype[m] = function (key) {

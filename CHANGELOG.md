@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:45
+
+- **Files:** `05_Prototype/components/install-app.js` (created), `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `05_Prototype/test_prototype/test.js`, `05_Prototype/test_prototype/splash.html`, `05_Prototype/test_prototype/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The splash of the test prototype, opened in a phone's browser, asks at once to install the app: "Install" on Chrome for Android, the steps for the home screen on the iPhone.
+- **Why:** Marco: "puoi far innescare l'installa app subito?"
+
 ## 2026-12-14 17:26
 
 - **Files:** `05_Prototype/test_prototype/` (created: `manifest.webmanifest`, `icon-180.png`, `icon-192.png`, `icon-512.png`; edited: the seven pages, `README.md`), `04_Specifications/SPEC-01_foundation.md`
