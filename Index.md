@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 20:55
+date: 2026-12-14 20:58
 method: generated
 status: draft
 grade: n/a
@@ -863,9 +863,9 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 - OQ-39_own-or-shared-bike-and-scooter.md — [design, desk, questions, mode-choice, first-last-mile · draft · n/a · n/a]
 
 ## 07_Test/test
-- session_01_notes.md — [design, interview, notes, planning, disruption · draft · n/a · low]
 - script.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
 - script_it.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
+- session_01_notes.md — [design, interview, notes, planning, disruption · draft · n/a · low]
 
 ## 07_Test/test/agent
 - log.md — [unknown · unknown · unknown · unknown]

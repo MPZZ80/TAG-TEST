@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 20:58
+
+- **Files:** `07_Test/test/session_01_transcript.md`, `07_Test/test/session_01_notes.md`, `07_Test/test/README.md`
+- **Change:** File created: the transcript of session 1, converted from Marco's Word file with pandoc; speakers renamed Moderator and Tester, the tester's name replaced by `[tester]`, the call title and the pictures left out, the rest verbatim. The notes link to it; README row added. The Word file is not committed.
+- **Why:** Marco: "questo è il transcript dello stesso test tramutalo in md". The names were taken out by the agent, as the metadata schema allows no names of participants and the notes had just been renamed for the same reason.
+
 ## 2026-12-14 20:55
 
 - **Files:** `07_Test/test/Test-belluz.md` → `07_Test/test/session_01_notes.md`, `07_Test/test/script.md`, `07_Test/test/script_it.md`, `07_Test/test/README.md`, `Index.md`

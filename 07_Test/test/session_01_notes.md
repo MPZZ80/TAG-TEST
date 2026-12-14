@@ -1,12 +1,12 @@
 ---
 source: Marco
-date: 2026-12-14 20:22
+date: 2026-12-14 20:58
 method: interview
 status: draft
 grade: n/a
 confidence: low
 tags: [design, interview, notes, planning, disruption]
-related: [script.md, script_it.md]
+related: [script.md, script_it.md, session_01_transcript.md]
 ---
 
 # Test Notes: Session 1
@@ -50,3 +50,4 @@ Marco's notes from one session of the user test in [script.md](script.md), taken
 
 - [script.md](script.md): the script this session followed.
 - [script_it.md](script_it.md): its Italian version, used with an Italian tester.
+- [session_01_transcript.md](session_01_transcript.md): the automatic transcript of the same session.
