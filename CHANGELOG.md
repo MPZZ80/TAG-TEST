@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 17:06
+
+- **Files:** `05_Prototype/components/trip-save.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Switch back to original trip" asks first in a dialog (Switch back or Cancel).
+- **Why:** Marco: "sì, metti la conferma anche per lo switch back".
+
 ## 2026-12-14 17:05
 
 - **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`

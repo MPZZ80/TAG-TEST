@@ -85,9 +85,14 @@
           const box = this.querySelector(".save-bar") || this.appendChild(P.el("div", "actions actions-stack save-bar"));
           const undo = box.appendChild(P.el("button", "button button-secondary", TD.switch_back));
           undo.type = "button";
+          // Asked first, as the switch (Marco, 2026-12-14).
+          const ask = this.appendChild(document.createElement("confirm-choice"));
+          const day = P.dayName(new Date(on + "T12:00:00"));
           undo.addEventListener("click", function () {
-            P.saveTrips(P.savedTrips().map(function (t) { if (t.id === saved.id) delete t.switch; return t; }));
-            location.replace(P.href("save.html", { trip: saved.id, on: on, from: P.params.get("from") || "" }));
+            ask.ask(P.fill(TD.switch_back_q, { day: day }), P.fill(TD.switch_back_text, { trip: saved.name, day: day }), function () {
+              P.saveTrips(P.savedTrips().map(function (t) { if (t.id === saved.id) delete t.switch; return t; }));
+              location.replace(P.href("save.html", { trip: saved.id, on: on, from: P.params.get("from") || "" }));
+            }, { yes: TD.switch_back_yes, no: TD.cancel_switch });
           });
         }
         return;

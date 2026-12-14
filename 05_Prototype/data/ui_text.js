@@ -259,7 +259,7 @@ DATA.ui_text = {
     leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", search_alts: "Search for alternatives",
     switch_today: "Switch to this for {day}", switched: "Switched for {day}",
     switch_q: "Switch to this way for {day}?", switch_text: "{trip} takes this way on {day} only; the other days stay as they are. You can switch back to the original trip.", switch_yes: "Switch", cancel_switch: "Cancel",
-    switch_back: "Switch back to original trip",
+    switch_back: "Switch back to original trip", switch_back_q: "Switch back to the original trip for {day}?", switch_back_text: "{trip} takes its own way again on {day}.", switch_back_yes: "Switch back",
     start_trip: "Start the trip",
     leg_of: "Leg {n} of {total}",
     walk_to: "{n} on foot to {to}",
