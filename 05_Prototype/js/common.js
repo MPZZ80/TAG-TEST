@@ -575,6 +575,35 @@
         return text;
       }).catch(function () { return null; });
   }
+  // Places for what is typed, from the real address search (Marco, 2026-12-14: "Padova" found only "Via Padova, Milan"
+  // in the places of four cities): any city, address or stop, near the commuter first. lookedUp(q) gives what is known
+  // (undefined until asked); lookup(q) asks, after a pause in the typing, and resolves when the answer is in.
+  const looked = {};
+  let lookTimer = null;
+  function lookedUp(q) { return looked[q.toLowerCase()]; }
+  function lookup(q) {
+    const key = q.toLowerCase();
+    clearTimeout(lookTimer);
+    return new Promise(function (done) {
+      lookTimer = setTimeout(function () {
+        const near = realHere() || (start() && places[start()]);
+        fetch("https://api.transitous.org/api/v1/geocode?text=" + encodeURIComponent(q) + (near ? "&place=" + near.lat + "," + near.lon : ""))
+          .then(function (r) { return r.json(); })
+          .then(function (list) {
+            looked[key] = (list || []).slice(0, 6).map(function (p) {
+              const areas = p.areas || [], city = (areas.filter(function (a) { return a.default; })[0] || {}).name || "";
+              const region = (areas.filter(function (a) { return a.adminLevel === 4; })[0] || {}).name || "";
+              const kind = p.type === "ADDRESS" ? "address" : p.type === "STOP" ? "stop" : p.name === city ? "city" : "place";
+              const name = p.type === "ADDRESS" ? (p.street || p.name) + (p.houseNumber ? " " + p.houseNumber : "") : p.name;
+              return { kind: kind, text: kind === "city" || !city ? name : name + ", " + city, sub: T.place.kinds[kind] + " · " + (kind === "city" ? region || city : city), at: { lat: p.lat, lon: p.lon } };
+            }).filter(function (x, i, all) { return all.findIndex(function (y) { return y.text === x.text; }) === i; })
+              .sort(function (a, b) { return (b.kind === "city") - (a.kind === "city"); }); // a city first, as typed most often
+          })
+          .catch(function () { looked[key] = []; })
+          .then(done);
+      }, 300);
+    });
+  }
   function rememberPlace(text, at) { if (!text || !at) return; places[text] = { lat: at.lat, lon: at.lon }; writeJSON(sessionStorage, PLACES_KEY, places); }
   // Google's encoded polyline, at 10^precision.
   function decode(str, precision) {
@@ -773,7 +802,7 @@
   }
   scheduleProblem();
 
-  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, lookup: lookup, lookedUp: lookedUp, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

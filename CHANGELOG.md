@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:46
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/dest-search.js`, `05_Prototype/components/place-field.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The search suggestions add the real address search (Transitous geocoder): any city, address or stop, cities first, before the places preloaded for four cities; the point chosen is kept.
+- **Why:** Marco: "non viene trovata Padova, ma mi manda in via padova a milano. puoi precaricare tutti gli indirizzi"; preloading every address is not possible, so the search asks the address service live (agent's choice).
+
 ## 2026-12-14 18:32
 
 - **Files:** `05_Prototype/data/ui_text.js`

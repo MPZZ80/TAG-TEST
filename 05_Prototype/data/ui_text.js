@@ -576,7 +576,7 @@ DATA.ui_text = {
     position: "Your position",
     none: "No place found. Check the spelling, or type a street and the city.",
     credit: "Places © OpenStreetMap contributors",
-    kinds: { street: "Street", station: "Station", "bus station": "Bus station", area: "Area", place: "Place" },
+    kinds: { street: "Street", station: "Station", "bus station": "Bus station", area: "Area", place: "Place", city: "City", address: "Address", stop: "Stop" },
     space: "space", go: "search"
   },
   ways: {

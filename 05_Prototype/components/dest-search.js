@@ -77,7 +77,13 @@
           .map(function (d) { return { kind: "favourite", text: d.place, name: d.name }; });
         const groups = [[TD.favourites, favs]];
         if (!q) groups.push([TD.recent, DATA.recents.map(function (r) { return { kind: "recent", text: r.text, sub: T.kinds[r.kind] }; })]);
-        else if (q.length >= 2) groups.push([TD.places, find(q, 8)]);
+        else if (q.length >= 2) {
+          // The real address search first (any city or address), then the places kept here, no name twice.
+          const raw = input.value.trim(), remote = P.lookedUp(raw);
+          if (remote === undefined && raw.length >= 3) P.lookup(raw).then(function () { if (input.value.trim() === raw) draw(); });
+          const own = find(q, 8).filter(function (s) { return !(remote || []).some(function (r) { return r.text === s.text; }); });
+          groups.push([TD.places, (remote || []).concat(own).slice(0, 10)]);
+        }
         lists.textContent = "";
         items = [];
         active = -1;
@@ -112,6 +118,7 @@
       }
       function pick(i) {
         const s = items[i];
+        if (s.at) P.rememberPlace(s.text, s.at); // found by the address search: its point, not searched again
         // The place chosen first among the recent ones, for the visit (not kept).
         DATA.recents = [{ text: s.text, kind: s.kind === "recent" ? (DATA.recents.find(function (r) { return r.text === s.text; }) || {}).kind || "place" : s.kind === "favourite" ? "place" : s.kind }]
           .concat(DATA.recents.filter(function (r) { return r.text !== s.text; })).slice(0, 6);

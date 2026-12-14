@@ -71,6 +71,10 @@
           return found;
         }
         if (typed && q.length >= 2) {
+          // The real address search first (Marco, 2026-12-14), then the places kept here.
+          const raw = input.value.trim(), remote = P.lookedUp(raw);
+          if (remote === undefined && raw.length >= 3) P.lookup(raw).then(function () { if (input.value.trim() === raw && document.activeElement === input) draw(); });
+          (remote || []).slice(0, 5).forEach(function (r) { out.push(r); });
           let found = find(q);
           const num = q.match(/^(.*?)[\s,]+(\d+[a-z]?(?:\/\d+)?)$/);
           if (!found.length && num && num[1].length >= 2) found = find(num[1], num[2]);
@@ -106,6 +110,7 @@
       }
       // Chosen with a tap, the field lets go (the drawn keyboard goes down); chosen with Enter, the focus stays in it (A11Y-41).
       function pick(i, key) {
+        if (items[i].at) P.rememberPlace(items[i].text, items[i].at); // found by the address search: its point
         input.value = items[i].text;
         open(false);
         if (!key) input.blur();
