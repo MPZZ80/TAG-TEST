@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 20:31
+
+- **Files:** `07_Test/test/agent/log.md`, `07_Test/test/agent/screenshots/`
+- **Change:** File created: the log of an agent running the user test script as a tester, with six screenshots of the problems; the screenshots are shown inside the log, under the step they belong to.
+- **Why:** Marco asked an agent to run the test script as a test user and write the log; then "metti gli screenshot dentro al log".
+
 ## 2026-12-14 19:12
 
 - **Files:** `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
