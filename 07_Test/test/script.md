@@ -6,7 +6,7 @@ status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, script, disruption, usual-trip]
-related: [SPEC-01_foundation.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-17_trips.md]
+related: [script_it.md, SPEC-01_foundation.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-17_trips.md]
 ---
 
 # User Test Script: Frequent Trip and Alternative
@@ -128,6 +128,7 @@ The specifications promise these, but the tester build cannot show them. No task
 
 ## Connections
 
+- [script_it.md](script_it.md): the Italian version of this script, for Italian testers.
 - [SPEC-01_foundation.md](../../04_Specifications/SPEC-01_foundation.md): the start page, Save a trip, the trip started, and the test prototype that this script runs on.
 - [SPEC-05_ways-out-when-the-trip-breaks.md](../../04_Specifications/SPEC-05_ways-out-when-the-trip-breaks.md): the ways out when a leg breaks, tested in Tasks 3 and 4.
 - [SPEC-17_trips.md](../../04_Specifications/SPEC-17_trips.md): keeping more than one trip and how often each is made, partly tested in Tasks 1 and 2.
