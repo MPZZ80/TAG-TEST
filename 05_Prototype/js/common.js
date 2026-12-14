@@ -345,7 +345,7 @@
   // way's longest ride. Null when the destination cannot be placed (the mock way is drawn as it is). shortcut: the road
   // a car would take, not the railway of a train; the legs, times and stops stay those of the mock ways.
   function placeOf(text) {
-    const known = readJSON(sessionStorage, "commute.places", {})[text]; // found by the geocoder of the real search
+    const known = readJSON(sessionStorage, "commute.places2", {})[text]; // found by the geocoder of the real search
     if (known) return known;
     const parts = (text || "").split(","), name = parts[0].trim(), city = parts[parts.length - 1].trim();
     let found = null;
@@ -450,21 +450,24 @@
   // this browser (commute.found) with the mock ways, and the last search for the visit (commute.results). No price is
   // known: none is said, and none can be booked. shortcut: public demo services for light use; the date is today's
   // real date (the timetables are real), the hour the mock clock's or the one chosen.
-  const FOUND_KEY = "commute.found", RESULTS_KEY = "commute.results", PLACES_KEY = "commute.places";
+  const FOUND_KEY = "commute.found", RESULTS_KEY = "commute.results", PLACES_KEY = "commute.places2"; // 2: by address, not by the name of a favourite
   function realSearch() { return !scenario.setup; }
   function readJSON(store, k, d) { try { return JSON.parse(store.getItem(k)) || d; } catch (e) { return d; } }
   function writeJSON(store, k, v) { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} }
   const places = readJSON(sessionStorage, PLACES_KEY, {});
   function geocode(text, near) {
-    if (places[text]) return Promise.resolve(places[text]);
-    return fetch("https://api.transitous.org/api/v1/geocode?text=" + encodeURIComponent(text) + (near ? "&place=" + near.lat + "," + near.lon : ""))
+    // A favourite address is searched by its address, not its name (Marco, 2026-12-14: "Home" was found in Scotland).
+    const door = (profile.doors || []).find(function (d) { return d.name === text; });
+    const q = door ? door.place : text;
+    if (places[q]) return Promise.resolve(places[q]); // kept by the address searched
+    return fetch("https://api.transitous.org/api/v1/geocode?text=" + encodeURIComponent(q) + (near ? "&place=" + near.lat + "," + near.lon : ""))
       .then(function (r) { return r.json(); })
       .then(function (list) {
         const p = list && list[0];
         if (!p) return null;
-        places[text] = { lat: p.lat, lon: p.lon };
+        places[q] = { lat: p.lat, lon: p.lon };
         writeJSON(sessionStorage, PLACES_KEY, places);
-        return places[text];
+        return places[q];
       });
   }
   // Google's encoded polyline, at 10^precision.
@@ -550,7 +553,8 @@
   // The ways from the start (typed, or the position) to `to`, at the time chosen: a promise of their ids, kept for the visit.
   function findWays(to) {
     const w = when(), from = start();
-    const key = [from || "here", to, w.when, w.date || "", w.time || ""].join("|");
+    const address = function (t) { const d = (profile.doors || []).find(function (x) { return x.name === t; }); return d ? d.place : t; };
+    const key = [from ? address(from) : "here", address(to), w.when, w.date || "", w.time || ""].join("|"); // a favourite by its address
     const last = readJSON(sessionStorage, RESULTS_KEY, null);
     if (last && last.key === key) return Promise.resolve(last.ids);
     const t = (w.when === "now" ? scenario.now : w.time).split(":").map(Number);

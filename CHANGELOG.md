@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 14:26
+
+- **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The real search looks a favourite address up by its address, not by its name, for From and To; the places and the results are kept by the address searched (`commute.places2`), so that a place found wrong before is not reused.
+- **Why:** Marco tested From "Home" (Via Isarco 35, Verona) to Milan and got a way from Scotland: the geocoder had searched the word "Home".
+
 ## 2026-12-14 00:56
 
 - **Files:** `05_Prototype/archive/` (created, with its `README.md`: the set-up, `missing-setup`, the five single-ticket components restored from Git; claims and fare advice moved there from `html/`, `js/`, `components/`, `data/`), `05_Prototype/components/app-bar.js`, `05_Prototype/css/style.css`, `05_Prototype/js/tickets.js`, `05_Prototype/js/alerts.js`, `05_Prototype/data/screens.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/notifications.js`, `05_Prototype/README.md` and the READMEs of `components/`, `data/`, `html/`, `js/`, `AGENTS.md`, `04_Specifications/SPEC-00_overview.md`, `SPEC-01_foundation.md`, `SPEC-11_the-fare-that-fits-the-days.md`, `SPEC-12_compensation-from-the-trip.md`
