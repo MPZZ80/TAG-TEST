@@ -101,6 +101,35 @@
         }
         return;
       }
+      // A trip saved, opened again (Next trip, Saved trips): its details as a way found, the legs one after the other, no
+      // name, day or repeat to fill: those are asked only on Save (Marco, 2026-12-14). Then "Start the trip" and "Delete
+      // this trip", red with a bin; planned on a day or repeated, "The trip will start automatically on <day>" above them.
+      if (saved) {
+        const legs = document.createElement("way-legs");
+        legs.way = w;
+        this.appendChild(legs);
+        const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
+        // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
+        const next = P.nextDay(saved.repeat, saved.done);
+        if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
+        const go = bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {})));
+        go.className = "button";
+        // From the start it was saved with, not from where the commuter is now (Marco, 2026-12-14).
+        go.addEventListener("click", function () { if (saved.from && saved.from !== P.T.place.position) { P.rememberPlace(saved.from, saved.from_at); P.setStart(saved.from); } });
+        const del = bar.appendChild(P.el("button", "button button-danger"));
+        del.type = "button";
+        del.innerHTML = P.icon("delete");
+        del.appendChild(P.el("span", "", TD.delete_this));
+        // Asked first, in a dialog (Marco, 2026-12-14).
+        const ask = this.appendChild(document.createElement("confirm-choice"));
+        del.addEventListener("click", function () {
+          ask.ask(P.fill(TD.delete_this_q, { name: saved.name }), TD.delete_this_text, function () {
+            P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
+            location.href = P.href("profile.html", { show: "trips" });
+          }, { yes: TD.delete_trip, no: TD.cancel });
+        });
+        return;
+      }
       // A name, if the commuter wants one; empty, the trip is called "To <destination>".
       const fields = this.appendChild(P.el("div", "fields"));
       const label = fields.appendChild(P.el("label", "", TD.trip_name_label));
@@ -130,31 +159,6 @@
         P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
       }
       const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
-      // A trip saved: "Start the trip" first, then "Delete this trip" in place of Save, red with a bin: it is saved already
-      // (Marco, 2026-12-14); what is changed on it is kept as it is changed.
-      if (saved) {
-        // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
-        const next = P.nextDay(saved.repeat, saved.done);
-        if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
-        const go = bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {})));
-        go.className = "button";
-        // From the start it was saved with, not from where the commuter is now (Marco, 2026-12-14).
-        go.addEventListener("click", function () { if (saved.from && saved.from !== P.T.place.position) { P.rememberPlace(saved.from, saved.from_at); P.setStart(saved.from); } });
-        const del = bar.appendChild(P.el("button", "button button-danger"));
-        del.type = "button";
-        del.innerHTML = P.icon("delete");
-        del.appendChild(P.el("span", "", TD.delete_this));
-        // Asked first, in a dialog (Marco, 2026-12-14).
-        const ask = this.appendChild(document.createElement("confirm-choice"));
-        del.addEventListener("click", function () {
-          ask.ask(P.fill(TD.delete_this_q, { name: saved.name }), TD.delete_this_text, function () {
-            P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
-            location.href = P.href("profile.html", { show: "trips" });
-          }, { yes: TD.delete_trip, no: TD.cancel });
-        });
-        [name, date, repeat].forEach(function (f) { f.addEventListener("change", keep); });
-        return;
-      }
       const save = bar.appendChild(P.el("button", "button", P.T.setup.save));
       save.type = "button";
       save.addEventListener("click", function () {

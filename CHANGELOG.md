@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:25
+
+- **Files:** `05_Prototype/components/trip-save.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** A saved trip opened again (Next trip, Saved trips) shows its details as a way found (card and legs), with the auto-start line, Start and Delete; name, date and repeat only on Save.
+- **Why:** Marco: "la versione in cui gli posso mettere un nome opzionale, una data e il repeat è solo quando clicco su save trip. In tutte le altre occasioni … l'header … e sotto abbiamo le leg".
+- **Do not:** show the name, date and repeat fields on a trip already saved.
+
 ## 2026-12-14 18:21
 
 - **Files:** `05_Prototype/components/trip-notices.js` (created), `05_Prototype/components/tab-bar.js`, `trip-live.js`, `trip-save.js`, `way-legs.js`, `05_Prototype/components/README.md`, `05_Prototype/js/alerts.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/test_prototype/alerts.html`, `README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`
