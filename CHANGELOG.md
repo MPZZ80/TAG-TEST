@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:23
+
+- **Files:** `07_Test/03_Backlog/README.md`, `07_Test/README.md`
+- **Change:** The backlog folder described: the problems that came out of the test report, to be worked on.
+- **Why:** Marco: "il backlog serve per i problemi emersi dal report".
+
 ## 2026-12-14 21:18
 
 - **Files:** `07_Test/test/` → `07_Test/01_test/` (`session_01/` → `01_Human/`, `agent/` → `02_Agent/`), `07_Test/test/report/` → `07_Test/02_report/`, `07_Test/03_Backlog/README.md` (created); `07_Test/README.md`, `07_Test/01_test/README.md`, `07_Test/02_report/README.md`, `01_script.md`, `02_script_it.md`, `01_report.md`, `Index.md`
