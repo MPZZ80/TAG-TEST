@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 14:29
+
+- **Files:** `AGENTS.md`
+- **Change:** New standing instruction 69: after every change, commit and push to GitHub; instruction 49 (commit, do not push) marked as replaced.
+- **Why:** Marco: "Sì committa e pusha", so that the prototype on GitHub Pages is always up to date without pushing from his PC.
+- **Do not:** leave commits unpushed at the end of a change.
+
 ## 2026-12-14 14:26
 
 - **Files:** `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`

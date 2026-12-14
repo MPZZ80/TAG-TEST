@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-13 19:40
+date: 2026-12-14 14:29
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -143,7 +143,7 @@ This section is the running list of the standing instructions Marco gives during
 | 46 | 2026-11-18 | Specifications take into account an information architecture: the foundation defines the pages (or uses the project's own), and every specification says on which pages the functions it describes are placed. Details in section 3 and the templates of `04_Specifications/Spec_instructions.md`. | Not stated |
 | 47 | 2026-11-18 | Replaced by 49. In this phase, do not commit or push automatically: leave the changes in the working tree, and commit and push only when Marco asks. Suspends 34 until Marco says otherwise. | Not stated |
 | 48 | 2026-11-18 | Keep the web components of the prototype in a folder of their own, `05_Prototype/components/`, one file per component, named after its tag. Details in section 3 of `05_Prototype/instructions/Prototype_Instructions.md`. | Not stated |
-| 49 | 2026-11-19 | After every change, commit, with a message in English that describes it, but do not push: Marco pushes himself at the end of the session. Replaces 34 and 47. | Marco pushes when he shuts down the computer or goes to bed |
+| 49 | 2026-11-19 | Replaced by 69. After every change, commit, with a message in English that describes it, but do not push: Marco pushes himself at the end of the session. Replaces 34 and 47. | Marco pushes when he shuts down the computer or goes to bed |
 | 50 | 2026-11-21 | When Marco says to carry out ("eseguire") a specification, build it in the prototype following the foundation, `04_Specifications/SPEC-01_foundation.md`. If building it conflicts with changes Marco asked for by hand on the prototype, ask him before going on. | Not stated |
 | 51 | 2026-11-23 | Messages are written by the user and never prescribed only for sharing updates (SPEC-06). Wherever else a specification or the prototype would prefill or prescribe a message for the user (for example a complaint or claim), ask Marco each time before deciding. | Not stated |
 | 52 | 2026-11-23 | Every page of the prototype is made of web components: nothing is built by hand in a page or its script; an element with no component gets a new one. The style of the prototype is `06_Design/Style.md`. Details in sections 3 and 4 of `05_Prototype/instructions/Prototype_Instructions.md`. | Not stated |
@@ -164,6 +164,7 @@ This section is the running list of the standing instructions Marco gives during
 | 67 | 2026-12-14 | A trip is made only by searching a destination and saving the way ("Save to your trips"): no set-up and no other way to create one. The set-up page and its prompts ("Missing … Set it up") are removed; what it asked is entered at registration or on Save a trip. Details in `04_Specifications/SPEC-01_foundation.md` (Initial set-up, Start page). | "Ormai basta il flusso": search a route and save it |
 | 67 | 2026-12-13 | While the prototype is tested, remember what the commuter chooses from one screen to the next: the steps of the registration as they are filled, the favourite addresses and the trips saved (also the history and the bookings), kept in the browser; start again from nothing only on entering the scenario Registration, not at each page. Updates 61. Details in `04_Specifications/SPEC-01_foundation.md` (Account and first opening, Data). | Not stated |
 | 68 | 2026-12-13 | Show the focus ring only when the keyboard is used: not after a tap or a click, on fields too. Details in "Spacing and grid" of `06_Design/Style.md`. | Not stated |
+| 69 | 2026-12-14 | After every change, commit and push to GitHub, so that the prototype on GitHub Pages is always up to date. Replaces 49. Commit messages as in 56. | So that the prototype on GitHub Pages updates without Marco pushing from his PC |
 
 ### Language
 
