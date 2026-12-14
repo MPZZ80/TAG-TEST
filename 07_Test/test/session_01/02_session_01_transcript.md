@@ -1,6 +1,6 @@
 # Session 1: Transcript
 
-Automatic transcript (Microsoft Teams) of session 1 of the user test in [02_script_it.md](02_script_it.md), converted from Word to Markdown on 2026-12-14. Marco's file: no metadata block, and the text is not edited. In Italian, with the errors of the automatic transcription. Search it, do not read it from start to finish; the notes are in [03_session_01_notes.md](03_session_01_notes.md).
+Automatic transcript (Microsoft Teams) of session 1 of the user test in [02_script_it.md](../02_script_it.md), converted from Word to Markdown on 2026-12-14. Marco's file: no metadata block, and the text is not edited. In Italian, with the errors of the automatic transcription. Search it, do not read it from start to finish; the notes are in [01_session_01_notes.md](01_session_01_notes.md).
 
 Changed in the conversion only: the speakers are "Moderator" (Marco) and "Tester", and the tester's name is replaced by `[tester]`, as the metadata schema allows no names of participants; the title of the call is left out for the same reason; the speakers' pictures are left out.
 

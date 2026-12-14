@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:11
+
+- **Files:** `07_Test/test/03_session_01_notes.md` → `session_01/01_session_01_notes.md`, `04_session_01_transcript.md` → `session_01/02_session_01_transcript.md`, `05_report.md` → `report/01_report.md`; `07_Test/test/session_01/README.md`, `07_Test/test/report/README.md` (created), `07_Test/test/README.md`, `01_script.md`, `02_script_it.md`, `Index.md`
+- **Change:** The files of the human session moved to `session_01/` and the report to `report/`, apart from the agent run (`agent/`); the scripts stay in `test/`. Each folder numbered from 01. Links, `related` entries, README rows and Index groups updated; READMEs for the two new folders. The Word transcript moved to `session_01/` on disk, still out of Git.
+- **Why:** Marco: "dividi i file relativi al test con [the tester] e quelli fatti da te in due cartelle differenti, inoltre crea una cartella per il report". The folder is called `session_01`, without the tester's name, as the metadata schema allows no names of participants.
+
 ## 2026-12-14 21:10
 
 - **Files:** `07_Test/test/script.md` → `01_script.md`, `script_it.md` → `02_script_it.md`, `session_01_notes.md` → `03_session_01_notes.md`, `session_01_transcript.md` → `04_session_01_transcript.md`, `report.md` → `05_report.md`, `07_Test/test/agent/log.md` → `agent/01_log.md`; `07_Test/test/README.md`, `07_Test/test/agent/README.md`, `Index.md`, `AGENTS.md`

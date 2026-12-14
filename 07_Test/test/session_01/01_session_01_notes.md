@@ -1,17 +1,17 @@
 ---
 source: Marco
-date: 2026-12-14 21:10
+date: 2026-12-14 21:11
 method: interview
 status: draft
 grade: n/a
 confidence: low
 tags: [design, interview, notes, planning, disruption]
-related: [01_script.md, 02_script_it.md, 04_session_01_transcript.md]
+related: [01_script.md, 02_script_it.md, 02_session_01_transcript.md]
 ---
 
 # Test Notes: Session 1
 
-Marco's notes from one session of the user test in [01_script.md](01_script.md), taken task by task. One tester. Written in Italian; the original is kept verbatim at the end, and the notes below are its English translation.
+Marco's notes from one session of the user test in [01_script.md](../01_script.md), taken task by task. One tester. Written in Italian; the original is kept verbatim at the end, and the notes below are its English translation.
 
 ## Task 1: Tell the app about a frequent trip
 
@@ -53,6 +53,6 @@ Marco's notes from one session of the user test in [01_script.md](01_script.md),
 
 ## Connections
 
-- [01_script.md](01_script.md): the script this session followed.
-- [02_script_it.md](02_script_it.md): its Italian version, used with an Italian tester.
-- [04_session_01_transcript.md](04_session_01_transcript.md): the automatic transcript of the same session.
+- [01_script.md](../01_script.md): the script this session followed.
+- [02_script_it.md](../02_script_it.md): its Italian version, used with an Italian tester.
+- [02_session_01_transcript.md](02_session_01_transcript.md): the automatic transcript of the same session.

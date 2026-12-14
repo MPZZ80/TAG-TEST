@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 21:10
+date: 2026-12-14 21:11
 method: generated
 status: draft
 grade: n/a
@@ -865,8 +865,12 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 ## 07_Test/test
 - 01_script.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
 - 02_script_it.md — [design, internal, script, disruption, usual-trip · draft · n/a · n/a]
-- 03_session_01_notes.md — [design, interview, notes, planning, disruption · draft · n/a · low]
-- 05_report.md — [design, interview, output, planning, disruption, usual-trip · draft · n/a · low]
+
+## 07_Test/test/session_01
+- 01_session_01_notes.md — [design, interview, notes, planning, disruption · draft · n/a · low]
+
+## 07_Test/test/report
+- 01_report.md — [design, interview, output, planning, disruption, usual-trip · draft · n/a · low]
 
 ## 07_Test/test/agent
 - 01_log.md — [unknown · unknown · unknown · unknown]
