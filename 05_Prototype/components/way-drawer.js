@@ -159,6 +159,12 @@
         const back = self.insertBefore(P.link("save.html", TD.back_trip, Object.assign({ trip: sw.id, on: swDay.toISOString().slice(0, 10) }, sw.id === "active" ? {} : { from: "map" })), self.firstChild);
         back.classList.add("back", "drawer-back");
         back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
+      } else {
+        // The results: "← Back to search" above the drawer, to the map with the search, the only way back there
+        // (Marco, 2026-12-14).
+        const back = self.insertBefore(P.link("today.html", TD.back_search), self.firstChild);
+        back.classList.add("back", "drawer-back");
+        back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       }
       body.appendChild(P.el("h2", "drawer-title", to));
       // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
