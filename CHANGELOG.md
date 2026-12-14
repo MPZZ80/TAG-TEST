@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:26
+
+- **Files:** `.gitignore`, `07_Test/01_test/01_Human/README.md`
+- **Change:** The video files of `07_Test/` (mp4, mov, m4v, webm) kept out of Git, as the Word files; the README of the session says so.
+- **Why:** Marco is adding the video of the screen sharing of session 1; it likely shows the tester's name, and it is large.
+
 ## 2026-12-14 21:23
 
 - **Files:** `07_Test/03_Backlog/README.md`, `07_Test/README.md`

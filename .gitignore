@@ -13,3 +13,7 @@
 
 # Raw files of the user tests (Word transcripts with names, Word lock files): kept locally, not published
 07_Test/**/*.docx
+07_Test/**/*.mp4
+07_Test/**/*.mov
+07_Test/**/*.m4v
+07_Test/**/*.webm
