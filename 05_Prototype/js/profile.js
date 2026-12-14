@@ -14,6 +14,7 @@
     main.appendChild(trips);
     return;
   }
+  main.classList.add("profile-page"); // no dark line under the title, and room before the first card (Marco, 2026-12-14)
   P.head(main, { title: P.T.profile.title }); // no line under the title (Marco, 2026-12-14)
   main.appendChild(trips); // the trips saved from Today, first (Marco, 2026-12-13), as a count with "Manage"
   main.appendChild(document.createElement("profile-summary"));

@@ -121,7 +121,12 @@
     configBar();
     const page = document.querySelector(".device") || document.body;
     page.insertBefore(document.createElement("app-bar"), page.querySelector("main"));
-    page.insertBefore(document.createElement("tab-bar"), page.querySelector("main").nextSibling);
+    const tabs = page.insertBefore(document.createElement("tab-bar"), page.querySelector("main").nextSibling);
+    // On a real phone the page of the map ends where the tab bar starts, measured, so that nothing of it is ever under
+    // the bar (Marco, 2026-12-14: the search and the position were covered); --tab-h is read by style.css.
+    if (view === "app" && window.ResizeObserver) new ResizeObserver(function () {
+      document.documentElement.style.setProperty("--tab-h", tabs.offsetHeight + "px");
+    }).observe(tabs);
   }
 
   // The head of a page, <page-head>: way back, title, intro, notes (see the component).
