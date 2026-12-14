@@ -10,7 +10,8 @@
  *   2026-12-13); the title; From (the start typed, or "Your position") and To (Marco, 2026-12-14); the card of the way; a
  *   name, if the commuter wants one; "Repeat", "Does not repeat ⌄" to start, as in a calendar app (<repeat-pick>); "Save" at the
  *   bottom, no Skip, no other step. Nothing has to be filled: a trip can be saved as it is, with no name and no day
- * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with
+ * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with its start: from "Your position",
+ *   the address of the position, shown in From as soon as it is found (Marco, 2026-12-14), and with
  *   its name or "To <destination>", and when it is made or no day; then back to the way it was saved from, with a banner
  *   "Trip saved" (way.html?way=&dest=&saved=1, Marco, 2026-12-14), or, for a trip saved, to the saved trips of Profile
  *   (profile.html?show=trips). A trip saved has no Save: "Start the trip" (today.html?live=&dest=, the live view), then
@@ -37,9 +38,14 @@
       P.avatar(me);
       this.appendChild(P.el("h1", "", saved ? saved.name : TD.save_title));
       // From and To under the title, the start as typed or "Your position" (Marco, 2026-12-14); kept with the trip.
-      const from = saved ? saved.from || P.T.place.position : P.start() || P.T.place.position;
+      let from = saved ? saved.from || P.T.place.position : P.start() || P.T.place.position;
+      let fromAt = saved ? saved.from_at : P.start() ? P.placeOf(P.start()) : null;
       const ends = this.appendChild(P.el("dl", "save-ends"));
-      [[TD.from, from], [TD.to, to]].forEach(function (e) { ends.appendChild(P.el("dt", "", e[0])); ends.appendChild(P.el("dd", "", e[1])); });
+      const dds = [[TD.from, from], [TD.to, to]].map(function (e) { ends.appendChild(P.el("dt", "", e[0])); return ends.appendChild(P.el("dd", "", e[1])); });
+      // From "Your position": the address where the commuter is now, kept with the trip, so that it starts from there when
+      // opened again, wherever the commuter is then (Marco, 2026-12-14).
+      const here = !saved && !P.start() && P.realHere();
+      const ready = here ? P.addressOf(here).then(function (a) { if (a) { from = a; fromAt = here; dds[0].textContent = a; } }) : Promise.resolve();
       // The way as one of the results: where it starts, the means it takes, the times (Marco, 2026-12-13).
       const card = document.createElement("way-list");
       card.setAttribute("way", id);
@@ -69,7 +75,7 @@
       repeat.addEventListener("change", function () { if (repeat.value) date.value = repeat.value.start; }); // Start of Custom
       function keep() {
         const own = name.value.trim();
-        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
+        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, from_at: fromAt || null, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
         P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
       }
       const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
@@ -79,7 +85,10 @@
         // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
         const next = P.nextDay(saved.repeat);
         if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
-        bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "trip", trip: saved.id })).className = "button";
+        const go = bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "trip", trip: saved.id }));
+        go.className = "button";
+        // From the start it was saved with, not from where the commuter is now (Marco, 2026-12-14).
+        go.addEventListener("click", function () { if (saved.from && saved.from !== P.T.place.position) { P.rememberPlace(saved.from, saved.from_at); P.setStart(saved.from); } });
         const del = bar.appendChild(P.el("button", "button button-danger"));
         del.type = "button";
         del.innerHTML = P.icon("delete");
@@ -98,9 +107,12 @@
       const save = bar.appendChild(P.el("button", "button", P.T.setup.save));
       save.type = "button";
       save.addEventListener("click", function () {
-        keep();
-        // A way just saved: back to it, in place of this page in the history (Marco, 2026-12-14).
-        location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));
+        save.setAttribute("aria-disabled", "true"); // the address of the position may still be on its way
+        ready.then(function () {
+          keep();
+          // A way just saved: back to it, in place of this page in the history (Marco, 2026-12-14).
+          location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));
+        });
       });
     }
   }

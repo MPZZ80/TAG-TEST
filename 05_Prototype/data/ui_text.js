@@ -197,7 +197,7 @@ DATA.ui_text = {
     change_to: "Change the destination",
     drawer: "Ways found", drawer_more: "Show more of the ways found", drawer_less: "Show more of the map",
     save: "Save to favourites", unsave: "Delete from favourites",
-    saved_banner: "Address saved to favourites", unsaved_banner: "Address deleted from favourites",
+    saved_banner: "Address saved to favourites", already_fav: "Already in favourites", unsaved_banner: "Address deleted from favourites",
     options: "Options",
     update: "Update results",
     when_title: "When",

@@ -493,6 +493,21 @@
         return places[q];
       });
   }
+  // The address of a point, "Via Conegliano 8, Milano" (Marco, 2026-12-14: a trip saved from "Your position" keeps the
+  // address it was saved at); kept with its point, so that it is found again as a start. A promise; null if none.
+  function addressOf(h) {
+    return fetch("https://api.transitous.org/api/v1/reverse-geocode?place=" + h.lat + "," + h.lon + "&type=ADDRESS")
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        const p = list && list[0];
+        if (!p) return null;
+        const city = (p.areas || []).filter(function (a) { return a.default; }).map(function (a) { return a.name; })[0];
+        const text = (p.street ? p.street + (p.houseNumber ? " " + p.houseNumber : "") : p.name) + (city ? ", " + city : "");
+        rememberPlace(text, h);
+        return text;
+      }).catch(function () { return null; });
+  }
+  function rememberPlace(text, at) { if (!text || !at) return; places[text] = { lat: at.lat, lon: at.lon }; writeJSON(sessionStorage, PLACES_KEY, places); }
   // Google's encoded polyline, at 10^precision.
   function decode(str, precision) {
     const f = Math.pow(10, precision || 6), out = [];
@@ -612,7 +627,9 @@
   }
   function results() { const r = readJSON(sessionStorage, RESULTS_KEY, null); return r ? r.ids : []; }
   // The real ways found before, next to the mock ones, so that a way opened, started or saved is found again by its id.
-  if (DATA.ways && realSearch()) DATA.ways.search.ways = DATA.ways.search.ways.concat(readJSON(localStorage, FOUND_KEY, []).map(function (w) {
+  // In every scenario (Marco, 2026-12-14: a trip in progress or saved on a real way opened from a scenario set up); the
+  // lists of the scenarios set up leave the real ways out.
+  if (DATA.ways) DATA.ways.search.ways = DATA.ways.search.ways.concat(readJSON(localStorage, FOUND_KEY, []).map(function (w) {
     w.route.forEach(function (p, i) { if (p.path && w.route[i + 1]) p.path = sane(p.path, p, w.route[i + 1]); }); // kept before the check
     return w;
   }));
@@ -635,5 +652,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

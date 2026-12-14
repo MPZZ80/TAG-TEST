@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01), at the top of the map, left of the profile (Marco, 2026-12-13)
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), the day of the scenario
- * Holds: with a trip under way (`Proto.activeTrip()`), in place of the rest, "Trip in progress · <destination>", which
+ * Holds: on a travel day, with a trip under way (`Proto.activeTrip()`), in place of the rest, "Trip in progress · <destination>", which
  *   opens it (today.html?live=&dest=, its Back to the search; Marco, 2026-12-14); with a trip planned, "Next trip · <day> · <name>", which opens the saved trip (save.html?trip=); with trips saved and none planned, "Saved trips (n)", which opens them in Profile (profile.html?show=trips); with none, nothing.
  *   Under it, what the commuter should know before that trip: the works announced on the railway its way takes
  *   (`DATA.timing.works`), "Line works from <day>"
@@ -15,7 +15,8 @@
   class NextTrip extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
-      const active = P.activeTrip();
+      // On a day with no travel, the next trip, never a trip in progress (Marco, 2026-12-14).
+      const active = P.travelDay && P.activeTrip();
       if (active) {
         const go = this.appendChild(P.link("today.html", "", { live: active.way, dest: active.dest }));
         go.classList.add("next-trip");

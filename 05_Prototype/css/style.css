@@ -906,6 +906,7 @@ way-drawer.high { height: 80%; }
 .drawer-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0; }
 .drawer-action { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-3); border-radius: 999px; font-size: var(--size-small); }
 .drawer-action svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.drawer-fav { min-height: var(--target); padding-left: 0; } /* "Already in favourites", a label, not a button (Marco, 2026-12-14) */
 /* The timeline of one way, in <way-list>: each leg and wait as wide as its minutes but never narrower than its words,
    the time it starts above it, the arrival at the right end; it scrolls sideways and stops at its end (Marco, 2026-12-13). */
 .tl-track { display: flex; gap: 2px; width: max-content; }

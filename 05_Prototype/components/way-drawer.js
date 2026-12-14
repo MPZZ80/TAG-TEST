@@ -4,7 +4,8 @@
  * Used by: SPEC-01, Today (PG-01), from the bottom of the map once a destination is chosen
  * Reads: the destination in the attribute `to`; the commuter's preferences (`Proto.profile.preferences`), the means of the
  *   registration (`Proto.options`); the favourite addresses (`Proto.profile.doors`); holds <way-list>
- * Holds: a handle; the destination with "Save to favourites" (once saved, "Delete from favourites"); "Options", a dialog
+ * Holds: a handle; the destination with "Save to favourites" (once saved, the label "Already in favourites", Marco,
+ *   2026-12-14: deleted in Profile); "Options", a dialog
  *   with the means of the registration in two groups, long and short distances, every means in sight, those preferred
  *   ticked (Marco, 2026-12-13); the ways found, <way-list>
  *   With the attribute `way` (an id), that way in place of the list (Way detail opened from Today): "← Back to results"
@@ -126,14 +127,21 @@
       // The day and time chosen in <trip-ends>, said under the destination (`.when()`); the ways are the mock ones.
       const actions = body.appendChild(P.el("div", "drawer-actions"));
 
-      // Save to favourites, or take away; a banner at the top says what was done, then goes (role status, read aloud).
+      // Save to favourites, with a banner at the top that says so (role status, read aloud); once saved, a label
+      // "Already in favourites" in its place: an address is deleted in Profile, Favourite addresses (Marco, 2026-12-14).
       const save = actions.appendChild(P.el("button", "drawer-action"));
       save.type = "button";
       const fav = function () { return P.profile.doors.find(function (d) { return d.place === to; }); };
       function label() {
-        save.textContent = "";
-        save.insertAdjacentHTML("afterbegin", P.icon(fav() ? "delete" : "star-plus"));
-        save.appendChild(P.el("span", "", fav() ? TD.unsave : TD.save));
+        if (!fav()) {
+          save.insertAdjacentHTML("afterbegin", P.icon("star-plus"));
+          save.appendChild(P.el("span", "", TD.save));
+          return;
+        }
+        const tag = P.el("span", "drawer-action drawer-fav");
+        tag.insertAdjacentHTML("afterbegin", P.icon("star"));
+        tag.appendChild(P.el("span", "", TD.already_fav));
+        save.replaceWith(tag);
       }
       label();
       function keep(doors) {
@@ -141,10 +149,11 @@
         if (!P.scenario.setup) P.saveRegistration(Object.assign({}, P.registered || {}, { doors: doors.slice() }));
       }
       save.addEventListener("click", function () {
-        const d = fav();
-        if (d) { keep(P.profile.doors.filter(function (x) { return x !== d; })); tell(self, TD.unsaved_banner); }
-        else { keep(P.profile.doors.concat([{ name: to.split(",")[0], place: to }])); tell(self, TD.saved_banner); }
+        keep(P.profile.doors.concat([{ name: to.split(",")[0], place: to }]));
+        tell(self, TD.saved_banner);
+        const focus = document.activeElement === save;
         label();
+        if (focus) self.querySelector(".drawer-actions button").focus(); // the focus not lost with the button: on Options
       });
 
       // Options: the means of the registration, long and short distances, each means a chip in sight.

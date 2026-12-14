@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:36
+
+- **Files:** `05_Prototype/components/next-trip.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** On a day with no travel the pill is the next trip, never "Trip in progress". A trip saved from "Your position" keeps the address of the position (reverse geocoding) and its point, and starts from it. Once a destination is a favourite, the drawer shows the label "Already in favourites" instead of "Delete from favourites". The real ways found are kept in every scenario, so "Trip in progress" opens the trip under way and not the results.
+- **Why:** Marco: next trip on a day with no travel; a saved trip must start from where it was saved, not from where he is; favourites are deleted from the addresses; Trip in progress must open the saved trip, not all the results.
+- **Do not:** delete a favourite from the drawer; save "Your position" as the start of a trip.
+
 ## 2026-12-14 16:30
 
 - **Files:** `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/html/today.html`, `05_Prototype/components/today-trip.js` (moved to `05_Prototype/archive/components/today-trip.js`), `05_Prototype/archive/README.md`, `05_Prototype/components/README.md`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-04_todays-trip-at-a-glance.md`, `04_Specifications/SPEC-00_overview.md`
