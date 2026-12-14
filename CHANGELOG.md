@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:10
+
+- **Files:** `07_Test/test/script.md` → `01_script.md`, `script_it.md` → `02_script_it.md`, `session_01_notes.md` → `03_session_01_notes.md`, `session_01_transcript.md` → `04_session_01_transcript.md`, `report.md` → `05_report.md`, `07_Test/test/agent/log.md` → `agent/01_log.md`; `07_Test/test/README.md`, `07_Test/test/agent/README.md`, `Index.md`, `AGENTS.md`
+- **Change:** The files of `07_Test/` numbered in the order they were created; every link, `related` entry, README row and Index line updated (the log of the agent run keeps the script path of its time). The report, created at 21:07, gets its README row and Index line. `AGENTS.md` records instruction 71.
+- **Why:** Marco: "rinomina i file dentro 07_test in maniera cronologica in base alla creazione e poi aggiorna Index, README e CHANGELOG".
+
 ## 2026-12-14 21:05
 
 - **Files:** `07_Test/test/session_01_notes.md`
