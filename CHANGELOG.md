@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 16:25
+
+- **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** On arrival (within 50 m of the end of the last leg, or after it), "You have arrived" and "End trip", which ends the trip under way and goes back to the search. The legs follow the position in order: never back, a later leg only when clearly nearer than the leg under way.
+- **Why:** Marco: an End trip on arriving; a place passed twice must count first for the earlier leg, then for the later one, not the other way.
+- **Do not:** pick the leg under way as simply the nearest one.
+
 ## 2026-12-14 15:57
 
 - **Files:** `05_Prototype/components/trip-live.js`, `05_Prototype/components/home-map.js`, `05_Prototype/components/way-chain.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/data/operators.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/html/save.html`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

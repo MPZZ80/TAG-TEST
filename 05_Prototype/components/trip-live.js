@@ -13,8 +13,10 @@
  *   "More details" only on a leg with stops (not on foot, not by car): the card grows upwards and its stops, from where
  *   the leg starts to where it ends, scroll inside it, those passed in grey; then "Less details" (Marco, 2026-12-14)
  * Reacts to: swiping, or a dot, which shows its leg, and sends "live-leg" with its number, for the map to zoom on it
- *   (`.legPoints(n)`); "More details"; the phone's position, where the browser already grants it: the leg nearest to it
- *   becomes the leg under way, those before it done (Marco, 2026-12-14: they complete themselves as the commuter moves).
+ *   (`.legPoints(n)`); "More details"; the phone's position, where the browser already grants it: the legs follow it in
+ *   their order, never back, a later leg taken only when the phone is clearly nearer to it than to the leg under way, so
+ *   a place passed twice counts first for the earlier leg, then for the later one; within 50 m of the end of the last
+ *   leg, "You have arrived" and "End trip" (Marco, 2026-12-14).
  *   Sends "live-at" with the point where the commuter is (the start of their leg, or the door, or the real position
  *   with `real`), for the blue dot of the map
  */
@@ -39,6 +41,17 @@
     }
     return d;
   }
+  // The leg under way after a new position: never one before `at`; a later one only when the phone is nearer to it than
+  // to the leg under way by more than 30 m, the GPS error, so a place that two legs share stays with the earlier one
+  // until the phone has moved on. `dist(n)`: metres from the phone to leg n.
+  function nextLeg(at, count, dist) {
+    let best = at, bestD = dist(at);
+    for (let n = at + 1; n < count; n++) { const d = dist(n); if (d < bestD - 30) { best = n; bestD = d; } }
+    return best;
+  }
+  console.assert(nextLeg(1, 4, function (n) { return [0, 0, 0, 500][n]; }) === 1, "a place shared with a later leg stays on the leg under way");
+  console.assert(nextLeg(1, 4, function (n) { return [0, 200, 5, 500][n]; }) === 2, "moved on: the next leg");
+  console.assert(nextLeg(2, 4, function (n) { return [0, 0, 300, 400][n]; }) === 2, "never back to an earlier leg");
   function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, ""); }
 
   class TripLive extends HTMLElement {
@@ -55,17 +68,20 @@
       this.setAttribute("aria-roledescription", TD.carousel);
       this.setAttribute("aria-label", P.fill(TD.live_label, { to: to }));
 
-      // After the last leg: arrived, as a map app says it, and nothing else.
-      if (at >= w.legs.length) {
-        const card = this.appendChild(P.el("div", "live-card live-arrived"));
+      // After the last leg: arrived, as a map app says it, and "End trip", which ends it: no trip under way any more,
+      // back to the search (Marco, 2026-12-14).
+      function arrive() {
+        self.textContent = "";
+        const card = self.appendChild(P.el("div", "live-card live-arrived"));
         card.insertAdjacentHTML("afterbegin", P.icon("map-marker", "wl-pin"));
         card.appendChild(P.el("h2", "", TD.arrived));
         card.appendChild(P.el("p", "meta", P.fill(TD.door, { door: to.split(",")[0] || stops[stops.length - 1].name, time: w.arr_door })));
         const done = card.appendChild(P.link("today.html", TD.end_trip));
         done.classList.add("button");
-        this.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[stops.length - 1] }));
-        return;
+        done.addEventListener("click", function () { P.setActive(null); });
+        self.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[stops.length - 1] }));
       }
+      if (at >= w.legs.length) { arrive(); return; }
 
       const track = this.appendChild(P.el("div", "live-track"));
       track.tabIndex = 0; // moved with the arrow keys too (a scroller)
@@ -162,17 +178,17 @@
       requestAnimationFrame(function () { track.scrollLeft = cards[at].offsetLeft - track.offsetLeft; mark(); });
       this.current = at;
       this.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[Math.min(at, stops.length - 1)] }));
-      // The real position, where the browser already grants it (never asked here): the nearest leg is the leg under way,
-      // the card in sight follows it, the stops passed go grey (Marco, 2026-12-14). shortcut: the nearest leg, not the
-      // order of the legs, so a way that comes back near itself may jump; fine for a prototype.
+      // The real position, where the browser already grants it (never asked here): the legs follow it in their order, the
+      // card in sight with them, the stops passed go grey; at the end of the last leg, arrived (Marco, 2026-12-14).
       if (P.scenario.setup || !navigator.geolocation || !navigator.permissions) return;
       navigator.permissions.query({ name: "geolocation" }).then(function (perm) {
         if (perm.state !== "granted") return;
-        navigator.geolocation.watchPosition(function (pos) {
+        const watch = navigator.geolocation.watchPosition(function (pos) {
           const here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
           self.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: { lat: here.lat, lon: here.lon, real: true } }));
-          let best = at, bestD = Infinity;
-          cards.forEach(function (c, n) { const d = far(here, line(n)); if (d < bestD) { bestD = d; best = n; } });
+          const end = w.route[w.route.length - 1];
+          if (at === cards.length - 1 && metres(here, end) < 50) { navigator.geolocation.clearWatch(watch); arrive(); return; }
+          const best = nextLeg(at, cards.length, function (n) { return far(here, line(n)); });
           if (best !== at) { setAt(best); go(best); }
           const l = cards[best].leg, list = cards[best].stopsList;
           if (list && l.stops) { // the stops before the nearest one are passed

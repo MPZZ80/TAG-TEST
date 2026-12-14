@@ -213,7 +213,7 @@ DATA.ui_text = {
     more_details: "More details", less_details: "Less details",
     no_stops: "The stops of this leg are not in the prototype.",
     arrived: "You have arrived",
-    end_trip: "End of the trip",
+    end_trip: "End trip",
     back_trip: "Back to trip", back_details: "Back to trip details", back_search: "Back to search", active_trip: "Trip in progress · {to}",
     save_title: "Save to your trips",
     save_intro: "To {to}. Saved trips are in your profile.",
