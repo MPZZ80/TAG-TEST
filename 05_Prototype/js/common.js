@@ -380,6 +380,14 @@
   const TRIPS_KEY = "commute.trips";
   function savedTrips() { try { return JSON.parse(localStorage.getItem(TRIPS_KEY)) || []; } catch (e) { return []; } }
   function saveTrips(list) { try { localStorage.setItem(TRIPS_KEY, JSON.stringify(list)); } catch (e) {} }
+  // The mock commuter of the scenarios set up has its usual trip saved and planned, so that Trips shows it at the top as
+  // the next trip (Marco, 2026-12-14: no page of the trip of today any more); once, then it is the commuter's to change
+  // or delete. The way of the trip is that of timing.js (W1).
+  if (scenario.setup && localStorage.getItem(TRIPS_KEY) === null) {
+    const t = followedTrip();
+    saveTrips([{ id: t.id, way: DATA.timing ? DATA.timing.way : "W1", from: doorName(t.from), to: doorName(t.to), name: t.name, named: true,
+      repeat: t.repeat && t.repeat.kind === "days" ? { kind: "rule", freq: "week", every: 1, days: t.repeat.days, start: DATA.clock.iso, end: null } : t.repeat }]); // as the repeat picker writes it
+  }
   // The trips started and not saved, newest first, so that they can be found again (Marco, 2026-12-13): [{way, to, day}].
   const HISTORY_KEY = "commute.history";
   function history() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch (e) { return []; } }

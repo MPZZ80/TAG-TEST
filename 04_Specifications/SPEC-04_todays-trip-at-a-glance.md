@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:50
+date: 2026-12-14 16:30
 method: synthesis
 status: draft
 grade: n/a
@@ -10,6 +10,8 @@ related: [OQ-37_legs-moving-on-without-position.md, SPEC-17_trips.md, US-F-11_us
 ---
 
 # SPEC-04: Today's Trip at a Glance
+
+> **Not in the prototype since 2026-12-14** (Marco: "quel today's trip non esiste più"). Trips, the start page, is the map with the search in every scenario, the next trip planned at the top ([SPEC-01](SPEC-01_foundation.md), Start page); `<today-trip>` is in `05_Prototype/archive/components/`. This specification is kept as written, for the stories it serves.
 
 Use this file as a prompt: it describes one behaviour to build within the architecture of the foundation: a frontend-only prototype made of web components, with all data from mock datasets in `data/`.
 

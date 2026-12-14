@@ -9,5 +9,6 @@ Pages, scripts, components and datasets taken out of the prototype on 2026-12-14
 | `components/ticket-list.js`, `ticket-card.js`, `ticket-show.js`, `ticket-move.js`, `ticket-entry.js` | The tickets held, one by one: shown, moved to another run or day, entered after buying elsewhere (SPEC-10) | Moving tickets "too complicated"; Tickets shows the trips and their tickets (`<booked-tickets>`) |
 | `html/claims.html`, `js/claims.js`, `components/claim-list.js`, `components/claim-conditions.js`, `data/claims.js` | Claims (PG-08, SPEC-12): the past trips with a delay and the compensation that may be owed | Taken out of Tickets with the link to it, then archived |
 | `components/fare-advice.js`, `data/fares.js` | The fare that fits the days travelled (SPEC-11), under the tickets | Taken out of Tickets, then archived |
+| `components/today-trip.js` | The trip followed today, leg by leg, on Trips in the scenarios set up (SPEC-04) | Trips is the map with the search in every scenario, the next trip planned at the top (Marco, 2026-12-14) |
 
 The texts of these elements are still in `data/ui_text.js`.
