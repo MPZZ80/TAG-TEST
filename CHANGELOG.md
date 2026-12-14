@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 21:15
+
+- **Files:** `07_Test/test/report/01_report.md`
+- **Change:** Finding 5 corrected: the tester closed the cancellation alert twice, not the way to the alternatives; it is now finding 7, outside the ideas of Marco's note ("Marco saw it and did not write it down"), and the other findings renumbered (old 6 → 5, old 7 → 6); the references in the lists updated, the disagreement on the way to the alternatives replaced.
+- **Why:** Marco: "nella nota 5 il tuo commento è sbagliato, quel messaggio è relativo al 2, non ho scritto nulla a riguardo, mi sono dimenticato".
+
 ## 2026-12-14 21:11
 
 - **Files:** `07_Test/test/03_session_01_notes.md` → `session_01/01_session_01_notes.md`, `04_session_01_transcript.md` → `session_01/02_session_01_transcript.md`, `05_report.md` → `report/01_report.md`; `07_Test/test/session_01/README.md`, `07_Test/test/report/README.md` (created), `07_Test/test/README.md`, `01_script.md`, `02_script_it.md`, `Index.md`
