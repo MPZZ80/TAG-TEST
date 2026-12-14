@@ -78,7 +78,7 @@
         card.appendChild(P.el("p", "meta", P.fill(TD.door, { door: to.split(",")[0] || stops[stops.length - 1].name, time: w.arr_door })));
         const done = card.appendChild(P.link("today.html", TD.end_trip));
         done.classList.add("button");
-        done.addEventListener("click", function () { P.setActive(null); });
+        done.addEventListener("click", function () { P.endTrip(); });
         self.dispatchEvent(new CustomEvent("live-at", { bubbles: true, detail: stops[stops.length - 1] }));
       }
       if (at >= w.legs.length) { arrive(); return; }

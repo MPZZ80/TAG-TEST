@@ -131,7 +131,7 @@
       // (Marco, 2026-12-14); what is changed on it is kept as it is changed.
       if (saved) {
         // Planned on a day or repeated: it starts by itself on the next one; it can still be started now (Marco, 2026-12-14).
-        const next = P.nextDay(saved.repeat);
+        const next = P.nextDay(saved.repeat, saved.done);
         if (next) bar.appendChild(P.el("p", "meta save-auto", P.fill(TD.auto_start, { day: P.dayName(next) })));
         const go = bar.appendChild(P.link("today.html", TD.start_trip, Object.assign({ live: id, dest: to, from: "trip", trip: saved.id }, map ? { via: "map" } : {})));
         go.className = "button";

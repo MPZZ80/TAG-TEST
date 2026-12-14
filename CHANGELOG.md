@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 18:18
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/way-legs.js`, `way-list.js`, `next-trip.js`, `trip-live.js`, `trip-save.js`, `way-drawer.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Take the next <bus>" by a cancelled bus leg (only buses, only when a later run is found); End trip marks today's saved trip to that place as made, so Next trip shows its next day or nothing; the pills at the top of the map (Next trip, Back) centred on the profile icon.
+- **Why:** Marco, after a test on the phone: "se è un autobus puoi anche dire … prendo il successivo … se c'è di mezzo un treno o un coach … non ha senso"; "l'icona del profilo e l'icona next trip sono disallineate"; after End trip "c'è ancora la stessa trip che ho appena fatto come next trip".
+
 ## 2026-12-14 18:14
 
 - **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`

@@ -42,7 +42,7 @@
       }
       const trips = P.savedTrips();
       if (!trips.length) return;
-      const next = trips.map(function (t) { return { t: t, d: P.nextDay(t.repeat) }; }).filter(function (x) { return x.d; })
+      const next = trips.map(function (t) { return { t: t, d: P.nextDay(t.repeat, t.done) }; }).filter(function (x) { return x.d; })
         .sort(function (a, b) { return a.d - b.d; })[0];
       // The next trip planned, which opens that trip, its way with its own runs (save.html?trip=); with none planned,
       // nothing: the saved trips are in Profile (Marco, 2026-12-14).

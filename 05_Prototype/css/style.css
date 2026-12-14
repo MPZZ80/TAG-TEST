@@ -838,8 +838,11 @@ app-bar:has(+ main.home) .app-bar { justify-content: flex-end; max-width: none; 
 app-bar:has(+ main.home) :is(.app-brand, .app-day) { display: none; }
 app-bar:has(+ main.home) .app-profile { pointer-events: auto; filter: drop-shadow(0 0 2px #ffffff); } /* seen on the map, with no disc */
 app-bar:has(+ main.home :is(.dest-page:not([hidden]), trip-ends)) .app-bar { display: none; } /* not over the search or the box of From and To */
-main.home { --top: var(--space-3); position: relative; max-width: none; padding: 0; overflow: hidden; min-height: 32rem; }
-.device main.home { --top: calc(47px + var(--space-2)); } /* under the drawn status bar */
+/* --pill-top: a pill at the top (Next trip, Back) centred on the profile icon of the band, which sits --space-1 under the
+   drawn status bar, if any (Marco, 2026-12-14: they were not aligned). */
+main.home { --band: 0px; --pill-top: calc(var(--band) + var(--space-1) + (var(--target) - 2.5rem) / 2); --top: var(--space-3); position: relative; max-width: none; padding: 0; overflow: hidden; min-height: 32rem; }
+.device main.home { --band: 47px; --top: calc(47px + var(--space-2)); }
+@media (max-width: 440px) { .device main.home { --band: 0px; } } /* the frame gone, no drawn status bar above the profile */ /* under the drawn status bar */
 home-map { position: absolute; inset: 0; display: block; }
 .map-view { position: absolute; inset: 0; overflow: hidden; background: #f2f3f0; }
 .map-view canvas:focus-visible { outline: 3px solid #000000; outline-offset: -4px; }
@@ -980,7 +983,7 @@ when-pick { display: block; margin: 0 0 var(--space-1); }
 .drawer-when { margin: var(--space-1) 0 0; }
 
 /* The next trip saved, or the saved trips: a white pill at the top of the map, left of the profile (Marco, 2026-12-13). */
-next-trip { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+next-trip { position: absolute; z-index: 7; top: var(--pill-top); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 /* The pill of a problem on the next trip, under it (Marco, 2026-12-14): the yellow triangle, the same white pill. */
 .next-alert .next-head svg, .leg-alert svg, .chain-alert { fill: #b26a00; }
 .chain-alert { flex: none; width: 1.125rem; height: 1.125rem; margin-left: 2px; }
@@ -995,7 +998,7 @@ main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { disp
 .next-trip svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .next-trip::after { content: ""; position: absolute; inset: calc((2.5rem - var(--target)) / 2) 0; } /* 44px to tap */
 /* Back from the trip under way, a pill at the top left of the map, where the next trip is on the search (Marco, 2026-12-14). */
-.live-back { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); flex-direction: row; align-items: center; gap: var(--space-1); }
+.live-back { position: absolute; z-index: 7; top: var(--pill-top); left: var(--space-3); flex-direction: row; align-items: center; gap: var(--space-1); }
 
 /* The trip under way (Marco, 2026-12-13): a box above the tab bar, the legs as a carousel, one card in sight. */
 trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 1.25rem; display: block; padding: 0 0 var(--space-1); } /* the cards straight on the map, no drawer, above its credit (Marco, 2026-12-13) */
@@ -1123,7 +1126,7 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .repeat-end label[hidden] { display: none; }
 .repeat-summary { margin: var(--space-3) 0; }
 .repeat-on .field-error[hidden] { display: none; }
-.live-alert { position: absolute; z-index: 7; top: calc(var(--top) + var(--target) + var(--space-2)); left: var(--space-3); right: var(--space-3); width: fit-content; } /* under Back (Marco, 2026-12-14) */
+.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); right: var(--space-3); width: fit-content; } /* under Back (Marco, 2026-12-14) */
 a.next-trip.live-alert, a.next-trip.live-alert:hover { text-decoration: none; }
 /* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
    search and the button back to the position always over the tab bar (Marco, 2026-12-14). */

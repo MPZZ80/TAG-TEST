@@ -437,6 +437,25 @@
     const leg = l.text.replace(/\s+[\d.]+\s*km$/, "");
     return { state: s.state, delay: s.delay, text: s.state === "late" ? fill(T.today.leg_late, { leg: leg, n: s.delay }) : fill(T.today.leg_cancelled, { leg: leg }) };
   }
+  // End of the trip under way: no trip under way, and a saved trip to the same place planned for today is made for today,
+  // so that Next trip shows its next day, not the trip just made (Marco, 2026-12-14).
+  function endTrip() {
+    const a = activeTrip();
+    setActive(null);
+    if (!a) return;
+    const iso = DATA.clock.iso;
+    saveTrips(savedTrips().map(function (t) {
+      const d = nextDay(t.repeat, t.done);
+      if (t.to === a.dest && d && d.toISOString().slice(0, 10) === iso) t.done = iso;
+      return t;
+    }));
+  }
+  // A later run of the same line as leg l: in way w, or in any way found (the next bus, Marco, 2026-12-14).
+  function laterRun(l, w) {
+    // shortcut: times compared as "HH:MM", so a run after midnight is not later; fine for a trip of the day.
+    const has = function (x) { return x.legs.some(function (k) { return k.mode === l.mode && k.text === l.text && k.dep && k.dep > l.dep; }); };
+    return w ? has(w) : DATA.ways.search.ways.some(has);
+  }
   // The search of alternatives for a trip of a day keeps, from page to page, which trip and which way it replaces.
   // A trip by its id: a saved trip, or "active", the trip under way as a trip of today (the test, Marco, 2026-12-14).
   function tripById(id) {
@@ -444,7 +463,7 @@
     const a = activeTrip();
     return a && { id: "active", way: a.way, to: a.dest, from: a.from || "", name: fill(T.today.trip_name, { to: a.dest.split(",")[0] }), repeat: { kind: "once", date: DATA.clock.iso } };
   }
-  function withSwitch(o) { ["switch", "exclude"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
+  function withSwitch(o) { ["switch", "exclude", "line", "after"].forEach(function (k) { if (params.get(k)) o[k] = params.get(k); }); return o; }
   // The trip under way, once started (Marco, 2026-12-14): {way, dest}; Today opens on the search and says it is under
   // way, with a way into it.
   const ACTIVE_KEY = "commute.active";
@@ -467,7 +486,7 @@
     if (r.freq === "month") return d.getDate() === s.getDate() && months % r.every === 0;
     return d.getDate() === s.getDate() && d.getMonth() === s.getMonth() && (months / 12) % r.every === 0;
   }
-  function nextDay(r) {
+  function nextDay(r, done) {
     if (!r) return null; // saved with no day
     const today = new Date(DATA.clock.iso + "T12:00:00");
     for (let n = 0; n < (r.kind === "rule" ? 800 : 62); n++) {
@@ -476,7 +495,7 @@
         : r.kind === "once" ? iso === r.date
         : r.kind === "days" ? (r.days || []).indexOf(T.weekdays[(d.getDay() + 6) % 7]) !== -1
         : r.kind === "month" ? (r.month_days || []).indexOf(d.getDate()) !== -1 : false;
-      if (ok) return d;
+      if (ok && !(done && iso <= done)) return d; // a day already made is past (endTrip)
     }
     return null;
   }
@@ -714,7 +733,7 @@
   }
   scheduleProblem();
 
-  window.Proto = { T: T, test: test, tripById: tripById, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

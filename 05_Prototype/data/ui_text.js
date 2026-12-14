@@ -256,7 +256,7 @@ DATA.ui_text = {
     trip_date: "Date",
     plan_trip: "Plan this trip: a day, or a repeat",
     back_results: "Back to results",
-    leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", leg_closed: "{leg}: road closed", search_alts: "Search for alternatives",
+    leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", leg_closed: "{leg}: road closed", search_alts: "Search for alternatives", take_next: "Take the next {line}",
     switch_today: "Switch to this for {day}", day_today: "today", switched: "Switched for {day}",
     switch_q: "Switch to this way for {day}?", switch_text: "{trip} takes this way on {day} only; the other days stay as they are. You can switch back to the original trip.", switch_yes: "Switch", switch_text_live: "Your trip goes on by this way from now.", cancel_switch: "Cancel",
     switch_back: "Switch back to original trip", switch_back_q: "Switch back to the original trip for {day}?", switch_back_text: "{trip} takes its own way again on {day}.", switch_back_yes: "Switch back",

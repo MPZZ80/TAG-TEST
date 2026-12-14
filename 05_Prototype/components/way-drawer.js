@@ -77,7 +77,7 @@
     // An alternative to a trip of a day (?switch=<trip>): only "Switch to this for <day>", which makes it the way of that
     // trip on that day, then the trip of that day (Marco, 2026-12-14).
     const sw = P.params.get("switch") && P.tripById(P.params.get("switch")); // a saved trip, or the trip under way
-    const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat));
+    const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat, sw.done));
     if (swDay && !w.sold_out) {
       const iso = swDay.toISOString().slice(0, 10);
       const label = sw.id === "active" ? TD.day_today : P.dayName(swDay); // the trip under way: "today", not the mock date
@@ -154,7 +154,7 @@
       if (way) { this.setAttribute("aria-label", way.label); detail(self, body, way, to); return; }
       // The alternatives to a trip of a day: "← Back to trip" above the drawer, to the trip of that day (Marco, 2026-12-14).
       const sw = P.params.get("switch") && P.tripById(P.params.get("switch")); // a saved trip, or the trip under way
-      const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat));
+      const swDay = sw && (sw.id === "active" ? new Date(DATA.clock.iso + "T12:00:00") : P.nextDay(sw.repeat, sw.done));
       if (swDay) {
         const back = self.insertBefore(P.link("save.html", TD.back_trip, Object.assign({ trip: sw.id, on: swDay.toISOString().slice(0, 10) }, sw.id === "active" ? {} : { from: "map" })), self.firstChild);
         back.classList.add("back", "drawer-back");
