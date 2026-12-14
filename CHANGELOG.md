@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 20:59
+
+- **Files:** `07_Test/test/Chiamata con Belluz, Camilla (Bip Red - Sketchin).docx` (removed from Git, kept on disk), `.gitignore`
+- **Change:** The Word transcript of session 1, committed by mistake in the rename of the notes, taken out of the repository; `.gitignore` excludes the Word files of `07_Test/`.
+- **Why:** Agent's own fix: the file name and the text hold the tester's name, which the metadata schema keeps out of the project; it was staged by mistake with `git add -A 07_Test`.
+- **Do not:** stage a whole folder of `07_Test/` with `git add -A`: raw files of the sessions may be in it.
+
 ## 2026-12-14 20:58
 
 - **Files:** `07_Test/test/session_01_transcript.md`, `07_Test/test/session_01_notes.md`, `07_Test/test/README.md`

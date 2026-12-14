@@ -10,3 +10,6 @@
 
 # macOS folder metadata
 .DS_Store
+
+# Raw files of the user tests (Word transcripts with names, Word lock files): kept locally, not published
+07_Test/**/*.docx
