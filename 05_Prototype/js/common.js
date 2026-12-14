@@ -763,7 +763,7 @@
       ask.ask(fill(TD.take_next_q, { line: l.text }), fill(TD.take_next_text, { dep: next.dep, n: mm(next.dep) - mm(l.dep), day: trip === "active" ? TD.day_today : dayName(new Date(day + "T12:00:00")) }), function () {
         const go = takeNext(w, k, trip, day);
         if (go) location.href = go;
-      }, { yes: TD.take_next_yes, no: TD.cancel });
+      }, { yes: TD.take_next_yes, no: TD.cancel, yesRight: true });
     });
     return b;
   }

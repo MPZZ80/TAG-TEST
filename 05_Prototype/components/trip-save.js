@@ -126,7 +126,7 @@
           ask.ask(P.fill(TD.delete_this_q, { name: saved.name }), TD.delete_this_text, function () {
             P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== saved.id; }));
             location.href = P.href("profile.html", { show: "trips" });
-          }, { yes: TD.delete_trip, no: TD.cancel });
+          }, { yes: TD.delete_trip, no: TD.cancel, yesRight: true });
         });
         return;
       }

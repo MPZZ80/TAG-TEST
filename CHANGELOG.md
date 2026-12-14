@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 19:12
+
+- **Files:** `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The dialogs of Delete this trip and Take the next <bus> also have Cancel on the left and the action on the right.
+- **Why:** Marco: "sì, fai uguale anche per delete e take the next".
+
 ## 2026-12-14 19:11
 
 - **Files:** `05_Prototype/components/confirm-choice.js`, `way-drawer.js`, `trip-save.js`, `04_Specifications/SPEC-01_foundation.md`
