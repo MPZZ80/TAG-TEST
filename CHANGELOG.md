@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 20:55
+
+- **Files:** `07_Test/test/Test-belluz.md` → `07_Test/test/session_01_notes.md`, `07_Test/test/script.md`, `07_Test/test/script_it.md`, `07_Test/test/README.md`, `Index.md`
+- **Change:** The notes of the first test session renamed; the links, `related` entries, README row and Index line updated.
+- **Why:** The old name may have carried the tester's name, and the metadata schema allows no names of participants; Marco: "sì, rinominalo in session_01_notes.md".
+
 ## 2026-12-14 20:53
 
 - **Files:** `07_Test/test/script.md`, `07_Test/test/script_it.md`, `07_Test/test/Test-belluz.md`, `07_Test/test/Test-belluz.txt` (removed), `07_Test/README.md`, `07_Test/test/README.md`, `07_Test/test/agent/README.md`, `Index.md`, `AGENTS.md`

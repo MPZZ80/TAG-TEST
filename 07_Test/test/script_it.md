@@ -1,12 +1,12 @@
 ---
 source: Claude
-date: 2026-12-14 20:53
+date: 2026-12-14 20:55
 method: generated
 status: draft
 grade: n/a
 confidence: n/a
 tags: [design, internal, script, disruption, usual-trip]
-related: [script.md, Test-belluz.md, SPEC-01_foundation.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-17_trips.md]
+related: [script.md, session_01_notes.md, SPEC-01_foundation.md, SPEC-05_ways-out-when-the-trip-breaks.md, SPEC-17_trips.md]
 ---
 
 # Script del test utente: viaggio frequente e alternativa
@@ -131,7 +131,7 @@ Le specifiche promettono queste cose, ma la versione per i tester non può mostr
 ## Connections
 
 - [script.md](script.md): la versione inglese di riferimento di questo script.
-- [Test-belluz.md](Test-belluz.md): le note di Marco sulla sessione 1, condotta con questo script.
+- [session_01_notes.md](session_01_notes.md): le note di Marco sulla sessione 1, condotta con questo script.
 - [SPEC-01_foundation.md](../../04_Specifications/SPEC-01_foundation.md): la pagina iniziale, Save a trip, il viaggio avviato e il prototipo di test su cui gira questo script.
 - [SPEC-05_ways-out-when-the-trip-breaks.md](../../04_Specifications/SPEC-05_ways-out-when-the-trip-breaks.md): le vie d'uscita quando una tratta si interrompe, testate nei Compiti 3 e 4.
 - [SPEC-17_trips.md](../../04_Specifications/SPEC-17_trips.md): tenere più di un viaggio e quanto spesso viene fatto ciascuno, testato in parte nei Compiti 1 e 2.
