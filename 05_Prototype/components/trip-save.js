@@ -75,7 +75,7 @@
       // A trip saved: "Start the trip" first, then "Delete this trip" in place of Save, red with a bin: it is saved already
       // (Marco, 2026-12-14); what is changed on it is kept as it is changed.
       if (saved) {
-        bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to })).className = "button";
+        bar.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "trip", trip: saved.id })).className = "button";
         const del = bar.appendChild(P.el("button", "button button-danger"));
         del.type = "button";
         del.innerHTML = P.icon("delete");

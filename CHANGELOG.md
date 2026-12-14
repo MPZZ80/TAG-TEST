@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-14 15:28
+
+- **Files:** `05_Prototype/js/today.js`, `05_Prototype/js/common.js`, `05_Prototype/components/next-trip.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The live trip has a Back at the top left: "Back to trip details" to where it was started (the saved trip, or Way detail), or "Back to search". A trip started is kept as under way (`commute.active`); Today stays on the search and shows "Trip in progress · <destination>" at the top of the map, which opens it. "Saved trips (n)" there opens the saved trips page.
+- **Why:** Marco: once a trip started he could do nothing else; the app should open on the search, with a notice of the trip under way to enter it, and a Back from the trip to where he came from.
+
 ## 2026-12-14 15:17
 
 - **Files:** `05_Prototype/components/saved-trips.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/js/common.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`

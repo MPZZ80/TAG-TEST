@@ -3,7 +3,8 @@
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01), at the top of the map, left of the profile (Marco, 2026-12-13)
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), the day of the scenario
- * Holds: with a trip planned, "Next trip · <day> · <name>", which opens the saved trip (save.html?trip=); with trips saved and none planned, "Saved trips (n)", which opens them in Profile; with none, nothing.
+ * Holds: with a trip under way (`Proto.activeTrip()`), in place of the rest, "Trip in progress · <destination>", which
+ *   opens it (today.html?live=&dest=, its Back to the search; Marco, 2026-12-14); with a trip planned, "Next trip · <day> · <name>", which opens the saved trip (save.html?trip=); with trips saved and none planned, "Saved trips (n)", which opens them in Profile (profile.html?show=trips); with none, nothing.
  *   Under it, what the commuter should know before that trip: the works announced on the railway its way takes
  *   (`DATA.timing.works`), "Line works from <day>"
  * Reacts to: tapping it
@@ -14,12 +15,20 @@
   class NextTrip extends HTMLElement {
     connectedCallback() {
       if (this.firstChild) return;
+      const active = P.activeTrip();
+      if (active) {
+        const go = this.appendChild(P.link("today.html", "", { live: active.way, dest: active.dest }));
+        go.classList.add("next-trip");
+        const row = go.appendChild(P.el("span", "next-head"));
+        row.insertAdjacentHTML("afterbegin", P.icon("map-marker-path"));
+        row.appendChild(P.el("span", "", P.fill(TD.active_trip, { to: active.dest.split(",")[0] })));
+        return;
+      }
       const trips = P.savedTrips();
       if (!trips.length) return;
       const next = trips.map(function (t) { return { t: t, d: P.nextDay(t.repeat) }; }).filter(function (x) { return x.d; })
         .sort(function (a, b) { return a.d - b.d; })[0];
-      const a = next ? P.link("save.html", "", { trip: next.t.id }) : P.link("profile.html", "");
-      if (!next) a.href += "#saved";
+      const a = next ? P.link("save.html", "", { trip: next.t.id }) : P.link("profile.html", "", { show: "trips" });
       a.classList.add("next-trip");
       // The icon and the words in one row that wraps, the icon beside the first words (Marco, 2026-12-13, Doubt 36).
       const head = a.appendChild(P.el("span", "next-head"));

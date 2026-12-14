@@ -19,12 +19,20 @@
     document.title = TD.home_title;
     main.classList.add("home", "routing");
     main.appendChild(P.el("h1", "visually-hidden", P.fill(TD.live_label, { to: P.params.get("dest") || "" })));
+    P.setActive({ way: live.id, dest: P.params.get("dest") || "" }); // under way: Today says so, with a way back into it
+    // Back to where the trip was started (Marco, 2026-12-14): the trip saved or the way it was started from ("Back to
+    // trip details"), otherwise the search ("Back to search", from the pill of the trip in progress).
+    const from = P.params.get("from"), dest = P.params.get("dest") || "";
+    const back = main.appendChild(from === "trip" ? P.link("save.html", TD.back_details, { trip: P.params.get("trip") })
+      : from === "way" ? P.link("way.html", TD.back_details, { way: live.id, dest: dest }) : P.link("today.html", TD.back_search));
+    back.classList.add("next-trip", "live-back");
+    back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
     const lmap = main.appendChild(document.createElement("home-map"));
     // From the real position, the dot stays where the tester is; otherwise it goes to the leg of the mock way.
     // From a start typed or the real position, the dot stays there; otherwise it goes to the leg of the mock way.
-    const real = P.realRoute(live, P.params.get("dest")), from = !P.scenario.setup && (P.start() ? P.placeOf(P.start()) : P.realHere());
-    if (from) requestAnimationFrame(function () { lmap.place(from.lat, from.lon); });
-    main.addEventListener("live-at", function (e) { if (e.detail && !from) lmap.place(e.detail.lat, e.detail.lon); });
+    const real = P.realRoute(live, P.params.get("dest")), here = !P.scenario.setup && (P.start() ? P.placeOf(P.start()) : P.realHere());
+    if (here) requestAnimationFrame(function () { lmap.place(here.lat, here.lon); });
+    main.addEventListener("live-at", function (e) { if (e.detail && !here) lmap.place(e.detail.lat, e.detail.lon); });
     const box = document.createElement("trip-live");
     box.setAttribute("way", live.id);
     box.setAttribute("to", P.params.get("dest") || "");

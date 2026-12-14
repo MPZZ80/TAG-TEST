@@ -121,7 +121,7 @@
         const ul = ok.appendChild(P.el("ul", "book-done-list"));
         b.legs.forEach(function (l) { ul.appendChild(P.el("li", "", l.text + " · " + TD.book_gives_short[l.ticket])); });
         const acts = page.appendChild(P.el("div", "actions actions-stack save-bar"));
-        acts.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to })).className = "button button-secondary";
+        acts.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "way" })).className = "button button-secondary";
         const see = acts.appendChild(P.link("tickets.html", TD.book_see, { trip: b.id }));
         see.className = "button";
         h.focus();

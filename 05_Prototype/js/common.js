@@ -388,7 +388,12 @@
     const list = [item].concat(history().filter(function (h) { return !(h.way === item.way && h.to === item.to); })).slice(0, 20);
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
   }
-  if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {} }
+  // The trip under way, once started (Marco, 2026-12-14): {way, dest}; Today opens on the search and says it is under
+  // way, with a way into it.
+  const ACTIVE_KEY = "commute.active";
+  function activeTrip() { try { return JSON.parse(localStorage.getItem(ACTIVE_KEY)); } catch (e) { return null; } }
+  function setActive(t) { try { localStorage.setItem(ACTIVE_KEY, JSON.stringify(t)); } catch (e) {} }
+  if (fresh) { try { localStorage.removeItem(TRIPS_KEY); localStorage.removeItem(HISTORY_KEY); localStorage.removeItem(ACTIVE_KEY); } catch (e) {} }
   // The next day a saved trip is made, from the day of the scenario on (today included); null when it is not known
   // (some days a week, not always the same).
   // Whether a day falls on a repeat of a calendar app: from its start, every n days, weeks (on its weekdays), months (on
@@ -618,6 +623,6 @@
     choice: choice, effectiveTrip: effectiveTrip, doorName: doorName, legStates: legStates,
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
-    savedTrips: savedTrips, saveTrips: saveTrips, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
+    savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
     realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
 })();

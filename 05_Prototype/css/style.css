@@ -986,6 +986,8 @@ main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { disp
 .next-head svg { margin-top: calc((1lh - 1.25rem) / 2); }
 .next-trip svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .next-trip::after { content: ""; position: absolute; inset: calc((2.5rem - var(--target)) / 2) 0; } /* 44px to tap */
+/* Back from the trip under way, a pill at the top left of the map, where the next trip is on the search (Marco, 2026-12-14). */
+.live-back { position: absolute; z-index: 7; top: calc(var(--top) + (var(--target) - 2.5rem) / 2); left: var(--space-3); flex-direction: row; align-items: center; gap: var(--space-1); }
 
 /* The trip under way (Marco, 2026-12-13): a box above the tab bar, the legs as a carousel, one card in sight. */
 trip-live { position: absolute; z-index: 4; left: 0; right: 0; bottom: 1.25rem; display: block; padding: 0 0 var(--space-1); } /* the cards straight on the map, no drawer, above its credit (Marco, 2026-12-13) */

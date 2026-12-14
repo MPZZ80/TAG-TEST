@@ -74,7 +74,7 @@
     const price = w.price ? w.price.split(" (")[0] : null;
     if (!w.sold_out) {
       // Start the trip: no question, the trip under way at once (Marco, 2026-12-13); kept in the history if not saved.
-      const start = ctas.appendChild(P.link("today.html", TD.start_trip, { live: w.id, dest: to }));
+      const start = ctas.appendChild(P.link("today.html", TD.start_trip, { live: w.id, dest: to, from: "way" }));
       start.classList.add("button");
       start.addEventListener("click", function () { P.addHistory({ way: w.id, to: to, day: DATA.clock.iso }); });
       // Save, or, once saved, delete from the saved trips (Marco, 2026-12-14).
