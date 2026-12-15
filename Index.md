@@ -872,5 +872,8 @@ One line per Markdown file of the `01_Research/`, `02_Analysis/`, `03_Ideation/`
 ## 07_Test/02_report
 - 01_report.md — [design, interview, output, planning, disruption, usual-trip · draft · n/a · low]
 
+## 07_Test/03_Backlog
+- 01_backlog.md — [design, interview, plan, planning, disruption, usual-trip · draft · n/a · n/a]
+
 ## 07_Test/01_test/02_Agent
 - 01_log.md — [unknown · unknown · unknown · unknown]

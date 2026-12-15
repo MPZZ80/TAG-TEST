@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-15 09:46
+
+- **Files:** `07_Test/03_Backlog/01_backlog.md`, `07_Test/03_Backlog/README.md`, `07_Test/README.md`, `Index.md`
+- **Change:** File created: the backlog of session 1, one ticket per finding of the report (ID, title, evidence word for word, where, severity, effort, cycle), ordered by severity then effort, 5 tickets NOW, and a "Spec to update" section. The READMEs of the backlog and of `07_Test/` describe it; `Index.md` lists it in a new group `07_Test/03_Backlog`.
+- **Why:** Marco's prompt: "turn the report into a backlog"; then "sì, aggiorna Index, README e CHANGELOG".
+
 ## 2026-12-14 21:37
 
 - **Files:** `07_Test/02_report/01_report.md`
