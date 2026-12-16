@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 23:16
+
+- **Files:** `05_Prototype/components/tab-bar.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `05_Prototype/test_prototype/version.json`
+- **Change:** Eleventh accessibility pass on the changes of the day (A11Y-75 to A11Y-79): the Trips tab marked `aria-current="true"`, not `"page"`, on a trip opened from Trips; the tab labels kept inside their tabs with large text (`.tab-bar a > span { max-width: 100% }`); the yellow alert of a broken leg limited to the screen and scrolling inside with 200% text, its title under the icon and its buttons inside the card when narrow; the saved-trip rows put "See more" under the name with large text. Doubts 38 to 40 left to Marco (`role="alert"` at load, four tabs at 320px with large text, the alert on a short phone); A11Y-79 (main Trips page at 320px with 200% text) left open.
+- **Why:** Marco asked for the accessibility of the prototype changes made today to be checked and fixed (WCAG 2.2 AA, instruction 54).
+
 ## 2026-12-16 23:00
 
 - **Files:** `05_Prototype/js/today.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`

@@ -18,7 +18,8 @@
   class TabBar extends HTMLElement {
     connectedCallback() {
       // A saved trip opened from Trips belongs to Trips (Marco, 2026-12-16).
-      const here = P.params.get("from") === "trips" ? "trips.html" : location.pathname.split("/").pop();
+      const page = location.pathname.split("/").pop();
+      const here = P.params.get("from") === "trips" ? "trips.html" : page;
       const nav = this.appendChild(P.el("nav", "tab-bar"));
       nav.setAttribute("aria-label", T.common.sections);
       const ul = nav.appendChild(P.el("ul"));
@@ -39,7 +40,8 @@
           document.addEventListener("trip-seen", dot); // read in Notifications
         }
         // The page of the section itself, or a page reached from it (the section stays marked).
-        if (n.file === here) a.setAttribute("aria-current", "page");
+        // "page" only on the section's own page; a trip opened from Trips is not the page Trips (4.1.2, A11Y-75).
+        if (n.file === here) a.setAttribute("aria-current", n.file === page ? "page" : "true");
         else if ((n.also || []).indexOf(here) !== -1) a.setAttribute("aria-current", "true");
         // The section already open, on its page or one reached from it: a tap does nothing, the page and what is being
         // searched stay as they are (Marco, 2026-12-14); the way back is the page's own ("Back to results").

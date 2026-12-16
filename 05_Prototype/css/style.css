@@ -162,6 +162,7 @@ main, .tab-bar { overflow-wrap: break-word; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 3.5rem;
   color: var(--colour-muted); font-size: var(--size-caption); font-weight: 500;
 }
+.tab-bar a > span { max-width: 100%; } /* "Notifications" breaks inside its tab with large text, not past the screen (1.4.10, A11Y-76) */
 .tab-bar svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .tab-bar a:hover { text-decoration: none; }
 .tab-bar a[aria-current] { color: var(--colour-accent); font-weight: 600; }
@@ -1048,8 +1049,8 @@ trip-save trip-repeat { display: block; }
 .saved-trip > p { margin: 0; }
 .saved-name { font-weight: 600; }
 .saved-actions { display: flex; gap: var(--space-3); margin-top: var(--space-2); }
-.saved-row { display: flex; align-items: center; gap: var(--space-2); } /* the name and its trip on the left, "See more" on the right */
-.saved-text { flex: 1; min-width: 0; }
+.saved-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); } /* the name and its trip on the left, "See more" on the right */
+.saved-text { flex: 1 1 5em; min-width: 0; } /* "See more" under the name when fewer than 5em are left, with large text (1.4.10, A11Y-78) */
 /* Delete, a secondary button in red with a bin (Marco, 2026-12-14); red on white 4.8:1 (WCAG 1.4.3). */
 .button.button-danger { border-color: var(--colour-bad); color: var(--colour-bad); background: var(--colour-page); }
 .button-danger svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
@@ -1129,11 +1130,14 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 /* A leg that can no longer be made: a yellow card under Back, as wide as the map, hard to miss (Marco, 2026-12-16, test
    finding #4; a small white pill until then). Dark text on the yellow 8.5:1. */
 .live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); right: var(--space-3); box-sizing: border-box; padding: var(--space-3); border: 2px solid #000000; border-radius: 16px; background: var(--colour-warn-fill); color: var(--colour-text); }
-.live-alert-title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-card-title); font-weight: 700; overflow-wrap: anywhere; }
+/* Never past the bottom of the map or the screen (the map is at least 32rem high): with large text the card scrolls inside, its buttons still reachable (1.4.4, 1.4.10, A11Y-77). */
+.live-alert { max-height: calc(min(100%, 100dvh - var(--tab-h, 4.5rem)) - var(--pill-top) - 2.5rem - var(--space-2) - var(--space-3)); overflow-y: auto; }
+.live-alert-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-card-title); font-weight: 700; overflow-wrap: anywhere; }
+.live-alert-title > span { flex: 1 1 8em; min-width: 0; } /* under the icon when fewer than 8em are left beside it (A11Y-77) */
 .live-alert-title svg { flex: none; width: 2rem; height: 2rem; fill: currentColor; }
 .live-alert-text { margin: var(--space-1) 0 var(--space-3); }
 .live-alert-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.live-alert-actions .button { flex: 1 1 auto; margin: 0; }
+.live-alert-actions .button { flex: 1 1 auto; margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: center; } /* inside the card at 320px with 200% text (A11Y-77) */
 /* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
    search and the button back to the position always over the tab bar (Marco, 2026-12-14). */
 body:has(> main.home) { height: 100vh; height: 100dvh; overflow: hidden; }
