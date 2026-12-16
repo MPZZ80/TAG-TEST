@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 23:27
+
+- **Files:** `05_Prototype/js/today.js`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Accessibility Doubts 38 to 40 decided as recommended. 38 (b): the yellow alert of a broken leg is `role="alert"` and vibrates only when the problem happens; on opening the page with the trip already broken it is a section named by its title, now an `h2`. 39 and 40 (a): left as they are. SPEC-01 ("The test prototype") says so.
+- **Why:** Marco: "segui i consigli dell'agente sui dubbi 38, 39 e 40".
+
 ## 2026-12-16 23:16
 
 - **Files:** `05_Prototype/components/tab-bar.js`, `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`, `05_Prototype/test_prototype/version.json`

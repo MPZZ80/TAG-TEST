@@ -33,7 +33,10 @@
     // Back, a yellow card with a large triangle, what happened, a line that says what it means, and the way out at once,
     // "Search for alternatives", with "See the trip" beside it; announced to screen readers and, on a phone, a vibration
     // (Marco, 2026-12-16, test finding #4: the small white pill was not noticed, "se non ci sono le iconcine io non leggo").
-    function alertPill() {
+    // Announced (role="alert") and the phone vibrating only when the problem happens (the event); on opening the page
+    // with the trip already broken, a section named by its title, found by heading, not read again (Doubt 38, Marco,
+    // 2026-12-16).
+    function alertPill(e) {
       if (main.querySelector(".live-alert")) return;
       const problem = live.legs.map(P.legProblem).filter(Boolean)[0];
       const ok = main.querySelector(".live-ok");
@@ -43,15 +46,17 @@
       }
       if (ok) ok.remove();
       const a = main.appendChild(P.el("section", "live-alert"));
-      a.setAttribute("role", "alert");
-      const head = a.appendChild(P.el("p", "live-alert-title"));
+      const head = a.appendChild(P.el("h2", "live-alert-title"));
+      head.id = "live-alert-title";
+      if (e) a.setAttribute("role", "alert");
+      else a.setAttribute("aria-labelledby", head.id);
       head.insertAdjacentHTML("afterbegin", P.icon("alert"));
       head.appendChild(P.el("span", "", problem.text));
       a.appendChild(P.el("p", "live-alert-text", TD.alert_text));
       const acts = a.appendChild(P.el("div", "live-alert-actions"));
       acts.appendChild(P.link("today.html", TD.search_alts, { dest: dest, exclude: live.id, switch: "active" })).className = "button";
       acts.appendChild(P.link("save.html", TD.alert_trip, { trip: "active", on: DATA.clock.iso })).className = "button button-secondary";
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      if (e && navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
     alertPill();
     document.addEventListener("trip-problem", alertPill);
