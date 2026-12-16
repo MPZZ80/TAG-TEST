@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 23:50
+
+- **Files:** `06_Design/02_Style_Comparison/moodboard-new.html`, `06_Design/02_Style_Comparison/moodboard-new-*.png` (18 images), `06_Design/02_Style_Comparison/README.md`
+- **Change:** Screenshots of every page of the prototype in the five looks. Fixes to the looks: the home band no longer hides Next trip; Wavelogs' floating tab bar centred on Today; in the dark look, lock-screen cards, map panels and the state colours readable.
+- **Why:** Marco: "Fai tutte le pagine", reason not stated.
+
 ## 2026-12-16 23:39
 
 - **Files:** `06_Design/02_Style_Comparison/moodboard-new.html`, `06_Design/02_Style_Comparison/moodboard-new-trips.png`, `06_Design/02_Style_Comparison/moodboard-new-results.png`, `06_Design/02_Style_Comparison/moodboard-new-profile.png`, `06_Design/02_Style_Comparison/README.md`

@@ -31,7 +31,8 @@
             --colour-text: ${text}; --colour-muted: ${muted}; --colour-line: ${line}; --colour-field: ${surface};
             --colour-accent: ${accent}; --radius: ${radius}; --radius-pill: 999px; --radius-small: 12px; --shadow-float: ${shadow}; }
     body { background: ${page}; }
-    app-bar, .status-bar, .page-title { background: ${page} !important; border: 0 !important; }
+    app-bar:not(:has(+ main.home)), app-bar:not(:has(+ main.home)) .status-bar, .page-title { background: ${page} !important; border: 0 !important; }
+    app-bar:has(+ main.home) { border: 0; }
     .card { border: 0; border-radius: ${radius}; box-shadow: ${shadow}; background: ${surface}; }
     button, .button { border: 0; border-radius: 999px; }
     button:not(.button):not(.button-tertiary) { background: ${surface}; box-shadow: ${shadow}; }
@@ -70,11 +71,12 @@
       h2:not(.card h2) { color: #c2410c; text-transform: uppercase; } /* orange 4.8:1 on the page */
       .badge-active { background: #fff1e8; color: #c2410c; }
       .badge-active::before { content: "● "; }
-      tab-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: auto; padding: 4px; border-radius: 999px;
+      tab-bar { position: fixed; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); width: auto; padding: 4px; border-radius: 999px;
                 background: #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
       .tab-bar ul { gap: 4px; }
       .tab-bar a { min-width: 5.5rem; border-radius: 999px; }
       .tab-bar a[aria-current] { background: #18181b; color: #ffffff; }
+      body:has(> main.home) > tab-bar { left: 50%; right: auto; }
       main { padding-bottom: 6rem; }`],
 
     ["Neumorphism · light", "Blue-grey page, shapes pushed out of the surface with a light and a dark shadow, Montserrat, navy text", soft(
@@ -98,6 +100,9 @@
       .tab-bar a[aria-current] { color: #f2f2f4; box-shadow: inset 4px 4px 8px #1b1d22, inset -4px -4px 8px #33373e; }
       .home-indicator::after { background: #f2f2f4; }
       .app-initials { color: #1c1c1e; }
+      way-drawer, .map-banner, .drawer-back, .next-trip, .live-card, .repeat-menu, .map-recenter { background: #272a30 !important; color: #f2f2f4; }
+      :root { --colour-ok: #4cd987; --colour-warn: #f2c27e; --colour-bad: #ff7a70; } /* the states, light enough on the dark page */
+      lock-phone { --colour-text: #1c1c1e; --colour-muted: #55585e; }
       main a:not(.button) { color: #f2f2f4; }`]
   ];
 
