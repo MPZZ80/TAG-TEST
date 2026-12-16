@@ -121,8 +121,10 @@
       if (e.detail.kind === "position") { P.setStart(""); P.locate(again, again); }
       else { P.setStart(e.detail.value); again(); }
     });
-    // A day or hour chosen: the ways found again for it (common.js moves them), the destination kept.
-    main.addEventListener("when-change", function () { location.href = P.href("today.html", { dest: ends.getAttribute("to") }); });
+    // A day or hour chosen: the ways found again for it (common.js moves them), the destination kept, and in the search of
+    // alternatives the switch and the way replaced too (Marco, 2026-12-16, test finding #3: without them the way picked
+    // started a new trip, which broke again, in a loop).
+    main.addEventListener("when-change", function () { location.href = P.href("today.html", P.withSwitch({ dest: ends.getAttribute("to") })); });
     // Back from a way opened in the drawer: the destination chosen again (?dest=).
     if (P.params.get("dest")) main.dispatchEvent(new CustomEvent("destination", { detail: { text: P.params.get("dest") } }));
     if (ends && P.params.get("pick") === "to") search.open(ends.toButton); // To pressed on Way detail: the search open

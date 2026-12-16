@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 22:51
+
+- **Files:** `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** BL-03: changing the day or hour on the search of alternatives keeps `switch` and `exclude` in the address, so the ways found stay alternatives with "Switch to this for today", and the way picked no longer starts a new trip. SPEC-01, Start page, "When", says so.
+- **Why:** Marco: "procedi con BL-03".
+
 ## 2026-12-16 22:43
 
 - **Files:** `05_Prototype/components/way-list.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
