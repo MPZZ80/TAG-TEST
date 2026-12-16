@@ -38,7 +38,8 @@
       const top = this.appendChild(P.el("div", "save-top"));
       // A trip saved goes back to where it was opened from: the map ("Back", from Next trip) or the saved trips (Marco, 2026-12-14).
       const map = saved && P.params.get("from") === "map";
-      const back = top.appendChild(active ? P.link("today.html", TD.back_trip, { live: saved.way, dest: saved.to }) : map ? P.link("today.html", P.T.setup.back) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
+      const fromTrips = saved && P.params.get("from") === "trips"; // from the page Trips, in the test (Marco, 2026-12-16)
+      const back = top.appendChild(active ? P.link("today.html", TD.back_trip, { live: saved.way, dest: saved.to }) : map ? P.link("today.html", P.T.setup.back) : fromTrips ? P.link("trips.html", P.fill(P.T.setup.back_to, { name: P.T.trips.title })) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
       back.classList.add("back");
       back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       const me = top.appendChild(P.link("profile.html", ""));

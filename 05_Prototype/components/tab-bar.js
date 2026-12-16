@@ -3,6 +3,7 @@
  * Defined in: SPEC-01 (Information architecture)
  * Used by: every screen of the product, at the bottom (common.js, Proto.shell)
  * Reads: `DATA.ui_text.nav`, whether today is a travel day, the view set in the configurator
+ * Holds: Plan (the map with the search), Trips (the commuter's trips), Tickets, Alerts (Marco, 2026-12-16)
  * Reacts to: the links; the section of the page open is marked and its tab does nothing, on its page and on the pages
  *   reached from it, so that nothing is reloaded and what is searched stays (Marco, 2026-12-14); it stays at the bottom
  *   while the page scrolls
@@ -11,16 +12,17 @@
   const P = Proto, T = P.T;
 
   // One icon per section, 24 × 24, in the colour of the label.
-  const ICONS = { "today.html": "map-marker-path", "tickets.html": "ticket-confirmation", "alerts.html": "bell" };
+  const ICONS = { "today.html": "map-marker-path", "trips.html": "bookmark-multiple", "tickets.html": "ticket-confirmation", "alerts.html": "bell" };
 
   // <tab-bar>: the sections of the product, always at the bottom; in the mobile view, under it, the phone's home indicator.
   class TabBar extends HTMLElement {
     connectedCallback() {
-      const here = location.pathname.split("/").pop();
+      // A saved trip opened from Trips belongs to Trips (Marco, 2026-12-16).
+      const here = P.params.get("from") === "trips" ? "trips.html" : location.pathname.split("/").pop();
       const nav = this.appendChild(P.el("nav", "tab-bar"));
       nav.setAttribute("aria-label", T.common.sections);
       const ul = nav.appendChild(P.el("ul"));
-      // The test has Trips and Alerts, nothing to buy (Marco, 2026-12-14); the profile from its icon.
+      // The test has Plan, Trips and Alerts, nothing to buy (Marco, 2026-12-14, Trips since 2026-12-16); the profile from its icon.
       T.nav.filter(function (n) { return !P.test || n.file !== "tickets.html"; }).forEach(function (n) {
         const a = P.link(n.file, "");
         a.innerHTML = P.icon(ICONS[n.file]);

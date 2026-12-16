@@ -46,8 +46,10 @@ DATA.ui_text = {
   },
   // the tab bar; label_off: on a day with no travel; also: the pages reached from the section, which keep it marked
   nav: [
-    // Today and Trips are one section, "Trips", the map (Marco, 2026-12-13); the pages of both stay marked under it.
-    { file: "today.html", label: "Trips", also: ["run.html", "connection.html", "alternative.html", "trips.html", "ways.html", "results.html", "way.html", "trip.html", "save.html", "book.html"] },
+    // "Plan", the map with the search (Marco, 2026-12-16; "Trips" from 2026-12-13); "Trips", the commuter's trips, a section
+    // of its own (Marco, 2026-12-16, after the agent found the Trips tab did nothing from a trip, test finding #6).
+    { file: "today.html", label: "Plan", also: ["run.html", "connection.html", "alternative.html", "results.html", "way.html", "save.html", "book.html"] },
+    { file: "trips.html", label: "Trips", also: ["trip.html", "ways.html"] },
     { file: "tickets.html", label: "Tickets" },
     { file: "alerts.html", label: "Alerts", label_test: "Notifications" } // "Notifications" in the test prototype (Marco, 2026-12-14)
   ],

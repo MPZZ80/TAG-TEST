@@ -16,7 +16,7 @@
     return;
   }
   // "← Back" to the page Profile was opened from (Marco, 2026-12-14), kept for the visit while its own pages (Saved
-  // trips, a card's Manage) are opened and closed; Trips when not known.
+  // trips, a card's Manage) are opened and closed; Plan (the map) when not known.
   const KEY = "commute.profile_from";
   try {
     const ref = document.referrer && new URL(document.referrer);

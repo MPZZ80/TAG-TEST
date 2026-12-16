@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 18:21
+date: 2026-12-16 22:18
 method: synthesis
 status: draft
 grade: n/a
@@ -192,7 +192,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 
 ## Pages
 
-One row per page of the information architecture proposed in [SPEC-01](SPEC-01_foundation.md) (a proposal, to be decided). Navigation: a tab bar always at the bottom with Trips (the map of the start page, Today and Trips in one since 2026-12-13), Tickets, Alerts; Ways and Set-up are reached from Trips.
+One row per page of the information architecture proposed in [SPEC-01](SPEC-01_foundation.md) (a proposal, to be decided). Navigation: a tab bar always at the bottom with Plan (the map of the start page; named "Trips" from 2026-12-13 to 2026-12-16), Trips (PG-16, a tab of its own since 2026-12-16), Tickets, Alerts; Ways is reached from Trips.
 
 | Page | What it is for | Reached from | Specifications |
 | --- | --- | --- | --- |

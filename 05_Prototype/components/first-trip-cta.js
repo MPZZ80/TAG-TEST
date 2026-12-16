@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Architecture, Start page, Initial set-up)
  * Used by: SPEC-02, SPEC-17, and the start page
  * Reads: `DATA.ui_text.run.no_trip_*`
- * Reacts to: "Search a destination", which opens the search of Trips (today.html), the only way to make a trip: a way
+ * Reacts to: "Search a destination", which opens the search of Plan (today.html), the only way to make a trip: a way
  *   found, saved (Marco, 2026-12-14: no set-up); or the screen named in `to`
  */
 (function () {

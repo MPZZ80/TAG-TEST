@@ -4,7 +4,8 @@
  * Used by: SPEC-01, the Profile page (PG-21), first, under the anchor #saved (Marco, 2026-12-13: "al momento mettilo
  *   dentro il profilo")
  * Reads: the trips saved in this browser (`Proto.savedTrips()`), their ways in `DATA.ways.search.ways`
- * Holds: on Profile, the count only ("2 trips saved") and "Manage" (profile.html?show=trips, Marco, 2026-12-14); with the
+ * Holds: on Profile, the count only ("2 trips saved") and "Manage" (profile.html?show=trips, Marco, 2026-12-14; in the
+ *   test, the page Trips, trips.html, Marco, 2026-12-16, and "See more" opens the trip with from=trips); with the
  *   attribute `list`, one row per trip: its name, "From <start> to <destination>" under it, and on the right "See more"
  *   with an eye, which opens the trip (save.html?trip=); no day and no Delete there: it is deleted on its own page
  *   (Marco, 2026-12-14); no banner;
@@ -24,7 +25,7 @@
         const PF = P.T.profile, n = P.savedTrips().length;
         const head = card.appendChild(P.el("div", "profile-head"));
         head.appendChild(P.el("h2", "", TD.saved_trips));
-        head.appendChild(P.link("profile.html", PF.manage, { show: "trips" })).setAttribute("aria-label", PF.manage + ": " + TD.saved_trips);
+        head.appendChild(P.test ? P.link("trips.html", PF.manage) : P.link("profile.html", PF.manage, { show: "trips" })).setAttribute("aria-label", PF.manage + ": " + TD.saved_trips);
         card.appendChild(P.el("ul", "profile-values")).appendChild(P.el("li", n ? "" : "muted", !n ? PF.trips_none : n === 1 ? PF.trips_one : P.fill(PF.trips_many, { n: n })));
         return;
       }
@@ -41,7 +42,7 @@
           const text = li.appendChild(P.el("div", "saved-text"));
           text.appendChild(P.el("p", "saved-name", t.name));
           text.appendChild(P.el("p", "meta", P.fill(TD.from_to, { from: (t.from || P.T.place.position).split(",")[0], to: t.to.split(",")[0] })));
-          const open = li.appendChild(P.link("save.html", "", { trip: t.id }));
+          const open = li.appendChild(P.link("save.html", "", P.test ? { trip: t.id, from: "trips" } : { trip: t.id }));
           open.classList.add("button", "button-small", "button-secondary");
           open.innerHTML = P.icon("eye");
           open.appendChild(P.el("span", "", TD.see_more));

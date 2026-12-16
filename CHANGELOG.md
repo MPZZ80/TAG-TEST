@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 22:18
+
+- **Files:** `05_Prototype/data/ui_text.js`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/saved-trips.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/first-trip-cta.js`, `05_Prototype/js/common.js`, `05_Prototype/js/trips.js`, `05_Prototype/js/profile.js`, `05_Prototype/test_prototype/trips.html`, `05_Prototype/test_prototype/README.md`, `05_Prototype/components/README.md`, `05_Prototype/js/README.md`, `04_Specifications/SPEC-00_overview.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** The tab of the map, until now "Trips", is named "Plan"; a new tab "Trips" (bookmark icon) opens the Trips page (PG-16). In the test prototype, Trips (new copy `trips.html`) lists the trips saved, as the saved trips of Profile; "Manage" in Profile opens it, "See more" opens the trip with `from=trips`, which keeps Trips marked and goes "← Back to Trips". "Search of Trips" becomes "search of Plan" in the specs and comments. The main prototype keeps its PG-16 content.
+- **Why:** Marco, starting the backlog from BL-06 (the agent tapped Trips from a trip and nothing happened): rename the current Trips to something like Plan, and put the user's trips in a new section Trips, "al momento come in saved trips".
+
 ## 2026-12-15 09:46
 
 - **Files:** `07_Test/03_Backlog/01_backlog.md`, `07_Test/03_Backlog/README.md`, `07_Test/README.md`, `Index.md`
