@@ -12,6 +12,8 @@
  *   the timeline scrolls sideways and stops at its end; under it, when it runs past the card, a small "Swipe to explore
  *   the timeline" (Marco, 2026-12-14), gone once it is moved
  *   With the attribute `way` (an id), that way alone, its card not a link: the top of its detail (<way-drawer> with `way`)
+ *   In the search of alternatives (?exclude=), when no way fits the means: "No other way with the means ticked in Options.
+ *   Do you want to see every way, by every means?" and "Show all ways", which shows every way, by every means, for this search only (Marco, 2026-12-16)
  * Reacts to: a card, which opens the way divided into legs (way.html?way=&dest=); sends "way-choose" with the first way
  *   (none: null) once drawn, for the map
  */
@@ -53,12 +55,29 @@
       function rides(w) {
         return w.legs.some(function (l) { return gone.some(function (g) { return (g.run && l.run === g.run) || (l.mode === g.mode && l.text === g.text && (g.dep ? l.dep === g.dep : !g.run)); }); });
       }
-      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && !rides(w) && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && fits(w, means); }).sort(function (a, b) {
+      const ways = DATA.ways.search.ways.filter(function (w) { return only ? w.id === only : w.id !== exclude && !rides(w) && (found ? found.indexOf(w.id) !== -1 : !w.real && !w.night) && (self.all || fits(w, means)); }).sort(function (a, b) {
         if (!!a.sold_out !== !!b.sold_out) return a.sold_out ? 1 : -1;
         const ca = a.modes.join() === "car", cb = b.modes.join() === "car";
         if (ca !== cb) return ca ? 1 : -1;
         return a.minutes - b.minutes;
       });
+      // The search of alternatives with nothing that fits the means ticked: say so and offer every way, by every means, for
+      // this search only (Marco, 2026-12-16: "chiedi se vuole ampliare a tutte le alternative e cancellare i filtri").
+      if (!ways.length && exclude && !this.all) {
+        this.appendChild(P.el("p", "muted", TD.no_ways_alt));
+        const all = this.appendChild(P.el("button", "button button-primary", TD.all_ways));
+        all.type = "button";
+        all.addEventListener("click", function () {
+          self.all = true;
+          self.replaceChildren();
+          self.connectedCallback();
+          // The focus to the first way, or to the line that says there is none, not lost with the button.
+          const first = self.querySelector("a") || self.querySelector("p");
+          if (first) { if (first.tagName === "P") first.tabIndex = -1; first.focus(); }
+        });
+        this.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: null } }));
+        return;
+      }
       if (!ways.length) this.appendChild(P.el("p", "muted", TD.no_ways));
       const list = this.appendChild(P.el("ul", "way-rows"));
       ways.forEach(function (w, n) {

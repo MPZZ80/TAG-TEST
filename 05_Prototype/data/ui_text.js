@@ -271,6 +271,8 @@ DATA.ui_text = {
     wait_for: "Wait {n} for the {means}",
     leave_station: "{n} to leave the station",
     no_ways: "No way with the means ticked in Options.",
+    no_ways_alt: "No other way with the means ticked in Options. Do you want to see every way, by every means?", // the search of alternatives (Marco, 2026-12-16)
+    all_ways: "Show all ways",
     finding: "Finding your ways…",
     find_fail: "We couldn't find ways from your start to this place. Check the connection, or try another place.",
     walk: "Walk",

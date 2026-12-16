@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 22:43
+
+- **Files:** `05_Prototype/components/way-list.js`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** In the search of alternatives, when no other way fits the means ticked, `<way-list>` says "No other way with the means ticked in Options. Do you want to see every way, by every means?" with "Show all ways", which shows every way found (public transport first, the car last) for that search only; the means of the profile are not changed. SPEC-01 ("The test prototype" and the `<way-list>` row) says so.
+- **Why:** Marco: "In questo caso cerca sempre di avere delle alternative con mezzi e bus, se metti lo stato vuoto chiedi se vuole ampliare a tutte le alternative e cancellare i filtri".
+
 ## 2026-12-16 22:27
 
 - **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
