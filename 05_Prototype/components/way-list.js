@@ -31,13 +31,19 @@
   function name(l) { return l.mode === "walk" ? TD.walk : l.text.replace(/\s+[\d.]+\s*km$/, "").replace(/\s+\d{3,}$/, ""); }
   // Whether a way fits the means ticked: its longest ride by a means ticked for long distances, the others by any means
   // ticked (as <way-results>, SPEC-01 Preferences). Walking always fits. Everything is ticked to start (Marco, 2026-12-13).
+  // The legs to and from the main ride may also be by local public transport, ticked or not (Marco, 2026-12-16: the app
+  // is built on public transport, the car is a workaround; test finding #1: no local bus ticked, the car the only way).
+  const FEEDER = ["bus", "tram", "underground"];
   function fits(w, m) {
     const rides = w.legs.filter(function (l) { return l.mode !== "walk"; });
     let k = 0;
     rides.forEach(function (l, i) { if ((l.minutes || 0) > (rides[k].minutes || 0)) k = i; });
     // Inside a city the longest ride is a short-distance means (an underground, a tram): ticked among those, it fits.
     const city = !w.modes.some(function (id) { return P.options.long.indexOf(id) !== -1; });
-    return w.modes.every(function (id, i) { return i === k && !city ? m.long.indexOf(id) !== -1 : m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1; });
+    return w.modes.every(function (id, i) {
+      if (i === k && !city) return m.long.indexOf(id) !== -1;
+      return m.short.indexOf(id) !== -1 || m.long.indexOf(id) !== -1 || (i !== k && FEEDER.indexOf(id) !== -1);
+    });
   }
 
   class WayList extends HTMLElement {

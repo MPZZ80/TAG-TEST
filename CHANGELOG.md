@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 22:56
+
+- **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** BL-01: a way fits the means ticked when its longest ride is by a means ticked for long distances and its other rides are by a means ticked or by local public transport (local bus, tram, underground), ticked or not; before, every means had to be ticked, so a bus to the station dropped every train way and left the car alone. SPEC-01, Start page, says so. The results page of the main prototype (`<way-results>`) is unchanged.
+- **Why:** Marco: "procedi con BL-01"; his decision in the session 1 notes: the alternatives must not be car only, the app is built on public transport, the car is only a workaround.
+
 ## 2026-12-16 22:51
 
 - **Files:** `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`
