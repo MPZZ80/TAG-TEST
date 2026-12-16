@@ -20,15 +20,17 @@
 </head>
 <body>
 <h1>Cards with a soft shadow</h1>
-<p>Only the cards change: no black band at the top, rounder corners, a thin soft shadow. Everything else as in style.css.</p>
+<p>Only the cards change (no black band at the top, rounder corners, a thin soft shadow), and the heavy line under the title is gone. Everything else as in style.css.</p>
 <div class="grid" id="grid"></div>
 <script>
   const variants = [
     ["Now · NYCTA", "Thin grey outline, black band at the top, square", ""],
-    ["Nothing", "A hairline edge (#e4e4e4), a faint shadow under it, 24px corners",
-     `.card { border: 1px solid #e4e4e4; border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }`],
-    ["Wavelogs", "No edge, a wider soft shadow all round, 24px corners",
-     `.card { border: 0; border-radius: 24px; box-shadow: 0 4px 20px rgba(24, 24, 27, 0.08); }`]
+    ["Nothing", "A hairline edge (#e4e4e4), a faint shadow under it, 24px corners, no line under the title",
+     `.card { border: 1px solid #e4e4e4; border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }
+      .page-title { border-bottom: 0; }`],
+    ["Wavelogs", "No edge, a wider soft shadow all round, 24px corners, no line under the title",
+     `.card { border: 0; border-radius: 24px; box-shadow: 0 4px 20px rgba(24, 24, 27, 0.08); }
+      .page-title { border-bottom: 0; }`]
   ];
   const page = new URLSearchParams(location.search).get("page") || "trips.html";
   const grid = document.getElementById("grid");
