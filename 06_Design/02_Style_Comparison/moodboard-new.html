@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Compare: pages of the prototype in four looks taken from the new moodboard (06_Design/01_Moodboard/New/).
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/moodboard-new.html;
+     add ?page=results.html to see another page. The override is injected into each frame; the prototype is not changed.
+     Fonts from Google Fonts (Doto, Space Mono, Poppins, Montserrat): needs the network. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Looks from the new moodboard</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 20px; color: #6d6d72; max-width: 70rem; }
+  .grid { display: grid; grid-template-columns: repeat(5, 390px); gap: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 6px; font-size: 14px; min-height: 3.2em; }
+  figcaption b { display: block; font-size: 16px; }
+  iframe { width: 390px; height: 844px; border: 1px solid #c8c8cc; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<h1>Looks from the new moodboard</h1>
+<p>The same page in the current look and in four looks taken from the images in 01_Moodboard/New. Only colours, type, corners and shadows change; layout and content stay as in style.css.</p>
+<div class="grid" id="grid"></div>
+<script>
+  const fonts = "https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap";
+
+  // Shared by the three soft looks: round corners, no black bands, no black outlines.
+  const soft = (page, surface, text, muted, line, accent, onAccent, radius, shadow) => `
+    :root { --colour-page: ${page}; --colour-surface: ${surface}; --colour-brand: ${page}; --colour-brand-text: ${text};
+            --colour-text: ${text}; --colour-muted: ${muted}; --colour-line: ${line}; --colour-field: ${surface};
+            --colour-accent: ${accent}; --radius: ${radius}; --radius-pill: 999px; --radius-small: 12px; --shadow-float: ${shadow}; }
+    body { background: ${page}; }
+    app-bar, .status-bar, .page-title { background: ${page} !important; border: 0 !important; }
+    .card { border: 0; border-radius: ${radius}; box-shadow: ${shadow}; background: ${surface}; }
+    button, .button { border: 0; border-radius: 999px; }
+    button:not(.button):not(.button-tertiary) { background: ${surface}; box-shadow: ${shadow}; }
+    .button { background: ${accent}; color: ${onAccent}; box-shadow: none; }
+    .button.button-secondary { background: ${surface}; color: ${text}; box-shadow: ${shadow}; }
+    .badge-active { background: ${accent}; color: ${onAccent}; }
+    .chip:has(input:checked), .steps button[aria-current] { background: ${accent}; color: ${onAccent}; }
+    select, input:not([type="checkbox"]):not([type="radio"]) { border-radius: 999px; }
+    tab-bar { border: 0; background: ${page}; }
+    .tab-bar a[aria-current] { color: ${text}; }
+    .way-tab[aria-selected="true"] { color: ${text}; border-bottom-color: ${accent}; }
+    .notice { border-left: 0; background: ${surface}; border-radius: 16px; padding: 12px 16px; box-shadow: ${shadow}; }
+    .message { border-radius: 16px; }`;
+
+  const variants = [
+    ["Now · NYCTA", "style.css as it is: white, black bands, square", ""],
+
+    ["Nothing", "Light grey, dot-matrix titles (Doto), mono labels in capitals (Space Mono), red dot as accent, pill controls", soft(
+      "#ececec", "#f7f7f7", "#111111", "#5c5c5c", "#d9d9d9", "#111111", "#ffffff", "28px",
+      "0 1px 0 #ffffff inset, 0 6px 18px rgba(0,0,0,0.06), 0 0 0 1px #dedede") + `
+      .page-title, .page-title > h1 { font-family: "Doto", monospace; font-weight: 900; letter-spacing: 0.02em; }
+      h2:not(.card h2), .badge, .tab-bar a, .way-tab { font-family: "Space Mono", monospace; }
+      h2:not(.card h2), .tab-bar a, .badge { text-transform: uppercase; letter-spacing: 0.08em; }
+      .card h2, h3 { font-family: inherit; }
+      .badge-active::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #d71921; vertical-align: middle; }
+      .tab-bar a { position: relative; }
+      .tab-bar a[aria-current]::before { content: ""; position: absolute; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #d71921; }
+      .button { background: #ffffff; color: #111111; box-shadow: 0 2px 6px rgba(0,0,0,0.12); border: 1px solid #d0d0d0; }
+      .button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d71921; }`],
+
+    ["Wavelogs", "Off-white, white cards with a soft shadow, Poppins, orange accent, black main button, floating tab bar", soft(
+      "#f4f4f5", "#ffffff", "#18181b", "#62626b", "#ececee", "#18181b", "#ffffff", "24px",
+      "0 4px 20px rgba(24,24,27,0.06)") + `
+      body, button, input, select { font-family: "Poppins", sans-serif; }
+      .page-title > h1 { font-weight: 500; letter-spacing: -0.01em; }
+      h2:not(.card h2) { color: #c2410c; text-transform: uppercase; } /* orange 4.8:1 on the page */
+      .badge-active { background: #fff1e8; color: #c2410c; }
+      .badge-active::before { content: "● "; }
+      tab-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: auto; padding: 4px; border-radius: 999px;
+                background: #ffffff; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+      .tab-bar ul { gap: 4px; }
+      .tab-bar a { min-width: 5.5rem; border-radius: 999px; }
+      .tab-bar a[aria-current] { background: #18181b; color: #ffffff; }
+      main { padding-bottom: 6rem; }`],
+
+    ["Neumorphism · light", "Blue-grey page, shapes pushed out of the surface with a light and a dark shadow, Montserrat, navy text", soft(
+      "#e3ebf5", "#e3ebf5", "#22385c", "#4e5f7a", "#cfd9e6", "#2f4b78", "#ffffff", "20px",
+      "8px 8px 18px #c2cbd6, -8px -8px 18px #ffffff") + `
+      body, button, input, select { font-family: "Montserrat", sans-serif; }
+      .page-title > h1 { font-weight: 600; }
+      .tab-bar a { margin: 6px; border-radius: 16px; }
+      .tab-bar a[aria-current] { box-shadow: inset 4px 4px 8px #c2cbd6, inset -4px -4px 8px #ffffff; }
+      .chain-line { box-shadow: 2px 2px 4px #c2cbd6, -2px -2px 4px #ffffff; }`],
+
+    ["Neumorphism · dark", "Near-black page, the same shapes in two dark shadows, a warm gradient accent (yellow to magenta)", soft(
+      "#272a30", "#272a30", "#f2f2f4", "#a9adb6", "#33373e", "#f2f2f4", "#1c1c1e", "20px",
+      "8px 8px 18px #1b1d22, -6px -6px 16px #33373e") + `
+      body, button, input, select { font-family: "Montserrat", sans-serif; }
+      .button { background: linear-gradient(90deg, #f6c88a, #e07ab8); color: #1c1c1e; }
+      .badge-active { background: linear-gradient(90deg, #f6c88a, #e07ab8); color: #1c1c1e; }
+      .meta, .muted { color: #a9adb6; }
+      h2:not(.card h2) { color: #f2c27e; }
+      .tab-bar a { margin: 6px; border-radius: 16px; }
+      .tab-bar a[aria-current] { color: #f2f2f4; box-shadow: inset 4px 4px 8px #1b1d22, inset -4px -4px 8px #33373e; }
+      .home-indicator::after { background: #f2f2f4; }
+      .app-initials { color: #1c1c1e; }
+      main a:not(.button) { color: #f2f2f4; }`]
+  ];
+
+  const page = new URLSearchParams(location.search).get("page") || "trips.html";
+  const grid = document.getElementById("grid");
+  variants.forEach(([name, note, css]) => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<figcaption><b>${name}</b>${note}</figcaption>`;
+    const frame = document.createElement("iframe");
+    frame.src = `../../05_Prototype/html/${page}?view=app`;
+    frame.onload = () => {
+      if (!css) return;
+      const doc = frame.contentDocument;
+      doc.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${fonts}">`);
+      const style = doc.createElement("style");
+      style.textContent = css;
+      doc.head.appendChild(style);
+    };
+    fig.appendChild(frame);
+    grid.appendChild(fig);
+  });
+</script>
+</body>
+</html>
