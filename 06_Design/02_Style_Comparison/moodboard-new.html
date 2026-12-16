@@ -112,7 +112,7 @@
     const fig = document.createElement("figure");
     fig.innerHTML = `<figcaption><b>${name}</b>${note}</figcaption>`;
     const frame = document.createElement("iframe");
-    frame.src = `../../05_Prototype/html/${page}?view=app`;
+    frame.src = `../../05_Prototype/html/${page}${page.includes("?") ? "&" : "?"}view=app`;
     frame.onload = () => {
       if (!css) return;
       const doc = frame.contentDocument;

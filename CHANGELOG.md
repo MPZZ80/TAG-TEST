@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 23:59
+
+- **Files:** `06_Design/02_Style_Comparison/moodboard-new.html`, `06_Design/02_Style_Comparison/moodboard-new-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** The screenshots cover only the 15 pages reachable in the prototype; removed those of `index.html`, `connection.html` and `lockscreen.html`. Way detail, Save, Book, Edit trip, Run and Alternative taken with the parameters of a real link, so they show their content; the comparison page accepts a page with parameters.
+- **Why:** Marco: "Fai solo le pagine raggiungibili nel prototipo attuale", reason not stated.
+
 ## 2026-12-16 23:50
 
 - **Files:** `06_Design/02_Style_Comparison/moodboard-new.html`, `06_Design/02_Style_Comparison/moodboard-new-*.png` (18 images), `06_Design/02_Style_Comparison/README.md`
