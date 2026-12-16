@@ -258,7 +258,7 @@ DATA.ui_text = {
     trip_date: "Date",
     plan_trip: "Plan this trip: a day, or a repeat",
     back_results: "Back to results",
-    leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", leg_closed: "{leg}: road closed", search_alts: "Search for alternatives", take_next: "Take the next {line}", next_week: "Next week", on_time: "On time", take_next_q: "Take the next {line}?", take_next_text: "It leaves at {dep}, {n} min later: the rest of your trip moves with it, for {day} only.", take_next_yes: "Take it",
+    leg_late: "{leg} late {n} min", leg_cancelled: "{leg} cancelled", leg_closed: "{leg}: road closed", search_alts: "Search for alternatives", alert_text: "This part of your trip can't be made. Find another way now.", alert_trip: "See the trip", take_next: "Take the next {line}", next_week: "Next week", on_time: "On time", take_next_q: "Take the next {line}?", take_next_text: "It leaves at {dep}, {n} min later: the rest of your trip moves with it, for {day} only.", take_next_yes: "Take it",
     switch_today: "Switch to this for {day}", day_today: "today", switched: "Switched for {day}",
     switch_q: "Switch to this way for {day}?", switch_text: "{trip} takes this way on {day} only; the other days stay as they are. You can switch back to the original trip.", switch_yes: "Switch", switch_text_live: "Your trip goes on by this way from now.", cancel_switch: "Cancel",
     switch_back: "Switch back to original trip", switch_back_q: "Switch back to the original trip for {day}?", switch_back_text: "{trip} takes its own way again on {day}.", switch_back_yes: "Switch back",

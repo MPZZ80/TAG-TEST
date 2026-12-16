@@ -1126,8 +1126,14 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .repeat-end label[hidden] { display: none; }
 .repeat-summary { margin: var(--space-3) 0; }
 .repeat-on .field-error[hidden] { display: none; }
-.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); right: var(--space-3); width: fit-content; } /* under Back (Marco, 2026-12-14) */
-a.next-trip.live-alert, a.next-trip.live-alert:hover { text-decoration: none; }
+/* A leg that can no longer be made: a yellow card under Back, as wide as the map, hard to miss (Marco, 2026-12-16, test
+   finding #4; a small white pill until then). Dark text on the yellow 8.5:1. */
+.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); right: var(--space-3); box-sizing: border-box; padding: var(--space-3); border: 2px solid #000000; border-radius: 16px; background: var(--colour-warn-fill); color: var(--colour-text); }
+.live-alert-title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-card-title); font-weight: 700; overflow-wrap: anywhere; }
+.live-alert-title svg { flex: none; width: 2rem; height: 2rem; fill: currentColor; }
+.live-alert-text { margin: var(--space-1) 0 var(--space-3); }
+.live-alert-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.live-alert-actions .button { flex: 1 1 auto; margin: 0; }
 /* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
    search and the button back to the position always over the tab bar (Marco, 2026-12-14). */
 body:has(> main.home) { height: 100vh; height: 100dvh; overflow: hidden; }

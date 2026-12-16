@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-16 23:00
+
+- **Files:** `05_Prototype/js/today.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`
+- **Change:** BL-04: on the trip under way, a leg that can no longer be made is shown by a yellow card under Back, as wide as the map, in place of the small white pill: a large triangle, what happened, "This part of your trip can't be made. Find another way now.", "Search for alternatives" and "See the trip"; announced to screen readers, and a vibration on a phone. SPEC-01 ("The test prototype") and `06_Design/Style.md` describe it.
+- **Why:** Marco: "procedi con BL-04"; his note of session 1: the alert is too small, the tester does not read, it must be more evident.
+
 ## 2026-12-16 22:56
 
 - **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`

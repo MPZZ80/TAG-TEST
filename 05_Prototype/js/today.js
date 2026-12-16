@@ -29,8 +29,10 @@
       : from === "way" ? P.link("way.html", TD.back_details, { way: live.id, dest: dest }) : P.link("today.html", TD.back_search));
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
-    // A leg that can no longer be made: a pill with a yellow triangle under Back, to the trip of today with its
-    // alternatives (Marco, 2026-12-14: the test, a leg cancelled 10 seconds after the start).
+    // A leg that can no longer be made (Marco, 2026-12-14: the test, a leg cancelled 10 seconds after the start): under
+    // Back, a yellow card with a large triangle, what happened, a line that says what it means, and the way out at once,
+    // "Search for alternatives", with "See the trip" beside it; announced to screen readers and, on a phone, a vibration
+    // (Marco, 2026-12-16, test finding #4: the small white pill was not noticed, "se non ci sono le iconcine io non leggo").
     function alertPill() {
       if (main.querySelector(".live-alert")) return;
       const problem = live.legs.map(P.legProblem).filter(Boolean)[0];
@@ -40,11 +42,16 @@
         return;
       }
       if (ok) ok.remove();
-      const a = main.appendChild(P.link("save.html", "", { trip: "active", on: DATA.clock.iso }));
-      a.classList.add("next-trip", "next-alert", "live-alert");
-      const row = a.appendChild(P.el("span", "next-head"));
-      row.insertAdjacentHTML("afterbegin", P.icon("alert"));
-      row.appendChild(P.el("span", "", problem.text));
+      const a = main.appendChild(P.el("section", "live-alert"));
+      a.setAttribute("role", "alert");
+      const head = a.appendChild(P.el("p", "live-alert-title"));
+      head.insertAdjacentHTML("afterbegin", P.icon("alert"));
+      head.appendChild(P.el("span", "", problem.text));
+      a.appendChild(P.el("p", "live-alert-text", TD.alert_text));
+      const acts = a.appendChild(P.el("div", "live-alert-actions"));
+      acts.appendChild(P.link("today.html", TD.search_alts, { dest: dest, exclude: live.id, switch: "active" })).className = "button";
+      acts.appendChild(P.link("save.html", TD.alert_trip, { trip: "active", on: DATA.clock.iso })).className = "button button-secondary";
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
     alertPill();
     document.addEventListener("trip-problem", alertPill);
