@@ -316,6 +316,8 @@
             d.channels = d.channels.filter(function (x) { return x !== c; }).concat(i.checked ? [c] : []);
           });
         });
+        // From Profile only: what to be told about and when (Marco, 2026-12-18); the registration asks only the channels.
+        if (edit) card.appendChild(document.createElement("alert-settings"));
         back(doors, 4);
         button(A.proceed, "button", function () { next(P.test ? recap : pay); });
       }

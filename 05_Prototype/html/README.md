@@ -20,7 +20,7 @@ One HTML file per screen; `index.html` is the entry point. Each file loads the s
 | `save.html` | Save a trip: the way as in the results, an optional name, an optional day or repeat, "Save"; `?way=&dest=` for a way to save, `?trip=` for a trip saved (also Delete and Start) | PG-23 Save a trip | SPEC-01 |
 | `book.html` | Book a trip: what is booked leg by leg with estimated prices, the payment method, "Confirm and pay"; then "Booked", "See your tickets", "Start the trip"; `?way=&dest=` | PG-24 Book a trip | SPEC-01 |
 | `tickets.html` | Tickets: the trips with tickets, each opening its tickets leg by leg (`?trip=`; a single trip at once), each ticket opening its QR code; nothing else | PG-07 Tickets | SPEC-10, SPEC-01 |
-| `alerts.html` | Alerts on the usual trip: the settings (kinds of event, moments of a travel day), the alerts sent today, works and strikes announced, and a simulated alert; with nothing set up, what is missing | PG-13 Alerts | SPEC-03 |
+| `alerts.html` | Alerts on the usual trip: the news, works and strikes announced, one card each that opens on its details, a dot on those not read (the settings are on Profile, Notifications); with nothing set up, the way to make a first trip | PG-13 Alerts | SPEC-03 |
 | `connection.html` | The connection ahead: whether the change at Milano Centrale still holds with the delay of now, what is left over against the commuter's own rule, the next connection that holds and the new arrival at the door; with the run cancelled, the way to the ways out | PG-03 Connection | SPEC-07 |
 
 - Screens are built one specification at a time, from `../../04_Specifications/`. Links to screens not built yet show as plain text.

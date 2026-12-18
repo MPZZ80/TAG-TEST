@@ -538,6 +538,8 @@ DATA.ui_text = {
     source: "Source: {source}",
     told: "When you are told: {told}",
     not_travel_day: "{weekday} is not a travel day: nothing is sent.",
+    sent_at: "Sent {sent}",
+    unread: "{n} not read",
     no_channel: "No channel is set: alerts stay inside the product.",
     not_kept: "In this prototype what you change is not kept: the settings come from the mock data."
   },

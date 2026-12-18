@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-16 22:18
+date: 2026-12-18 18:20
 method: synthesis
 status: draft
 grade: n/a
@@ -113,7 +113,6 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<first-trip-cta>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-01](SPEC-01_foundation.md), [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-17](SPEC-17_trips.md) |
 | `<leg-problem>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<alert-settings>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
-| `<alert-log>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<announced-list>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<today-trip>` (archived on 2026-12-14, not in the prototype) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<share-updates>` | [SPEC-06](SPEC-06_those-waiting-are-told.md) | [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) |
@@ -208,7 +207,7 @@ One row per page of the information architecture proposed in [SPEC-01](SPEC-01_f
 | PG-10 **Stop** | Not a page since 2026-11-29: the stops still to come are on the leg in progress of Today | — | [SPEC-14](SPEC-14_stop-approaching.md) |
 | PG-11 **Drive** | Not a page since 2026-11-29: the road and tolls of a driven way are by its price in the ways found and on Way detail | — | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | PG-12 **Sessions** (paused, with SPEC-16) | A parking session or a shared ride still running, and where a shared vehicle can be returned | Today; the reminder message | [SPEC-16](SPEC-16_sessions-still-running.md) |
-| PG-13 **Alerts** | What the commuter is told about the usual trip and when; the alerts sent; works and strikes announced | The navigation; an alert message | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
+| PG-13 **Alerts** | The news on the usual trip, works and strikes announced, one card each (the settings on Profile, Notifications, 2026-12-18) | The navigation; an alert message | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | PG-14 **Contacts** | Not a page since 2026-11-22: "Share updates" on Today and on every leg | — | [SPEC-06](SPEC-06_those-waiting-are-told.md) |
 | PG-15 ~~**Set-up**~~ | Removed on 2026-12-14 (Marco): a trip is made only by searching a destination and saving the way (PG-23); the rest at registration | none | [SPEC-01](SPEC-01_foundation.md), [SPEC-08](SPEC-08_every-way-door-to-door.md), [SPEC-17](SPEC-17_trips.md) |
 | PG-16 **Trips** | The commuter's trips door to door, as a free list, and the one followed today | The navigation; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) |

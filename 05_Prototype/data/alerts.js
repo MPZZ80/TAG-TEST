@@ -2,10 +2,10 @@
  * Dataset: alerts
  * What it holds: the alert settings of the usual trip (SPEC-03): kinds of event and moments of a travel day,
  *   the alerts sent in each scenario, and the works and strikes announced for coming travel days.
- * Used by: alerts.html
- * Fields: kinds[{id, label, on}], moments[{id, label, from, to}], sent{scenario: [{time, text, source}]}, announced[{date, text, source, told}]
+ * Used by: alerts.html (the news, each card read or not), welcome.html?edit=notify (the settings, from Profile), the badge on Alerts of <tab-bar>
+ * Fields: kinds[{id, label, on}], moments[{id, label, from, to}], announced[{id, date, title, text, sent}]
  * Source: mock
- * Updated: 2026-11-21
+ * Updated: 2026-12-18
  */
 window.DATA = window.DATA || {};
 DATA.alerts = {
@@ -20,15 +20,10 @@ DATA.alerts = {
     { id: "wake", label: "When I wake up", from: "06:30", to: "06:45" },
     { id: "way", label: "On the way to the station", from: "07:25", to: "07:45" }
   ],
-  // "nothing changed" is never sent: OQ-07
-  sent: {
-    on_time:   [],
-    late:      [{ time: "07:38", text: "High-speed 9707 is 18 minutes late: expected at 08:03, platform 5.", source: "Operator, live, confirmed" }],
-    cancelled: [{ time: "07:31", text: "High-speed 9707 is cancelled today. Ways out are ready.", source: "Operator, live, confirmed" }]
-  },
-  // told as soon as announced, and again the evening before: provisional, OQ-08
+  // The news on Alerts: the date, a title in bold, the details when the card is opened, when it was sent (Marco, 2026-12-18).
+  // Told as soon as announced: how early and how often is OQ-08.
   announced: [
-    { date: "Wednesday 25 Nov", text: "National rail strike, 09:00 – 17:00. Guaranteed trains until 08:59.", source: "Operator notice", told: "Announced 13 Nov; reminder on 24 Nov at 19:00" },
-    { date: "From Monday 30 Nov", text: "Works between Brescia and Verona: trains up to 10 minutes slower.", source: "Schedule", told: "Announced 16 Nov" }
+    { id: "strike-25-nov", date: "Wednesday 25 Nov", title: "National rail strike", text: "From 09:00 to 17:00. Guaranteed trains run until 08:59 and from 18:00 to 21:00: your 7:45 runs. Trains not guaranteed may be cancelled.", sent: "13 Nov, 18:02" },
+    { id: "works-brescia-verona", date: "From Monday 30 Nov", title: "Works between Brescia and Verona", text: "Trains up to 10 minutes slower in both directions, until the works end. Your 7:45 keeps its departure time.", sent: "16 Nov, 09:15" }
   ]
 };

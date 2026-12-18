@@ -1,7 +1,7 @@
 /*
  * Script: alerts (page PG-13, Alerts). Shows SPEC-03, alerts on the usual trip.
- * The settings, the alerts sent today and the works and strikes announced; the messages themselves are on the lock screen.
- * Uses the components <page-head>, <first-trip-cta>, <alert-settings>, <alert-log> and <announced-list>.
+ * Only the news, one card each (Marco, 2026-12-18); the settings are on Profile, Notifications (welcome.html?edit=notify).
+ * Uses the components <page-head>, <first-trip-cta> and <announced-list>.
  */
 (function () {
   const P = Proto, A = P.T.alerts;
@@ -16,17 +16,12 @@
     return;
   }
   const setup = P.scenario.setup;
-  P.head(main, { title: A.title, notes: setup ? [
-    ["", P.fill(A.for_trip, { trip: P.followedTrip().name, days: P.repeatText(P.followedTrip().repeat) })],
-    ["notice", DATA.profile.channels.length ? null : A.no_channel]
-  ] : [] });
+  P.head(main, { title: A.title });
 
   // No usual trip or no days of travel: no alert can be sent (SPEC-03, When things go wrong).
   if (!setup) {
     main.appendChild(document.createElement("first-trip-cta")); // to the search: no set-up (Marco, 2026-12-14)
     return;
   }
-  ["alert-settings", "alert-log", "announced-list"].forEach(function (tag) {
-    main.appendChild(document.createElement(tag));
-  });
+  main.appendChild(document.createElement("announced-list"));
 })();

@@ -533,6 +533,21 @@
   const BOOKED_KEY = "commute.booked";
   function booked() { try { return JSON.parse(localStorage.getItem(BOOKED_KEY)) || []; } catch (e) { return []; } }
   function addBooked(b) { try { localStorage.setItem(BOOKED_KEY, JSON.stringify([b].concat(booked()))); } catch (e) {} }
+  // The news of Alerts already opened, by id, kept in this browser (Marco, 2026-12-18): a dot on each card not read, their
+  // number on the bell of Alerts; none with no usual trip (Alerts then shows the way to make one).
+  const READ_KEY = "commute.alerts_read";
+  function alertsRead() { try { return JSON.parse(localStorage.getItem(READ_KEY)) || []; } catch (e) { return []; } }
+  function readAlert(id) {
+    const r = alertsRead(); if (r.indexOf(id) !== -1) return;
+    try { localStorage.setItem(READ_KEY, JSON.stringify(r.concat([id]))); } catch (e) {}
+    document.dispatchEvent(new Event("alerts-read"));
+  }
+  function alertsUnread() {
+    if (!scenario.setup || !window.DATA.alerts) return 0;
+    const r = alertsRead();
+    return DATA.alerts.announced.filter(function (a) { return r.indexOf(a.id) === -1; }).length;
+  }
+  if (fresh) { try { localStorage.removeItem(READ_KEY); } catch (e) {} }
   if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); localStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
 
   // Real ways for the From and To the tester enters (Marco, 2026-12-14: the results depend on From and To), outside the
@@ -818,5 +833,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertsUnread: alertsUnread };
 })();

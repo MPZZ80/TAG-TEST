@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:50
+date: 2026-12-18 18:20
 method: synthesis
 status: draft
 grade: n/a
@@ -61,15 +61,16 @@ Tells the commuter, on their days of travel and only when something changes, of 
 
 ## Architecture
 
-- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Alerts** (PG-13): the whole page.
+- **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Alerts** (PG-13): only the news, one card each (Marco, 2026-12-18); **Profile** (PG-21), the screen "Notifications" opened by its "Manage" (`welcome.html?edit=notify`): under the channels, what to be told about and when news may reach the commuter (Marco, 2026-12-18). The registration asks only the channels.
 - **Components:**
-  - `<alert-settings>`: the kinds of event the commuter is told about and the moments of a travel day, each with a switch; reads `alerts.kinds`, `alerts.moments`; reacts to a switch being turned (the change is shown, not kept).
-  - `<alert-log>`: the alerts sent today, each with its time, text and source; reads `alerts.sent.<scenario>`; reacts to the scenario changing.
-  - `<announced-list>`: works and strikes announced for coming travel days, and when the commuter is told; reads `alerts.announced`; no events.
+  - `<alert-settings>`: the kinds of event the commuter is told about ("What to be told about") and the moments of a travel day ("When news may reach you"), each with a switch, on the screen Notifications of Profile only; reads `alerts.kinds`, `alerts.moments`; reacts to a switch being turned (the change is shown, not kept).
+  - `<announced-list>`: the news of Alerts, one card each (Marco, 2026-12-18): the date in regular type, the title under it in heavier type, a red dot while it is not read; tapped, the card opens on its details; at the bottom, in small capitals, when it was sent ("Sent 13 Nov, 18:02"); no source and no "when you are told"; opening a card marks it read, kept in this browser until the scenario Registration; reads `alerts.announced`, the news read; reacts to a card being opened.
+  - The bell of Alerts in `<tab-bar>` ([SPEC-01](SPEC-01_foundation.md)) carries the number of news not read, in a red badge; none with no usual trip.
+  - `<alert-log>` (the alerts sent today) was taken out of Alerts on 2026-12-18 (Marco: "non voglio neanche sent today") and kept in `05_Prototype/archive/`.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused when no trip is saved, leading to the search (`<missing-setup>` removed on 2026-12-14).
 - **Datasets:**
-  - `alerts` (defined here): `kinds[{id, label, on}]`, `moments[{id, label, from, to}]`, `sent.<scenario>[{time, text, source}]`, `announced[{date, text, source, told}]`.
+  - `alerts` (defined here): `kinds[{id, label, on}]`, `moments[{id, label, from, to}]`, `announced[{id, date, title, text, sent}]` (`sent.<scenario>` was removed with `<alert-log>`, 2026-12-18).
   - `profile` (defined in the foundation): `trips` (the trip followed today), `days`, `channels`.
   - `runs` (defined in the foundation): the runs of the usual trip and their state.
   - `notifications` (defined in the foundation): `alerts.<scenario>[]`.

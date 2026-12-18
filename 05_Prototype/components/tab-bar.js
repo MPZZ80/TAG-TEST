@@ -2,7 +2,8 @@
  * Component: <tab-bar>
  * Defined in: SPEC-01 (Information architecture)
  * Used by: every screen of the product, at the bottom (common.js, Proto.shell)
- * Reads: `DATA.ui_text.nav`, whether today is a travel day, the view set in the configurator
+ * Reads: `DATA.ui_text.nav`, whether today is a travel day, the view set in the configurator, the news of Alerts not read
+ *   (`Proto.alertsUnread`), shown as a number in a red badge on the bell
  * Holds: Plan (the map with the search), Trips (the commuter's trips), Tickets, Alerts (Marco, 2026-12-16)
  * Reacts to: the links; the section of the page open is marked and its tab does nothing, on its page and on the pages
  *   reached from it, so that nothing is reloaded and what is searched stays (Marco, 2026-12-14); it stays at the bottom
@@ -38,6 +39,19 @@
           dot();
           document.addEventListener("trip-problem", dot);
           document.addEventListener("trip-seen", dot); // read in Notifications
+        }
+        // Outside the test: the number of news not read yet, in a red badge on the bell (Marco, 2026-12-18).
+        if (!P.test && n.file === "alerts.html") {
+          const count = function () {
+            const k = P.alertsUnread();
+            a.querySelectorAll(".tab-count, .tab-new").forEach(function (x) { x.remove(); });
+            if (k) {
+              a.appendChild(P.el("span", "tab-count", String(k))).setAttribute("aria-hidden", "true");
+              a.appendChild(P.el("span", "visually-hidden tab-new", ", " + P.fill(P.T.alerts.unread, { n: k })));
+            }
+          };
+          count();
+          document.addEventListener("alerts-read", count);
         }
         // The page of the section itself, or a page reached from it (the section stays marked).
         // "page" only on the section's own page; a trip opened from Trips is not the page Trips (4.1.2, A11Y-75).
