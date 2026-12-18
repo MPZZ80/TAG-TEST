@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 22:29
+
+- **Files:** `AGENTS.md`
+- **Change:** Instruction 75 added to the log of section 1: after every change to the pitch, give its GitHub Pages link.
+- **Why:** "Dammi il link GitHub Pages del pitch ogni volta che ti chiedo modifiche al pitch", reason not stated.
+
 ## 2026-12-18 22:22
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/media/qr-project-book.svg` (created), `08_Pitch/README.md`, `09_Project_Book/book.css`, `09_Project_Book/README.md`
