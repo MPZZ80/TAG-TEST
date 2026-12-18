@@ -16,6 +16,7 @@
 {"wait": 2200},
 {"tap": ".live-alert a", "text": "Search for alternatives", "ms": 2400, "mark": "disruption-2"},
 {"tap": "way-drawer a[href*='way=W5']", "ms": 2400, "mark": "disruption-3"},
+{"scroll": "way-drawer .drawer-body", "to": 3000, "ms": 1600},
 {"tap": "main a, main button", "text": "Switch to this for today", "ms": 1600},
 {"tap": "dialog button", "text": "Switch", "ms": 2000},
 {"eval": "location.href"},
