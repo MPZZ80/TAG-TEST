@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 23:24
+date: 2026-12-18 23:25
 method: synthesis
 status: draft
 grade: n/a
@@ -241,7 +241,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 
 How the commuter enters the product the first time, from the splash, designed as a flow. Asked by Marco on 2026-11-30, for the final prototype; no story asks for an account, so the flow is kept to the usual steps, without complications. Used by: the start page and the initial set-up.
 
-- **The splash** (PG-19, `<splash-screen>`): at every opening, the logo (the C of legs: the initial of Commute drawn as a trip; Marco, 2026-12-18) and the name, with the payoff just below, one line saying what the product does ("Your trips door to door, with the real state of every run."); at the bottom, under a light line, "Create an account" and "Log in", while no one is logged in, pinned to the bottom of the screen and seen without scrolling (Marco, 2026-12-13). The splash and the welcome are one page, with no "Welcome to Commute" title and no wait (Marco, 2026-12-01).
+- **The splash** (PG-19, `<splash-screen>`): at every opening, the logo (the C of legs: the initial of Commute drawn as a trip; Marco, 2026-12-18) and the name, in Semibold as beside the logo elsewhere, with the payoff just below, saying what the product does on two lines ("Your trips door to door, / the real state of every run."; Marco, 2026-12-18); at the bottom, under a light line, "Create an account" and "Log in", while no one is logged in, pinned to the bottom of the screen and seen without scrolling (Marco, 2026-12-13). The splash and the welcome are one page, with no "Welcome to Commute" title and no wait (Marco, 2026-12-01).
 - **Log in or register** (PG-20, `<account-entry>`), while no one is logged in:
   1. **The welcome** is on the splash (above): "Create an account" or "Log in" opens that step; "Back" returns to the splash.
   2. **Log in:** email and the PIN (`<pin-field>`); then Today, set up as the commuter left it.

@@ -624,7 +624,7 @@ polyline { fill: none; }
 main:has(> .splash) { display: flex; flex-direction: column; }
 .splash { flex: 1; display: flex; flex-direction: column; text-align: center; } /* the two ways on at the bottom of the screen */
 .splash-top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
-.splash-top p { margin: 0; max-width: 20rem; }
+.splash-top p { margin: 0; max-width: 20rem; white-space: pre-line; } /* on two lines (Marco, 2026-12-18) */
 .splash-actions { justify-content: center; margin: auto calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-4) var(--space-3) var(--space-3); border-top: 1px solid var(--colour-line); position: sticky; bottom: 0; z-index: 5; background: var(--colour-page); } /* pinned at the bottom, never scrolled to (Marco, 2026-12-13), as the bottom bar of the registration */
 .splash-logo { height: 8rem; width: auto; }
 .splash h1 { margin: 0; }

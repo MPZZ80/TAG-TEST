@@ -12,9 +12,12 @@
 {"swipe": ".live-track", "to": 0, "ms": 1200},
 {"stop": "loop-glance", "hold": 1200},
 {"go": "http://localhost:8791/05_Prototype/hairline_prototype/today.html?live=W1&dest=Milan+apartment&from=trip&trip=T1&via=map&scenario=late&at=leg-2&view=app", "ms": 3500},
+{"go": "http://localhost:8791/08_Pitch/recorder/lock.html", "ms": 1500},
 {"rec": true},
-{"wait": 2200},
-{"tap": ".live-alert a", "text": "Search for alternatives", "ms": 2400, "mark": "disruption-2"},
+{"wait": 900},
+{"eval": "document.querySelector('.note').classList.add('in')", "ms": 2000},
+{"tap": ".note", "ms": 3000, "mark": "disruption-2"},
+{"tap": ".live-alert a", "text": "Search for alternatives", "ms": 2400},
 {"tap": "way-drawer a[href*='way=W5']", "ms": 2400, "mark": "disruption-3"},
 {"scroll": "way-drawer .drawer-body", "to": 3000, "ms": 1600},
 {"tap": "main a, main button", "text": "Switch to this for today", "ms": 1600},
@@ -28,5 +31,7 @@
 {"scroll": "page", "to": 700, "ms": 1600},
 {"tap": "main button, main a", "text": "Confirm and pay", "ms": 3000, "mark": "book-3"},
 {"tap": "main a", "text": "See your tickets", "ms": 1800},
+{"scroll": "page", "to": 450, "ms": 1800},
+{"scroll": "page", "to": 900, "ms": 1800},
 {"stop": "loop-book", "hold": 1500}
 ]

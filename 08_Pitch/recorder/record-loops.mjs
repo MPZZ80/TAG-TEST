@@ -9,18 +9,19 @@
 //        {shot:name} {rec:true} {stop:name}
 import { spawn, execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
-const [, , stepsFile, out] = process.argv;
+const [, , stepsFile, out, port = "9333"] = process.argv; // another port for each run, to record loops side by side
 const steps = JSON.parse(readFileSync(stepsFile, "utf8"));
 mkdirSync(out, { recursive: true });
 const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  ["--headless=new", "--remote-debugging-port=9333", "--user-data-dir=" + out + "/.prof", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + out + "/.prof", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let targets;
-for (let i = 0; i < 50; i++) { try { targets = await (await fetch("http://127.0.0.1:9333/json")).json(); if (targets.find(t => t.type === "page")) break; } catch {} await sleep(200); }
+for (let i = 0; i < 50; i++) { try { targets = await (await fetch("http://127.0.0.1:" + port + "/json")).json(); if (targets.find(t => t.type === "page")) break; } catch {} await sleep(200); }
 const ws = new WebSocket(targets.find(t => t.type === "page").webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r));
 let id = 0; const pending = new Map(); let frames = null;
-const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+// A command Chrome does not answer in 15 s stops the recording, instead of leaving it waiting for ever.
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; const late = setTimeout(() => { console.log("NO ANSWER", method, JSON.stringify(params).slice(0, 200)); chrome.kill(); process.exit(1); }, 15000); pending.set(i, (d) => { clearTimeout(late); r(d); }); ws.send(JSON.stringify({ id: i, method, params })); });
 ws.addEventListener("message", (m) => {
   const d = JSON.parse(m.data);
   if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }

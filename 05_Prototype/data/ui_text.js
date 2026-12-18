@@ -434,7 +434,7 @@ DATA.ui_text = {
   },
   splash: {
     name: "Commute",
-    payoff: "Your trips door to door, with the real state of every run.",
+    payoff: "Your trips door to door,\nthe real state of every run.",
     register: "Create an account",
     login: "Log in"
   },

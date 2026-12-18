@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:25
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/recorder/lock.html` (created), `08_Pitch/recorder/loops.json`, `08_Pitch/recorder/record-loops.mjs`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** Splash: "Commute" in Semibold, the payoff on two lines, "Your trips door to door, / the real state of every run." Pitch, now 9 slides: new slide 5, How it works, the delay worked out from the positions shared by the people on board; the disruption loop starts from a generic lock screen with a notification of Commute; the booking loop scrolls through the tickets; on the closing slide the two links, both white, in a box of their own, and the title on one line. Recorder: a port as third argument, to record loops side by side, and a 15-second limit on a command without an answer.
+- **Why:** "sì, metti Commute in semibold anche nella splash"; "parti da una schermata di blocco schermo generica, poi fai apparire una notifica di commute [...] poi clicchi sulla notifica e atterri sulla stessa pagina, quella con il banner giallo"; "fagli fare una scrollata così vediamo che ci sono [...] i vari elementi"; "metti lì dentro un ulteriore box [...] una zona a parte [...] però fallo bianco"; "Nel pitch spiega [...] che alla base delle feature è il fatto che [...] gli utenti condividono la posizione usando commute [...] in modo che il ritardo venga segnalato automaticamente".
+
 ## 2026-12-18 23:24
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
