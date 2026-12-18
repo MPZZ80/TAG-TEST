@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:04
+
+- **Files:** `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `AGENTS.md`
+- **Change:** The alert on a trip under way: no black edge, the title and triangle white and Semibold. A button alone at the end of the drawer ("Switch to this for today") sticky on its bottom edge; the extra room at the end of the drawer, added earlier today for Book, removed (part of these CSS edits went into commit 8278534d of a parallel session). The switch dialog: Cancel and Switch across the whole width. "End trip" on the right. Booking: no "Pay with" row; with no payment method the button is "Add a payment method", which opens the card form on its own page, and Save returns to the booking; a green tick beside "Tickets booked". PIN: the card keeps its dots and Manage; Manage asks for a new PIN by email, with a 15-minute countdown and "Send a new link". Pitch loops recorded again. In `AGENTS.md`, the instruction on framing a field above the keyboard renumbered 76: a parallel session had added its own 75 first.
+- **Why:** "Senza il bordino nero [...] con un font un po' più pesante. E in bianco"; "tenerlo sticky [...] attaccato alla bottom bar"; "quei 30, 40, 20 pixel tra la bottom bar e il contenuto [...] va tolto"; "allarga cancel e switch in modo che occupino tutta la larghezza"; "end trip lo mettiamo sulla destra"; "sostituisci [...] con add a payment method sulla CTA [...] mi apre direttamente una paginetta [...] quando clicco save [...] mi torna indietro all'acquisto"; "non mettere pay with card ending"; "di fianco a tickets booked [...] un'icona verde con la spunta"; "pin con i 6 puntini, manage, poi dentro manage [...] request a new pin [...] send a new link".
+
 ## 2026-12-18 22:53
 
 - **Files:** `08_Pitch/index.html`
