@@ -10,7 +10,7 @@
 window.DATA = window.DATA || {};
 DATA.ui_text = {
   common: {
-    product: "Commute",
+    product: "Commute", close_alert: "Close the alert",
     sections: "Sections",
     fact_meta: "{source} · {time} · {status}",
     missing: "Missing: {what}.",
@@ -221,6 +221,7 @@ DATA.ui_text = {
     save_intro: "To {to}. Saved trips are in your profile.",
     trip_name: "To {to}",
     saved_trips: "Saved trips", saved_none: "No saved trips yet. Search a destination and save a way.",
+    trip_alternative: "{name} alternative {n}", trip_twice: "You already saved this trip, with the same legs: {name}.", // the same trip not twice (Marco, 2026-12-18)
     saved_banner_trip: "Trip saved", unsave_trip: "Delete from saved trips", unsaved_banner_trip: "Trip deleted from saved trips",
     next_saved: "Next trip · {day} · {to}",
     next_works: "Line works from {from}",

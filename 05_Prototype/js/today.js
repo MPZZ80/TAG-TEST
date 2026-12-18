@@ -21,7 +21,7 @@
     // started, a leg cancelled in the test, a way switched to); another starts again (Marco, 2026-12-14).
     const was = P.activeTrip();
     if (!was || was.way !== live.id || was.dest !== (P.params.get("dest") || "")) P.setActive({ way: live.id, dest: P.params.get("dest") || "", from: P.start(), started: Date.now() });
-    P.scheduleProblem(); // the test: a leg cancelled 10 seconds after the start
+    P.scheduleProblem(); // the test: a leg cancelled 5 seconds after the start
     // Back to where the trip was started (Marco, 2026-12-14): the trip saved or the way it was started from ("Back to
     // trip details"), otherwise the search ("Back to search", from the pill of the trip in progress).
     const from = P.params.get("from"), dest = P.params.get("dest") || "";
@@ -29,7 +29,7 @@
       : from === "way" ? P.link("way.html", TD.back_details, { way: live.id, dest: dest }) : P.link("today.html", TD.back_search));
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
-    // A leg that can no longer be made (Marco, 2026-12-14: the test, a leg cancelled 10 seconds after the start): under
+    // A leg that can no longer be made (Marco, 2026-12-14: the test, a leg cancelled 5 seconds after the start): under
     // Back, a white card with a red edge (Marco, 2026-12-18; yellow before), a triangle, what happened, a line that says what it means, and the way out at once,
     // "Search for alternatives", with "See the trip" beside it; announced to screen readers and, on a phone, a vibration
     // (Marco, 2026-12-16, test finding #4: the small white pill was not noticed, "se non ci sono le iconcine io non leggo").
@@ -39,12 +39,15 @@
     function alertPill(e) {
       if (main.querySelector(".live-alert")) return;
       const problem = live.legs.map(P.legProblem).filter(Boolean)[0];
+      // Closed with its X, it stays closed for this trip and this problem (Marco, 2026-12-18); the problem stays on the leg.
+      const act = P.activeTrip(), shut = problem && [live.id, act && act.started, problem.text].join("|");
       const ok = main.querySelector(".live-ok");
       if (!problem) { // no problem: "On time" in its place (Marco, 2026-12-14)
         if (!ok) main.appendChild(P.onTimeBadge()).classList.add("live-ok");
         return;
       }
       if (ok) ok.remove();
+      try { if (sessionStorage.getItem("commute.alert_closed") === shut) return; } catch (x) {}
       const a = main.appendChild(P.el("section", "live-alert"));
       const head = a.appendChild(P.el("h2", "live-alert-title"));
       head.id = "live-alert-title";
@@ -56,6 +59,16 @@
       const acts = a.appendChild(P.el("div", "live-alert-actions"));
       acts.appendChild(P.link("today.html", TD.search_alts, { dest: dest, exclude: live.id, switch: "active" })).className = "button button-small";
       acts.appendChild(P.link("save.html", TD.alert_trip, { trip: "active", on: DATA.clock.iso })).className = "button button-small button-secondary";
+      const close = a.appendChild(P.el("button", "button-tertiary live-alert-close"));
+      close.type = "button";
+      close.setAttribute("aria-label", P.T.common.close_alert);
+      close.insertAdjacentHTML("afterbegin", P.icon("close"));
+      close.addEventListener("click", function () {
+        try { sessionStorage.setItem("commute.alert_closed", shut); } catch (x) {}
+        a.remove();
+        const legs = main.querySelector(".live-track");
+        if (legs) legs.focus(); // the focus not lost with the button: on the legs, where the problem stays
+      });
       if (e && navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
     alertPill();

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:48
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/map_style.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`
+- **Change:** The same trip (same start, destination and legs) is not saved twice; other legs with the same name become "… alternative 1", then 2. The disruption comes 5 seconds after the start, not 10. An X closes the alert of the trip under way; the problem stays on its leg. On the map the water and the green are a little more saturated. Loops of the pitch recorded again.
+- **Why:** "Ho aggiunto 2 trip uguali [...] non rendiamolo possibile [...] Facciamo alternative 1"; "la disruption del viaggio facciamo dopo 5 secondi, così almeno uno si rende conto"; "mettiamogli una X per chiuderlo, perché è proprio in mezzo alle pagine"; "i corsi d'acqua e le zone verdi, prati, parchi [...] leggermente più saturi".
+
 ## 2026-12-18 23:46
 
 - **Files:** `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/dest-search.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/recents.js`, `05_Prototype/data/README.md`, `05_Prototype/hairline_prototype/profile.html`, `05_Prototype/Accessibility_report.md`, `06_Design/02_Style_Comparison/fields-alert-2026-12-18.html` (created), `06_Design/02_Style_Comparison/accessibility-2026-12-18.html`, `06_Design/02_Style_Comparison/README.md`, `06_Design/Style.md`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`

@@ -25,7 +25,7 @@
   // The scenario, with the hour of the mock clock where the configurator puts the commuter.
   const scenario = Object.assign({}, base, { now: (travelDay && base.times && base.times[at]) || base.now });
   // The drill of the test, also where nothing is set up (the scenario Registration, the QR code of the pitch; Marco,
-  // 2026-12-18): a leg of the trip started is cancelled 10 seconds later, with its notification on Alerts.
+  // 2026-12-18): a leg of the trip started is cancelled 5 seconds later, with its notification on Alerts.
   const drill = test || !scenario.setup;
   const built = DATA.screens.map(function (s) { return s.file; });
 
@@ -406,6 +406,31 @@
   const TRIPS_KEY = "commute.trips";
   function savedTrips() { try { return JSON.parse(localStorage.getItem(TRIPS_KEY)) || []; } catch (e) { return []; } }
   function saveTrips(list) { try { localStorage.setItem(TRIPS_KEY, JSON.stringify(list)); } catch (e) {} }
+  // The trips already saved that go the same way: to the same place, from the same start (within 150 m, as a position is
+  // never the same twice), by the same legs, whatever the minutes on foot (Marco, 2026-12-18: the same trip saved twice).
+  function sameStart(t, from, at) {
+    if ((t.from || "") === (from || "")) return true;
+    const a = t.from_at;
+    return !!(a && at) && Math.hypot((a.lat - at.lat) * 111320, (a.lon - at.lon) * 111320 * Math.cos(at.lat * Math.PI / 180)) < 150;
+  }
+  function legsKey(w) {
+    return w.legs.filter(function (l) { return l.mode !== "walk"; }).map(function (l) { return [l.mode, l.text.replace(/\s+[\d.]+\s*km$/, ""), l.from, l.to].join("|"); }).join(" > ");
+  }
+  function savedLike(w, to, from, at) {
+    return savedTrips().filter(function (t) {
+      if (t.to !== to) return false;
+      if (t.way === w.id) return true;
+      const x = DATA.ways.search.ways.find(function (y) { return y.id === t.way; });
+      return !!x && sameStart(t, from, at) && legsKey(x) === legsKey(w);
+    });
+  }
+  // A name free among the trips from the same start to the same place: "… alternative 1", then 2 (Marco, 2026-12-18).
+  function freeName(name, to, from, at) {
+    const taken = savedTrips().filter(function (t) { return t.to === to && sameStart(t, from, at); }).map(function (t) { return t.name; });
+    let free = name;
+    for (let n = 1; taken.indexOf(free) !== -1; n++) free = fill(T.today.trip_alternative, { name: name, n: n });
+    return free;
+  }
   // The mock commuter of the scenarios set up has its usual trip saved and planned, so that Trips shows it at the top as
   // the next trip (Marco, 2026-12-14: no page of the trip of today any more); once, then it is the commuter's to change
   // or delete. The way of the trip is that of timing.js (W1).
@@ -430,7 +455,7 @@
   function tripWay(t, iso) { return t.switch && t.switch.day === iso ? t.switch.way : t.way; }
   // A problem on a leg of the next trip, from the scenario (Late, Cancelled), on a day with no travel too, as news
   // announced for that trip (Marco, 2026-12-14): {state: "late"|"cancelled", delay, text}, or null.
-  // In the test, the leg cancelled 10 seconds after the trip is started (`cancelled` of the trip under way), on that
+  // In the test, the leg cancelled 5 seconds after the trip is started (`cancelled` of the trip under way), on that
   // way only; `i` and `legs`, as given by legs.map(legProblem), tell which leg it is.
   function legProblem(l, i, legs) {
     if (drill) {
@@ -846,7 +871,7 @@
   // The name of a means; walk is not in modes.js, so it is "On foot" from the interface texts.
   function modeName(id) { let n = T.modes[id] || id; DATA.modes.forEach(function (g) { g.modes.forEach(function (m) { if (m.id === id) n = m.name; }); }); return n; }
 
-  // The test (Marco, 2026-12-14): 10 seconds after the trip is started, one of its legs can no longer be made, the
+  // The test (Marco, 2026-12-14): 5 seconds after the trip is started, one of its legs can no longer be made, the
   // first ride after the first leg (else the first ride, else the car); the pages showing it are told ("trip-problem").
   let problemSet = false;
   function scheduleProblem() {
@@ -865,7 +890,7 @@
       now.seen = false; // a red dot on Notifications until they are opened
       setActive(now);
       document.dispatchEvent(new CustomEvent("trip-problem"));
-    }, Math.max(0, a.started + 10000 - Date.now()));
+    }, Math.max(0, a.started + 5000 - Date.now()));
   }
   scheduleProblem();
 
@@ -877,5 +902,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, setRecents: setRecents, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, setRecents: setRecents, savedLike: savedLike, freeName: freeName, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
 })();

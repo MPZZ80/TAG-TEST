@@ -16,7 +16,8 @@
  *   bottom, no Skip, no other step. Nothing has to be filled: a trip can be saved as it is, with no name and no day
  * Reacts to: "Save", which keeps the trip in this browser (`Proto.saveTrips`), with its start: from "Your position",
  *   the address of the position, shown in From as soon as it is found (Marco, 2026-12-14), and with
- *   its name or "To <destination>", and when it is made or no day; then back to the way it was saved from, with a banner
+ *   its name or "To <destination>" ("… alternative 1" when the same name already goes from there to the same place; the
+ *   same legs twice are not saved, and the page says which trip it is: Marco, 2026-12-18), and when it is made or no day; then back to the way it was saved from, with a banner
  *   "Trip saved" (way.html?way=&dest=&saved=1, Marco, 2026-12-14), or, for a trip saved, to the saved trips of Profile
  *   (profile.html?show=trips). A trip saved has no Save: "Start the trip" (today.html?live=&dest=, the live view), then
  *   "Delete this trip", red, with a bin, asked first in a dialog (<confirm-choice>); planned on a day or repeated, "The
@@ -157,15 +158,24 @@
       repeat.addEventListener("change", function () { if (repeat.value) date.value = repeat.value.start; }); // Start of Custom
       function keep() {
         const own = name.value.trim();
-        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, from_at: fromAt || null, to: to, name: own || name.placeholder, named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
+        const trip = { id: saved ? saved.id : "S" + Date.now(), way: id, from: from, from_at: fromAt || null, to: to, name: P.freeName(own || name.placeholder, to, from, fromAt), named: !!own, repeat: repeat.value || (date.value ? { kind: "once", date: date.value } : null) };
         P.saveTrips(P.savedTrips().filter(function (t) { return t.id !== trip.id; }).concat([trip]));
       }
       const bar = this.appendChild(P.el("div", "actions actions-stack save-bar"));
+      const twice = bar.appendChild(P.el("p", "field-error"));
+      twice.setAttribute("role", "alert");
       const save = bar.appendChild(P.el("button", "button", P.T.setup.save));
       save.type = "button";
       save.addEventListener("click", function () {
         save.setAttribute("aria-disabled", "true"); // the address of the position may still be on its way
         ready.then(function () {
+          // The same trip, by the same legs, is not saved twice (Marco, 2026-12-18): which one it is, above Save.
+          const twin = P.savedLike(w, to, from, fromAt)[0];
+          if (twin) {
+            twice.textContent = P.fill(TD.trip_twice, { name: twin.name });
+            save.removeAttribute("aria-disabled");
+            return;
+          }
           keep();
           // A way just saved: back to it, in place of this page in the history (Marco, 2026-12-14).
           location.replace(P.href("way.html", { way: id, dest: to, saved: "1" }));

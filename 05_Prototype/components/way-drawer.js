@@ -109,7 +109,7 @@
       start.classList.add("button");
       start.addEventListener("click", function () { P.addHistory({ way: w.id, to: to, day: DATA.clock.iso }); });
       // Save, or, once saved, delete from the saved trips (Marco, 2026-12-14).
-      const mine = function () { return P.savedTrips().filter(function (t) { return t.way === w.id && t.to === to; }); };
+      const mine = function () { return P.savedLike(w, to, P.start() || P.T.place.position, P.start() ? P.placeOf(P.start()) : P.realHere()); }; // the same trip, also found by another search
       let save = null;
       const draw = function () {
         const fresh = mine().length ? P.el("button", "button button-secondary", TD.unsave_trip) : P.link("save.html", W.save, { way: w.id, dest: to });
@@ -117,7 +117,8 @@
         if (fresh.tagName === "BUTTON") {
           fresh.type = "button";
           fresh.addEventListener("click", function () {
-            P.saveTrips(P.savedTrips().filter(function (t) { return !(t.way === w.id && t.to === to); }));
+            const gone = mine().map(function (t) { return t.id; });
+            P.saveTrips(P.savedTrips().filter(function (t) { return gone.indexOf(t.id) === -1; }));
             draw();
             save.focus();
             tell(self, TD.unsaved_banner_trip);
