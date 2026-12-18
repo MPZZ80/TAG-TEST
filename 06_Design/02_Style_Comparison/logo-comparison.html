@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Compare: candidate logos for Commute (Marco, 2026-12-18). Simple marks in the language of the prototype's signs
+     (route colours, discs, hairline rings, the legs of a trip), not icons, that say "a trip made of several means".
+     Each mark is drawn here as inline SVG and shown as a lockup with the name, as an app icon, at small sizes,
+     in one colour and on black. Before a choice. Open the file in a browser; fonts from Google Fonts. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo comparison</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&display=swap");
+  :root { --ink: #1c1c1e; --muted: #6d6d72; --hair: #e4e4e4; --shadow: 0 1px 0 #fff inset, 0 6px 18px rgba(0,0,0,.05); }
+  body { margin: 0; padding: 40px 48px 64px; background: #fff; color: var(--ink); font: 300 16px/1.5 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, b, strong { font-weight: 600; }
+  h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -.01em; }
+  h2 { margin: 0; font-size: 20px; }
+  .lead { margin: 0 0 28px; max-width: 52rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 24px; }
+  .card { border: 1px solid var(--hair); border-radius: 20px; box-shadow: var(--shadow); padding: 24px; }
+  .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .head .n { font-weight: 600; color: var(--muted); }
+  .lockup { display: flex; align-items: center; gap: 14px; height: 72px; margin-bottom: 20px; }
+  .lockup .word { font-weight: 600; font-size: 40px; letter-spacing: -.02em; }
+  .lockup svg { height: 52px; width: auto; }
+  .uses { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .uses figure { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+  .uses .word { color: var(--ink); }
+  .uses figure > div { display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .icon { width: 88px; height: 88px; border-radius: 20px; border: 1px solid var(--hair); box-shadow: var(--shadow); background: #fff; }
+  .icon svg { width: 62%; height: 62%; }
+  .dark { width: 88px; height: 88px; border-radius: 20px; background: var(--ink); }
+  .dark svg { width: 62%; height: 62%; }
+  .s48 svg { height: 48px; width: 48px; } .s32 svg { height: 32px; width: 32px; } .s16 svg { height: 16px; width: 16px; }
+  .mono .lockup { height: auto; margin: 0; } .mono .lockup .word { font-size: 22px; } .mono .lockup svg { height: 28px; }
+  dl { margin: 16px 0 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 6px 12px; font-size: 15px; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  .pick { margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--hair); border-radius: 20px; box-shadow: var(--shadow); max-width: 52rem; }
+  .pick p { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Logo comparison</h1>
+<p class="lead">Seven candidate marks for Commute. Not icons: simple shapes in the language of the prototype's signs (the route colours, round discs, hairline rings, the legs of a trip) that say a trip is made of several means, door to door. Each is shown with the name in Hanken Grotesk Semibold, as an app icon, at 48, 32 and 16 px, in one colour and on black. Red, blue and green are the train, coach and underground of the prototype.</p>
+<div class="pick"><p><b>Agent's suggestion: 5 · C of legs.</b> It is the initial of the name and a trip with a start, two changes and an end; it is square, so it fills the app icon, and it is still a C at 16 px and in one colour. Second choice, 1 · The legs: the closest to how the app draws a trip, good beside the name, too wide for an app icon.</p></div>
+<div class="grid" id="all"></div>
+<script>
+  // Palettes: the colours of the means, one colour, and the mark on black.
+  const COLOUR = { a: "#e4002b", b: "#005eb8", c: "#00b140", k: "#1c1c1e", w: "#ffffff", g: "#8e8e93" };
+  const MONO = { a: "#1c1c1e", b: "#1c1c1e", c: "#1c1c1e", k: "#1c1c1e", w: "#ffffff", g: "#1c1c1e" };
+  const DARK = { a: "#ff3b5c", b: "#3d8bff", c: "#00c853", k: "#ffffff", w: "#1c1c1e", g: "#aeaeb2" };
+
+  const line = (x1, y1, x2, y2, col, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/>`;
+  const ring = (x, y, r, p, sw) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.w}" stroke="${p.k}" stroke-width="${sw}"/>`;
+  const dot = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+  const pt = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(2));
+  const arc = (cx, cy, r, a0, a1, col, w) => { const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1);
+    return `<path d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="${w}"/>`; };
+
+  const marks = [
+    { name: "The legs", vb: "0 0 76 24",
+      draw: p => line(8, 12, 28, 12, p.a, 6) + line(28, 12, 48, 12, p.b, 6) + line(48, 12, 68, 12, p.c, 6)
+        + ring(8, 12, 5, p, 3) + ring(28, 12, 4, p, 2.5) + ring(48, 12, 4, p, 2.5) + dot(68, 12, 5.5, p.k),
+      says: "A trip as the app draws it: you start at the ring, change twice, arrive at the dot. Three colours, three means.",
+      small: "Good large, beside the name. At 32 px the colours are hard to see, at 16 px it is a dotted line.",
+      risk: "Wide, not square: the app icon has empty space above and below. Close to a metro line or a progress bar." },
+    { name: "Door to door", vb: "0 0 88 32",
+      draw: p => `<rect x="3" y="5" width="13" height="22" rx="2" fill="${p.w}" stroke="${p.k}" stroke-width="2.5"/>` + dot(12.5, 17, 1.4, p.k)
+        + `<rect x="72" y="5" width="13" height="22" rx="2" fill="${p.w}" stroke="${p.k}" stroke-width="2.5"/>` + dot(75.5, 17, 1.4, p.k)
+        + [21, 26].map(x => dot(x, 21, 1.6, p.g)).join("") + line(31, 21, 44, 21, p.a, 5) + line(44, 21, 57, 21, p.b, 5)
+        + [62, 67].map(x => dot(x, 21, 1.6, p.g)).join(""),
+      says: "The promise in a picture: from your door to theirs, a walk, a train, a coach, a walk. The only mark that shows the first and last mile.",
+      small: "The weakest: at 48 px the walking dots are hardly visible, at 32 px the doors too.",
+      risk: "Two doors can read as a building or a phone; the most literal of the seven." },
+    { name: "The legs, upright", vb: "0 0 24 60",
+      draw: p => line(12, 8, 12, 24, p.a, 6) + line(12, 24, 12, 40, p.b, 6) + line(12, 40, 12, 52, p.c, 6)
+        + ring(12, 8, 5, p, 3) + ring(12, 24, 4, p, 2.5) + ring(12, 40, 4, p, 2.5) + dot(12, 53, 5.5, p.k),
+      says: "The same legs as 1, standing up, as in the trip under way of the prototype and the stations of the project book.",
+      small: "At 32 px the rings cover most of the colour; at 16 px it is a thin stick.",
+      risk: "Very narrow: beside the name it looks like an exclamation mark or a thermometer." },
+    { name: "Route bend", vb: "0 0 48 48",
+      draw: p => line(6, 30, 18, 30, p.a, 6) + line(18, 30, 30, 18, p.b, 6) + line(30, 18, 42, 18, p.c, 6)
+        + ring(6, 30, 4.5, p, 3) + ring(18, 30, 3.5, p, 2) + ring(30, 18, 3.5, p, 2) + dot(42, 18, 5, p.k),
+      says: "The legs drawn like a line on a transport map, with a 45° bend, going up and forward.",
+      small: "Fills the app icon better than 1. At 16 px the stops close up and only the bend is left.",
+      risk: "The bend makes it more of a map sign than a name; it could be read as a rising chart." },
+    { name: "C of legs", vb: "0 0 48 48",
+      draw: p => arc(24, 24, 16, 48, 132, p.a, 7) + arc(24, 24, 16, 138, 222, p.b, 7) + arc(24, 24, 16, 228, 312, p.c, 7)
+        + ring(...pt(24, 24, 16, 42), 4.5, p, 3) + dot(...pt(24, 24, 16, 318), 5, p.k),
+      says: "The initial of Commute drawn as a trip: three arcs, three means, a start and an end. The most like a logo.",
+      small: "At 16 px the gaps close and it becomes a coloured C, still recognisable.",
+      risk: "The trip runs round a circle, so it can read as a loop or a load spinner." },
+    { name: "Four signs", vb: "0 0 48 48",
+      draw: p => `<rect x="4" y="4" width="18" height="18" rx="4" fill="${p.a}"/>` + dot(35, 13, 9, p.b) + dot(13, 35, 9, p.c)
+        + `<rect x="26" y="26" width="18" height="18" rx="4" fill="${p.k}"/>`,
+      says: "The square and round signs of the app's means, put together: many means, one app.",
+      small: "Strong at every size and the most legible app icon.",
+      risk: "Says \"many\" but not \"a trip\": nothing goes from A to B. Close to generic app-grid logos." },
+    { name: "Interchange", vb: "0 0 62 40",
+      draw: p => [[18, p.a], [31, p.b], [44, p.c]].map(([x, col]) => p === MONO
+        ? `<circle cx="${x}" cy="20" r="13" fill="none" stroke="${col}" stroke-width="2.5"/>`
+        : `<circle cx="${x}" cy="20" r="13" fill="${col}" fill-opacity=".85" style="mix-blend-mode:${p === DARK ? 'screen' : 'multiply'}"/>`).join(""),
+      says: "Three means that overlap where you change: the moment of the change, the heart of the research.",
+      small: "Fine down to 16 px in colour.",
+      risk: "The overlaps turn dark and muddy on white; in one colour it is three rings and loses the idea. The least like the app's signs." }
+  ];
+
+  const svg = (m, p, label) => `<svg viewBox="${m.vb}" role="img" aria-label="${label || m.name}">${m.draw(p)}</svg>`;
+  document.getElementById("all").innerHTML = marks.map((m, i) => `
+    <section class="card">
+      <div class="head"><span class="n">${i + 1}</span><h2>${m.name}</h2></div>
+      <div class="lockup">${svg(m, COLOUR)}<span class="word">Commute</span></div>
+      <div class="uses">
+        <figure><div class="icon">${svg(m, COLOUR)}</div>App icon</figure>
+        <figure><div class="dark">${svg(m, DARK)}</div>On black</figure>
+        <figure><div class="s48">${svg(m, COLOUR)}</div>48 px</figure>
+        <figure><div class="s32">${svg(m, COLOUR)}</div>32 px</figure>
+        <figure><div class="s16">${svg(m, COLOUR)}</div>16 px</figure>
+        <figure class="mono"><div class="lockup">${svg(m, MONO)}<span class="word">Commute</span></div>One colour</figure>
+      </div>
+      <dl><dt>What it says</dt><dd>${m.says}</dd><dt>Small sizes</dt><dd>${m.small}</dd><dt>Risk</dt><dd>${m.risk}</dd></dl>
+    </section>`).join("");
+</script>
+</body>
+</html>

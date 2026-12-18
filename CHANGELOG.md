@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:08
+
+- **Files:** `06_Design/02_Style_Comparison/logo-comparison.html`, `06_Design/02_Style_Comparison/logo-comparison.png`, `06_Design/02_Style_Comparison/README.md`, `09_Project_Book/index.html`
+- **Change:** File created: seven candidate logos for Commute, drawn as SVG, each with the name, at small sizes, in one colour, on black, and with comments. In the project book, a new part "The logo" in the Design section, with the image and the link to the comparison.
+- **Why:** "Pensiamo a un loghino per l'app Commute [...] più o meno lo stesso stile delle icone che abbiamo già usato, però che non sia un'icona, però che dia idea di multimodalità di viaggio [...] fammi un file di logo comparison con dei commenti, poi ti dico quale scegliere. Ovviamente mettilo poi nel project book".
+
 ## 2026-12-18 23:04
 
 - **Files:** `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/components/confirm-choice.js`, `05_Prototype/components/trip-book.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/components/profile-summary.js`, `05_Prototype/components/README.md`, `05_Prototype/data/ui_text.js`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `AGENTS.md`
