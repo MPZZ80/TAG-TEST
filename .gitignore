@@ -17,3 +17,6 @@
 07_Test/**/*.mov
 07_Test/**/*.m4v
 07_Test/**/*.webm
+
+# The list of the screens and notifications for review: only on Marco's computer, not published
+05_Prototype/hairline_prototype/review.html

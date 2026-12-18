@@ -1,7 +1,7 @@
 /*
  * Dataset: screens
  * What it holds: the screens built so far, with the page of the information architecture and the specification each shows, for the index.
- * Used by: index.html, and every screen through common.js (links to screens not built yet are shown as plain text)
+ * Used by: review.html (local only), and every screen through common.js (links to screens not built yet are shown as plain text)
  * Fields: screens[{file, title, page, specs, stage}]
  * Source: mock
  * Updated: 2026-12-13
@@ -10,7 +10,7 @@ window.DATA = window.DATA || {};
 DATA.screens = [
   { file: "splash.html", title: "Splash", page: "PG-19", specs: "SPEC-01", stage: "First opening" },
   { file: "welcome.html", title: "Log in or register, a payment method", page: "PG-20", specs: "SPEC-01", stage: "First opening" },
-  { file: "index.html", title: "Start: a notification",     page: "—",     specs: "SPEC-02", stage: "The prototype starts here" },
+  { file: "index.html", title: "Start: opens the registration", page: "—", specs: "SPEC-01", stage: "The prototype starts here" },
   { file: "lockscreen.html", title: "Lock screen: the messages", page: "—", specs: "SPEC-01 (messages outside the product)", stage: "Any; reached from the configurator" },
   { file: "today.html", title: "Today",                     page: "PG-01", specs: "SPEC-04", stage: "Before departure" },
   { file: "run.html",   title: "State of the run, and the ways out", page: "PG-02", specs: "SPEC-02, SPEC-05", stage: "Before departure, main leg, transfer, disruption" },

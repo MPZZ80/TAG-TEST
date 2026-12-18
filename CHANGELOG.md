@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:14
+
+- **Files:** `05_Prototype/hairline_prototype/index.html`, `05_Prototype/archive/nycta_prototype/index.html`, `05_Prototype/archive/hairline_schibsted_prototype/index.html`, `.gitignore`, `05_Prototype/components/screen-index.js`, `05_Prototype/js/index.js`, `05_Prototype/data/screens.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, the READMEs of `05_Prototype/` and of its folders, `AGENTS.md`
+- **Change:** `index.html` of the prototype, and of its two archived copies, opens the registration, in the phone frame on a computer and as the pages alone on a phone, so "The prototype" in the project book does too. The notifications and the list of the screens for review moved to `review.html`, kept on Marco's computer and not published. AGENTS instruction 77.
+- **Why:** "Quella roba lì non deve essere accessibile da nessuno se non da me. [...] Quando clicco the prototype parte il prototipo desktop [...] quello che parte con la registrazione".
+- **Do not:** publish or link the list of the screens for review.
+
 ## 2026-12-18 23:08
 
 - **Files:** `06_Design/02_Style_Comparison/logo-comparison.html`, `06_Design/02_Style_Comparison/logo-comparison.png`, `06_Design/02_Style_Comparison/README.md`, `09_Project_Book/index.html`

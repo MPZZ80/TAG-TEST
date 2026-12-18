@@ -7,7 +7,7 @@ The frontend-only prototype of the product: interface, flows and interactions, i
 | `instructions/` | The rules for building the prototype. Read `Prototype_Instructions.md` first |
 | `data/` | The mock datasets and the interface texts, kept from the first draft |
 | `archive/` | Pages, scripts, components and datasets taken out of the prototype and kept for later (set-up, single tickets, claims, fare advice); see its README; since 2026-12-18 also the earlier prototypes, which still open: the NYCTA screens (`nycta_prototype/`, formerly `html/`), the test build of the first user test (`test_prototype/`) and the Hairline copy with Schibsted Grotesk (`hairline_schibsted_prototype/`) |
-| `hairline_prototype/` | The screens of the prototype, one file per screen, in the Hairline look (`06_Design/02_Style_Comparison/hairline.css` on top of `style.css`, Hanken Grotesk); open `index.html` for the list of screens. Made on 2026-12-18 as a copy of the NYCTA screens and kept by Marco; see its README |
+| `hairline_prototype/` | The screens of the prototype, one file per screen, in the Hairline look (`06_Design/02_Style_Comparison/hairline.css` on top of `style.css`, Hanken Grotesk); `index.html` opens the registration; the list of screens is in `review.html`, only on Marco's computer, not published. Made on 2026-12-18 as a copy of the NYCTA screens and kept by Marco; see its README |
 | `js/` | One script per screen, plus `common.js` with the app bar, the tab bar and the shared helpers |
 | `components/` | The web components, one file per component |
 | `css/` | `style.css`, the style of `06_Design/Style.md` |

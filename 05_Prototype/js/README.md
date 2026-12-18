@@ -8,7 +8,7 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `splash.js` | Fills the splash: logo, payoff, the two ways on (SPEC-01) |
 | `profile.js` | Fills the Profile page: `<saved-trips>` as a count and `<profile-summary>`; with `?show=trips`, the saved trips one by one (SPEC-01) |
 | `welcome.js` | Fills log in or register, the step chosen on the splash (SPEC-01) |
-| `index.js` | The starting point: the notifications of a late and a cancelled run, and the list of the screens |
+| `index.js` | The page `review.html`, only on Marco's computer, not published: the notifications of a late and a cancelled run, and the list of the screens |
 | `today.js` | Fills the start page, Trips: the map with the search and the next trip, or the trip under way (SPEC-01) |
 | `run.js` | Fills the Run page (SPEC-02): the map first, the card over it; opens `<sources-dialog>` |
 | `alternative.js` | Fills the page of an alternative and passes the choice to Run and Today (`?choice=`) |

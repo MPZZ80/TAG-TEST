@@ -1,6 +1,6 @@
 ---
 source: Marco
-date: 2026-12-14 00:24
+date: 2026-12-18 23:14
 method: generated
 status: draft
 grade: n/a
@@ -36,7 +36,7 @@ How an agent builds the prototype of the product in `05_Prototype/`. Read this f
 
 ```text
 05_Prototype/
-├── hairline_prototype/  one HTML file per screen; index.html is the entry point (html/ until 2026-12-18, now archive/nycta_prototype/)
+├── hairline_prototype/  one HTML file per screen; index.html opens the registration (html/ until 2026-12-18, now archive/nycta_prototype/)
 ├── css/            style.css, the only stylesheet (placeholder for now, see section 4)
 ├── js/             one script per screen, plus common.js for what several screens share
 ├── components/     the web components, one file per component, named after its tag
@@ -118,10 +118,11 @@ Marco's choices of 2026-11-16, before the first draft was built. The draft was d
 - **Open questions:** where a specification leaves a value open (see `../../04_Specifications/01_Open_Questions/`), the dataset uses a provisional value and a comment names the question, for example `// provisional, OQ-02`.
 - **Scenarios and configurator:** a configurator in a bar of its own at the top of every screen (`<scenario-switch>`) chooses the scenario of `data/scenarios.js` (nothing set up, on time, late, cancelled), where the commuter is on the trip followed today (before the trip at home, leg 1 to 4, after the trip) whether it is a travel day, and whether the phone has a signal (SPEC-10: tickets still show, buying and moving wait); on a day with no travel the start page shows the next trip. What a screen opens on is set by hand in `data/config.js` (a `.js` file, since a JSON file cannot be read from `file://`); the configurator's choices pass from screen to screen in the URL query (`?scenario=late&at=leg-2&day=travel&signal=on&view=mobile`). Marco's choice, 2026-11-21. The configurator also switches the view (Marco, 2026-11-29): **mobile**, the bar at the top and the page under it inside a phone frame of 390 × 844 CSS px drawn by a thick line; **desktop**, the page at full width and the configurator behind a gear top right, invisible until the pointer or the focus reaches it, that drops the bar down and hides again; **app** (`?view=app`, Marco, 2026-11-30), the pages alone with no configurator and no frame, kept from page to page, to test on a real phone (the published copy opens on it). On a screen 440px wide or less (a real phone) the configurator and `<flow-nav>` are not shown in any view; the drawn keyboard (`<phone-keyboard>`) comes up in every text field of the mobile view, the browser's phone emulation included, and never in the app view, where a real phone shows its system keyboard (Marco, 2026-12-12); how to reach them there is to be designed (Marco, 2026-12-12).
 - **Persona:** one commuter, the Verona–Milan commuter, with four trips in `data/profile.js` (Verona to Milan apartment, followed today: car, high-speed train, underground M2 to Loreto, on foot; Office to home; Home to the client in Brescia; Home to Munich: car, EuroCity across the Brenner, S-Bahn, on foot). The situations of the other stories (parking, a shared bike, a drive, step-free access) are shown on his trips.
-- **Messages outside the product** (alerts, the stop approaching) are shown as notifications on a fake lock screen of a phone (`hairline_prototype/lockscreen.html`), from `data/notifications.js`, reached from the configurator; not on the pages (Marco, 2026-11-21). Each opens the page it leads to; the message of a late or cancelled run is the starting point (`index.html`).
+- **Messages outside the product** (alerts, the stop approaching) are shown as notifications on a fake lock screen of a phone (`hairline_prototype/lockscreen.html`), from `data/notifications.js`, reached from the configurator; not on the pages (Marco, 2026-11-21). Each opens the page it leads to; the message of a late or cancelled run is also on `review.html` (below).
 - **Whoever waits** has no screen of their own: "Share updates" opens the phone's share sheet, or, where the browser has none, a sheet drawn by the prototype that sends nothing; the commuter writes the message (Marco, 2026-11-22).
 - **Time:** one mock clock for every screen, `DATA.clock`.
-- **`index.html`** is the starting point of the prototype: a notification from the app arrives on the phone, with the messages of `data/notifications.js`; opening it lands on the Run page in its scenario (late or cancelled). Below it, the list of the screens built so far, for review. Choice of Marco, 2026-11-18.
+- **`index.html`** is the entry point of the prototype: it opens the registration (`splash.html?scenario=registration`), in the phone frame on a computer and as the pages alone on a phone (Marco, 2026-12-18).
+- **`review.html`**, in `hairline_prototype/`, is the page for review that `index.html` was until 2026-12-18. It is for Marco only: it stays on his computer, in `.gitignore`, and is never published or linked. A notification from the app arrives on the phone, with the messages of `data/notifications.js`; opening it lands on the Run page in its scenario (late or cancelled). Below it, the list of the screens built so far, for review. Choice of Marco, 2026-11-18.
 - **Changes** to the files of the prototype are recorded in `CHANGELOG.md` like any other file, one entry per request.
 
 ## Connections

@@ -1,7 +1,7 @@
 /*
  * Component: <screen-index>
- * Defined in: Prototype_Instructions.md, section 9 (`index.html`, the starting point)
- * Used by: index.html
+ * Defined in: Prototype_Instructions.md, section 9 (`review.html`)
+ * Used by: hairline_prototype/review.html, only on Marco's computer, not published
  * Reads: `DATA.notifications.today` (late and cancelled), `DATA.scenarios`, `DATA.screens`, `DATA.profile.persona`
  * Reacts to: a notification, which opens the Run page in its scenario (SPEC-02); a screen of the list (plain links)
  */

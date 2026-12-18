@@ -1,6 +1,6 @@
 ---
 source: Marco's instructions, written up by Claude (Opus 5.5)
-date: 2026-12-14 21:10
+date: 2026-12-18 23:14
 method: Standing instructions recorded as Marco gives them; details drafted by Claude
 confidence: medium
 tags: [internal, rules]
@@ -175,6 +175,7 @@ This section is the running list of the standing instructions Marco gives during
 | 74 | 2026-12-18 | Every button of the prototype has the same corners, those of the buttons (4px in the Hairline look), wherever it is, over the map and in drawers too; cards that hold fields, such as the favourite addresses, take the corners of the fields (12px). Details in `06_Design/Style.md` ("Spacing and grid"). | "Sono tutti bottoni [...] tutti i bottoni devono avere la stessa roundness" |
 | 76 | 2026-12-18 | When the commuter types in a field on a phone, the screen frames that field, 40px from the edge of the screen, and an address with its suggestions shows them under it, above the keyboard. Details in `04_Specifications/SPEC-01_foundation.md` (`<phone-keyboard>`). | The suggestions of an address were under the keyboard and had to be scrolled |
 | 75 | 2026-12-18 | After every change to the pitch (`08_Pitch/`), end the reply with its GitHub Pages link, https://mpzz80.github.io/TAG-TEST/08_Pitch/index.html, once the change is online. | Not stated |
+| 77 | 2026-12-18 | The page with the notifications and the list of the screens for review is for Marco only: it stays on his computer (`05_Prototype/hairline_prototype/review.html`, in `.gitignore`), never published or linked. Whoever opens the prototype, from the project book too, starts from the registration. Details in section 9 of `05_Prototype/instructions/Prototype_Instructions.md`. | Not stated |
 
 ### Language
 

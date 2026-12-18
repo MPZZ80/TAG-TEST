@@ -1,25 +1,15 @@
 <!doctype html>
-<!-- Screen: index, the starting point: a notification from the app, then all screens for review. Shows SPEC-02 (the message of a late or cancelled run). -->
+<!-- The entry point of the prototype: opens the registration, as the pitch does; a phone gets the pages alone, a computer the phone frame (Marco, 2026-12-18). -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commute prototype</title>
-  <link rel="stylesheet" href="../../css/style.css">
-  <script src="../../data/ui_text.js"></script>
-  <script src="../../data/config.js"></script>
-  <script src="../../data/scenarios.js"></script>
-  <script src="../../data/clock.js"></script>
-  <script src="../../data/screens.js"></script>
-  <script src="../../data/profile.js"></script>
-  <script src="../../data/runs.js"></script>
-  <script src="../../data/notifications.js"></script>
-  <script src="../../js/common.js"></script>
-  <script src="../../components/phone-keyboard.js"></script>
-  <script src="../../components/screen-index.js"></script>
-  <script src="../../js/index.js" defer></script>
+  <script>
+    location.replace("splash.html?scenario=registration&view=" + (matchMedia("(hover: none)").matches ? "app" : "mobile"));
+  </script>
 </head>
 <body>
-  <main></main>
+  <p><a href="splash.html?scenario=registration&amp;view=mobile">Open the prototype</a></p>
 </body>
 </html>

@@ -8,7 +8,7 @@ One HTML file per screen; `index.html` is the entry point. Each file loads the s
 | --- | --- | --- | --- |
 | `splash.html` | The splash: a placeholder logo, the name and the payoff, then "Create an account" and "Log in" at the bottom | PG-19 Splash | SPEC-01 |
 | `welcome.html` | Log in or create an account, as chosen on the splash; after registering, a payment method (fake card or PayPal) or skip, then the set-up | PG-20 Log in or register | SPEC-01 |
-| `index.html` | The starting point: a notification from the app; opening it lands on the Run page. Below, all screens for review | — | SPEC-02 (the message) |
+| `index.html` | The entry point: opens the registration (since 2026-12-18; before, a notification and the list of screens for review) | — | SPEC-01 |
 | `today.html` | The start page (the tab Trips), in every scenario (Marco, 2026-12-14: the page of the trip of today removed): the map around the commuter (blue dot, button back to the position) with "Search destination" at its bottom, then From and To at the top and the ways to the destination in a drawer, each opening its detail, the first way on the map; "Next trip" at the top; with `?live=`, the trip started, its legs to swipe above the tab bar | PG-01 Today | SPEC-04, SPEC-01 (start page) |
 | `run.html` | One leg: the real state of its run with its stops and, when it fails, its alternatives; or its means and time; `?trip=` and `?leg=` (or `?run=`) choose the leg | PG-02 Run | SPEC-02; SPEC-05 (when the run is cancelled, its alternatives are the ways out, with the last way) |
 | `alternative.html` | One alternative for a leg that is late or cancelled: details, a sketch of its route, the trip with it, and "Choose this way"; `?run=`, `?alt=`, `?trip=` | PG-17 Alternative | SPEC-02 |

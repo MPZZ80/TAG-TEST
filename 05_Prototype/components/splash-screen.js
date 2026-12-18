@@ -7,17 +7,17 @@
  */
 (function () {
   const P = Proto, S = P.T.splash;
+  const LOGO = new URL("../../06_Design/03_Logo/commute-mark.svg", document.currentScript.src).href; // from this file, so that pages in any folder find it
 
-  // <splash-screen>: the logo (a placeholder until it is designed), the name and the payoff; at the bottom, under a light
+  // <splash-screen>: the logo (C of legs, Marco, 2026-12-18), the name and the payoff; at the bottom, under a light
   // line, "Create an account" and "Log in": the splash and the welcome are one page (Marco, 2026-12-01).
   class SplashScreen extends HTMLElement {
     connectedCallback() {
       this.className = "splash";
       const top = this.appendChild(P.el("div", "splash-top"));
-      const logo = top.appendChild(P.el("div", "splash-logo"));
-      logo.setAttribute("role", "img");
-      logo.setAttribute("aria-label", S.logo_alt);
-      logo.appendChild(P.el("span", "", S.logo));
+      const logo = top.appendChild(P.el("img", "splash-logo"));
+      logo.src = LOGO;
+      logo.alt = ""; // the name is the title right under it
       top.appendChild(P.el("h1", "", S.name));
       top.appendChild(P.el("p", "", S.payoff));
       const row = this.appendChild(P.el("div", "actions splash-actions"));

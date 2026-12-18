@@ -6,6 +6,6 @@ A second copy of the prototype in the Hairline look, for Marco to try (2026-12-1
 
 | File | What it is |
 | --- | --- |
-| `<page>.html` | A copy of `../nycta_prototype/<page>.html` with the two stylesheets; open `today.html` (or `index.html` for the list of screens) |
+| `<page>.html` | A copy of `../nycta_prototype/<page>.html` with the two stylesheets; open `today.html` (`index.html` opens the registration) |
 
 - A change to `hairline.css` shows here too; a change to a page is not carried here: copy the page again and add the two lines.
