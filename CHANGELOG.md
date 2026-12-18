@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:37
+
+- **Files:** `05_Prototype/hairline_schibsted_prototype/README.md`, `05_Prototype/README.md`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** Recorded Marco's choice: the Hairline look keeps the new font, Hanken Grotesk (Light 300, titles Semibold 600); the copy with Schibsted Grotesk at 400 is marked as not chosen and kept as a record.
+- **Why:** "Ok teniamo il nuovo font", after trying the two copies of the prototype.
+- **Do not:** put Schibsted Grotesk back in the Hairline look.
+
 ## 2026-12-18 21:36
 
 - **Files:** `06_Design/02_Style_Comparison/pitch-fonts.html` and `06_Design/02_Style_Comparison/pitch-fonts.png` (created), `06_Design/02_Style_Comparison/README.md`, `09_Project_Book/index.html`
