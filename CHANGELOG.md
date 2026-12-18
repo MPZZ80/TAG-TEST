@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:39
+
+- **Files:** `08_Pitch/Archive/index.html`, `08_Pitch/Archive/media/loop-glance.mp4`, `08_Pitch/Archive/media/loop-disruption.mp4`, `08_Pitch/Archive/media/loop-book.mp4`, `08_Pitch/Archive/README.md`, `09_Project_Book/Archive/index.html`, `09_Project_Book/Archive/README.md` (created), `08_Pitch/README.md`, `09_Project_Book/README.md`
+- **Change:** The deck and the book as they were before the Hairline look, in Schibsted Grotesk (commit `a1ab9f9a`), with the deck's loops of that time, are kept in an `Archive/` folder inside each; their paths are moved one folder down and they link to each other. The folder is named `Archive`, in English, as every file name of the project.
+- **Why:** "archivia le versioni senza hanken in una cartella Archivio dentro a pitch e project book".
+
 ## 2026-12-18 21:37
 
 - **Files:** `06_Design/02_Style_Comparison/README.md`

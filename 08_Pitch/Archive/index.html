@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- Archived on 2026-12-18 (Marco): the version before the Hairline look, in Schibsted Grotesk, as it was in commit a1ab9f9a; paths moved one folder down. The current version is ../index.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commute: the pitch</title>
+<!--
+  The pitch deck for the course jury (Marco, 2026-12-18): plain HTML, CSS and JavaScript, as the prototype.
+  Seven slides: cover, context, what we found, one slide per solution with a short loop recorded from the prototype
+  (media/*.mp4), and the closing slide with the link to the project book (../09_Project_Book/index.html). The evidence behind each slide is in 01_pitch_evidence.md.
+  Arrows, space or a click move between slides; the address keeps the slide (#3); F for full screen.
+-->
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../../05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: #1c1c1e; --muted: #5f5f64; --line: #ececee; --page: #ffffff; --ink: #000000;
+  --warn-fill: #f2a900; --train: #e4002b; --ok: #0b7f3f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #111; font-family: var(--font); color: var(--text); }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+/* Every slide is drawn at 1280 × 720 and scaled to the window. */
+.slide { position: absolute; width: 1280px; height: 720px; background: var(--page); transform-origin: center; display: none; overflow: hidden; }
+.slide.on { display: block; }
+.band { height: 20px; background: var(--ink); }
+.body { padding: 52px 72px; height: calc(100% - 20px); display: flex; flex-direction: column; }
+.kicker { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-size: 132px; font-weight: 700; line-height: 1; margin: 0; letter-spacing: -.015em; }
+h2 { font-size: 48px; font-weight: 700; line-height: 1.08; margin: 0 0 8px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
+p { font-size: 24px; line-height: 1.35; margin: 0 0 14px; }
+.lead { font-size: 30px; line-height: 1.3; max-width: 1000px; }
+.foot { margin-top: auto; font-size: 16px; color: var(--muted); }
+a { color: inherit; }
+.num { position: absolute; right: 28px; bottom: 18px; font-size: 15px; color: var(--muted); }
+
+/* Cover */
+.cover .body { justify-content: center; }
+.cover .lead { margin-top: 22px; }
+.author { margin-top: 56px; font-size: 28px; font-weight: 600; }
+.author span { display: block; font-size: 18px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+
+/* Context: the trip as a line */
+.line { display: flex; align-items: center; margin: 54px 0 40px; }
+.leg { height: 64px; display: flex; align-items: center; padding: 0 18px; font-size: 22px; font-weight: 600; color: #fff; white-space: nowrap; }
+.leg.car { background: #1c1c1e; flex: 15; }
+.leg.wait { background: #e2e2e2; color: var(--text); flex: 10; font-weight: 400; }
+.leg.train { background: var(--train); flex: 73; }
+.leg.metro { background: var(--ok); flex: 13; }
+.leg.walk { background: repeating-linear-gradient(90deg, #1c1c1e 0 8px, transparent 8px 16px) center / 100% 6px no-repeat; color: var(--text); flex: 8; justify-content: center; }
+.ends { display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); margin-top: -28px; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 18px; }
+.cols b { display: block; font-size: 44px; line-height: 1; }
+.cols span { display: block; font-size: 21px; line-height: 1.3; margin-top: 10px; }
+
+/* What we found */
+.pains { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; }
+.pains li { border-top: 8px solid var(--ink); padding-top: 12px; }
+.pains li.hot { border-color: var(--train); }
+.pains b { display: block; font-size: 29px; line-height: 1.15; }
+.pains span { display: block; font-size: 20px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
+
+/* Solutions: words on the left, the loop in a phone on the right */
+.solution .body { flex-direction: row; gap: 64px; padding-right: 64px; }
+.solution .words { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.does { font-size: 27px; line-height: 1.3; margin: 14px 0 22px; }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding-left: 52px; font-size: 22px; line-height: 1.3; margin-bottom: 16px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; display: grid; place-items: center; }
+.voice { margin-top: auto; border-left: 6px solid var(--line); padding-left: 16px; font-size: 20px; line-height: 1.3; }
+.voice q { font-weight: 600; }
+.voice span { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+.tag { display: inline-block; align-self: flex-start; font-size: 16px; font-weight: 700; padding: 4px 12px; background: var(--warn-fill); margin-bottom: 10px; }
+.phone { flex: none; width: 300px; height: 638px; margin-top: 4px; border: 10px solid var(--ink); border-radius: 38px; overflow: hidden; background: #fff; }
+.phone video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Closing */
+.end .body { justify-content: center; }
+.end h1 { font-size: 104px; }
+.book { display: inline-block; align-self: flex-start; margin-top: 44px; padding: 18px 28px; background: var(--ink); color: #fff; font-size: 26px; font-weight: 600; text-decoration: none; }
+.book:hover, .book:focus-visible { background: #333; }
+@media print {
+  html, body { background: #fff; }
+  .deck { position: static; display: block; }
+  .slide { display: block; position: relative; transform: none !important; page-break-after: always; }
+}
+</style>
+</head>
+<body>
+<main class="deck" aria-live="polite">
+
+<section class="slide cover" aria-label="Title">
+  <div class="band"></div>
+  <div class="body">
+    <p class="kicker">Intercity commuting, door to door</p>
+    <h1>Commute</h1>
+    <p class="lead">Your trips door to door, with the real state of every run.</p>
+    <p class="author">Marco Palermo<span>Discovery and prototype · December 2026</span></p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Context">
+  <div class="band"></div>
+  <div class="body">
+    <p class="kicker">Context</p>
+    <h2>Commuting between cities is a chain, not a ride</h2>
+    <div class="line" aria-label="A usual trip: car, wait, high-speed train, underground, walk">
+      <div class="leg car">Car</div><div class="leg wait">Wait</div><div class="leg train">High-speed train · 1 h 13 min</div><div class="leg metro">Metro</div><div class="leg walk"></div>
+    </div>
+    <div class="ends"><span>Home, Verona · 07:20</span><span>Office, Milan · 09:23</span></div>
+    <div class="cols">
+      <div><b>4 means</b><span>a car to the station, a train between cities, the underground, the last walk</span></div>
+      <div><b>3 operators</b><span>the car park, the railway and the underground, each with its app, its ticket and its own idea of the timetable</span></div>
+      <div><b>1 commuter</b><span>who makes the trip several days a week, and is the only one who sees it whole</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="What we found">
+  <div class="band"></div>
+  <div class="body">
+    <p class="kicker">What we found</p>
+    <h2>Where the trip hurts</h2>
+    <ul class="pains">
+      <li class="hot"><b>You find out too late</b><span>At the station, or never: the app says on time while the train is late.</span></li>
+      <li class="hot"><b>When the trip breaks, you are alone</b><span>No workable way out from where you are; most people simply wait.</span></li>
+      <li><b>The change is the weak point</b><span>A few minutes of delay and the connection is gone, and nobody tells you before you get there.</span></li>
+      <li><b>One app per means, one ticket per leg</b><span>Nobody compares the whole trip door to door, car included.</span></li>
+      <li><b>The usual trip is never at a glance</b><span>Regular travellers search their own trip every morning, like tourists.</span></li>
+      <li><b>So people build their own rules</b><span>Buffers, fallbacks and thresholds in their heads: over 12 minutes late, the connection is already lost.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide solution" aria-label="Solution: your trip at a glance">
+  <div class="band"></div>
+  <div class="body">
+    <div class="words">
+      <p class="kicker">Solution 1</p>
+      <h2>Your trip, at a glance</h2>
+      <p class="does">The usual trip is already there when the app opens: no search, the whole way door to door, and the leg you are on in front of you.</p>
+      <ol class="steps">
+        <li>The next trip waits at the top of the map</li>
+        <li>One tap: every leg, with its times and the waits between them</li>
+        <li>Start it: the legs become cards, the one you are on first</li>
+      </ol>
+      <p class="voice"><q>When I leave in the morning I want to see quickly which platform I need</q><span>A Dutch rail app user</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-glance.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: from the next trip to the trip under way"></video></div>
+  </div>
+</section>
+
+<section class="slide solution" aria-label="Solution: when the trip breaks">
+  <div class="band"></div>
+  <div class="body">
+    <div class="words">
+      <p class="kicker">Solution 2</p>
+      <h2>When the trip breaks</h2>
+      <p class="does">The app says it first, and says what it means for you, with the way out one tap away.</p>
+      <ol class="steps">
+        <li>The train is 18 minutes late: the connection is lost</li>
+        <li>Search for alternatives, from where you are now</li>
+        <li>Pick one and switch: the trip goes on by that way</li>
+      </ol>
+      <p class="voice"><q>Tell us straight away that nothing is coming, then at least we know</q><span>A passenger on a German platform</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-disruption.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: a delay, the alternatives, the switch"></video></div>
+  </div>
+</section>
+
+<section class="slide solution" aria-label="Solution: book it all at once">
+  <div class="band"></div>
+  <div class="body">
+    <div class="words">
+      <p class="kicker">Solution 3</p>
+      <span class="tag">To decide</span>
+      <h2>Book it all at once</h2>
+      <p class="does">The parking, the train and the metro of one way, paid in one step, with every ticket in one place.</p>
+      <ol class="steps">
+        <li>From the way chosen: Book</li>
+        <li>What is booked, leg by leg, with the price of each</li>
+        <li>Confirm and pay: the tickets of the trip, together</li>
+      </ol>
+      <p class="voice"><q>Check … the best route on the smartphone and then book and pay for each means in its own app</q><span>How it works today, in the words of a national transport ministry</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-book.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: booking a way and its tickets"></video></div>
+  </div>
+</section>
+
+<section class="slide end" aria-label="Thank you">
+  <div class="band"></div>
+  <div class="body">
+    <h1>Thank you for your attention</h1>
+    <p class="author">Marco Palermo<span>Commute · Discovery and prototype · December 2026</span></p>
+    <a class="book" href="../../09_Project_Book/Archive/index.html">Take a look at the project's knowledge base →</a>
+    <p class="foot">The whole project, from the brief to the user test, in the project book.</p>
+  </div>
+</section>
+
+</main>
+<script>
+// The slides, the scale to the window, the keys; only the loop of the slide in sight plays.
+const slides = Array.from(document.querySelectorAll(".slide"));
+let current = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), slides.length) - 1;
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  slides.forEach(function (el) { el.style.transform = "scale(" + s + ")"; });
+}
+function show(i) {
+  current = Math.min(Math.max(i, 0), slides.length - 1);
+  slides.forEach(function (el, n) {
+    el.classList.toggle("on", n === current);
+    el.querySelectorAll("video").forEach(function (v) {
+      if (n === current) { v.currentTime = 0; v.play().catch(function () {}); } else v.pause();
+    });
+  });
+  history.replaceState(null, "", "#" + (current + 1));
+}
+slides.forEach(function (el, n) {
+  const num = el.appendChild(document.createElement("span"));
+  num.className = "num";
+  num.textContent = (n + 1) + " / " + slides.length;
+});
+addEventListener("keydown", function (e) {
+  if (["ArrowRight", "PageDown", " "].indexOf(e.key) !== -1) { e.preventDefault(); show(current + 1); }
+  else if (["ArrowLeft", "PageUp"].indexOf(e.key) !== -1) { e.preventDefault(); show(current - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+document.querySelector(".deck").addEventListener("click", function (e) {
+  if (e.target.closest("a")) return;
+  show(current + (e.clientX < innerWidth / 3 ? -1 : 1));
+});
+addEventListener("resize", fit);
+fit();
+show(current);
+</script>
+</body>
+</html>
