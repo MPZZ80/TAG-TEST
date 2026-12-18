@@ -6,6 +6,12 @@ This file only tracks file history. It is not a source for the project's analysi
 
 ## 2026-12-19 00:11
 
+- **Files:** `08_Pitch/index.html`, `08_Pitch/README.md`, `09_Project_Book/index.html`
+- **Change:** The payoff on the cover of the pitch and at the top of the project book is the one of the splash: "Your trips door to door, the real state of every run." In the controls of the pitch, double arrows to the first and to the last page.
+- **Why:** "aggiorna la frase anche nella copertina del pitch e nel project book [...] nella paginazione del pitch [...] aggiungi anche le doppie freccette all'inizio e doppie freccette alla fine per tornare all'inizio o per andare alla fine".
+
+## 2026-12-19 00:11
+
 - **Files:** `05_Prototype/components/leg-report.js` (created), `05_Prototype/components/trip-live.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/hairline_prototype/today.html`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`
 - **Change:** On a trip under way, "Report a problem" last in More details of every leg but those on foot: late (with hours and minutes), cancelled, or waiting and it has not come; then the thanks, with "Search for alternatives" and, unless cancelled, "I'll wait". Legs by car have More details too. The two loops that show the cards of the legs recorded again.
 - **Why:** "quando una trip è attiva [...] per ogni leg, quando clicco more details in fondo [...] dammi la possibilità di fare una segnalazione [...] la modalina si trasforma in grazie della segnalazione e search for alternatives [...] oppure aspetto".
