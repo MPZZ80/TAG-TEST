@@ -1171,15 +1171,16 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 /* "Switch to this for <day>" pinned at the bottom of the drawer, the legs scrolling under it (Marco, 2026-12-14). */
 .drawer-ctas.drawer-pinned { position: sticky; z-index: 2; bottom: calc(-1 * var(--space-3)); margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-3); background: #ffffff; border-top: 1px solid #d0d0d0; }
 /* Alerts: the number of news not read on the bell (Marco, 2026-12-18). */
-.tab-count { position: absolute; top: calc(50% - 1.6rem); left: calc(50% + 0.05rem); min-width: 1.25rem; height: 1.25rem; padding: 0 0.2rem; box-sizing: border-box; border-radius: 999px; background: #e53935; color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; } /* round, over the top right of the bell, as Marco's reference (2026-12-18) */
+.tab-count { position: absolute; top: calc(50% - 1.6rem); left: min(calc(50% + 0.05rem), calc(100% - 1.25rem)); min-width: 1.25rem; height: 1.25rem; padding: 0 0.2rem; box-sizing: border-box; border-radius: 999px; background: var(--colour-bad); color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; } /* round, over the top right of the bell, as Marco's reference (2026-12-18); the red of --colour-bad, white 4.8:1 (was #e53935, 4.2:1), kept inside its tab with large text (1.4.3, 1.4.10, A11Y-80, A11Y-81) */
 /* Alerts: one card per notification; the date regular, the title heavier, when it was sent in small capitals, "See more";
    a red dot of 8px at the top right while not read (Marco, 2026-12-18). */
 .news-card { position: relative; }
 .news-date { margin: 0; }
-.card h2.news-title, .news-title { margin: 0; padding-right: var(--space-3); font-size: 1rem; font-weight: 600; }
-.news-dot { position: absolute; top: var(--space-3); right: var(--space-3); width: 8px; height: 8px; border-radius: 50%; background: #e53935; }
+.card h2.news-title, .news-title { margin: 0; padding-right: var(--space-3); font-size: var(--size-text); font-weight: 600; } /* not below the body and the date above it (was 16px, A11Y-82) */
+.news-dot { position: absolute; top: var(--space-3); right: var(--space-3); width: 8px; height: 8px; border-radius: 50%; background: var(--colour-bad); } /* the same red as the badge, 4.8:1 on white (1.4.11) */
 .news-sent { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
 .news-more { margin-top: var(--space-3); }
+.news-more::after { top: calc((100% - var(--target)) / 2); bottom: calc((100% - var(--target)) / 2); } /* the touch area 44px from the real height of the button (33px with its border); the shared 2rem rule gives 41px (2.5.8, A11Y-83) */
 alert-detail { display: block; }
 alert-detail > p { margin: 0 0 var(--space-3); }
 alert-detail > .news-date { color: var(--colour-muted); margin-bottom: var(--space-2); }

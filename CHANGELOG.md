@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:21
+
+- **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`
+- **Change:** Accessibility pass on the changes of the day (A11Y-80 to A11Y-85, Doubts 41 to 44). The badge on the Alerts bell and the unread dot take `--colour-bad` `#e41103` in place of `#e53935` (white 4.8:1, was 4.2:1); the badge stops at the edge of its tab (2px of horizontal scroll at 320px with 200% text); the card titles of Alerts 16px → 17px (`--size-text`); "See more" on the cards gets a 44px touch area (`.news-more::after`; the shared `.button-small` gives 41px, left to Marco). Small capitals of "Sent …" and the look of the trip cards on a notification left as doubts.
+- **Why:** Marco asked to check and fix the accessibility (WCAG 2.2 AA, mobile 390 × 844) of the elements changed today: Alerts, the notification page, the bell badge, Profile → Notifications, the swipe hint; fixes scoped to the new elements (instruction 65).
+
 ## 2026-12-18 21:18
 
 - **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
