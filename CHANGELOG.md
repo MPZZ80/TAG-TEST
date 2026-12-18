@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:29
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png` (15 images), `06_Design/02_Style_Comparison/README.md`
+- **Change:** File created: a comparison that carries the Nothing card treatment (hairline edge, thin soft shadow, round corners, no heavy black lines) to buttons, fields, pills, notices, dialogs, the drawer and the bars, next to now and to the cards only; screenshots of the 15 reachable pages. The prototype is not changed.
+- **Why:** Marco: "Ora prendi lo stile di card shadows nothing e applicalo anche agli altri componenti, sempre e solo in style comparison", reason not stated.
+
 ## 2026-12-17 00:22
 
 - **Files:** `06_Design/02_Style_Comparison/card-shadows.html`, `06_Design/02_Style_Comparison/card-shadows-*.png`, `06_Design/02_Style_Comparison/README.md`

@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Compare: the treatment of the Nothing cards (card-shadows.html) carried to the other components of the prototype:
+     a hairline edge, a thin soft shadow, round corners, no heavy black lines. Font, icons and colours stay as in style.css.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/nothing-components.html;
+     ?page=<file>.html for another page, its parameters encoded (?page=trip.html%3Ftrip%3DT1). The prototype is not changed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Nothing treatment on every component</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 20px; color: #6d6d72; max-width: 70rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 390px); gap: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 6px; font-size: 14px; min-height: 3.2em; }
+  figcaption b { display: block; font-size: 16px; }
+  iframe { width: 390px; height: 844px; border: 1px solid #c8c8cc; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<h1>The Nothing treatment on every component</h1>
+<p>A hairline edge (#e4e4e4), a thin soft shadow and round corners, first on the cards only, then on buttons, fields, pills, notices, dialogs, the drawer and the bars. Font, icons and colours as in style.css.</p>
+<div class="grid" id="grid"></div>
+<script>
+  const cards = `
+    .card { border: 1px solid #e4e4e4; border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }
+    .page-title { border-bottom: 0; }`;
+
+  const all = cards + `
+    :root { --hair: #e4e4e4; --soft: 0 2px 8px rgba(0, 0, 0, 0.06); --soft-up: 0 -6px 18px rgba(0, 0, 0, 0.05); }
+    /* The bars: a hairline in place of the black line */
+    app-bar { border-bottom: 1px solid var(--hair); }
+    tab-bar { border-top: 1px solid var(--hair); box-shadow: var(--soft-up); }
+    /* Buttons: pills; the main one keeps its black fill, the others white with a hairline and a soft shadow */
+    button { border: 1px solid var(--hair); border-radius: 999px; box-shadow: var(--soft); }
+    button.button-tertiary, .way-tab, .drawer-handle, .repeat-item { border-color: transparent; box-shadow: none; }
+    .button { border: 1px solid #000000; border-radius: 999px; box-shadow: var(--soft); }
+    .button.button-secondary, .button.button-danger { border-color: var(--hair); }
+    /* Fields: white, a hairline, a faint inner shadow */
+    select, input:not([type="checkbox"]):not([type="radio"]), .pin-cell, .ends-to-button, .repeat-button {
+      border: 1px solid var(--hair); border-radius: 999px; background: #ffffff; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); }
+    /* Pills and chips */
+    .chip, .door-entry, .next-trip, .drawer-back, .dest-cta, .map-recenter { border: 1px solid var(--hair); border-radius: 999px; box-shadow: var(--soft); }
+    .badge { border-radius: 999px; }
+    /* Panels: as the cards */
+    .notice { border: 1px solid var(--hair); border-left: 4px solid var(--colour-warn-fill); border-radius: 16px; padding: 12px 16px; box-shadow: var(--soft); }
+    .message, .lock-card, .live-card, .repeat-menu, .place-box, account-entry .payment-card, account-entry .payment-paypal {
+      border: 1px solid var(--hair); border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }
+    .modal { border: 1px solid var(--hair); border-radius: 24px; }
+    way-drawer { border-top: 1px solid var(--hair); border-radius: 24px 24px 0 0; box-shadow: var(--soft-up); }`;
+
+  const variants = [
+    ["Now · NYCTA", "Black outlines, black bands, square", ""],
+    ["Nothing · cards", "Only the cards, as in card-shadows.html", cards],
+    ["Nothing · every component", "Buttons, fields, pills, notices, dialogs, drawer and bars too", all]
+  ];
+  const page = new URLSearchParams(location.search).get("page") || "trips.html";
+  const grid = document.getElementById("grid");
+  variants.forEach(([name, note, css]) => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<figcaption><b>${name}</b>${note}</figcaption>`;
+    const frame = document.createElement("iframe");
+    frame.src = `../../05_Prototype/html/${page}${page.includes("?") ? "&" : "?"}view=app`;
+    frame.onload = () => {
+      if (!css) return;
+      const style = frame.contentDocument.createElement("style");
+      style.textContent = css;
+      frame.contentDocument.head.appendChild(style);
+    };
+    fig.appendChild(frame);
+    grid.appendChild(fig);
+  });
+</script>
+</body>
+</html>
