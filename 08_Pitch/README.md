@@ -1,11 +1,14 @@
 # Pitch
 
-The pitch of the app for the course jury: the features chosen to show and the research evidence behind each. Made on 2026-12-18.
+The pitch of the app for the course jury: the deck and the research evidence behind it. Made on 2026-12-18.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The deck, 13 slides, plain HTML, CSS and JavaScript as the prototype, in its style. The feature slides hold the live pages of `../05_Prototype/html/` (`view=app`). Arrows or a click to move, F for full screen, `#n` in the address for slide n; prints one slide per page |
-| `01_pitch_evidence.md` | The chain from each chosen feature back to its touchpoints, notes and quotes, with the grades, the survey numbers and the limits. Every quote and number in the deck is here. Read it before changing a slide |
+| `index.html` | The deck, 6 slides, plain HTML, CSS and JavaScript as the prototype, in its style: cover, context, what we found (the pain points), then one slide per solution with a loop of the prototype. Arrows or a click to move, F for full screen, `#n` in the address for slide n; only the loop of the slide in sight plays |
+| `media/loop-glance.mp4` | Loop of solution 1, the trip at a glance: Today → Next trip → the whole trip → Start → the legs as cards (about 20 s) |
+| `media/loop-disruption.mp4` | Loop of solution 2, when the trip breaks: the train late → Search for alternatives → a way → Switch (about 20 s) |
+| `media/loop-book.mp4` | Loop of solution 3, book it all at once (to decide): Way detail → Book → Confirm and pay → Tickets (about 18 s) |
+| `01_pitch_evidence.md` | What backs each slide, and the chain from each feature back to its touchpoints, notes and quotes, with the grades and the limits. Read it before changing a slide |
 
-- Chosen with Marco: F-01, F-06, F-02, F-04 + F-10, F-11 (strong evidence) and F-03 (weak, shown as a hypothesis, with the survey answers against it).
-- Open the deck through a web server or GitHub Pages: the screens inside it are the prototype's own pages.
+- The loops were recorded from the prototype in `../05_Prototype/html/` (mobile, 390 × 844, `view=app`) with headless Chrome; they show the prototype of 2026-12-18. Record them again when the screens change.
+- Open the deck through a web server or GitHub Pages, so that the font of the prototype loads.

@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 18:20
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/README.md`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4` (created)
+- **Change:** The deck goes from 13 slides to 6: cover with Marco's name, context, one slide of pain points without naming the research, then one slide per solution (trip at a glance; when the trip breaks; book it all at once, marked "to decide") with a loop recorded from the prototype in place of the live pages and the quotes per feature; the evidence file maps each slide to its evidence.
+- **Why:** Marco: "metti il mio nome nella copertina e poi fai una sola slide con i maggiori pain point senza nominare la ricerca … Non mettere le feature in una slide sola, ma partiamo dalle soluzioni in cui farei vedere le schermate dal prototipo … con dei micro loop di animazione … meno slide".
+- **Do not:** put the pain points with their sources on the slides, or a slide per feature with its quotes; a slide per solution, with the prototype in motion.
+
 
 ## 2026-12-18 18:12
 

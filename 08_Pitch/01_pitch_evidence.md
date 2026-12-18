@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 17:41
+date: 2026-12-18 18:16
 method: synthesis
 status: draft
 grade: C
@@ -15,7 +15,22 @@ The features Marco chose for the pitch to the course jury (2026-12-18), each tra
 
 The grade of a quote is the grade of its note in [Index.md](../Index.md); interview and survey notes have no grade yet (`n/a`). The file's grade is the most common among the graded notes quoted, counted once per note: A 4, B 4, C 9, so C. Confidence per finding under section 12 of the desk research instructions: medium for F-01, F-06 and F-04 + F-10 (one grade A note each), low for F-02, F-11 and F-03; the tie is written `low`.
 
-## The chosen features
+## The deck and what backs each slide
+
+Revised the same day on Marco's request: six slides, the pain points without naming the research, and one slide per solution with a loop recorded from the prototype (`media/`). The sections below the table keep the full chain for each feature.
+
+| Slide | What it shows | Backed by |
+| --- | --- | --- |
+| 1 Cover | Name, payoff, author | — |
+| 2 Context | The usual trip of the prototype's persona as a chain: car, wait, high-speed train, underground, walk | [00_Intro/Brief/brief.md](../00_Intro/Brief/brief.md); the mock way W1 of the prototype |
+| 3 What we found | Six pain points, no sources named on the slide | "The problem, in numbers" and sections 1–6 below: too late (F-01, F-03, survey Q18), alone when it breaks (F-02, survey Q19–Q20), the change (F-06, survey Q10), one app per means (F-04 + F-10, GR-006), not at a glance (F-11), own rules (interview, Como–Lugano commuter: the 12-minute threshold; pain-point tag `workarounds`) |
+| 4 Solution 1: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
+| 5 Solution 2: when the trip breaks | Loop: the train late, the yellow card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
+| 6 Solution 3: book it all at once (to decide) | Loop: Way detail → Book → Confirm and pay → Tickets | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
+
+The alerts before leaving (F-03, section 6) are no longer a slide of their own; their evidence stays below because it backs "You find out too late".
+
+## The features first chosen
 
 | # | Feature | Touchpoints | Evidence | Prototype screen | Spec |
 | --- | --- | --- | --- | --- | --- |

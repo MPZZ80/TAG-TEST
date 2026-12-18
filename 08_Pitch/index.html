@@ -6,8 +6,9 @@
 <title>Commute: the pitch</title>
 <!--
   The pitch deck for the course jury (Marco, 2026-12-18): plain HTML, CSS and JavaScript, as the prototype.
-  The features and the evidence behind each are in 01_pitch_evidence.md; the screens are the live prototype pages
-  (../05_Prototype/html/, view=app). Arrows, space or a click move between slides; the address keeps the slide (#3).
+  Six slides: cover, context, what we found, then one slide per solution with a short loop recorded from the prototype
+  (media/*.mp4). The evidence behind each slide is in 01_pitch_evidence.md.
+  Arrows, space or a click move between slides; the address keeps the slide (#3); F for full screen.
 -->
 <style>
 @font-face {
@@ -19,77 +20,64 @@
 :root {
   --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text: #1c1c1e; --muted: #5f5f64; --line: #ececee; --page: #ffffff; --ink: #000000;
-  --ok: #0b7f3f; --warn-fill: #f2a900; --bad: #e41103; --train: #e4002b;
+  --warn-fill: #f2a900; --train: #e4002b; --ok: #0b7f3f;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #111; font-family: var(--font); color: var(--text); }
 .deck { position: fixed; inset: 0; display: grid; place-items: center; }
 /* Every slide is drawn at 1280 × 720 and scaled to the window. */
-.slide {
-  position: absolute; width: 1280px; height: 720px; background: var(--page);
-  transform-origin: center; display: none; overflow: hidden;
-}
+.slide { position: absolute; width: 1280px; height: 720px; background: var(--page); transform-origin: center; display: none; overflow: hidden; }
 .slide.on { display: block; }
 .band { height: 20px; background: var(--ink); }
-.body { padding: 48px 72px; height: calc(100% - 20px); display: flex; flex-direction: column; }
+.body { padding: 52px 72px; height: calc(100% - 20px); display: flex; flex-direction: column; }
 .kicker { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-h1 { font-size: 72px; font-weight: 700; line-height: 1.02; margin: 0; letter-spacing: -.01em; }
-h2 { font-size: 46px; font-weight: 700; line-height: 1.08; margin: 0 0 8px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
-p, li { font-size: 24px; line-height: 1.35; }
-.lead { font-size: 30px; line-height: 1.3; max-width: 980px; }
-.muted { color: var(--muted); }
-.foot { margin-top: auto; font-size: 15px; color: var(--muted); }
-.foot a, a { color: inherit; }
+h1 { font-size: 132px; font-weight: 700; line-height: 1; margin: 0; letter-spacing: -.015em; }
+h2 { font-size: 48px; font-weight: 700; line-height: 1.08; margin: 0 0 8px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
+p { font-size: 24px; line-height: 1.35; margin: 0 0 14px; }
+.lead { font-size: 30px; line-height: 1.3; max-width: 1000px; }
+.foot { margin-top: auto; font-size: 16px; color: var(--muted); }
+a { color: inherit; }
 .num { position: absolute; right: 28px; bottom: 18px; font-size: 15px; color: var(--muted); }
 
-/* Big numbers */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
-.stat { border-top: 8px solid var(--ink); padding-top: 14px; }
-.stat b { display: block; font-size: 76px; line-height: 1; font-weight: 700; }
-.stat span { display: block; font-size: 21px; line-height: 1.3; margin-top: 10px; }
-.stat.red { border-color: var(--train); }
-
-/* The chain from research to prototype */
-.chain { display: flex; align-items: stretch; gap: 0; margin-top: 44px; }
-.chain div { flex: 1; border: 3px solid var(--ink); padding: 18px 16px; margin-right: -3px; }
-.chain b { display: block; font-size: 52px; line-height: 1; }
-.chain span { display: block; font-size: 19px; margin-top: 8px; line-height: 1.25; }
-.chain .last { background: var(--ink); color: #fff; }
-
-/* The day on the trip */
-.day { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 40px; position: relative; }
-.day::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 8px; background: var(--train); }
-.stop { position: relative; padding-right: 18px; }
-.stop i { display: block; width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 8px solid var(--ink); }
-.stop small { display: block; font-size: 16px; color: var(--muted); margin-top: 14px; text-transform: uppercase; letter-spacing: .06em; }
-.stop b { display: block; font-size: 23px; line-height: 1.2; margin-top: 6px; }
-.stop em { display: inline-block; font-style: normal; font-size: 15px; margin-top: 8px; border: 2px solid var(--ink); padding: 1px 8px; }
-
-/* Feature slides: words on the left, the live screen on the right */
-.feature .body { flex-direction: row; gap: 56px; padding-right: 56px; }
-.feature .words { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.feature h2 { font-size: 38px; padding-bottom: 10px; }
-.does { font-size: 21px; line-height: 1.3; margin: 10px 0 12px; }
-.feature p { margin: 0 0 6px; }
-.tag { display: inline-block; font-size: 15px; font-weight: 700; padding: 3px 10px; margin-right: 8px; border: 2px solid var(--ink); }
-.tag.strong { background: var(--ink); color: #fff; }
-.tag.weak { background: var(--warn-fill); border-color: var(--warn-fill); }
-.quotes { list-style: none; padding: 0; margin: 14px 0 0; }
-.quotes li { font-size: 18px; line-height: 1.28; margin: 0 0 11px; padding-left: 18px; border-left: 6px solid var(--line); }
-.quotes q { font-weight: 600; }
-.quotes .tr { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
-.quotes cite { display: block; font-style: normal; font-size: 14px; color: var(--muted); margin-top: 3px; }
-.against li { border-left-color: var(--warn-fill); }
-.phone { flex: none; width: 316px; height: 600px; margin-top: 6px; border: 10px solid var(--ink); border-radius: 36px; overflow: hidden; background: #fff; }
-/* The page is drawn at the phone's real width, 390 px, and shrunk into the frame. */
-.phone iframe { width: 390px; height: 764px; border: 0; transform: scale(.759); transform-origin: 0 0; }
-.open { font-size: 15px; color: var(--muted); margin-top: 8px; text-align: center; }
-
-/* Title and close */
+/* Cover */
 .cover .body { justify-content: center; }
-.cover h1 { font-size: 120px; }
-.cover .lead { margin-top: 18px; }
-.limits li { font-size: 23px; margin-bottom: 10px; }
+.cover .lead { margin-top: 22px; }
+.author { margin-top: 56px; font-size: 28px; font-weight: 600; }
+.author span { display: block; font-size: 18px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+
+/* Context: the trip as a line */
+.line { display: flex; align-items: center; margin: 54px 0 40px; }
+.leg { height: 64px; display: flex; align-items: center; padding: 0 18px; font-size: 22px; font-weight: 600; color: #fff; white-space: nowrap; }
+.leg.car { background: #1c1c1e; flex: 15; }
+.leg.wait { background: #e2e2e2; color: var(--text); flex: 10; font-weight: 400; }
+.leg.train { background: var(--train); flex: 73; }
+.leg.metro { background: var(--ok); flex: 13; }
+.leg.walk { background: repeating-linear-gradient(90deg, #1c1c1e 0 8px, transparent 8px 16px) center / 100% 6px no-repeat; color: var(--text); flex: 8; justify-content: center; }
+.ends { display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); margin-top: -28px; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 18px; }
+.cols b { display: block; font-size: 44px; line-height: 1; }
+.cols span { display: block; font-size: 21px; line-height: 1.3; margin-top: 10px; }
+
+/* What we found */
+.pains { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; }
+.pains li { border-top: 8px solid var(--ink); padding-top: 12px; }
+.pains li.hot { border-color: var(--train); }
+.pains b { display: block; font-size: 29px; line-height: 1.15; }
+.pains span { display: block; font-size: 20px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
+
+/* Solutions: words on the left, the loop in a phone on the right */
+.solution .body { flex-direction: row; gap: 64px; padding-right: 64px; }
+.solution .words { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.does { font-size: 27px; line-height: 1.3; margin: 14px 0 22px; }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding-left: 52px; font-size: 22px; line-height: 1.3; margin-bottom: 16px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; display: grid; place-items: center; }
+.voice { margin-top: auto; border-left: 6px solid var(--line); padding-left: 16px; font-size: 20px; line-height: 1.3; }
+.voice q { font-weight: 600; }
+.voice span { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+.tag { display: inline-block; align-self: flex-start; font-size: 16px; font-weight: 700; padding: 4px 12px; background: var(--warn-fill); margin-bottom: 10px; }
+.phone { flex: none; width: 300px; height: 638px; margin-top: 4px; border: 10px solid var(--ink); border-radius: 38px; overflow: hidden; background: #fff; }
+.phone video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 @media print {
   html, body { background: #fff; }
   .deck { position: static; display: block; }
@@ -106,211 +94,101 @@ p, li { font-size: 24px; line-height: 1.35; }
     <p class="kicker">Intercity commuting, door to door</p>
     <h1>Commute</h1>
     <p class="lead">Your trips door to door, with the real state of every run.</p>
-    <p class="foot">Discovery and prototype · December 2026 · ← → to move, F for full screen</p>
+    <p class="author">Marco Palermo<span>Discovery and prototype · December 2026</span></p>
   </div>
 </section>
 
-<section class="slide" aria-label="The commuter">
+<section class="slide" aria-label="Context">
   <div class="band"></div>
   <div class="body">
-    <p class="kicker">Who and what</p>
-    <h2>One trip, four means, five apps</h2>
-    <p class="lead">A regular commuter between cities: a car or a bike to the station, a regional or high-speed train, the underground, a walk to the office. Back in the evening.</p>
-    <p class="lead">Planning is fragmented across services, and when the trip changes, the information comes late, or wrong, and from nobody in charge of the whole trip.</p>
-    <p class="foot">The brief: 00_Intro/Brief/brief.md</p>
-  </div>
-</section>
-
-<section class="slide" aria-label="The problem in numbers">
-  <div class="band"></div>
-  <div class="body">
-    <p class="kicker">The problem, in numbers</p>
-    <h2>The trip breaks often, and people find out too late</h2>
-    <div class="stats">
-      <div class="stat red"><b>16 / 17</b><span>had a trip not go as planned in the last month; 6 about once a week</span></div>
-      <div class="stat red"><b>11 / 17</b><span>found out at the station, or were never told; 1 before leaving home</span></div>
-      <div class="stat"><b>8 / 17</b><span>have no backup plan; 13 simply waited</span></div>
-      <div class="stat"><b>26%</b><span>of rail passengers buy after comparing options and prices</span></div>
+    <p class="kicker">Context</p>
+    <h2>Commuting between cities is a chain, not a ride</h2>
+    <div class="line" aria-label="A usual trip: car, wait, high-speed train, underground, walk">
+      <div class="leg car">Car</div><div class="leg wait">Wait</div><div class="leg train">High-speed train · 1 h 13 min</div><div class="leg metro">Metro</div><div class="leg walk"></div>
     </div>
-    <p class="foot">Commuter survey, October 2026: 17 answers, all from Belgium, rail users over-represented (Q16, Q18, Q19, Q20). European Commission, SWD 300 impact assessment, 2026 (GR-006, grade A).</p>
-  </div>
-</section>
-
-<section class="slide" aria-label="How we know">
-  <div class="band"></div>
-  <div class="body">
-    <p class="kicker">How we know</p>
-    <h2>Every feature traces back to what people said</h2>
-    <div class="chain">
-      <div><b>132</b><span>desk sources: reports, papers, app reviews, forums, products; 10+ countries and languages</span></div>
-      <div><b>3 + 18</b><span>interviews and survey answers</span></div>
-      <div><b>110</b><span>touchpoints: moments of the trip, each with its quotes</span></div>
-      <div><b>24</b><span>features, ranked by the touchpoints they answer</span></div>
-      <div class="last"><b>17</b><span>specifications, built into a clickable prototype</span></div>
+    <div class="ends"><span>Home, Verona · 07:20</span><span>Office, Milan · 09:23</span></div>
+    <div class="cols">
+      <div><b>4 means</b><span>a car to the station, a train between cities, the underground, the last walk</span></div>
+      <div><b>3 operators</b><span>the car park, the railway and the underground, each with its app, its ticket and its own idea of the timetable</span></div>
+      <div><b>1 commuter</b><span>who makes the trip several days a week, and is the only one who sees it whole</span></div>
     </div>
-    <p class="lead" style="margin-top:36px">The six shown here answer the most moments of the trip. Each slide gives its quotes; their grade is that of the source (A strongest, C weakest).</p>
-    <p class="foot">Grades and confidence: 00_Intro/Metadata/metadata_schema.md. The chain for this deck: 08_Pitch/01_pitch_evidence.md</p>
   </div>
 </section>
 
-<section class="slide" aria-label="A day on the trip">
+<section class="slide" aria-label="What we found">
   <div class="band"></div>
   <div class="body">
-    <p class="kicker">A day on the trip</p>
-    <h2>Six moments, one app</h2>
-    <div class="day">
-      <div class="stop"><i></i><small>Waking up</small><b>Told only if something changed</b><em>Alerts</em></div>
-      <div class="stop"><i></i><small>Leaving home</small><b>The usual trip at a glance</b><em>Today</em></div>
-      <div class="stop"><i></i><small>On the train</small><b>Where the train really is, and why</b><em>Run</em></div>
-      <div class="stop"><i></i><small>Before the change</small><b>Does the connection still hold?</b><em>Connection</em></div>
-      <div class="stop"><i></i><small>The trip breaks</small><b>The ways still open from here</b><em>Ways out</em></div>
-      <div class="stop"><i></i><small>Planning next week</small><b>Every way, car included, booked as one</b><em>Ways found</em></div>
-    </div>
-    <p class="foot">Verona Porta Nuova → Milano Centrale → M2 → the office: the persona of the prototype.</p>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: the real state of the run">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">On the train · F-01</p>
-      <h2>The real state of the run</h2>
-      <p class="does">Where the train really is, when it will really arrive, why it is late, and who says so.</p>
-      <p><span class="tag strong">strong evidence</span><span class="tag">13 moments of the trip</span></p>
-      <ul class="quotes">
-        <li><q>Dall'app risultava in orario durante le 3 ore di ritardo</q><span class="tr">In the app it was shown on time for the 3 hours of delay</span><cite>App review, coach operator, Italy · C</cite></li>
-        <li><q>No one quite knows what's gone wrong and why. And then you almost end up making that decision yourself</q><cite>Alyavina et al., 2020 · A</cite></li>
-        <li><q>Più veritieri rispetto a quelli di Trenitalia, e rispetto a quelli dei tabelloni</q><span class="tr">An unofficial app's times: more truthful than the operator's and the station boards'</span><cite>Interview, Como–Lugano commuter</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Run page, train late" src="../05_Prototype/html/run.html?scenario=late&amp;at=leg-2&amp;leg=2&amp;view=app"></iframe></div><p class="open">Run · scenario Late</p></div>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: the connection ahead">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">Before the change · F-06</p>
-      <h2>Does the connection still hold?</h2>
-      <p class="does">Before reaching the change: whether it still holds with the delay of now, against the commuter's own minimum change time, and if not, the next one that does.</p>
-      <p><span class="tag strong">strong evidence</span><span class="tag">6 moments</span></p>
-      <ul class="quotes">
-        <li><q>Io il treno l'ho già perso</q><span class="tr">Over 12 minutes late before Lugano: I have already missed the train</span><cite>Interview, Como–Lugano commuter</cite></li>
-        <li><q>The risk that one trip is delayed and then you miss the next part of your journey</q><cite>McIlroy, 2023 · A</cite></li>
-        <li><q>The connection between public transport services is not smooth, so I use the car</q><cite>Digital Agency of Japan, 2025 · B</cite></li>
-        <li>The change is the hardest part of the trip for 6 of 17, the largest group<cite>Commuter survey, Q10</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Connection page, connection lost" src="../05_Prototype/html/connection.html?scenario=late&amp;at=leg-2&amp;view=app"></iframe></div><p class="open">Connection · scenario Late</p></div>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: ways out when the trip breaks">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">The trip breaks · F-02</p>
-      <h2>The ways still open from here</h2>
-      <p class="does">When the run is cancelled: the ways that still run and can be reached from where the commuter is, valid on their ticket or not, with arrival and cost.</p>
-      <p><span class="tag strong">strong evidence</span><span class="tag">12 moments</span></p>
-      <ul class="quotes">
-        <li><q>Alternative connections suggested by the app are often not feasible</q><cite>App review, German rail · C</cite></li>
-        <li><q>Should I continue to wait, switch to a different mode, or give up altogether?</q><cite>TCRP Report 92, 2003 · C</cite></li>
-        <li><q>Ab wann macht es Sinn, sich abholen zu lassen?</q><span class="tr">From what point does it make sense to be fetched?</span><cite>Rail forum, Germany · C</cite></li>
-        <li>13 of 17 simply waited; 8 of 17 have no backup plan<cite>Commuter survey, Q19–Q20</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Run page, train cancelled, with alternatives" src="../05_Prototype/html/run.html?scenario=cancelled&amp;at=before&amp;leg=2&amp;view=app"></iframe></div><p class="open">Run · scenario Cancelled</p></div>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: every way door to door">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">Planning · F-04 + F-10</p>
-      <h2>Every way, door to door, booked as one</h2>
-      <p class="does">Train, car, shared bikes and scooters on one time axis, with time and price; the best for this commuter first, with why; booked as one journey.</p>
-      <p><span class="tag strong">strong evidence</span><span class="tag">8 + 4 moments</span></p>
-      <ul class="quotes">
-        <li><q>I find it rather complicated navigating multiple websites for each type of transport to find my journey</q><cite>McIlroy, 2023 · A</cite></li>
-        <li><q>I add up all the costs usually (tickets + car park) vs taking my car</q><cite>McIlroy, 2024 · A</cite></li>
-        <li>Only 26% buy after comparing options; 12% avoid separate tickets for fear of being stranded<cite>European Commission, 2026 · A</cite></li>
-        <li><q>One person discovered a bus route to work they did not know existed</q><cite>Sydney MaaS trial, 2021 · B</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Ways found" src="../05_Prototype/html/results.html?scenario=on_time&amp;view=app"></iframe></div><p class="open">Ways found</p></div>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: the usual trip at a glance">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">Leaving home · F-11</p>
-      <h2>The usual trip at a glance</h2>
-      <p class="does">The app opens on today's trip, with its state, without searching.</p>
-      <p><span class="tag strong">strong evidence</span><span class="tag">3 moments</span></p>
-      <ul class="quotes">
-        <li><q>Participants overwhelmingly already decide their mode of transport before using a journey planner</q><cite>Sydney MaaS trial, 2021 · B</cite></li>
-        <li><q>Als ik in de ochtend vertrek, wil ik snel kunnen zien welk perron ik moet zijn</q><span class="tr">When I leave in the morning I want to see quickly which platform I need</span><cite>App review, Dutch rail · C</cite></li>
-        <li><q>Wenn ich am Bahnhof umsteige, moechte ich auf einen Blick sehen, wann ich auf welchem Gleis sein muss</q><span class="tr">At a change I want to see at a glance when I must be on which platform</span><cite>App review, Swiss rail · C</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Today" src="../05_Prototype/html/today.html?scenario=on_time&amp;view=app"></iframe></div><p class="open">Today</p></div>
-  </div>
-</section>
-
-<section class="slide feature" aria-label="Feature: alerts on the usual trip">
-  <div class="band"></div>
-  <div class="body">
-    <div class="words">
-      <p class="kicker">Waking up · F-03</p>
-      <h2>Told only when something changes</h2>
-      <p class="does">On travel days only, at the moments the commuter chooses: a delay, a cancellation, a strike or works on the usual trip, in time to decide.</p>
-      <p><span class="tag weak">weak evidence · to test</span><span class="tag">10 moments</span></p>
-      <ul class="quotes">
-        <li><q>I still cannot set a simple notification on 2 trains I use the most</q><cite>App review, UK · C</cite></li>
-        <li><q>Ogni mattina mi arrivano 8/10 notifiche identiche sui lavori notturni … ho dovuto disattivarle</q><span class="tr">Every morning 8 to 10 identical notifications about night works; I had to turn them off</span><cite>App review, Italian rail · C</cite></li>
-      </ul>
-      <ul class="quotes against">
-        <li>But 8 of 17 do not want automatic alerts, and 5 did not know they existed: hence only on change, only on travel days<cite>Commuter survey, Q14</cite></li>
-      </ul>
-    </div>
-    <div><div class="phone"><iframe loading="lazy" title="Alerts" src="../05_Prototype/html/alerts.html?scenario=late&amp;view=app"></iframe></div><p class="open">Alerts</p></div>
-  </div>
-</section>
-
-<section class="slide" aria-label="Limits and next steps">
-  <div class="band"></div>
-  <div class="body">
-    <p class="kicker">What we do not know yet</p>
-    <h2>Limits, and what comes next</h2>
-    <ul class="limits">
-      <li>Most quotes are app reviews and forums (grade C): many voices, little weight each. The claims on planning and connections rest on grade A studies.</li>
-      <li>The survey is 17 answers from one country; the interviews are three. Neither is graded yet.</li>
-      <li>Alerts are a hypothesis: the evidence for them is weak, and part of the survey is against them.</li>
-      <li>Next: test the prototype with commuters on their own trips, then rank the features again on what they do, not what they say.</li>
+    <p class="kicker">What we found</p>
+    <h2>Where the trip hurts</h2>
+    <ul class="pains">
+      <li class="hot"><b>You find out too late</b><span>At the station, or never: the app says on time while the train is late.</span></li>
+      <li class="hot"><b>When the trip breaks, you are alone</b><span>No workable way out from where you are; most people simply wait.</span></li>
+      <li><b>The change is the weak point</b><span>A few minutes of delay and the connection is gone, and nobody tells you before you get there.</span></li>
+      <li><b>One app per means, one ticket per leg</b><span>Nobody compares the whole trip door to door, car included.</span></li>
+      <li><b>The usual trip is never at a glance</b><span>Regular travellers search their own trip every morning, like tourists.</span></li>
+      <li><b>So people build their own rules</b><span>Buffers, fallbacks and thresholds in their heads: over 12 minutes late, the connection is already lost.</span></li>
     </ul>
-    <p class="foot">Every quote and number: 08_Pitch/01_pitch_evidence.md</p>
   </div>
 </section>
 
-<section class="slide cover" aria-label="Try it">
+<section class="slide solution" aria-label="Solution: your trip at a glance">
   <div class="band"></div>
   <div class="body">
-    <p class="kicker">Try it</p>
-    <h1>Commute</h1>
-    <p class="lead">The prototype runs in the browser of a phone: <a href="../05_Prototype/test_prototype/index.html">05_Prototype/test_prototype</a></p>
-    <p class="foot">Thank you.</p>
+    <div class="words">
+      <p class="kicker">Solution 1</p>
+      <h2>Your trip, at a glance</h2>
+      <p class="does">The usual trip is already there when the app opens: no search, the whole way door to door, and the leg you are on in front of you.</p>
+      <ol class="steps">
+        <li>The next trip waits at the top of the map</li>
+        <li>One tap: every leg, with its times and the waits between them</li>
+        <li>Start it: the legs become cards, the one you are on first</li>
+      </ol>
+      <p class="voice"><q>When I leave in the morning I want to see quickly which platform I need</q><span>A Dutch rail app user</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-glance.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: from the next trip to the trip under way"></video></div>
+  </div>
+</section>
+
+<section class="slide solution" aria-label="Solution: when the trip breaks">
+  <div class="band"></div>
+  <div class="body">
+    <div class="words">
+      <p class="kicker">Solution 2</p>
+      <h2>When the trip breaks</h2>
+      <p class="does">The app says it first, and says what it means for you, with the way out one tap away.</p>
+      <ol class="steps">
+        <li>The train is 18 minutes late: the connection is lost</li>
+        <li>Search for alternatives, from where you are now</li>
+        <li>Pick one and switch: the trip goes on by that way</li>
+      </ol>
+      <p class="voice"><q>Tell us straight away that nothing is coming, then at least we know</q><span>A passenger on a German platform</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-disruption.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: a delay, the alternatives, the switch"></video></div>
+  </div>
+</section>
+
+<section class="slide solution" aria-label="Solution: book it all at once">
+  <div class="band"></div>
+  <div class="body">
+    <div class="words">
+      <p class="kicker">Solution 3</p>
+      <span class="tag">To decide</span>
+      <h2>Book it all at once</h2>
+      <p class="does">The parking, the train and the metro of one way, paid in one step, with every ticket in one place.</p>
+      <ol class="steps">
+        <li>From the way chosen: Book</li>
+        <li>What is booked, leg by leg, with the price of each</li>
+        <li>Confirm and pay: the tickets of the trip, together</li>
+      </ol>
+      <p class="voice"><q>Check … the best route on the smartphone and then book and pay for each means in its own app</q><span>How it works today, in the words of a national transport ministry</span></p>
+    </div>
+    <div class="phone"><video src="media/loop-book.mp4" muted loop playsinline preload="auto" aria-label="Recording of the prototype: booking a way and its tickets"></video></div>
   </div>
 </section>
 
 </main>
 <script>
-// The slides, the scale to the window, and the keys.
+// The slides, the scale to the window, the keys; only the loop of the slide in sight plays.
 const slides = Array.from(document.querySelectorAll(".slide"));
 let current = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), slides.length) - 1;
 function fit() {
@@ -319,7 +197,12 @@ function fit() {
 }
 function show(i) {
   current = Math.min(Math.max(i, 0), slides.length - 1);
-  slides.forEach(function (el, n) { el.classList.toggle("on", n === current); });
+  slides.forEach(function (el, n) {
+    el.classList.toggle("on", n === current);
+    el.querySelectorAll("video").forEach(function (v) {
+      if (n === current) { v.currentTime = 0; v.play().catch(function () {}); } else v.pause();
+    });
+  });
   history.replaceState(null, "", "#" + (current + 1));
 }
 slides.forEach(function (el, n) {
@@ -334,9 +217,8 @@ addEventListener("keydown", function (e) {
   else if (e.key === "End") show(slides.length - 1);
   else if (e.key === "f" || e.key === "F") (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 });
-// A click on the slide moves on, except on a link or inside a screen.
 document.querySelector(".deck").addEventListener("click", function (e) {
-  if (e.target.closest("a, iframe, .phone")) return;
+  if (e.target.closest("a")) return;
   show(current + (e.clientX < innerWidth / 3 ? -1 : 1));
 });
 addEventListener("resize", fit);
