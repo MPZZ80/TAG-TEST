@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 18:00
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-today.png`, `06_Design/02_Style_Comparison/nothing-components-today-results.png`, `06_Design/02_Style_Comparison/nothing-components-way.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** In Hairline, on the pages of Plan (Today and Way detail, `main.home`) fields and buttons have 20px corners: From and To, Next trip, Search destination, Back to search, Save to favourites, Options, Leave now, the button back to the position and the buttons of the drawer. Elsewhere they stay 4px. Screenshots of those pages retaken.
+- **Why:** Marco: "In plan invece riporta la roundness degli elementi a 20 perché voglio gli input a 20 px e anche gli altri elementi stavano meglio".
+
 ## 2026-12-18 17:58
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
