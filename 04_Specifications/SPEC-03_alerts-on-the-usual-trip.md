@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 18:27
+date: 2026-12-18 22:28
 method: synthesis
 status: draft
 grade: n/a
@@ -63,7 +63,7 @@ Tells the commuter, on their days of travel and only when something changes, of 
 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Alerts** (PG-13): only the news, one card each (Marco, 2026-12-18); **Profile** (PG-21), the screen "Notifications" opened by its "Manage" (`welcome.html?edit=notify`): under the channels, what to be told about and when news may reach the commuter (Marco, 2026-12-18). The registration asks only the channels.
 - **Components:**
-  - `<alert-settings>`: the kinds of event the commuter is told about ("What to be told about") and the moments of a travel day ("When news may reach you"), each with a switch, on the screen Notifications of Profile only; reads `alerts.kinds`, `alerts.moments`; reacts to a switch being turned (the change is shown, not kept).
+  - `<alert-settings>`: (Marco, 2026-12-18: "When news may reach you" and its moments taken off the screen; only "What to be told about" is shown, the moments stay in the data) the kinds of event the commuter is told about ("What to be told about") and the moments of a travel day ("When news may reach you"), each with a switch, on the screen Notifications of Profile only; reads `alerts.kinds`, `alerts.moments`; reacts to a switch being turned (the change is shown, not kept).
   - `<announced-list>`: the notifications of Alerts, one card each (Marco, 2026-12-18): first a leg late or cancelled on the next day of a saved trip, from the scenario, the same the trip shows ("High-speed 9707 late 18 min", sent today at the hour of the mock clock), then the news announced; on the card the date in regular type, the title under it in heavier type, when it was sent in small capitals ("Sent 13 Nov, 18:02"), and a "See more" button; a red dot of 8px at the top right of the card while it is not read; no details on the card and no source; reads `alerts.announced`, the runs of the scenario, the notifications read; reacts to "See more".
   - `<alert-detail>`: the page of one notification (`alert.html?id=`, part of PG-13), opened by "See more" (Marco, 2026-12-18): "← Back to Alerts", the title of the card as the title of the page, the date, the whole text (for a disruption made from the run: the delay or the cancellation and its reason, the expected times and platform, what to do; for the news, `body`), "Trips affected", a small card for each trip it touches (a strike: every saved trip; works: the trips whose way runs on that line), which opens the trip, on the day and scrolled to the leg for a disruption, with "← Back to Alerts", and when it was sent; opening it marks the notification read, kept in this browser until the scenario Registration.
   - The bell of Alerts in `<tab-bar>` ([SPEC-01](SPEC-01_foundation.md)) carries the number of notifications not read, disruptions included, in a round red badge with a white border over the top right of the bell (Marco's reference, 2026-12-18); none with no usual trip. The test prototype has no news announced: only the notification of the trip under way (`<trip-notices>`).

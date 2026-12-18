@@ -34,7 +34,7 @@
       const list = card.appendChild(P.el("ul", "profile-values saved-list"));
       function draw() {
         list.textContent = "";
-        const trips = P.savedTrips();
+        const skip = self.skip || [], trips = P.savedTrips().filter(function (t) { return skip.indexOf(t.id) === -1; }); // .skip: ids listed elsewhere on the page (Trips)
         if (!trips.length) list.appendChild(P.el("li", "muted", TD.saved_none));
         trips.forEach(function (t) {
           // The name, then where it goes, as a name chosen may not say it (Marco, 2026-12-14); "See more" on the right.

@@ -33,7 +33,7 @@ tab-bar { border-top: 1px solid var(--hair); box-shadow: var(--soft-up); }
         --raise-dark: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.18);
         --raise-face: #ffffff; /* flat white, no gradient (Marco, 2026-12-18) */ }
 button { border: 1px solid var(--hair); border-radius: 4px; background: var(--raise-face); box-shadow: var(--raise); }
-button.button-tertiary, .way-tab, .drawer-handle, .repeat-item { border-color: transparent; background: none; box-shadow: none; }
+button.button-tertiary, .way-tab, .drawer-handle, .repeat-item, .live-dot { border-color: transparent; background: none; box-shadow: none; }
 .button { border: 1px solid #000000; border-radius: 4px; box-shadow: var(--raise-dark); }
 .button.button-secondary, .button.button-danger { border-color: var(--hair); background: var(--raise-face); box-shadow: var(--raise); }
 /* Fields: white, a hairline, a faint inner shadow; 12px corners, rounder than the buttons (4px), squarer than 20px (Marco, 2026-12-18) */
@@ -51,12 +51,13 @@ label:has(> input:not([type="checkbox"]):not([type="radio"]), > select):not(.con
   border: 1px solid var(--hair); border-radius: 4px; background: var(--raise-face); box-shadow: var(--raise); }
 .chip:has(input:checked), .steps button[aria-current], .repeat-day[aria-pressed="true"] { background: #000000; box-shadow: var(--raise-dark); }
 .when-button { border: 1px solid var(--hair); border-radius: 4px; padding: 0 var(--space-2); }
-.door-entry { border: 1px solid var(--hair); border-radius: 999px; box-shadow: var(--soft); } /* a field, not a button */
+.door-entry { border: 1px solid var(--hair); border-radius: var(--field-radius); box-shadow: var(--soft); } /* a favourite address: as round as the fields (Marco, 2026-12-18) */
 .badge { border-radius: 4px; }
-/* Plan (Today and Way detail, main.home): buttons at 20px (Marco, 2026-12-18), over the map and in the drawer; the fields
-   at 12px as everywhere (Marco, 2026-12-18) */
-main.home :is(button:not(.button-tertiary):not(.drawer-handle),
-  .button, .next-trip, .drawer-back, .dest-cta, .drawer-action, .when-button, .map-recenter) { border-radius: 20px; }
+/* Plan (Today and Way detail): every button at 4px as everywhere, also over the map and in the drawer (Marco, 2026-12-18:
+   "tutti i bottoni devono avere la stessa roundness"; they were 20px there). "Search destination" reads as a field: 12px.
+   The button back to the position stays round, an icon on the map. */
+.dest-cta { border-radius: var(--field-radius); }
+.map-recenter { border-radius: 50%; }
 /* Panels: as the cards */
 .notice { border: 1px solid var(--hair); border-left: 4px solid var(--colour-warn-fill); border-radius: 16px; padding: 12px 16px; box-shadow: var(--soft); }
 .message, .lock-card, .live-card, .repeat-menu, .place-box, account-entry .payment-card, account-entry .payment-paypal {
@@ -66,3 +67,5 @@ main.home :is(button:not(.button-tertiary):not(.drawer-handle),
 .card, .message, .lock-card, .live-card { border-radius: 20px; }
 .modal { border: 1px solid var(--hair); border-radius: 24px; }
 way-drawer { border-top: 1px solid var(--hair); border-radius: 24px 24px 0 0; box-shadow: var(--soft-up); }
+/* The dots of the legs of a trip under way: the long bar and the dots in one white pill, no relief on each (Marco, 2026-12-18) */
+.live-dots { border: 1px solid var(--hair); box-shadow: var(--soft); }

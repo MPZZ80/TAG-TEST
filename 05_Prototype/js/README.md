@@ -12,7 +12,7 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `today.js` | Fills the start page, Trips: the map with the search and the next trip, or the trip under way (SPEC-01) |
 | `run.js` | Fills the Run page (SPEC-02): the map first, the card over it; opens `<sources-dialog>` |
 | `alternative.js` | Fills the page of an alternative and passes the choice to Run and Today (`?choice=`) |
-| `trips.js` | Fills the Trips page (SPEC-17); in the test prototype, the saved trips (`<saved-trips>`) |
+| `trips.js` | Fills the Trips page (SPEC-17): the trips saved in this browser first (`<saved-trips>`, 2026-12-18), then the trips of the mock data; in the test prototype, the saved trips alone |
 | `ways.js` | Fills the Ways page (SPEC-08): the search |
 | `results.js` | Fills the Ways found page (SPEC-08) from the search in the address; `<way-results>` orders the ways and marks the best |
 | `way.js` | Fills the Way detail page (SPEC-09, SPEC-10) |

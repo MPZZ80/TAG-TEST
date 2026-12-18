@@ -114,12 +114,9 @@
       function done(b) {
         page.textContent = "";
         const ok = page.appendChild(P.el("div", "book-done"));
-        ok.insertAdjacentHTML("afterbegin", P.icon("check-circle", "book-done-icon"));
+        // The title alone, on the left (Marco, 2026-12-18: no centred text, no icon, no list); the tickets are on Tickets.
         const h = ok.appendChild(P.el("h1", "", TD.book_done));
         h.tabIndex = -1;
-        ok.appendChild(P.el("p", "", P.fill(TD.book_done_text, { to: to.split(",")[0], day: dayText, price: b.total, pay: b.pay })));
-        const ul = ok.appendChild(P.el("ul", "book-done-list"));
-        b.legs.forEach(function (l) { ul.appendChild(P.el("li", "", l.text + " · " + TD.book_gives_short[l.ticket])); });
         const acts = page.appendChild(P.el("div", "actions actions-stack save-bar"));
         acts.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "way" })).className = "button button-secondary";
         const see = acts.appendChild(P.link("tickets.html", TD.book_see, { trip: b.id }));

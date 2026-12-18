@@ -74,10 +74,12 @@
         open.insertAdjacentHTML("beforeend", P.icon("open-in-new"));
         return;
       }
+      // The QR code big and in the middle of the card, to be scanned; the means and the price under it (Marco, 2026-12-18).
       const small = document.createElement("qr-code");
       small.setAttribute("code", l.code);
       small.setAttribute("aria-hidden", "true");
-      top.insertBefore(small, top.firstChild);
+      small.className = "booked-leg-qr";
+      card.insertBefore(small, top);
       // The ticket big, for the gate or the conductor.
       const d = li.appendChild(P.el("dialog", "modal qr-dialog"));
       d.setAttribute("aria-label", name(l));

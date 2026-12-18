@@ -2,7 +2,7 @@
  * Component: <alert-settings>
  * Defined in: SPEC-03 (Architecture)
  * Used by: SPEC-03
- * Reads: `DATA.alerts.kinds`, `DATA.alerts.moments`
+ * Reads: `DATA.alerts.kinds` (the moments of a travel day not shown since 2026-12-18, Marco)
  * Reacts to: a switch being turned (the change is shown, not kept)
  */
 (function () {
@@ -32,14 +32,7 @@
       const kinds = P.el("ul", "list");
       DATA.alerts.kinds.forEach(function (k) { kinds.appendChild(toggle(k.label, k.on, note)); });
       this.appendChild(kinds);
-
-      this.appendChild(P.el("h2", "", A.moments));
-      const moments = P.el("ul", "list");
-      DATA.alerts.moments.forEach(function (m) {
-        const li = toggle(P.fill(A.moment, m), true, note);
-        moments.appendChild(li);
-      });
-      this.appendChild(moments);
+      // "When news may reach you" and its moments taken off the page (Marco, 2026-12-18).
       this.appendChild(note);
     }
   }
