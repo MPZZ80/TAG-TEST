@@ -1,7 +1,18 @@
 /* Hairline: the look built on 2026-12-18 from the Nothing image of 06_Design/01_Moodboard/New/ (Marco).
    An override on top of 05_Prototype/css/style.css: hairline edges (#e4e4e4), thin soft shadows, round corners, no heavy
-   black lines; buttons raised out of the card. Font, icons and colours stay as in style.css. Not used by the prototype:
+   black lines; buttons raised out of the card. Icons and colours stay as in style.css; the type is Hanken Grotesk Light (below). Not used by the prototype:
    loaded by nothing-components.html (third column) and design-system.html. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&display=swap");
+
+/* Type: Hanken Grotesk, Light 300 for text and buttons, Semibold 600 for the titles of the pages and of the cards
+   (Marco, 2026-12-18, from font-weights.html). Line symbols (FR, M2) keep their weight, to stay legible on colour. */
+:root { --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
+body, button, input, select, textarea { font-family: var(--font); }
+body, body *:not(.chain-line):not(.chain-mark) { font-weight: 300 !important; }
+body :is(.page-title, .page-title h1, trip-card h3, trip-card h3 a, .card h2):not(.chain-line):not(.badge) { font-weight: 600 !important; }
+/* Links: no underline, at rest or on hover (Marco, 2026-12-18); they keep the accent colour. */
+a, a:hover, main a:not(.button):not(.way-row):not(.trip-card-link):not(.back):not(.ticket-trip), .ticket-trip:hover .ticket-trip-to { text-decoration: none; }
+
 
 /* Cards and the page title */
 .card { border: 1px solid #e4e4e4; border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }

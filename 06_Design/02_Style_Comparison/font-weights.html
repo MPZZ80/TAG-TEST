@@ -12,7 +12,7 @@
   body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
   h1 { margin: 0 0 4px; font-size: 22px; }
   p { margin: 0 0 20px; color: #6d6d72; max-width: 80rem; }
-  .grid { display: grid; grid-template-columns: repeat(4, 390px); gap: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 390px); gap: 24px; }
   figure { margin: 0; }
   figcaption { margin-bottom: 6px; font-size: 14px; min-height: 3.2em; }
   figcaption b { display: block; font-size: 16px; }
@@ -21,7 +21,7 @@
 </head>
 <body>
 <h1>Font weights on Hairline</h1>
-<p>The Hairline look with lighter type: titles of the pages and of the trip cards semibold (600), buttons and text light. Schibsted Grotesk goes no lighter than Regular 400; Hanken Grotesk and Inter have a Light 300.</p>
+<p>The Hairline look with lighter type: titles of the pages and of the trip cards semibold (600), buttons and text light. Schibsted Grotesk goes no lighter than Regular 400; Hanken Grotesk and Inter have a Light 300. Marco chose Hanken Grotesk Light 300 on 2026-12-18; the images font-weights-*.png show the four-column comparison he chose from, before the choice.</p>
 <div class="grid" id="grid"></div>
 <script>
   const fonts = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&family=Inter:wght@300;600&display=swap";
@@ -30,10 +30,11 @@
     ${family ? `:root { --font: ${family}; } body, button, input, select { font-family: var(--font); }` : ""}
     body, body *:not(.chain-line):not(.chain-mark) { font-weight: ${light} !important; }
     body :is(.page-title, .page-title h1, trip-card h3, trip-card h3 a, .card h2):not(.chain-line):not(.badge) { font-weight: 600 !important; }`;
+  // hairline.css now carries Hanken Grotesk Light 300 (Marco's choice, 2026-12-18): the other columns set their own face.
+  const schibsted = '"Schibsted Grotesk", sans-serif';
   const variants = [
-    ["Hairline · weights now", "Schibsted Grotesk: Medium 500 for text and buttons, Semibold 600 to Bold 700 in many places", ""],
-    ["Schibsted Grotesk · Regular 400", "The face of the prototype at its lightest; titles Semibold 600", weights(400)],
-    ["Hanken Grotesk · Light 300", "A free grotesque close to Schibsted, compared on 2026-11-30; titles Semibold 600", weights(300, '"Hanken Grotesk", sans-serif')],
+    ["Hairline · Hanken Grotesk Light 300", "Chosen by Marco on 2026-12-18, now in hairline.css; titles Semibold 600", ""],
+    ["Schibsted Grotesk · Regular 400", "The face of the prototype at its lightest; titles Semibold 600", weights(400, schibsted)],
     ["Inter · Light 300", "The most common free interface face; titles Semibold 600", weights(300, '"Inter", sans-serif')]
   ];
   const hairline = new URL("hairline.css", location.href);

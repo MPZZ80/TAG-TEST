@@ -4,6 +4,14 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+
+## 2026-12-18 18:12
+
+- **Files:** `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/design-system.html`, `06_Design/02_Style_Comparison/design-system.png`, `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png` (16), `06_Design/02_Style_Comparison/font-weights.html`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** Hairline takes Hanken Grotesk Light 300 for text and buttons, Semibold 600 for the titles of the pages and of the cards, and drops the underline of links (at rest and on hover). The design system's Type section and the Hairline images are redone; `font-weights.html` shows Hairline (Hanken) next to Schibsted 400 and Inter 300, as the "weights now" column no longer applied. The prototype is unchanged.
+- **Why:** Marco chose "Hanken Grotesk · Light 300" from the font comparison, and asked: "Togli l'underline sui testi cliccabili che non mi piace".
+- **Do not:** underline links in the Hairline look.
+
 ## 2026-12-18 18:05
 
 - **Files:** `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/design-system.html`, `06_Design/02_Style_Comparison/design-system.png`, `06_Design/02_Style_Comparison/font-weights.html`, `06_Design/02_Style_Comparison/font-weights-*.png` (6 images), `06_Design/02_Style_Comparison/README.md`

@@ -20,7 +20,8 @@
   .ds-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: var(--size-small); }
   .ds-main { max-width: 76rem; margin: 0 auto; padding: 8px 40px 64px; }
   .ds-section { margin: 32px 0 0; }
-  .ds-section > h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--colour-text); }
+  html body .ds-main .ds-section > h2, html body .ds-head h1 { font-weight: 600 !important; } /* beats the light rule of hairline.css */
+  .ds-section > h2 { margin: 0 0 4px; font-size: 1.25rem; text-transform: none; letter-spacing: 0; color: var(--colour-text); }
   .ds-section > p.ds-note { margin: 0 0 16px; color: var(--colour-muted); font-size: var(--size-small); max-width: 52rem; }
   .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; align-items: start; }
   .ds-panel { background: #ffffff; border-radius: 12px; padding: 24px; }
@@ -49,7 +50,7 @@
 <body class="ds">
 <header class="ds-head">
   <h1>Hairline design system</h1>
-  <p>Every component of the prototype in the Hairline look: hairline edges, thin soft shadows, buttons raised out of the card, round corners. Made on 2026-12-18 for Marco to review; the prototype itself still uses the NYCTA look. Tokens are read from the CSS of the prototype and of <code>hairline.css</code>.</p>
+  <p>Every component of the prototype in the Hairline look: hairline edges, thin soft shadows, buttons raised out of the card, round corners, Hanken Grotesk Light with semibold titles, links without underline. Made on 2026-12-18 for Marco to review; the prototype itself still uses the NYCTA look. Tokens are read from the CSS of the prototype and of <code>hairline.css</code>.</p>
   <nav class="ds-nav" aria-label="Sections">
     <a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#shape">Shape and elevation</a>
     <a href="#buttons">Buttons</a><a href="#fields">Fields</a><a href="#choices">Choices</a><a href="#badges">Badges and lines</a>
@@ -70,16 +71,16 @@
 
 <section class="ds-section" id="type">
   <h2>Type</h2>
-  <p class="ds-note">Schibsted Grotesk, as in the prototype. Sizes from the tokens; weights as the prototype uses them.</p>
+  <p class="ds-note">Hanken Grotesk (Google Fonts): Light 300 for text, buttons and links, Semibold 600 only for the titles of the pages and of the cards. Sizes from the tokens of style.css. Links have no underline.</p>
   <div class="ds-panel ds-type">
-    <p style="font-size:var(--size-display);font-weight:600">Display 30 / 600 <span class="ds-label">--size-display</span></p>
-    <p style="font-size:1.75rem;font-weight:500">Page title 28 / 500 <span class="ds-label">.page-title</span></p>
-    <p style="font-size:var(--size-title);font-weight:600">Title 24 / 600 <span class="ds-label">--size-title</span></p>
-    <p style="font-size:var(--size-card-title);font-weight:600">Card title 21 / 600 <span class="ds-label">--size-card-title</span></p>
-    <p style="font-size:var(--size-text)">Body 17 / 400: the trip door to door, with the real state of every run. <span class="ds-label">--size-text</span></p>
-    <p style="font-size:var(--size-small);color:var(--colour-muted)">Small 15 / 400, muted <span class="ds-label">--size-small</span></p>
-    <p style="font-size:var(--size-caption);font-weight:500;text-transform:uppercase;letter-spacing:0.04em;color:var(--colour-muted)">Section label 14 / 500 <span class="ds-label">h2</span></p>
-    <p style="font-size:var(--size-caption)">Caption 14 / 400, the smallest size <span class="ds-label">--size-caption</span></p>
+    <p class="page-title" style="font-size:1.75rem;margin:0 0 12px;padding:0">Page title 28 / 600 <span class="ds-label">.page-title</span></p>
+    <div class="card" style="margin:0 0 12px"><h2 style="font-size:var(--size-card-title);margin:0;text-transform:none;letter-spacing:0;color:var(--colour-text)">Card title 21 / 600 <span class="ds-label">.card h2, trip-card h3</span></h2></div>
+    <p style="font-size:var(--size-display)">Display 30 / 300 <span class="ds-label">--size-display</span></p>
+    <p style="font-size:var(--size-title)">Title 24 / 300 <span class="ds-label">--size-title</span></p>
+    <p style="font-size:var(--size-text)">Body 17 / 300: the trip door to door, with the real state of every run. <a href="#type">A link</a> <span class="ds-label">--size-text, a</span></p>
+    <p style="font-size:var(--size-small);color:var(--colour-muted)">Small 15 / 300, muted <span class="ds-label">--size-small</span></p>
+    <p style="font-size:var(--size-caption);text-transform:uppercase;letter-spacing:0.04em;color:var(--colour-muted)">Section label 14 / 300 <span class="ds-label">h2</span></p>
+    <p style="font-size:var(--size-caption)">Caption 14 / 300, the smallest size <span class="ds-label">--size-caption</span></p>
   </div>
 </section>
 
