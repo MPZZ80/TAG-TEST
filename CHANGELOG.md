@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:58
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** In Hairline the white buttons have a flat white face: the gradient from white to light grey removed; the raised edges stay. Screenshots retaken.
+- **Why:** Marco: "Togli il gradient ai bottoni bianchi".
+- **Do not:** put a gradient back on the white buttons of Hairline.
+
 ## 2026-12-18 17:45
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`

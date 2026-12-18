@@ -33,11 +33,11 @@
     app-bar { border-bottom: 1px solid var(--hair); }
     tab-bar { border-top: 1px solid var(--hair); box-shadow: var(--soft-up); }
     /* Buttons: 4px corners (Marco, 2026-12-18), raised out of the card as in neumorphism: a light edge at the top left, a
-       dark one at the bottom right, tight to the button and a faint gradient on the face; no drop shadow of a button
+       dark one at the bottom right, tight to the button, the face flat; no drop shadow of a button
        floating above the card. The main one keeps its black fill. */
     :root { --raise: inset 0 1px 0 #ffffff, -1px -1px 2px #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.12);
             --raise-dark: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.18);
-            --raise-face: linear-gradient(180deg, #ffffff, #f3f3f3); }
+            --raise-face: #ffffff; /* flat white, no gradient (Marco, 2026-12-18) */ }
     button { border: 1px solid var(--hair); border-radius: 4px; background: var(--raise-face); box-shadow: var(--raise); }
     button.button-tertiary, .way-tab, .drawer-handle, .repeat-item { border-color: transparent; background: none; box-shadow: none; }
     .button { border: 1px solid #000000; border-radius: 4px; box-shadow: var(--raise-dark); }
