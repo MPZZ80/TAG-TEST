@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commute: the project book</title>
+<!--
+  The project book (Marco, 2026-12-18): the whole project on one page, as a wiki, one section per folder of the
+  repository, from the brief to the user test. Plain HTML, CSS and JavaScript, as the pitch deck and the prototype.
+  Links to Markdown files are written relative to this page and opened on GitHub, where they are rendered (script at
+  the end); pages, images and PDFs open from the repository itself, on GitHub Pages or a local server.
+  Numbers are taken from the indexes of each folder on 2026-12-18; the files themselves stay the reference.
+-->
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: #1c1c1e; --muted: #5f5f64; --line: #e2e2e4; --soft: #f5f5f6; --ink: #000;
+  --train: #e4002b; --ok: #0b7f3f; --warn: #f2a900;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; font-family: var(--font); color: var(--text); background: #fff; font-size: 17px; line-height: 1.55; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--train); }
+:focus-visible { outline: 3px solid var(--train); outline-offset: 2px; }
+.band { height: 12px; background: var(--ink); }
+
+/* Layout: the contents on the left, the book on the right */
+.wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 32px 20px 32px 28px; border-right: 1px solid var(--line); font-size: 15px; }
+nav.toc b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc > ol > li { margin: 0 0 10px; }
+nav.toc > ol > li > a { font-weight: 600; text-decoration: none; }
+nav.toc ol ol { margin: 4px 0 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
+nav.toc ol ol a { text-decoration: none; color: var(--muted); display: block; padding: 2px 0; }
+nav.toc a.on { color: var(--train); }
+main { padding: 40px 56px 96px; max-width: 900px; }
+
+/* Type */
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: 64px; line-height: 1; margin: 0 0 16px; letter-spacing: -.01em; }
+h2 { font-size: 36px; line-height: 1.1; margin: 88px 0 20px; padding-bottom: 12px; border-bottom: 4px solid var(--ink); }
+h2 .n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 22px; margin-right: 14px; vertical-align: 4px; }
+h3 { font-size: 23px; margin: 44px 0 10px; }
+p, ul, ol { margin: 0 0 14px; }
+.lead { font-size: 22px; line-height: 1.4; }
+.small { font-size: 15px; color: var(--muted); }
+blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 6px solid var(--line); }
+blockquote span { display: block; font-size: 15px; color: var(--muted); }
+
+/* Figures, tables, links to the files */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin: 20px 0 24px; }
+.stats div { border-top: 6px solid var(--ink); padding-top: 8px; }
+.stats b { display: block; font-size: 36px; line-height: 1; }
+.stats span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td:first-child { white-space: nowrap; }
+.files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; padding: 0; list-style: none; }
+.files a { display: inline-block; padding: 6px 12px; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; }
+.files a:hover { background: var(--ink); color: #fff; }
+.next { display: block; margin: 22px 0 0; padding: 14px 18px; background: var(--soft); text-decoration: none; font-weight: 600; }
+.next::after { content: " →"; }
+
+/* The chain of the process */
+.chain { display: flex; flex-wrap: wrap; gap: 0; margin: 24px 0 8px; list-style: none; padding: 0; }
+.chain li { flex: 1 1 0; min-width: 0; padding: 10px 12px 12px; border-top: 8px solid var(--ink); font-size: 14px; line-height: 1.3; }
+.chain li:nth-child(odd) { border-color: var(--train); }
+.chain a { font-weight: 700; font-size: 16px; text-decoration: none; display: block; }
+
+/* The trip as a line */
+.line { display: flex; margin: 18px 0 6px; font-size: 15px; font-weight: 600; color: #fff; }
+.line div { padding: 10px 12px; white-space: nowrap; overflow: hidden; }
+.line .car { background: #1c1c1e; flex: 15; } .line .wait { background: #e2e2e2; color: var(--text); font-weight: 400; flex: 10; }
+.line .train { background: var(--train); flex: 73; } .line .metro { background: var(--ok); flex: 13; }
+.line .walk { flex: 8; background: repeating-linear-gradient(90deg, #1c1c1e 0 6px, transparent 6px 12px) center / 100% 4px no-repeat; }
+
+/* Moodboards: cards in columns, as a pin board */
+.board { columns: 3 220px; column-gap: 16px; margin: 16px 0 8px; }
+.board figure { break-inside: avoid; margin: 0 0 16px; border: 1px solid var(--line); background: #fff; }
+.board img { display: block; width: 100%; height: auto; background: var(--soft); }
+.board figcaption { padding: 10px 12px 12px; font-size: 14px; line-height: 1.4; }
+.board figcaption b { display: block; font-size: 15px; }
+.board figcaption q { color: var(--muted); }
+.board .out img { filter: grayscale(1); opacity: .75; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; background: var(--ink); color: #fff; margin-bottom: 4px; }
+.pill.no { background: var(--line); color: var(--text); }
+
+/* The prototype in a phone */
+.demo { display: flex; gap: 32px; align-items: flex-start; margin: 16px 0; }
+.demo .phone { flex: none; width: 220px; height: 468px; border: 8px solid var(--ink); border-radius: 30px; overflow: hidden; }
+.demo video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.verdict { font-weight: 700; }
+.verdict.pass { color: var(--ok); } .verdict.fail { color: var(--train); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 28px 20px 72px; }
+  h1 { font-size: 44px; }
+  .demo { flex-direction: column; }
+  .chain li { flex: 1 1 140px; }
+  td:first-child { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+
+<nav class="toc" aria-label="Contents">
+  <b>Project book</b>
+  <ol>
+    <li><a href="#top">Commute</a></li>
+    <li><a href="#intro">1 · Intro</a>
+      <ol><li><a href="#brief">The brief</a></li><li><a href="#process">How the project ran</a></li></ol></li>
+    <li><a href="#research">2 · Research</a>
+      <ol><li><a href="#questions">Questions</a></li><li><a href="#plan">Plan</a></li><li><a href="#desk">Desk research</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#survey">Survey</a></li></ol></li>
+    <li><a href="#analysis">3 · Analysis</a>
+      <ol><li><a href="#touchpoints">Touchpoints</a></li><li><a href="#features">Features</a></li><li><a href="#stories">User stories</a></li></ol></li>
+    <li><a href="#ideation">4 · Ideation</a>
+      <ol><li><a href="#hmw">How Might We</a></li><li><a href="#ideas">Ideas and concept</a></li></ol></li>
+    <li><a href="#specs">5 · Specifications</a></li>
+    <li><a href="#design">6 · Design</a>
+      <ol><li><a href="#moodboard-1">Moodboard, first round</a></li><li><a href="#nycta">New York City Transit</a></li><li><a href="#moodboard-2">Moodboard, second round</a></li><li><a href="#style">The style</a></li></ol></li>
+    <li><a href="#prototype">7 · Prototype</a>
+      <ol><li><a href="#screens">The screens</a></li><li><a href="#components">Components</a></li></ol></li>
+    <li><a href="#test">8 · Test</a>
+      <ol><li><a href="#test-how">How it was run</a></li><li><a href="#test-results">Results</a></li></ol></li>
+  </ol>
+</nav>
+
+<main>
+
+<header id="top">
+  <p class="kicker">Project book · Marco Palermo · December 2026</p>
+  <h1>Commute</h1>
+  <p class="lead">Your trips door to door, with the real state of every run. A discovery and a prototype about intercity commuting, from the first question to the first user test.</p>
+  <p>Each chapter below is a folder of the project. It tells what was done and how, gives the numbers that came out, and links to the files for the detail. The files of the repository stay the reference: this book points to them.</p>
+  <ul class="files">
+    <li><a href="../08_Pitch/index.html">The pitch deck</a></li>
+    <li><a href="../05_Prototype/html/index.html">The prototype</a></li>
+    <li><a href="https://github.com/MPZZ80/TAG-TEST">The repository on GitHub</a></li>
+  </ul>
+</header>
+
+<!-- 1 · Intro -->
+<h2 id="intro"><span class="n">1</span>Intro</h2>
+
+<h3 id="brief">The brief</h3>
+<p>The user is a regular or semi-regular commuter who travels between cities and combines different mobility options: public transport, private vehicles and other mobility services.</p>
+<p>The problem: commuters meet friction both when planning a journey and when dealing with what goes wrong during it, while the information and the options are fragmented across different services. The focus is the commute <b>door to door</b>: the whole journey from the door the commuter leaves to the door they arrive at, first mile, main leg, changes and last mile.</p>
+<p>The motivation is personal: Marco makes this commute himself, Verona to Milan.</p>
+<div class="line" aria-label="A usual trip: car, wait, high-speed train, underground, walk"><div class="car">Car</div><div class="wait">Wait</div><div class="train">High-speed train · 1 h 13 min</div><div class="metro">Metro</div><div class="walk"></div></div>
+<p class="small">The usual trip: home in Verona at 07:20, the office in Milan at 09:23. Four means, three operators, one commuter.</p>
+<p>The scope was widened early on: not only the Italian commuter, but intercity commuting wherever a commuter can really combine several means, Italy being one case among the others.</p>
+<ul class="files"><li><a href="../00_Intro/Brief/brief.md">The brief</a></li><li><a href="../00_Intro/Metadata/metadata_schema.md">The metadata schema</a></li></ul>
+
+<h3 id="process">How the project ran</h3>
+<p>The project went one step at a time, and each step was built only on the files of the step before, so every feature can be traced back to what a commuter said or a source reported.</p>
+<ol class="chain">
+  <li><a href="#research">Research</a>40 questions, 132 sources, 3 interviews, 18 survey answers</li>
+  <li><a href="#analysis">Analysis</a>109 touchpoints, 26 features, 24 user stories</li>
+  <li><a href="#ideation">Ideation</a>27 questions, 330 concepts, 27 families</li>
+  <li><a href="#specs">Specifications</a>18 specifications, 39 open questions</li>
+  <li><a href="#design">Design</a>2 moodboards, 1 manual, 1 style</li>
+  <li><a href="#prototype">Prototype</a>19 screens, 73 components</li>
+  <li><a href="#test">Test</a>1 human tester, 1 agent, 24 findings</li>
+</ol>
+<p>The work was done with AI agents, under rules written down as the project went: every file in English, a metadata block with its source, grade and confidence on each, one change log for the whole project, and a guide in every folder.</p>
+<ul class="files"><li><a href="../AGENTS.md">The rules for the agents</a></li><li><a href="../Index.md">The index of the files, with their tags</a></li><li><a href="../CHANGELOG.md">The change log</a></li></ul>
+
+<!-- 2 · Research -->
+<h2 id="research"><span class="n">2</span>Research</h2>
+<p class="lead">Three ways of listening: what is published, what commuters tell in a conversation, and what they answer in a questionnaire.</p>
+
+<h3 id="questions">The research questions</h3>
+<p>Forty open questions, generated from the brief with a framework of four parts (who, what, why now, what success looks like), meant to guide the research, not to point to a solution. They fall into eight groups, which became the topic tags of every file.</p>
+<table>
+  <thead><tr><th>Group</th><th>Questions</th><th>What it asks</th></tr></thead>
+  <tbody>
+    <tr><td>Who</td><td>Q1–Q8</td><td>Who the commuters are, how often they travel, which means they really have</td></tr>
+    <tr><td>Planning</td><td>Q9–Q12</td><td>How and when they decide how to travel, and what they look for before leaving</td></tr>
+    <tr><td>Mode choice</td><td>Q13–Q16</td><td>How they compare and combine means, and where the links between legs break</td></tr>
+    <tr><td>Information</td><td>Q17–Q19</td><td>What they need to know on each leg, and which sources they trust</td></tr>
+    <tr><td>Disruption</td><td>Q20–Q23</td><td>What goes wrong, how they find out, what they do next</td></tr>
+    <tr><td>Tools</td><td>Q24–Q26</td><td>Apps, channels, workarounds and personal rules</td></tr>
+    <tr><td>Why now</td><td>Q27–Q33</td><td>Why the problems persist</td></tr>
+    <tr><td>Success</td><td>Q34–Q40</td><td>What a good commute looks like</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../01_Research/01_Questions/02_initial_questions.md">The 40 questions</a></li><li><a href="../01_Research/01_Questions/01_prompt.md">The prompt that generated them</a></li></ul>
+
+<h3 id="plan">The plan</h3>
+<p>One week, with Marco available at lunch and in the evening. Three phases: desk research by the agent, Marco's review of the results, then deep-dive interviews with fellow commuters. Eight activities split the desk research by kind of source (reports, papers, products, reviews, forums, articles), each mapped to the questions it answers.</p>
+<p>Before any source was used, the agent drafted a short list of candidates for each category and Marco vetted it: how many sources and which ones were decided together, not set in advance.</p>
+<ul class="files"><li><a href="../01_Research/02_Plan/01_plan.md">The plan</a></li><li><a href="../01_Research/02_Plan/02_desk_research_instructions.md">The desk research instructions</a></li><li><a href="../01_Research/02_Plan/03_progress.md">The progress record</a></li><li><a href="../01_Research/02_Plan/04_open_issues.md">The open issues</a></li></ul>
+
+<h3 id="desk">Desk research</h3>
+<div class="stats">
+  <div><b>132</b><span>sources, one synthesis note each</span></div>
+  <div><b>6</b><span>categories, from official statistics to App Store reviews</span></div>
+  <div><b>124</b><span>read in full; 1 in part, 7 could not be read</span></div>
+  <div><b>16 · 84 · 32</b><span>sources graded A · B · C</span></div>
+</div>
+<p><b>How it was done.</b> The scope went from Europe to the Western countries and the advanced countries that resemble them, to find technology solutions and pain points Europe alone does not show, with sources searched in their own language (German, French, Dutch, Spanish, Japanese, Korean). Every document was downloaded and converted to Markdown, so it could be searched; every web page was captured as text.</p>
+<p><b>How a source counts.</b> Each source has a score from 0 to 9 built from who produced it, its date, how often it is cited and whether it states its method: A from 7, B from 4, C below. A finding is of high confidence only when two independent sources agree, one of them graded A and none graded C. Reviews and forum posts are read as signals, not as representative data.</p>
+<table>
+  <thead><tr><th>Category</th><th>Sources</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Global_Reports/README.md">Global reports</a></td><td>56</td><td>Official statistics, regulators, industry bodies, consultancies</td></tr>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Academic_Papers/README.md">Academic papers</a></td><td>28</td><td>Peer-reviewed papers and reviews</td></tr>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Products/README.md">Products</a></td><td>17</td><td>Apps and mobility services, from their own sites</td></tr>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Online_Reviews/README.md">Online reviews</a></td><td>17</td><td>Samples of App Store reviews of those products</td></tr>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Online_Forums/README.md">Online forums</a></td><td>4</td><td>Forum and community threads</td></tr>
+    <tr><td><a href="../01_Research/03_Desk_Research/Doc_Notes/Articles/README.md">Articles</a></td><td>10</td><td>Press, trade press and blogs</td></tr>
+  </tbody>
+</table>
+<p>What the sources say is not summarised here: it is read across all of them in the <a href="#analysis">analysis</a>.</p>
+<ul class="files"><li><a href="../01_Research/03_Desk_Research/Doc_Notes/README.md">The map of the sources</a></li></ul>
+
+<h3 id="interviews">Interviews</h3>
+<p>Three commuters, all colleagues of Marco, in free conversations of 7 to 36 minutes recorded on 9 and 11 October 2026, four recordings in all. A script in nine parts follows the commute in sequence: the person, a normal trip door to door, deciding and planning, the journey, when something goes wrong, tools and workarounds, why things stay as they are, a commute that goes well.</p>
+<table>
+  <thead><tr><th>Commute</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Verona to Milan</td><td>High-speed train the evening before the office day, a lift to the station, a carnet; Marco himself, interviewed by a colleague</td></tr>
+    <tr><td>Como to Lugano and Milan</td><td>By car to Switzerland since the pass stopped paying, by train to Milan; reads the growing delay on the board to guess a cancellation</td></tr>
+    <tr><td>Outskirts to Milan</td><td>Once a week: bike or car, suburban train, underground and a walk; a relative warns her when the line fails</td></tr>
+  </tbody>
+</table>
+<p>The automatic transcripts are in Italian; the notes, one per interview, give the journey leg by leg and the quotes with their translation. Commuters are named by their trip, not by their name.</p>
+<ul class="files"><li><a href="../01_Research/04_Interviews/deepdive_interview_script.md">The interview script</a></li><li><a href="../01_Research/04_Interviews/README.md">The interviews and their notes</a></li></ul>
+
+<h3 id="survey">Survey</h3>
+<p>Twenty-four questions in six languages (English, Italian, German, French, Dutch, Spanish), built as Google Forms by a script and posted where commuters gather, after asking permission where it was needed.</p>
+<div class="stats">
+  <div><b>21</b><span>answers arrived, 18 kept (3 probably automated)</span></div>
+  <div><b>17</b><span>of them from Belgium, after the commuter associations shared it</span></div>
+  <div><b>1 of 17</b><span>learned of the last problem before leaving home; 7 at the station, 4 never</span></div>
+  <div><b>15 of 17</b><span>say a delay is what went wrong last time</span></div>
+</div>
+<p>So the survey speaks for Belgian rail commuters, not for every country; it is read against the interviews, where it agrees and where it does not.</p>
+<ul class="files"><li><a href="../01_Research/05_Survey/01_survey_en.md">The questionnaire</a></li><li><a href="../01_Research/05_Survey/07_survey_results.md">The results</a></li><li><a href="../01_Research/05_Survey/03_posting_venues.md">Where it was posted</a></li></ul>
+<a class="next" href="#analysis">What came out of the research: the analysis</a>
+
+<!-- 3 · Analysis -->
+<h2 id="analysis"><span class="n">3</span>Analysis</h2>
+<p class="lead">From 136 notes to the moments of the commute, the features that answer them and the stories of the people who need them.</p>
+
+<h3 id="touchpoints">Touchpoints</h3>
+<p>Every moment of the journey found in the notes, from the first thought about travelling to the arrival, each with a quote. Direct moments touch a service; indirect ones shape the trip without touching one; missed ones are where a service could have been used and was not.</p>
+<div class="stats">
+  <div><b>109</b><span>touchpoints, from 59 notes</span></div>
+  <div><b>58 · 40 · 11</b><span>direct · indirect · missed</span></div>
+  <div><b>26</b><span>in planning, the largest phase</span></div>
+  <div><b>23</b><span>when the trip breaks</span></div>
+</div>
+<ul class="files"><li><a href="../02_Analysis/01_Touchpoints/00_Touchpoints_index.md">The touchpoints, by phase</a></li></ul>
+
+<h3 id="features">Features</h3>
+<p>The smallest set of features that answers the touchpoints: 26, each marked strong or weak by the evidence behind it, and ordered by impact.</p>
+<table>
+  <thead><tr><th>ID</th><th>Feature</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>F-01</td><td>The real state of the vehicle, with its source and its reason</td><td>strong</td></tr>
+    <tr><td>F-02</td><td>The ways still open when the trip breaks</td><td>strong</td></tr>
+    <tr><td>F-03</td><td>Early warning on the usual trip</td><td>weak</td></tr>
+    <tr><td>F-04</td><td>One search and one booking for the whole trip</td><td>strong</td></tr>
+    <tr><td>F-05</td><td>The legs at both ends at their real length</td><td>strong</td></tr>
+    <tr><td>F-06</td><td>Whether the connection still holds</td><td>strong</td></tr>
+    <tr><td>F-07</td><td>Trips planned to the commuter's own rules</td><td>strong</td></tr>
+    <tr><td>F-08</td><td>A ticket that works at the moment it is needed</td><td>strong</td></tr>
+    <tr><td>F-09</td><td>The arrival shared with whoever waits or drives</td><td>strong</td></tr>
+    <tr><td>F-10</td><td>Car against train for the office day</td><td>strong</td></tr>
+    <tr><td>F-11</td><td>The usual trip at a glance</td><td>strong</td></tr>
+    <tr><td>F-12</td><td>A ticket that fits the days travelled</td><td>strong</td></tr>
+    <tr><td>F-13 to F-24</td><td>Times to plan on, the driver's route, parking and bike space, compensation, the station at night, crowding, step-free ways, the stop approaching and more</td><td>mixed</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../02_Analysis/02_Features/00_Features_index.md">The 26 features</a></li></ul>
+
+<h3 id="stories">User stories</h3>
+<p>One story for each feature whose value can be traced to a note: 24. Who, the moment and the "so that" come from the notes; the capability is the feature's own. The interviews give four personas; where no interviewee lives the moment, the person the desk note describes takes their place.</p>
+<table>
+  <thead><tr><th>Persona</th><th>From the notes</th></tr></thead>
+  <tbody>
+    <tr><td>The Verona–Milan commuter</td><td>Travels the evening before the office day by direct high-speed train; someone fetches him on the way back</td></tr>
+    <tr><td>The Como commuter</td><td>Drives to Switzerland out of habit, takes the train to Milan; checks only when the day matters</td></tr>
+    <tr><td>The single-line commuter</td><td>One line, no alternative: ten minutes of delay become leave at work</td></tr>
+    <tr><td>The outskirts hybrid worker</td><td>Once a week, four means; plans with an alarm</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../02_Analysis/03_User_Stories/00_User_Stories_index.md">The 24 user stories</a></li></ul>
+
+<!-- 4 · Ideation -->
+<h2 id="ideation"><span class="n">4</span>Ideation</h2>
+<p class="lead">From the stories to questions worth answering, and from the questions to many answers before choosing.</p>
+
+<h3 id="hmw">How Might We</h3>
+<p>Twenty-seven How-Might-We questions, each from a user story, in the words of the person and the moment. They group into nine clusters and two superclusters.</p>
+<blockquote>How might we help the Como commuter, standing on the platform watching the delay on the board grow from 5 to 10 to 15 minutes, know where his train really is and when it will really leave, as early as an unofficial app would tell him?<span>HMW-01</span></blockquote>
+<table>
+  <thead><tr><th>Supercluster</th><th>Clusters</th></tr></thead>
+  <tbody>
+    <tr><td>The state of my train</td><td>Exact place and delay · The usual trip</td></tr>
+    <tr><td>Finding a way that works</td><td>Whether the change holds · When the trip breaks · Choosing how to travel</td></tr>
+    <tr><td>Not in a supercluster</td><td>Tickets, passes and charges · The state of the station · Attention at the moment · The driver's route</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../03_Ideation/01_How_Might_We/00_How_might_we_index.md">The questions, clusters and superclusters</a></li></ul>
+
+<h3 id="ideas">Ideas and concept</h3>
+<div class="stats">
+  <div><b>6</b><span>concepts by Marco</span></div>
+  <div><b>324</b><span>concepts by the AI, twelve per question</span></div>
+  <div><b>27</b><span>families of directions</span></div>
+  <div><b>0–3</b><span>marks on valuable, feasible and relevant, for every concept</span></div>
+</div>
+<p>Marco wrote six concepts of his own: delays sent on the chosen channel, the delay measured from the device's position, users reporting the delay, the update sent to relatives, the state of the line days before, alternatives with estimated delays. The AI then wrote twelve concepts for each question, grouped with Marco's into 27 families and marked.</p>
+<p>The chosen concept keeps all 27 families, 18 in front and 9 in the background: <b>the whole commute, told as it is</b>. A service that knows the usual trip door to door and says how it really stands, as early as it is known, as one answer to act on; and when the trip breaks, the ways still open. The specifications that followed gave every story the same weight, without following the concept.</p>
+<ul class="files"><li><a href="../03_Ideation/02_Ideas/01_Human_Ideas_index.md">Marco's concepts</a></li><li><a href="../03_Ideation/02_Ideas/02_AI_Ideas_index.md">The AI's concepts</a></li><li><a href="../03_Ideation/02_Ideas/03_Families_index.md">The families</a></li><li><a href="../03_Ideation/02_Ideas/04_Ideas_prioritization.md">The marks</a></li><li><a href="../03_Ideation/02_Ideas/05_Chosen_concept.md">The chosen concept</a></li></ul>
+
+<!-- 5 · Specifications -->
+<h2 id="specs"><span class="n">5</span>Specifications</h2>
+<p class="lead">One specification per behaviour, written from the user stories, each usable as the prompt to build it.</p>
+<p>The foundation sets what the others share: a frontend-only prototype, made of web components, with all data from mock datasets; the information architecture; the account and first opening; the start page. Every specification says what it depends on, on which pages it lives, and what it leaves open: those questions are kept apart, each traced back to the research.</p>
+<table>
+  <thead><tr><th>ID</th><th>Specification</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../04_Specifications/SPEC-00_overview.md">SPEC-00</a></td><td>Overview: the map of references, dependencies, components and datasets</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-01_foundation.md">SPEC-01</a></td><td>Foundation</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-02_real-state-of-the-run.md">SPEC-02</a></td><td>The real state of the run</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-03_alerts-on-the-usual-trip.md">SPEC-03</a></td><td>Alerts on the usual trip</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-04_todays-trip-at-a-glance.md">SPEC-04</a></td><td>Today's trip at a glance</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-05_ways-out-when-the-trip-breaks.md">SPEC-05</a></td><td>Ways out when the trip breaks</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-06_those-waiting-are-told.md">SPEC-06</a></td><td>Those waiting are told</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-07_the-connection-ahead.md">SPEC-07</a></td><td>The connection ahead</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-08_every-way-door-to-door.md">SPEC-08</a></td><td>Every way door to door</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-09_times-that-can-be-kept.md">SPEC-09</a></td><td>Times that can be kept</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-10_tickets-that-work-when-needed.md">SPEC-10</a></td><td>Tickets that work when needed</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-11_the-fare-that-fits-the-days.md">SPEC-11</a></td><td>The fare that fits the days</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-12_compensation-from-the-trip.md">SPEC-12</a></td><td>Compensation from the trip</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-13_the-station-ahead.md">SPEC-13</a></td><td>The station ahead (paused, not built)</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-14_stop-approaching.md">SPEC-14</a></td><td>The stop approaching</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-15_the-route-stays-with-the-driver.md">SPEC-15</a></td><td>The route stays with the driver</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-16_sessions-still-running.md">SPEC-16</a></td><td>Sessions still running (paused, not built)</td></tr>
+    <tr><td><a href="../04_Specifications/SPEC-17_trips.md">SPEC-17</a></td><td>Trips</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../04_Specifications/Spec_instructions.md">How the specifications are written</a></li><li><a href="../04_Specifications/01_Open_Questions/00_Open_questions_index.md">The 39 open questions</a></li></ul>
+
+<!-- 6 · Design -->
+<h2 id="design"><span class="n">6</span>Design</h2>
+<p class="lead">The look came from images Marco chose and annotated, then from a transit manual of 1970, then from a second round of images.</p>
+
+<h3 id="moodboard-1">Moodboard, first round</h3>
+<p>Twelve screens of mobility and finance apps. Marco kept nine and wrote on each what to take; three were left out. His notes are translated from Italian.</p>
+<div class="board">
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/transit-itinerary-1711756152895/transit-itinerary-1711756152895.png" alt="Transit app: results on a timeline, the map of a way, its legs"><figcaption><span class="pill">Kept</span><b>Transit, itinerary</b><q>Use this screen to set the style of everything.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/1Jelbi-Home/1Jelbi-Home.avif" alt="Jelbi app: search bar floating over the map"><figcaption><span class="pill">Kept</span><b>Jelbi, home</b><q>I like the floating search bar and being able to choose which kinds of means I can use.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/Traderepublic_1/Traderepublic_1.png" alt="Trade Republic app: geometric cards over a map"><figcaption><span class="pill">Kept</span><b>Trade Republic</b><q>I like the geometric, minimal card style with a very simple sans serif font … but the map must always be visible.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/transit-live-activity-1711756160776/transit-live-activity-1711756160776.png" alt="Transit app: trip progress on the lock screen and the leg under way"><figcaption><span class="pill">Kept</span><b>Transit, live activity</b><q>I like how the trip is handled during a leg: the progress always visible on the lock screen.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/1Jelbi-Intermodal/1Jelbi-Intermodal.avif" alt="Jelbi app: the legs of an intermodal trip"><figcaption><span class="pill">Kept</span><b>Jelbi, intermodal</b><q>I like the structure of the legs, which could go inside Today.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/transit-hero-1711756154556/transit-hero-1711756154556.png" alt="Transit app: results on a timeline"><figcaption><span class="pill">Kept</span><b>Transit, results</b><q>The search results on a timeline, by when they leave and how long they take.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/1Jelbi-PT/1Jelbi-PT.avif" alt="Jelbi app: departures grouped by stop"><figcaption><span class="pill">Kept</span><b>Jelbi, public transport</b><q>I like the search results of this screen.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/Traderepublic_2/Traderepublic_2.png" alt="Trade Republic app: minimal list"><figcaption><span class="pill">Kept</span><b>Trade Republic, list</b><q>Always fine for the minimal style and the use of the font.</q></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/Selected_Style/1Jelbi-Payment/1Jelbi-Payment.avif" alt="Jelbi app: payment methods"><figcaption><span class="pill">Kept</span><b>Jelbi, payment</b><q>I don't like the style, but that more than one payment method can be chosen.</q></figcaption></figure>
+  <figure class="out"><img loading="lazy" src="../06_Design/01_Moodboard/Not_Selected/flighty-app/flighty-app.webp" alt="Flighty app"><figcaption><span class="pill no">Left out</span><b>Flighty</b></figcaption></figure>
+  <figure class="out"><img loading="lazy" src="../06_Design/01_Moodboard/Not_Selected/1Jelbi-route-search/1Jelbi-route-search.avif" alt="Jelbi app: route search"><figcaption><span class="pill no">Left out</span><b>Jelbi, route search</b></figcaption></figure>
+  <figure class="out"><img loading="lazy" src="../06_Design/01_Moodboard/Not_Selected/transit-citymapper-apple-maps-1711756154133/transit-citymapper-apple-maps-1711756154133.png" alt="Transit, Citymapper and Apple Maps side by side"><figcaption><span class="pill no">Left out</span><b>Transit, Citymapper, Apple Maps</b></figcaption></figure>
+</div>
+
+<h3 id="nycta">New York City Transit</h3>
+<p>Then Marco added the New York City Transit Authority Graphics Standards Manual (Massimo Vignelli and Bob Noorda, Unimark, 1970). From it the prototype took one typeface with hierarchy by size, the route colours, the lines as discs, the heavy arrow, the band on top of every sign, and the rule that information is given <b>only at the point of decision</b>. The typeface became Schibsted Grotesk, the free face closest to the manual's Standard Medium.</p>
+<div class="board">
+  <figure><img loading="lazy" src="media/nycta-cover.jpg" alt="Cover of the NYCTA Graphics Standards Manual"><figcaption><b>The manual, 1970</b></figcaption></figure>
+  <figure><img loading="lazy" src="media/nycta-alphabet.jpg" alt="The alphabet of Standard Medium"><figcaption><b>One typeface</b>Standard Medium, one weight</figcaption></figure>
+  <figure><img loading="lazy" src="media/nycta-lines.jpg" alt="Line discs with numbers and letters"><figcaption><b>Lines as discs</b></figcaption></figure>
+  <figure><img loading="lazy" src="media/nycta-signs.jpg" alt="Directional signs with arrows and line discs"><figcaption><b>Signs at the point of decision</b></figcaption></figure>
+  <figure><img loading="lazy" src="media/nycta-arrow.jpg" alt="The heavy arrow"><figcaption><b>The heavy arrow</b></figcaption></figure>
+  <figure><img loading="lazy" src="media/nycta-station.jpg" alt="Station sign with number and track"><figcaption><b>The station sign</b></figcaption></figure>
+</div>
+<ul class="files"><li><a href="../06_Design/01_Moodboard/NYCTransit/NYCTAGSM.pdf">The manual (PDF, 15 MB)</a></li></ul>
+
+<h3 id="moodboard-2">Moodboard, second round</h3>
+<p>In December Marco looked for a lighter look: four new images, from Nothing's hairline cards to neumorphism. Each was tried on the screens of the prototype, side by side with the look of the day.</p>
+<div class="board">
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Nothing.webp" alt="Nothing: grey cards with hairline edges and dot-matrix titles"><figcaption><span class="pill">Kept</span><b>Nothing</b>Hairline edges, faint shadow, round corners: the start of the Hairline look</figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Wavelogs.webp" alt="Wavelogs: white cards and black pills"><figcaption><b>Wavelogs</b>White cards with a wide soft shadow, black pills, a floating tab bar</figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Neumorphism-Account.webp" alt="Neumorphism: account screen"><figcaption><b>Neumorphism, account</b></figcaption></figure>
+  <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Neumorphism-Clock.webp" alt="Neumorphism: clock"><figcaption><b>Neumorphism, clock</b></figcaption></figure>
+</div>
+<ul class="files"><li><a href="../06_Design/02_Style_Comparison/README.md">Every comparison, with its screenshots</a></li></ul>
+
+<h3 id="style">The style</h3>
+<table>
+  <thead><tr><th>When</th><th>Decision</th></tr></thead>
+  <tbody>
+    <tr><td>23 Nov</td><td>The look of everything from Transit's itinerary screens; the patterns from the other images</td></tr>
+    <tr><td>30 Nov</td><td>The NYCTA look: flat white panels with a black band, Schibsted Grotesk, the route colours</td></tr>
+    <tr><td>1 Dec</td><td>The header white instead of black, "too gloomy"</td></tr>
+    <tr><td>18 Dec</td><td>Hairline: the Nothing cards carried to every component, lighter type</td></tr>
+  </tbody>
+</table>
+<ul class="files"><li><a href="../06_Design/Style.md">The style guide</a></li></ul>
+
+<!-- 7 · Prototype -->
+<h2 id="prototype"><span class="n">7</span>Prototype</h2>
+<p class="lead">A frontend-only prototype to test the flows: plain HTML, CSS and JavaScript, web components, mock data. No backend.</p>
+
+<h3 id="screens">The screens</h3>
+<div class="demo">
+  <div class="phone"><video src="../08_Pitch/media/loop-glance.mp4" muted loop autoplay playsinline aria-label="Recording of the prototype: from the next trip to the trip under way"></video></div>
+  <div>
+    <p>Nineteen screens, built one specification at a time: registration, the map with the next trip, the ways found, the trip under way leg by leg, the state of a run, alerts, trips, tickets, profile. A scenario switch shows the same morning on time, late or cancelled.</p>
+    <p>Every screen is made of web components, and every content comes from mock datasets that real data could replace. It is checked against WCAG 2.2 AA on the phone screen it is designed for.</p>
+    <ul class="files"><li><a href="../05_Prototype/html/index.html">Open the prototype</a></li><li><a href="../05_Prototype/test_prototype/index.html">The build for testers</a></li><li><a href="../05_Prototype/README.md">How it is made</a></li></ul>
+  </div>
+</div>
+
+<h3 id="components">Components</h3>
+<p>The design system on one page: colours, type, space, shape and elevation, then buttons, fields, choices, badges and lines, cards, notices, navigation and a dialog, in the markup and classes of the prototype's own components.</p>
+<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The design system page</a></li><li><a href="../05_Prototype/components/README.md">The 73 components</a></li><li><a href="../05_Prototype/Accessibility_report.md">The accessibility report</a></li></ul>
+
+<!-- 8 · Test -->
+<h2 id="test"><span class="n">8</span>Test</h2>
+<p class="lead">Can a commuter set up their frequent trip, and pick another way when something goes wrong?</p>
+
+<h3 id="test-how">How it was run</h3>
+<p>A twelve-minute moderated session, thinking aloud, on the build for testers, which finds real routes for any place so the tester can use a trip of their own, and breaks one leg ten seconds after the trip starts. Four tasks: save a frequent trip, find it again, notice that something went wrong, take another way. The same script was run by one human tester, on 14 December 2026, and by an AI agent acting as a tester.</p>
+<ul class="files"><li><a href="../07_Test/01_test/01_script.md">The script</a></li><li><a href="../07_Test/01_test/02_script_it.md">The script in Italian</a></li><li><a href="../07_Test/01_test/01_Human/01_session_01_notes.md">The designer's notes</a></li><li><a href="../07_Test/01_test/02_Agent/01_log.md">The agent's log</a></li></ul>
+
+<h3 id="test-results">Results</h3>
+<table>
+  <thead><tr><th>Task</th><th>Human</th><th>Agent</th></tr></thead>
+  <tbody>
+    <tr><td>1 Frequent trip</td><td><span class="verdict fail">Fail</span> · saved, but with no days, and by car only</td><td><span class="verdict pass">Pass</span></td></tr>
+    <tr><td>2 Find the trip</td><td><span class="verdict pass">Pass</span> · through Profile</td><td><span class="verdict pass">Pass</span> · after a dead end on the Trips tab</td></tr>
+    <tr><td>3 Something goes wrong</td><td><span class="verdict fail">Fail</span> · the moderator read the alert to her</td><td><span class="verdict pass">Pass</span> · but it knew a cancellation would come</td></tr>
+    <tr><td>4 Another way</td><td><span class="verdict fail">Fail</span> · a loop of car-only alternatives</td><td><span class="verdict pass">Pass</span></td></tr>
+  </tbody>
+</table>
+<p>What blocked the tester:</p>
+<ul>
+  <li><b>Car only.</b> The means she ticked at registration left out the local bus, and every public transport way needed one.</li>
+  <li><b>The same broken car, again.</b> With the car leg broken, the alternatives offered the same car; changing the time dropped the switch, and the loop started over.</li>
+  <li><b>The alert went unnoticed.</b> <q>c'è scritto in piccolo … se non ci sono le iconcine io non leggo</q> (it's written small … if there are no icons I don't read).</li>
+  <li><b>No way to add a trip</b> where she looked for one, in the saved trips.</li>
+</ul>
+<p>Twenty-four findings in all, each with its moment in the video or the log, where it sits in the prototype and how severe it is. They became the backlog: one ticket per finding, and the specifications to update.</p>
+<ul class="files"><li><a href="../07_Test/02_report/01_report.md">The report</a></li><li><a href="../07_Test/03_Backlog/01_backlog.md">The backlog</a></li></ul>
+
+<p class="small" style="margin-top:72px">Commute · Marco Palermo · December 2026 · <a href="../08_Pitch/index.html">Back to the pitch</a></p>
+</main>
+</div>
+<script>
+// Markdown files and folders open on GitHub, where they are rendered; the href stays relative to this page.
+const repo = "https://github.com/MPZZ80/TAG-TEST/";
+document.querySelectorAll('a[href^="../"]').forEach(function (a) {
+  const path = a.getAttribute("href").slice(3);
+  if (/\.md$/.test(path)) a.href = repo + "blob/main/" + path;
+  else if (/\.pdf$/.test(path)) a.href = repo + "blob/main/" + path;
+});
+// The contents mark the section in sight.
+const links = Array.from(document.querySelectorAll("nav.toc a"));
+const seen = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+  });
+}, { rootMargin: "0px 0px -75% 0px" });
+document.querySelectorAll("main [id]").forEach(function (el) { seen.observe(el); });
+</script>
+</body>
+</html>

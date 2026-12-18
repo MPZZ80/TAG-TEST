@@ -4,7 +4,7 @@ The pitch of the app for the course jury: the deck and the research evidence beh
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The deck, 6 slides, plain HTML, CSS and JavaScript as the prototype, in its style: cover, context, what we found (the pain points), then one slide per solution with a loop of the prototype. Arrows or a click to move, F for full screen, `#n` in the address for slide n; only the loop of the slide in sight plays |
+| `index.html` | The deck, 7 slides, plain HTML, CSS and JavaScript as the prototype, in its style: cover, context, what we found (the pain points), one slide per solution with a loop of the prototype, and the closing slide (thank you, Marco's name, the link to the project book in `../09_Project_Book/`). Arrows or a click to move, F for full screen, `#n` in the address for slide n; only the loop of the slide in sight plays |
 | `media/loop-glance.mp4` | Loop of solution 1, the trip at a glance: Today → Next trip → the whole trip → Start → the legs as cards (about 20 s) |
 | `media/loop-disruption.mp4` | Loop of solution 2, when the trip breaks: the train late → Search for alternatives → a way → Switch (about 20 s) |
 | `media/loop-book.mp4` | Loop of solution 3, book it all at once (to decide): Way detail → Book → Confirm and pay → Tickets (about 18 s) |

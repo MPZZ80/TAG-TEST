@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:13
+
+- **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `09_Project_Book/media/nycta-*.jpg` (6) (created), `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `AGENTS.md`, `06_Design/01_Moodboard/New/` (4 images, added to Git)
+- **Change:** The deck has a seventh, closing slide: "Thank you for your attention", Marco's name and the button "Take a look at the project's knowledge base →" to the project book. The project book is a new page in `09_Project_Book/`, one section per folder: intro (brief, how the project ran), research (questions, plan, desk research, interviews, survey), analysis (touchpoints, features, user stories), ideation (How-Might-We, ideas and concept), the list of the specifications, design (the two moodboards as a pin board, six pages of the NYCTA manual, the decisions on the style), prototype (screens, the design system page, components) and test (how it was run, results, backlog). Markdown files open on GitHub. A row for `09_Project_Book/` in the layout table of `AGENTS.md`.
+- **Why:** "Mi manca un'ultima slide [...] grazie dell'attenzione, ripetiamo il mio nome [...] un link alla wiki del progetto, il project book [...] dai un'occhiata alla knowledge base del progetto cliccando qui"; for the wiki, "fai una sezione per ogni cartella", without the analysis prompts, skipping the prototype already shown in the deck, the moodboards "tipo Pinterest, con le card", and ending with the components and the test.
+
 ## 2026-12-18 21:10
 
 - **Files:** `05_Prototype/hairline_prototype/` (19 pages and `README.md`, created), `05_Prototype/README.md`, `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/README.md`, `06_Design/02_Style_Comparison/nothing-components-*.png` (16)

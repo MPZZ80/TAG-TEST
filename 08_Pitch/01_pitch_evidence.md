@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 18:16
+date: 2026-12-18 21:13
 method: synthesis
 status: draft
 grade: C
@@ -27,6 +27,7 @@ Revised the same day on Marco's request: six slides, the pain points without nam
 | 4 Solution 1: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
 | 5 Solution 2: when the trip breaks | Loop: the train late, the yellow card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
 | 6 Solution 3: book it all at once (to decide) | Loop: Way detail → Book → Confirm and pay → Tickets | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
+| 7 Thank you | Marco's name and the link to the project book, `../09_Project_Book/index.html` | No evidence: closing slide |
 
 The alerts before leaving (F-03, section 6) are no longer a slide of their own; their evidence stays below because it backs "You find out too late".
 

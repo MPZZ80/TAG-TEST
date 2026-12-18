@@ -38,6 +38,7 @@ Repository layout:
 | `05_Prototype/` | The frontend-only prototype: its instructions in `instructions/Prototype_Instructions.md`, the mock datasets in `data/`, the screens in `html/`, their scripts in `js/`, the web components in `components/`, the style and the assets; `archive/` keeps the pages and components taken out, for later |
 | `07_Test/` | The user tests of the prototype: one folder per test, with the moderator's script (and its translations), the notes of each session and the logs of agents run as testers |
 | `08_Pitch/` | The pitch of the app: the HTML deck (`index.html`) and the chain from the features shown back to the research evidence |
+| `09_Project_Book/` | The project book: the whole project on one HTML page, as a wiki, one section per folder from the brief to the user test, linking to the files |
 
 Put a new document in the folder it belongs to, not in the root. Create a new folder only when a document fits none of these.
 
