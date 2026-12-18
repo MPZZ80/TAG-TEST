@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-14 00:46
+date: 2026-12-19 00:05
 method: synthesis
 status: draft
 grade: n/a
@@ -87,7 +87,8 @@ Which fare fits the days travelled (SPEC-11); compensation (SPEC-12).
 - **Given** a way with three legs from two sellers **when** the commuter books it **then** it is bought as one journey with one price.
 - **Given** no signal in the underground **when** the commuter opens the ticket **then** a valid ticket is shown.
 - **Given** two trips with tickets on two days **when** the commuter opens Tickets **then** each trip shows its day, destination and number of tickets, and opens one ticket per leg.
-- **Given** a single trip with tickets **when** the commuter opens Tickets **then** its tickets are shown at once.
+- **Given** a single trip with tickets **when** the commuter opens Tickets **then** its card is shown, and opens its tickets.
+- **Given** no ticket bought **when** the commuter opens Tickets **then** the page says that tickets are seen here once bought, and "Plan a trip" opens Plan.
 
 ## Open questions
 

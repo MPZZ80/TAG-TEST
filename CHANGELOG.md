@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 00:05
+
+- **Files:** `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/README.md`, `05_Prototype/js/tickets.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-10_tickets-that-work-when-needed.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-book.mp4`
+- **Change:** Tickets: no "Your trips" under the title, only the cards of the trips, also when there is one; starting from the registration there is no mock ticket (Milan, Venice), and with no ticket a card says "No tickets yet", with "Plan a trip" to Plan. "Back to your trips" is "Back to Tickets". The alert of the trip under way stays all red. The booking loop of the pitch recorded again.
+- **Why:** "mettiamo tickets e poi solo le card delle trips. [...] siccome all'inizio non deve averne nessuna [...] inseriamo anche l'empty state [...] plan a trip, clicco su plan a trip e vado dentro plan [...] vedo to Milan, to Venice, queste qua non ci devono essere"; on the alert, "teniamo questo qua tutto rosso".
+
 ## 2026-12-18 23:58
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/README.md`
