@@ -11,110 +11,10 @@
   the end); pages, images and PDFs open from the repository itself, on GitHub Pages or a local server.
   Numbers are taken from the indexes of each folder on 2026-12-18; the files themselves stay the reference.
 -->
-<style>
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("../05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf") format("truetype");
-  font-weight: 400 900;
-  font-display: swap;
-}
-:root {
-  --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --text: #1c1c1e; --muted: #5f5f64; --line: #e2e2e4; --soft: #f5f5f6; --ink: #000;
-  --train: #e4002b; --ok: #0b7f3f; --warn: #f2a900;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; font-family: var(--font); color: var(--text); background: #fff; font-size: 17px; line-height: 1.55; }
-a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { color: var(--train); }
-:focus-visible { outline: 3px solid var(--train); outline-offset: 2px; }
-.band { height: 12px; background: var(--ink); }
-
-/* Layout: the contents on the left, the book on the right */
-.wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
-nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 32px 20px 32px 28px; border-right: 1px solid var(--line); font-size: 15px; }
-nav.toc b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-nav.toc ol { list-style: none; margin: 0; padding: 0; }
-nav.toc > ol > li { margin: 0 0 10px; }
-nav.toc > ol > li > a { font-weight: 600; text-decoration: none; }
-nav.toc ol ol { margin: 4px 0 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
-nav.toc ol ol a { text-decoration: none; color: var(--muted); display: block; padding: 2px 0; }
-nav.toc a.on { color: var(--train); }
-main { padding: 40px 56px 96px; max-width: 900px; }
-
-/* Type */
-.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-h1 { font-size: 64px; line-height: 1; margin: 0 0 16px; letter-spacing: -.01em; }
-h2 { font-size: 36px; line-height: 1.1; margin: 88px 0 20px; padding-bottom: 12px; border-bottom: 4px solid var(--ink); }
-h2 .n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 22px; margin-right: 14px; vertical-align: 4px; }
-h3 { font-size: 23px; margin: 44px 0 10px; }
-p, ul, ol { margin: 0 0 14px; }
-.lead { font-size: 22px; line-height: 1.4; }
-.small { font-size: 15px; color: var(--muted); }
-blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 6px solid var(--line); }
-blockquote span { display: block; font-size: 15px; color: var(--muted); }
-
-/* Figures, tables, links to the files */
-.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin: 20px 0 24px; }
-.stats div { border-top: 6px solid var(--ink); padding-top: 8px; }
-.stats b { display: block; font-size: 36px; line-height: 1; }
-.stats span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-td:first-child { white-space: nowrap; }
-.files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; padding: 0; list-style: none; }
-.files a { display: inline-block; padding: 6px 12px; border: 1px solid var(--ink); text-decoration: none; font-size: 14px; }
-.files a:hover { background: var(--ink); color: #fff; }
-.next { display: block; margin: 22px 0 0; padding: 14px 18px; background: var(--soft); text-decoration: none; font-weight: 600; }
-.next::after { content: " →"; }
-
-/* The chain of the process */
-.chain { display: flex; flex-wrap: wrap; gap: 0; margin: 24px 0 8px; list-style: none; padding: 0; }
-.chain li { flex: 1 1 0; min-width: 0; padding: 10px 12px 12px; border-top: 8px solid var(--ink); font-size: 14px; line-height: 1.3; }
-.chain li:nth-child(odd) { border-color: var(--train); }
-.chain a { font-weight: 700; font-size: 16px; text-decoration: none; display: block; }
-
-/* The trip as a line */
-.line { display: flex; margin: 18px 0 6px; font-size: 15px; font-weight: 600; color: #fff; }
-.line div { padding: 10px 12px; white-space: nowrap; overflow: hidden; }
-.line .car { background: #1c1c1e; flex: 15; } .line .wait { background: #e2e2e2; color: var(--text); font-weight: 400; flex: 10; }
-.line .train { background: var(--train); flex: 73; } .line .metro { background: var(--ok); flex: 13; }
-.line .walk { flex: 8; background: repeating-linear-gradient(90deg, #1c1c1e 0 6px, transparent 6px 12px) center / 100% 4px no-repeat; }
-
-/* Moodboards: cards in columns, as a pin board */
-.board { columns: 3 220px; column-gap: 16px; margin: 16px 0 8px; }
-.board figure { break-inside: avoid; margin: 0 0 16px; border: 1px solid var(--line); background: #fff; }
-.board img { display: block; width: 100%; height: auto; background: var(--soft); }
-.board figcaption { padding: 10px 12px 12px; font-size: 14px; line-height: 1.4; }
-.board figcaption b { display: block; font-size: 15px; }
-.board figcaption q { color: var(--muted); }
-.board .out img { filter: grayscale(1); opacity: .75; }
-.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; background: var(--ink); color: #fff; margin-bottom: 4px; }
-.pill.no { background: var(--line); color: var(--text); }
-
-/* The prototype in a phone */
-.demo { display: flex; gap: 32px; align-items: flex-start; margin: 16px 0; }
-.demo .phone { flex: none; width: 220px; height: 468px; border: 8px solid var(--ink); border-radius: 30px; overflow: hidden; }
-.demo video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.verdict { font-weight: 700; }
-.verdict.pass { color: var(--ok); } .verdict.fail { color: var(--train); }
-
-@media (max-width: 900px) {
-  .wrap { grid-template-columns: 1fr; }
-  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-  main { padding: 28px 20px 72px; }
-  h1 { font-size: 44px; }
-  .demo { flex-direction: column; }
-  .chain li { flex: 1 1 140px; }
-  td:first-child { white-space: normal; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="book.css">
 </head>
 <body>
-<div class="band"></div>
+<div class="top"></div>
 <div class="wrap">
 
 <nav class="toc" aria-label="Contents">
@@ -149,7 +49,6 @@ td:first-child { white-space: nowrap; }
   <ul class="files">
     <li><a href="../08_Pitch/index.html">The pitch deck</a></li>
     <li><a href="../05_Prototype/html/index.html">The prototype</a></li>
-    <li><a href="https://github.com/MPZZ80/TAG-TEST">The repository on GitHub</a></li>
   </ul>
 </header>
 
@@ -163,18 +62,19 @@ td:first-child { white-space: nowrap; }
 <div class="line" aria-label="A usual trip: car, wait, high-speed train, underground, walk"><div class="car">Car</div><div class="wait">Wait</div><div class="train">High-speed train · 1 h 13 min</div><div class="metro">Metro</div><div class="walk"></div></div>
 <p class="small">The usual trip: home in Verona at 07:20, the office in Milan at 09:23. Four means, three operators, one commuter.</p>
 <p>The scope was widened early on: not only the Italian commuter, but intercity commuting wherever a commuter can really combine several means, Italy being one case among the others.</p>
-<ul class="files"><li><a href="../00_Intro/Brief/brief.md">The brief</a></li><li><a href="../00_Intro/Metadata/metadata_schema.md">The metadata schema</a></li></ul>
+<ul class="files"><li><a href="../00_Intro/Brief/brief.md">The brief</a></li></ul>
 
 <h3 id="process">How the project ran</h3>
 <p>The project went one step at a time, and each step was built only on the files of the step before, so every feature can be traced back to what a commuter said or a source reported.</p>
-<ol class="chain">
-  <li><a href="#research">Research</a>40 questions, 132 sources, 3 interviews, 18 survey answers</li>
-  <li><a href="#analysis">Analysis</a>109 touchpoints, 26 features, 24 user stories</li>
-  <li><a href="#ideation">Ideation</a>27 questions, 330 concepts, 27 families</li>
-  <li><a href="#specs">Specifications</a>18 specifications, 39 open questions</li>
-  <li><a href="#design">Design</a>2 moodboards, 1 manual, 1 style</li>
-  <li><a href="#prototype">Prototype</a>19 screens, 73 components</li>
-  <li><a href="#test">Test</a>1 human tester, 1 agent, 24 findings</li>
+<ol class="stations">
+  <li><a href="#intro">Brief</a><span>The commuter, the problem, the focus door to door</span></li>
+  <li><a href="#research">Research</a><span>40 questions, 132 sources, 3 interviews, 18 survey answers</span></li>
+  <li><a href="#analysis">Analysis</a><span>109 touchpoints, 26 features, 24 user stories</span></li>
+  <li><a href="#ideation">Ideation</a><span>27 questions, 330 concepts, 27 families</span></li>
+  <li><a href="#specs">Specifications</a><span>18 specifications, 39 open questions</span></li>
+  <li><a href="#design">Design</a><span>2 moodboards, 1 manual, 1 style</span></li>
+  <li><a href="#prototype">Prototype</a><span>19 screens, 73 components</span></li>
+  <li><a href="#test">Test</a><span>1 human tester, 1 agent, 24 findings</span></li>
 </ol>
 <p>The work was done with AI agents, under rules written down as the project went: every file in English, a metadata block with its source, grade and confidence on each, one change log for the whole project, and a guide in every folder.</p>
 <ul class="files"><li><a href="../AGENTS.md">The rules for the agents</a></li><li><a href="../Index.md">The index of the files, with their tags</a></li><li><a href="../CHANGELOG.md">The change log</a></li></ul>
@@ -400,7 +300,16 @@ td:first-child { white-space: nowrap; }
   <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Neumorphism-Account.webp" alt="Neumorphism: account screen"><figcaption><b>Neumorphism, account</b></figcaption></figure>
   <figure><img loading="lazy" src="../06_Design/01_Moodboard/New/Neumorphism-Clock.webp" alt="Neumorphism: clock"><figcaption><b>Neumorphism, clock</b></figcaption></figure>
 </div>
-<ul class="files"><li><a href="../06_Design/02_Style_Comparison/README.md">Every comparison, with its screenshots</a></li></ul>
+<p>Every choice of the look was made by comparing it on the screens of the prototype. Open a comparison:</p>
+<div class="board grid">
+  <figure><a href="../06_Design/02_Style_Comparison/today.png"><img loading="lazy" src="../06_Design/02_Style_Comparison/today.png" alt="The three looks"><figcaption><b>The three looks</b>Transit, NYCTA on Transit and the NYCTA look, side by side (30 Nov)</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/header-colours.html"><img loading="lazy" src="../06_Design/02_Style_Comparison/header-colours-today.png" alt="Header colours"><figcaption><b>Header colours</b>The header in the colours of the NYCTA manual, and three more (1 Dec)</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/font-candidates.png"><img loading="lazy" src="../06_Design/02_Style_Comparison/font-candidates.png" alt="Fonts"><figcaption><b>Fonts</b>Free fonts against the Standard Medium of the manual: Schibsted Grotesk chosen</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/moodboard-new.html"><img loading="lazy" src="../06_Design/02_Style_Comparison/moodboard-new-trips.png" alt="The second moodboard on the screens"><figcaption><b>The second moodboard on the screens</b>Now, Nothing, Wavelogs, neumorphism light and dark</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/card-shadows.html"><img loading="lazy" src="../06_Design/02_Style_Comparison/card-shadows-trips.png" alt="Cards"><figcaption><b>Cards</b>Only the cards changed: now, Nothing, Wavelogs</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/nothing-components.html"><img loading="lazy" src="../06_Design/02_Style_Comparison/nothing-components-trips.png" alt="Hairline"><figcaption><b>Hairline</b>The Nothing cards carried to every component</figcaption></a></figure>
+  <figure><a href="../06_Design/02_Style_Comparison/font-weights.html"><img loading="lazy" src="../06_Design/02_Style_Comparison/font-weights-trips.png" alt="Lighter type"><figcaption><b>Lighter type</b>Hanken Grotesk Light and other light weights on Hairline</figcaption></a></figure>
+</div>
 
 <h3 id="style">The style</h3>
 <table>
@@ -412,7 +321,7 @@ td:first-child { white-space: nowrap; }
     <tr><td>18 Dec</td><td>Hairline: the Nothing cards carried to every component, lighter type</td></tr>
   </tbody>
 </table>
-<ul class="files"><li><a href="../06_Design/Style.md">The style guide</a></li></ul>
+<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The style guide: every component</a></li><li><a href="../06_Design/Style.md">The rules of the style</a></li></ul>
 
 <!-- 7 · Prototype -->
 <h2 id="prototype"><span class="n">7</span>Prototype</h2>
@@ -430,7 +339,7 @@ td:first-child { white-space: nowrap; }
 
 <h3 id="components">Components</h3>
 <p>The design system on one page: colours, type, space, shape and elevation, then buttons, fields, choices, badges and lines, cards, notices, navigation and a dialog, in the markup and classes of the prototype's own components.</p>
-<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The design system page</a></li><li><a href="../05_Prototype/components/README.md">The 73 components</a></li><li><a href="../05_Prototype/Accessibility_report.md">The accessibility report</a></li></ul>
+<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The style guide: every component</a></li><li><a href="../05_Prototype/components/README.md">The 73 components</a></li><li><a href="../05_Prototype/Accessibility_report.md">The accessibility report</a></li></ul>
 
 <!-- 8 · Test -->
 <h2 id="test"><span class="n">8</span>Test</h2>
@@ -464,12 +373,9 @@ td:first-child { white-space: nowrap; }
 </main>
 </div>
 <script>
-// Markdown files and folders open on GitHub, where they are rendered; the href stays relative to this page.
-const repo = "https://github.com/MPZZ80/TAG-TEST/";
-document.querySelectorAll('a[href^="../"]').forEach(function (a) {
-  const path = a.getAttribute("href").slice(3);
-  if (/\.md$/.test(path)) a.href = repo + "blob/main/" + path;
-  else if (/\.pdf$/.test(path)) a.href = repo + "blob/main/" + path;
+// Markdown files open in the book's own reader, doc.html; the href in the page stays the file's path.
+document.querySelectorAll('a[href^="../"][href$=".md"]').forEach(function (a) {
+  a.href = "doc.html?f=" + encodeURIComponent(a.getAttribute("href").slice(3));
 });
 // The contents mark the section in sight.
 const links = Array.from(document.querySelectorAll("nav.toc a"));

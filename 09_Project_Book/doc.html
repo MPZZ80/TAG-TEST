@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commute: project book</title>
+<!--
+  The reader of the project book: shows one Markdown file of the repository as a page, doc.html?f=<path from the root>,
+  e.g. doc.html?f=00_Intro/Brief/brief.md. The metadata block is left out; links to other Markdown files open here too,
+  a link to a folder opens its README.md. Needs a web server (GitHub Pages, or python3 -m http.server at the root), and
+  .nojekyll at the root, so that GitHub Pages serves the Markdown files as they are.
+-->
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="top"></div>
+<main class="doc" style="margin: 0 auto; max-width: 1100px">
+  <a class="back" href="index.html">← Back to the project book</a>
+  <article id="doc"><p class="small">Loading…</p></article>
+</main>
+<script>
+const root = new URL("../", location.href);
+const file = new URLSearchParams(location.search).get("f") || "";
+const here = new URL(file, root);
+
+function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function slug(t) { return t.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\w\- ]+/g, "").trim().replace(/ /g, "-"); }
+
+// A link of the file: Markdown and folders open in this reader, other files from the repository, the web as it is.
+function link(href) {
+  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  const u = new URL(href, here);
+  if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) return href;
+  let path = decodeURIComponent(u.pathname.slice(root.pathname.length));
+  if (path.endsWith("/") || path === "") path += "README.md";
+  return /\.md$/.test(path) ? "doc.html?f=" + encodeURIComponent(path) + u.hash : u.href;
+}
+
+function inline(t) {
+  const codes = [];
+  t = esc(t).replace(/`([^`]+)`/g, function (m, c) { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, function (m, a, h) { return '<img alt="' + a + '" src="' + link(h.replace(/&amp;/g, "&")) + '">'; })
+       .replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, function (m, a, h) { return '<a href="' + link(h.replace(/&amp;/g, "&")) + '">' + a + "</a>"; })
+       .replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, '<a href="$1">$1</a>')
+       .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+       .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+       .replace(/(^|[\s(])_([^_\s][^_]*)_(?=[\s).,;:]|$)/g, "$1<i>$2</i>");
+  return t.replace(/\u0000(\d+)\u0000/g, function (m, i) { return "<code>" + esc(codes[i]).replace(/&amp;(lt|gt|amp|quot);/g, "&$1;") + "</code>"; });
+}
+
+function cells(row) { return row.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(function (c) { return inline(c.trim().replace(/\\\|/g, "|")); }); }
+
+function render(md) {
+  md = md.replace(/\r/g, "").replace(/^---\n[\s\S]*?\n---\n/, ""); // the metadata block is for the agents, not for readers
+  const lines = md.split("\n"), out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) {
+      const code = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
+      out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); i++; continue;
+    }
+    let m = l.match(/^(#{1,6})\s+(.*)$/);
+    if (m) { const n = m[1].length, h = inline(m[2]); out.push("<h" + n + ' id="' + slug(h) + '">' + h + "</h" + n + ">"); i++; continue; }
+    if (/^\s*(---|\*\*\*)\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-+/.test(lines[i + 1])) {
+      let t = "<div class=\"scroll\"><table><thead><tr>" + cells(l).map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
+      i += 2;
+      while (i < lines.length && /^\s*\|/.test(lines[i])) t += "<tr>" + cells(lines[i++]).map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+      out.push(t + "</tbody></table></div>"); continue;
+    }
+    if (/^>/.test(l)) {
+      const q = [];
+      while (i < lines.length && /^>/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
+      out.push("<blockquote>" + render(q.join("\n")) + "</blockquote>"); continue;
+    }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(l)) {
+      // A list, nested by indent: each item keeps the lines indented under it.
+      const items = [], ordered = /^\s*\d+\./.test(l), base = l.match(/^\s*/)[0].length;
+      const item = /^\s*([-*+]|\d+\.)\s+/;
+      while (i < lines.length) {
+        const s = lines[i], ind = s.match(/^\s*/)[0].length;
+        if (s.trim() === "") {
+          const next = lines[i + 1] || "";
+          if (next.trim() !== "" && (next.match(/^\s*/)[0].length > base || item.test(next))) { i++; continue; }
+          break;
+        }
+        if (ind <= base && item.test(s)) items.push([s.replace(item, "")]);
+        else if (ind > base || !/^(#|>|\s*\|)/.test(s)) items[items.length - 1].push(ind > base ? s.slice(Math.min(ind, base + 2)) : s.trim());
+        else break;
+        i++;
+      }
+      out.push((ordered ? "<ol>" : "<ul>") + items.map(function (it) {
+        const first = inline(it[0]), rest = it.slice(1);
+        const nested = rest.some(function (r) { return /^\s*([-*+]|\d+\.)\s+/.test(r); });
+        return "<li>" + (nested ? first + render(rest.join("\n")) : inline(it.join(" "))) + "</li>";
+      }).join("") + (ordered ? "</ol>" : "</ul>")); continue;
+    }
+    if (l.trim() === "") { i++; continue; }
+    const para = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,6}\s|```|>|\s*\||\s*([-*+]|\d+\.)\s+)/.test(lines[i])) para.push(lines[i++]);
+    if (!para.length) para.push(lines[i++]);
+    out.push("<p>" + inline(para.join(" ")) + "</p>");
+  }
+  return out.join("\n");
+}
+
+const doc = document.getElementById("doc");
+if (!/^[\w\-./()]+\.md$/.test(file) || file.includes("..")) {
+  doc.innerHTML = "<p>No file to show.</p>";
+} else {
+  fetch(here).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (md) {
+    doc.innerHTML = render(md);
+    const h1 = doc.querySelector("h1");
+    if (h1) document.title = h1.textContent + " · Commute project book";
+    const p = document.createElement("p");
+    p.className = "small"; p.textContent = file;
+    doc.prepend(p);
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }).catch(function () { doc.innerHTML = "<p>This file could not be opened: " + esc(file) + ".</p>"; });
+}
+</script>
+</body>
+</html>

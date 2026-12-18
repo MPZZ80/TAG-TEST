@@ -1,0 +1,121 @@
+/* The style of the project book (index.html and doc.html): the Hairline look of 06_Design/02_Style_Comparison/hairline.css
+   (Marco, 2026-12-18): Hanken Grotesk Light 300 with Semibold 600 titles, hairline edges, faint shadows, round corners,
+   no heavy black lines, links without underline. The colours of the means stay as in the prototype. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&display=swap");
+:root {
+  --font: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: #1c1c1e; --muted: #5f5f64; --hair: #e4e4e4; --soft-bg: #f5f5f6; --ink: #000;
+  --train: #e4002b; --ok: #0b7f3f; --warn: #f2a900;
+  --shadow: 0 1px 0 #fff inset, 0 6px 18px rgba(0, 0, 0, .05);
+  --raise: inset 0 1px 0 #fff, -1px -1px 2px #fff, 1px 1px 2px rgba(0, 0, 0, .12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; font-family: var(--font); font-weight: 300; color: var(--text); background: #fff; font-size: 17px; line-height: 1.55; }
+b, strong, th { font-weight: 600; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair); }
+a:hover { color: var(--train); border-color: currentColor; }
+:focus-visible { outline: 3px solid var(--train); outline-offset: 2px; }
+.top { height: 1px; background: var(--hair); }
+
+/* Layout: the contents on the left, the book on the right */
+.wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 32px 20px 32px 28px; border-right: 1px solid var(--hair); font-size: 15px; }
+nav.toc b { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc > ol > li { margin: 0 0 10px; }
+nav.toc a { border: 0; }
+nav.toc > ol > li > a { font-weight: 600; }
+nav.toc ol ol { margin: 4px 0 0 0; padding-left: 12px; border-left: 1px solid var(--hair); }
+nav.toc ol ol a { color: var(--muted); display: block; padding: 2px 0; }
+nav.toc a.on { color: var(--train); }
+main { padding: 40px 56px 96px; max-width: 900px; }
+
+/* Type */
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: 64px; font-weight: 600; line-height: 1; margin: 0 0 16px; letter-spacing: -.01em; }
+h2 { font-size: 36px; font-weight: 600; line-height: 1.1; margin: 88px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+h2 .n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 20px; margin-right: 14px; vertical-align: 4px; }
+h3 { font-size: 23px; font-weight: 600; margin: 44px 0 10px; }
+p, ul, ol { margin: 0 0 14px; }
+.lead { font-size: 22px; line-height: 1.4; }
+.small { font-size: 15px; color: var(--muted); }
+blockquote { margin: 18px 0; padding: 12px 18px; border: 1px solid var(--hair); border-left: 4px solid var(--hair); border-radius: 16px; }
+blockquote span { display: block; font-size: 15px; color: var(--muted); }
+
+/* Figures, tables, links to the files */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 20px 0 24px; }
+.stats div { border: 1px solid var(--hair); border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow); }
+.stats b { display: block; font-size: 32px; line-height: 1; }
+.stats span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; padding: 0; list-style: none; }
+.files a { display: inline-block; padding: 6px 14px; border: 1px solid var(--hair); border-radius: 4px; background: #fff; box-shadow: var(--raise); font-size: 14px; }
+.files a:hover { border-color: var(--ink); color: var(--ink); }
+.next { display: block; margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--hair); border-radius: 20px; box-shadow: var(--shadow); font-weight: 600; }
+.next::after { content: " →"; }
+
+/* The chain of the process, as the legs of the prototype: stations on a line, going down */
+.stations { list-style: none; margin: 24px 0 16px; padding: 0; }
+.stations li { position: relative; padding: 0 0 22px 44px; }
+.stations li::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: -8px; width: 4px; background: var(--train); }
+.stations li:nth-child(even)::before { background: var(--ink); }
+.stations li:last-child::before { display: none; }
+.stations li::after { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid var(--train); }
+.stations li:nth-child(even)::after { border-color: var(--ink); }
+.stations a { font-weight: 600; font-size: 19px; border: 0; }
+.stations span { display: block; font-size: 15px; color: var(--muted); }
+
+/* The trip as a line */
+.line { display: flex; margin: 18px 0 6px; font-size: 15px; font-weight: 600; color: #fff; border-radius: 20px; overflow: hidden; }
+.line div { padding: 10px 12px; white-space: nowrap; overflow: hidden; }
+.line .car { background: #1c1c1e; flex: 15; } .line .wait { background: #e2e2e2; color: var(--text); font-weight: 300; flex: 10; }
+.line .train { background: var(--train); flex: 73; } .line .metro { background: var(--ok); flex: 13; }
+.line .walk { flex: 8; background: repeating-linear-gradient(90deg, #1c1c1e 0 6px, transparent 6px 12px) center / 100% 4px no-repeat; }
+
+/* Cards in columns, as a pin board: moodboards and comparisons */
+.board { columns: 3 220px; column-gap: 16px; margin: 16px 0 8px; }
+.board figure { break-inside: avoid; margin: 0 0 16px; border: 1px solid var(--hair); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+.board img { display: block; width: 100%; height: auto; background: var(--soft-bg); }
+.board figcaption { padding: 10px 14px 14px; font-size: 14px; line-height: 1.4; }
+.board figcaption b { display: block; font-size: 15px; }
+.board figcaption q { color: var(--muted); }
+.board.grid { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.board.grid figure { margin: 0; }
+.board.grid img { height: 170px; object-fit: cover; object-position: top left; }
+.board .out img { filter: grayscale(1); opacity: .75; }
+.board a { border: 0; display: block; }
+.board a:hover figcaption b { color: var(--train); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: #fff; margin-bottom: 4px; }
+.pill.no { background: var(--soft-bg); color: var(--text); border: 1px solid var(--hair); }
+
+/* The prototype in a phone */
+.demo { display: flex; gap: 32px; align-items: flex-start; margin: 16px 0; }
+.demo .phone { flex: none; width: 220px; height: 468px; border: 1px solid var(--hair); border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); }
+.demo video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.verdict { font-weight: 600; }
+.verdict.pass { color: var(--ok); } .verdict.fail { color: var(--train); }
+
+/* A file of the project, shown by doc.html */
+.doc h1 { font-size: 44px; }
+.doc h2 { font-size: 28px; margin: 48px 0 14px; }
+.doc h3 { font-size: 21px; margin: 32px 0 8px; }
+.doc h4 { font-size: 17px; margin: 24px 0 6px; }
+.doc .scroll { overflow-x: auto; }
+.doc code { font: 14px/1.4 ui-monospace, Menlo, monospace; background: var(--soft-bg); padding: 1px 5px; border-radius: 4px; }
+.doc pre { background: var(--soft-bg); padding: 14px 16px; border-radius: 16px; overflow-x: auto; }
+.doc pre code { padding: 0; background: none; }
+.doc hr { border: 0; border-top: 1px solid var(--hair); margin: 32px 0; }
+.doc img { max-width: 100%; }
+.back { display: inline-block; margin-bottom: 24px; border: 0; font-size: 15px; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--hair); }
+  main { padding: 28px 20px 72px; }
+  h1 { font-size: 44px; }
+  .demo { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

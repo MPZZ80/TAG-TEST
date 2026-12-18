@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:26
+
+- **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `09_Project_Book/doc.html` and `09_Project_Book/book.css` (created), `08_Pitch/index.html`, `08_Pitch/README.md`, `.nojekyll` (created), `AGENTS.md`
+- **Change:** The project book no longer sends to GitHub: the Markdown files open in a reader of its own, `doc.html`, which shows the file without its metadata block and keeps its links inside the book; `.nojekyll` at the root, so that GitHub Pages serves the Markdown files as they are. The link to the metadata schema is gone. "How the project ran" is a vertical line of stations, as the legs of the prototype. The design comparisons are listed as cards that open each comparison, and "The style guide" opens the page with every component (`design-system.html`). Book and deck take the Hairline look. The deck has controls at the bottom right, previous, the page, next and full screen, each with its label on hover, in place of the page number; the phones of the solutions are centred on the slide.
+- **Why:** "Non andiamo su GitHub, fai delle pagine [...] con il contenuto dei file MD"; "non mettiamola il metadata schema"; "farla in verticale, come [...] le leg del prototipo"; "mettili la lista dei comparison e poi li fai cliccare"; "quando clicco sulla style guide voglio vedere i componenti"; "assegna lo stile airline al project book e anche al pitch"; "metti un navigatore che mi permette di andare indietro e andare avanti [...] l'icona [...] del quadratino [...] un'etichettina con scritto full screen"; "le immagini del prototipo [...] non sono centrate nella pagina".
+
 ## 2026-12-18 21:21
 
 - **Files:** `05_Prototype/css/style.css`, `05_Prototype/Accessibility_report.md`

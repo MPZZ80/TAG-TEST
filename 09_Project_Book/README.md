@@ -4,7 +4,9 @@ The whole project on one page, as a wiki: what was done in each folder, how, the
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The project book, plain HTML, CSS and JavaScript in the style of the deck: a contents column on the left and one section per folder, 1 Intro, 2 Research, 3 Analysis, 4 Ideation, 5 Specifications, 6 Design, 7 Prototype, 8 Test. Markdown files and PDFs open on GitHub, where they are rendered; pages and images open from the repository |
+| `index.html` | The project book, plain HTML, CSS and JavaScript in the Hairline look: a contents column on the left and one section per folder, 1 Intro, 2 Research, 3 Analysis, 4 Ideation, 5 Specifications, 6 Design, 7 Prototype, 8 Test. Markdown files open in `doc.html`; the design comparisons and the style guide (`design-system.html`) open as pages; nothing opens on GitHub |
+| `doc.html` | The reader: shows one Markdown file of the repository as a page in the style of the book, `doc.html?f=<path from the root>`, without its metadata block. The links of the book to Markdown files open here, and so do the links inside a file; a link to a folder opens its `README.md`. Needs `.nojekyll` at the root, so that GitHub Pages serves the Markdown files as they are |
+| `book.css` | The style of `index.html` and `doc.html`: the Hairline look of `../06_Design/02_Style_Comparison/hairline.css` (Hanken Grotesk Light and Semibold, from Google Fonts, so it needs the network) |
 | `media/nycta-*.jpg` | Six pages of the NYCTA Graphics Standards Manual (`../06_Design/01_Moodboard/NYCTransit/NYCTAGSM.pdf`), rendered small for the Design section: cover, alphabet, line discs, arrow, signs, station sign |
 
 - The numbers are taken from the indexes of each folder on 2026-12-18. When a folder changes substantially, update its section.
