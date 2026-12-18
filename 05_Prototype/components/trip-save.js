@@ -39,7 +39,8 @@
       // A trip saved goes back to where it was opened from: the map ("Back", from Next trip) or the saved trips (Marco, 2026-12-14).
       const map = saved && P.params.get("from") === "map";
       const fromTrips = saved && P.params.get("from") === "trips"; // from the page Trips, in the test (Marco, 2026-12-16)
-      const back = top.appendChild(active ? P.link("today.html", TD.back_trip, { live: saved.way, dest: saved.to }) : map ? P.link("today.html", P.T.setup.back) : fromTrips ? P.link("trips.html", P.fill(P.T.setup.back_to, { name: P.T.trips.title })) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
+      const fromAlerts = saved && P.params.get("from") === "alerts"; // from a notification of Alerts (Marco, 2026-12-18)
+      const back = top.appendChild(fromAlerts ? P.link("alerts.html", P.T.alerts.back_alerts) : active ? P.link("today.html", TD.back_trip, { live: saved.way, dest: saved.to }) : map ? P.link("today.html", P.T.setup.back) : fromTrips ? P.link("trips.html", P.fill(P.T.setup.back_to, { name: P.T.trips.title })) : saved ? P.link("profile.html", P.fill(P.T.setup.back_to, { name: TD.saved_trips }), { show: "trips" }) : P.link("way.html", TD.back_trip, { way: id, dest: to }));
       back.classList.add("back");
       back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
       const me = top.appendChild(P.link("profile.html", ""));

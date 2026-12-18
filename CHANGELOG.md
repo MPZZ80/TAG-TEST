@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 18:24
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/announced-list.js`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/*.html` (pages with the tab bar: `data/ways.js`, `data/runs.js`), `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** A leg late or cancelled in the scenario is also a notification on Alerts, first; every card, opened, shows "Trips affected" as small cards that open the trip (on the leg for a disruption) with "Back to Alerts"; a strike touches every saved trip, works the trips on that line. The badge on the bell is a round red badge with a white border and the number, over the top right of the bell, in the test prototype too (the dot removed).
+- **Why:** Marco: "quando abbiamo una notifica del disruption … si aggiunge anche la notifica che dice la stessa cosa e … fa ritornare sul flusso, sulla leg … se c'è un national strike saranno tutte quante influenzate, e quindi magari posso scegliere fra quali trip. Ci sono delle micro card"; on the badge: "non va bene così", with a reference image.
+- **Do not:** go back to the small red dot on the bell.
+
 ## 2026-12-18 18:20
 
 - **Files:** `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/js/common.js`, `05_Prototype/js/alerts.js`, `05_Prototype/components/announced-list.js`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/account-entry.js`, `05_Prototype/css/style.css`, `05_Prototype/html/*.html` (pages with the tab bar and `welcome.html`: `data/alerts.js`), `05_Prototype/html/alerts.html`, `05_Prototype/test_prototype/alerts.html`, `05_Prototype/components/alert-log.js` (moved to `05_Prototype/archive/components/`), `05_Prototype/archive/README.md`, `05_Prototype/components/README.md`, `05_Prototype/data/README.md`, `05_Prototype/html/README.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`

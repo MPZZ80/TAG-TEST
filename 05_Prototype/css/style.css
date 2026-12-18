@@ -1157,7 +1157,6 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 .update-check .meta { margin: var(--space-1) 0 0; text-align: center; }
 /* The test: a red dot on the bell of Notifications, a notification unread (Marco, 2026-12-14). */
 .tab-bar a { position: relative; }
-.tab-dot { position: absolute; top: calc(50% - 1.35rem); left: calc(50% + 0.35rem); width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #d93025; border: 2px solid #ffffff; }
 .notice-card { display: block; margin: 0 0 var(--space-2); padding: var(--space-3); color: var(--colour-text); text-decoration: none; }
 .notice-card:hover { text-decoration: none; }
 .notice-card .leg-alert { margin: var(--space-1) 0; }
@@ -1172,7 +1171,7 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 /* "Switch to this for <day>" pinned at the bottom of the drawer, the legs scrolling under it (Marco, 2026-12-14). */
 .drawer-ctas.drawer-pinned { position: sticky; z-index: 2; bottom: calc(-1 * var(--space-3)); margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-3); background: #ffffff; border-top: 1px solid #d0d0d0; }
 /* Alerts: the number of news not read on the bell (Marco, 2026-12-18). */
-.tab-count { position: absolute; top: calc(50% - 1.5rem); left: calc(50% + 0.25rem); min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem; border-radius: 999px; background: #d93025; color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; box-sizing: content-box; }
+.tab-count { position: absolute; top: calc(50% - 1.6rem); left: calc(50% + 0.05rem); min-width: 1.25rem; height: 1.25rem; padding: 0 0.2rem; box-sizing: border-box; border-radius: 999px; background: #e53935; color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; } /* round, over the top right of the bell, as Marco's reference (2026-12-18) */
 /* Alerts: one card per news; the date regular, the title heavier, a dot while not read, when it was sent in small capitals. */
 .news-card details { margin: 0; }
 .news-card summary { list-style: none; display: flex; align-items: flex-start; gap: var(--space-2); padding: 0; color: var(--colour-text); font-weight: 400; }
@@ -1182,3 +1181,10 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 .news-dot { flex: none; width: 0.625rem; height: 0.625rem; margin-top: 0.4rem; border-radius: 50%; background: #d93025; }
 .news-card details p { margin: var(--space-2) 0 0; }
 .news-sent { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
+/* Alerts: the trips a news touches, a small card each (Marco, 2026-12-18). */
+.news-affected { margin: var(--space-3) 0 var(--space-1); font-size: var(--size-small); }
+.news-trips { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.news-trip { display: flex; flex-direction: column; min-height: var(--target); justify-content: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--colour-line); border-radius: 0.5rem; color: var(--colour-text); text-decoration: none; }
+.news-trip-name { font-weight: 600; }
+.news-trip .meta { margin: 0; }
+.news-trip, .news-trip:hover, .news-trip span { text-decoration: none; }

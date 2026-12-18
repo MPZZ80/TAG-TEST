@@ -3,7 +3,8 @@
  * What it holds: the alert settings of the usual trip (SPEC-03): kinds of event and moments of a travel day,
  *   the alerts sent in each scenario, and the works and strikes announced for coming travel days.
  * Used by: alerts.html (the news, each card read or not), welcome.html?edit=notify (the settings, from Profile), the badge on Alerts of <tab-bar>
- * Fields: kinds[{id, label, on}], moments[{id, label, from, to}], announced[{id, date, title, text, sent}]
+ * Fields: kinds[{id, label, on}], moments[{id, label, from, to}], announced[{id, date, title, text, sent, affects}]
+ *   affects: "all" (every saved trip) or the id of a line of the routes of ways.js (the trips whose way runs on it)
  * Source: mock
  * Updated: 2026-12-18
  */
@@ -20,10 +21,11 @@ DATA.alerts = {
     { id: "wake", label: "When I wake up", from: "06:30", to: "06:45" },
     { id: "way", label: "On the way to the station", from: "07:25", to: "07:45" }
   ],
+  // The disruptions of the scenario (a leg late or cancelled) are added before these by Proto.alertItems.
   // The news on Alerts: the date, a title in bold, the details when the card is opened, when it was sent (Marco, 2026-12-18).
   // Told as soon as announced: how early and how often is OQ-08.
   announced: [
-    { id: "strike-25-nov", date: "Wednesday 25 Nov", title: "National rail strike", text: "From 09:00 to 17:00. Guaranteed trains run until 08:59 and from 18:00 to 21:00: your 7:45 runs. Trains not guaranteed may be cancelled.", sent: "13 Nov, 18:02" },
-    { id: "works-brescia-verona", date: "From Monday 30 Nov", title: "Works between Brescia and Verona", text: "Trains up to 10 minutes slower in both directions, until the works end. Your 7:45 keeps its departure time.", sent: "16 Nov, 09:15" }
+    { id: "strike-25-nov", date: "Wednesday 25 Nov", title: "National rail strike", text: "From 09:00 to 17:00. Guaranteed trains run until 08:59 and from 18:00 to 21:00: your 7:45 runs. Trains not guaranteed may be cancelled.", sent: "13 Nov, 18:02", affects: "all" },
+    { id: "works-brescia-verona", date: "From Monday 30 Nov", title: "Works between Brescia and Verona", text: "Trains up to 10 minutes slower in both directions, until the works end. Your 7:45 keeps its departure time.", sent: "16 Nov, 09:15", affects: "rail_vr_mi" }
   ]
 };

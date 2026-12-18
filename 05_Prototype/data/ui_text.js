@@ -539,7 +539,13 @@ DATA.ui_text = {
     told: "When you are told: {told}",
     not_travel_day: "{weekday} is not a travel day: nothing is sent.",
     sent_at: "Sent {sent}",
+    sent_today: "today, {time}",
     unread: "{n} not read",
+    leg_late_text: "On {trip}. The rest of the trip may not hold: open it to see what still works.",
+    leg_cancelled_text: "On {trip}. This part of the trip can't be made: open it to find another way.",
+    affected: "Trips affected",
+    none_affected: "None of your saved trips is affected.",
+    back_alerts: "Back to Alerts",
     no_channel: "No channel is set: alerts stay inside the product.",
     not_kept: "In this prototype what you change is not kept: the settings come from the mock data."
   },

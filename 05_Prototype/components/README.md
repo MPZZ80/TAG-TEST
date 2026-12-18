@@ -39,7 +39,7 @@ The web components of the prototype, one file per component, named after its tag
 | `trip-card.js` | `<trip-card>`: one trip door to door, its legs as a `<way-chain>`, leading to its runs | SPEC-01 | SPEC-02, SPEC-17 |
 | `alert-settings.js` | `<alert-settings>`: the kinds of event and the moments of a travel day, each with a switch, on Profile, Notifications (`welcome.html?edit=notify`) | SPEC-03 | SPEC-03 |
 | `connection-state.js` | `<connection-state>`: the change ahead, its state, the margin against the commuter's own rule, the next connection that holds | SPEC-07 | SPEC-07 |
-| `announced-list.js` | `<announced-list>`: the news of Alerts, one card each: date, title in bold, a dot while not read, the details when opened, when it was sent in small capitals | SPEC-03 | SPEC-03 |
+| `announced-list.js` | `<announced-list>`: the notifications of Alerts (a leg late or cancelled in the scenario, then the news), one card each: date, title in bold, a dot while not read, the details and the trips affected when opened, when it was sent in small capitals | SPEC-03 | SPEC-03 |
 | `share-updates.js` | `<share-updates>`: "Share updates" with the share icon: the trip's link handed to the phone's share sheet, or a sheet of the prototype's own that sends nothing | SPEC-06 | SPEC-06, on Today (SPEC-04) and every leg of Run (SPEC-02, SPEC-05) |
 | `first-trip-cta.js` | `<first-trip-cta>`: "No trip saved yet" and "Search a destination", leading to the search of Plan (no set-up) | SPEC-01 | SPEC-01, SPEC-02, SPEC-03, SPEC-17 |
 | `trip-repeat.js` | `<trip-repeat>`: how often a trip is made: once, on set weekdays, some days a week, some days a month | SPEC-01 | SPEC-01, SPEC-17, SPEC-11 |

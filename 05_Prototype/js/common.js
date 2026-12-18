@@ -542,10 +542,30 @@
     try { localStorage.setItem(READ_KEY, JSON.stringify(r.concat([id]))); } catch (e) {}
     document.dispatchEvent(new Event("alerts-read"));
   }
+  // The notifications of Alerts (Marco, 2026-12-18), each leading to the trips it touches ({t, on, leg}): first a leg
+  // late or cancelled on the next day of a saved trip, from the scenario, the same the trip shows, at the hour of the
+  // mock clock; then the news announced, which touch every trip ("all") or those whose way runs on a line.
+  function alertItems() {
+    if (!scenario.setup || !window.DATA.alerts || !window.DATA.ways) return [];
+    const A = T.alerts, trips = savedTrips(), items = [];
+    const wayOf = function (t, iso) { const id = iso ? tripWay(t, iso) : t.way; return DATA.ways.search.ways.find(function (w) { return w.id === id; }); };
+    trips.forEach(function (t) {
+      const d = nextDay(t.repeat, t.done), iso = d && d.toISOString().slice(0, 10), w = d && wayOf(t, iso);
+      (w ? w.legs : []).forEach(function (l, i, legs) {
+        const p = legProblem(l, i, legs);
+        if (p) items.push({ id: ["leg", scenarioKey, t.id, iso, i].join("-"), date: dayName(d), title: p.text, text: fill(p.state === "late" ? A.leg_late_text : A.leg_cancelled_text, { trip: t.name }),
+          sent: fill(A.sent_today, { time: scenario.now }), trips: [{ t: t, on: iso, leg: i }] });
+      });
+    });
+    DATA.alerts.announced.forEach(function (n) {
+      const hit = trips.filter(function (t) { const w = wayOf(t); return n.affects === "all" || (w && w.route.some(function (r) { return r.line === n.affects; })); });
+      items.push(Object.assign({}, n, { sent: n.sent, trips: hit.map(function (t) { return { t: t }; }) }));
+    });
+    return items;
+  }
   function alertsUnread() {
-    if (!scenario.setup || !window.DATA.alerts) return 0;
     const r = alertsRead();
-    return DATA.alerts.announced.filter(function (a) { return r.indexOf(a.id) === -1; }).length;
+    return alertItems().filter(function (a) { return r.indexOf(a.id) === -1; }).length;
   }
   if (fresh) { try { localStorage.removeItem(READ_KEY); } catch (e) {} }
   if (fresh) { try { localStorage.removeItem(BOOKED_KEY); sessionStorage.removeItem(WHEN_KEY); localStorage.removeItem(HERE_KEY); sessionStorage.removeItem(START_KEY); } catch (e) {} }
@@ -833,5 +853,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertsUnread: alertsUnread };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
 })();
