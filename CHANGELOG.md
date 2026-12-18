@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:43
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** In Hairline the buttons and the badges have 4px corners (were 8px and pills); the buttons are raised out of the card with a neumorphic edge (light top left, dark bottom right, tight to the button, a faint gradient), in place of the drop shadow; Leave now gets the hairline edge of the others. Screenshots retaken at device scale 2.
+- **Why:** Marco: "Anzi fallo a 4 px e adatta anche i badge, aggiungiamo una leggera ombra neumorfica anche ai bottoni come se emergessero dalla card, non l'ombra che farebbe il bottone se fosse sospeso di pochi pixel sopra alla card".
+- **Do not:** give the Hairline buttons a drop shadow, as if floating above the card.
+
 ## 2026-12-18 17:38
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
