@@ -1,0 +1,46 @@
+/* Hairline: the look built on 2026-12-18 from the Nothing image of 06_Design/01_Moodboard/New/ (Marco).
+   An override on top of 05_Prototype/css/style.css: hairline edges (#e4e4e4), thin soft shadows, round corners, no heavy
+   black lines; buttons raised out of the card. Font, icons and colours stay as in style.css. Not used by the prototype:
+   loaded by nothing-components.html (third column) and design-system.html. */
+
+/* Cards and the page title */
+.card { border: 1px solid #e4e4e4; border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }
+.page-title { border-bottom: 0; }
+
+/* Every other component */
+:root { --hair: #e4e4e4; --soft: 0 2px 8px rgba(0, 0, 0, 0.06); --soft-up: 0 -6px 18px rgba(0, 0, 0, 0.05); }
+/* The bars: a hairline in place of the black line */
+app-bar { border-bottom: 1px solid var(--hair); }
+tab-bar { border-top: 1px solid var(--hair); box-shadow: var(--soft-up); }
+/* Buttons: 4px corners (Marco, 2026-12-18), raised out of the card as in neumorphism: a light edge at the top left, a
+   dark one at the bottom right, tight to the button, the face flat; no drop shadow of a button
+   floating above the card. The main one keeps its black fill. */
+:root { --raise: inset 0 1px 0 #ffffff, -1px -1px 2px #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.12);
+        --raise-dark: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.18);
+        --raise-face: #ffffff; /* flat white, no gradient (Marco, 2026-12-18) */ }
+button { border: 1px solid var(--hair); border-radius: 4px; background: var(--raise-face); box-shadow: var(--raise); }
+button.button-tertiary, .way-tab, .drawer-handle, .repeat-item { border-color: transparent; background: none; box-shadow: none; }
+.button { border: 1px solid #000000; border-radius: 4px; box-shadow: var(--raise-dark); }
+.button.button-secondary, .button.button-danger { border-color: var(--hair); background: var(--raise-face); box-shadow: var(--raise); }
+/* Fields: white, a hairline, a faint inner shadow */
+select, input:not([type="checkbox"]):not([type="radio"]), .pin-cell, .ends-to-button, .repeat-button {
+  border: 1px solid var(--hair); border-radius: 999px; background: #ffffff; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); }
+/* Pills and chips */
+.chip, .next-trip, .drawer-back, .dest-cta, .map-recenter, .drawer-action, .mode-filter {
+  border: 1px solid var(--hair); border-radius: 4px; background: var(--raise-face); box-shadow: var(--raise); }
+.chip:has(input:checked), .steps button[aria-current], .repeat-day[aria-pressed="true"] { background: #000000; box-shadow: var(--raise-dark); }
+.when-button { border: 1px solid var(--hair); border-radius: 4px; padding: 0 var(--space-2); }
+.door-entry { border: 1px solid var(--hair); border-radius: 999px; box-shadow: var(--soft); } /* a field, not a button */
+.badge { border-radius: 4px; }
+/* Plan (Today and Way detail, main.home): fields and buttons at 20px (Marco, 2026-12-18), over the map and in the drawer */
+main.home :is(input:not([type="checkbox"]):not([type="radio"]), select, .ends-to-button, button:not(.button-tertiary):not(.drawer-handle),
+  .button, .next-trip, .drawer-back, .dest-cta, .drawer-action, .when-button, .map-recenter) { border-radius: 20px; }
+/* Panels: as the cards */
+.notice { border: 1px solid var(--hair); border-left: 4px solid var(--colour-warn-fill); border-radius: 16px; padding: 12px 16px; box-shadow: var(--soft); }
+.message, .lock-card, .live-card, .repeat-menu, .place-box, account-entry .payment-card, account-entry .payment-paypal {
+  border: 1px solid var(--hair); border-radius: 24px; box-shadow: 0 1px 0 #ffffff inset, 0 6px 18px rgba(0, 0, 0, 0.05); }
+/* Cards concentric with the buttons in them (Marco, 2026-12-18): the radius of the button (4px) plus the padding of
+   the card (16px), so that the corner of the card keeps the same distance from the corner of the button all round. */
+.card, .message, .lock-card, .live-card { border-radius: 20px; }
+.modal { border: 1px solid var(--hair); border-radius: 24px; }
+way-drawer { border-top: 1px solid var(--hair); border-radius: 24px 24px 0 0; box-shadow: var(--soft-up); }

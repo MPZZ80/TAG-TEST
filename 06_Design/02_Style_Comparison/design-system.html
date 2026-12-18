@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- Hairline design system: every component of the prototype on one page, in the Hairline look.
+     Loads the prototype's style.css and hairline.css, and uses the same markup and classes as the components of
+     05_Prototype/components/, written out by hand (static: nothing here works). The tokens are read live from the CSS.
+     Icons: Pictogrammers Material Design Icons from 05_Prototype/assets/icons/mdi/, inlined by the script at the end.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/design-system.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hairline design system</title>
+<link rel="stylesheet" href="../../05_Prototype/css/style.css">
+<link rel="stylesheet" href="hairline.css">
+<style>
+  /* The page itself, not the design system */
+  body.ds { display: block; min-height: 0; margin: 0; background: #f0f0f2; }
+  .ds-head { padding: 32px 40px 8px; max-width: 76rem; margin: 0 auto; }
+  .ds-head h1 { margin: 0 0 4px; font-size: 2rem; }
+  .ds-head p { margin: 0; color: var(--colour-muted); max-width: 48rem; }
+  .ds-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: var(--size-small); }
+  .ds-main { max-width: 76rem; margin: 0 auto; padding: 8px 40px 64px; }
+  .ds-section { margin: 32px 0 0; }
+  .ds-section > h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--colour-text); }
+  .ds-section > p.ds-note { margin: 0 0 16px; color: var(--colour-muted); font-size: var(--size-small); max-width: 52rem; }
+  .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; align-items: start; }
+  .ds-panel { background: #ffffff; border-radius: 12px; padding: 24px; }
+  .ds-panel > h3 { margin: 0 0 16px; font-size: var(--size-caption); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--colour-muted); }
+  .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 16px; }
+  .ds-row:last-child { margin-bottom: 0; }
+  .ds-label { display: block; margin-top: 6px; font: 400 12px/1.3 ui-monospace, Menlo, monospace; color: var(--colour-muted); }
+  .ds-phone { max-width: 390px; }
+  /* Swatches and tokens */
+  .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .ds-swatch { border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; background: #fff; }
+  .ds-swatch i { display: block; height: 56px; }
+  .ds-swatch span { display: block; padding: 8px 10px; font: 400 12px/1.4 ui-monospace, Menlo, monospace; }
+  .ds-type p { margin: 0 0 12px; }
+  .ds-space { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+  .ds-space i { display: block; height: 16px; background: #1c1c1e; }
+  .ds-box { width: 96px; height: 64px; background: #fff; border: 1px solid var(--hair); }
+  /* Elements that sit over the map in the prototype, shown in place here */
+  .ds-static, .ds-static * { position: static !important; }
+  .ds-map { background: #f2f1ed; border-radius: 12px; padding: 16px; }
+  main.home.ds-plan { min-height: 0; overflow: visible; position: static; }
+  .ds-static .drawer-back svg, .ds-static .dest-cta svg, .ds-static .map-recenter svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+  dialog.modal.ds-dialog { position: static; display: block; margin: 0; max-width: 100%; }
+</style>
+</head>
+<body class="ds">
+<header class="ds-head">
+  <h1>Hairline design system</h1>
+  <p>Every component of the prototype in the Hairline look: hairline edges, thin soft shadows, buttons raised out of the card, round corners. Made on 2026-12-18 for Marco to review; the prototype itself still uses the NYCTA look. Tokens are read from the CSS of the prototype and of <code>hairline.css</code>.</p>
+  <nav class="ds-nav" aria-label="Sections">
+    <a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#shape">Shape and elevation</a>
+    <a href="#buttons">Buttons</a><a href="#fields">Fields</a><a href="#choices">Choices</a><a href="#badges">Badges and lines</a>
+    <a href="#cards">Cards</a><a href="#feedback">Notices</a><a href="#navigation">Navigation</a><a href="#plan">Plan</a><a href="#dialog">Dialog</a>
+  </nav>
+</header>
+
+<div class="ds-main">
+
+<!-- ============ Foundations ============ -->
+<section class="ds-section" id="colour">
+  <h2>Colour</h2>
+  <p class="ds-note">From the <code>:root</code> of style.css, unchanged by Hairline. The colours of the means follow the NYCTA manual.</p>
+  <div class="ds-panel"><h3>Interface</h3><div class="ds-swatches" data-swatches="text muted page surface field field-border line accent ok warn warn-fill bad message"></div></div>
+  <div class="ds-panel" style="margin-top:24px"><h3>Means of transport</h3><div class="ds-swatches" data-swatches="train coach underground car tram scooter bike walk"></div></div>
+  <div class="ds-panel" style="margin-top:24px"><h3>Hairline</h3><div class="ds-swatches" data-swatches="hair"></div></div>
+</section>
+
+<section class="ds-section" id="type">
+  <h2>Type</h2>
+  <p class="ds-note">Schibsted Grotesk, as in the prototype. Sizes from the tokens; weights as the prototype uses them.</p>
+  <div class="ds-panel ds-type">
+    <p style="font-size:var(--size-display);font-weight:600">Display 30 / 600 <span class="ds-label">--size-display</span></p>
+    <p style="font-size:1.75rem;font-weight:500">Page title 28 / 500 <span class="ds-label">.page-title</span></p>
+    <p style="font-size:var(--size-title);font-weight:600">Title 24 / 600 <span class="ds-label">--size-title</span></p>
+    <p style="font-size:var(--size-card-title);font-weight:600">Card title 21 / 600 <span class="ds-label">--size-card-title</span></p>
+    <p style="font-size:var(--size-text)">Body 17 / 400: the trip door to door, with the real state of every run. <span class="ds-label">--size-text</span></p>
+    <p style="font-size:var(--size-small);color:var(--colour-muted)">Small 15 / 400, muted <span class="ds-label">--size-small</span></p>
+    <p style="font-size:var(--size-caption);font-weight:500;text-transform:uppercase;letter-spacing:0.04em;color:var(--colour-muted)">Section label 14 / 500 <span class="ds-label">h2</span></p>
+    <p style="font-size:var(--size-caption)">Caption 14 / 400, the smallest size <span class="ds-label">--size-caption</span></p>
+  </div>
+</section>
+
+<section class="ds-section" id="space">
+  <h2>Space</h2>
+  <p class="ds-note">The steps of the grid. Parts of one component sit closer than two components: a label 2px from its field, 16px between fields.</p>
+  <div class="ds-panel" data-spaces="1 2 3 4 5"></div>
+</section>
+
+<section class="ds-section" id="shape">
+  <h2>Shape and elevation</h2>
+  <p class="ds-note">Corners concentric: a card's radius is the button's (4px) plus its padding (16px). In Plan, over the map, fields and buttons are 20px.</p>
+  <div class="ds-grid">
+    <div class="ds-panel"><h3>Radius</h3>
+      <div class="ds-row">
+        <div><div class="ds-box" style="border-radius:4px"></div><span class="ds-label">4 · buttons, badges</span></div>
+        <div><div class="ds-box" style="border-radius:16px"></div><span class="ds-label">16 · notices</span></div>
+      </div>
+      <div class="ds-row">
+        <div><div class="ds-box" style="border-radius:20px"></div><span class="ds-label">20 · cards, Plan</span></div>
+        <div><div class="ds-box" style="border-radius:24px"></div><span class="ds-label">24 · dialogs, drawer</span></div>
+        <div><div class="ds-box" style="border-radius:999px;height:44px"></div><span class="ds-label">pill · fields</span></div>
+      </div>
+    </div>
+    <div class="ds-panel"><h3>Elevation</h3>
+      <div class="ds-row">
+        <div><div class="ds-box" style="border-radius:20px;box-shadow:0 1px 0 #fff inset, 0 6px 18px rgba(0,0,0,.05)"></div><span class="ds-label">card</span></div>
+        <div><div class="ds-box" style="border-radius:16px;box-shadow:var(--soft)"></div><span class="ds-label">--soft</span></div>
+      </div>
+      <div class="ds-row">
+        <div><div class="ds-box" style="border-radius:4px;box-shadow:var(--raise)"></div><span class="ds-label">--raise</span></div>
+        <div><div class="ds-box" style="border-radius:4px;background:#000;border-color:#000;box-shadow:var(--raise-dark)"></div><span class="ds-label">--raise-dark</span></div>
+        <div><div class="ds-box" style="border-radius:999px;height:44px;box-shadow:inset 0 1px 3px rgba(0,0,0,.06)"></div><span class="ds-label">field, inset</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Components ============ -->
+<section class="ds-section" id="buttons">
+  <h2>Buttons</h2>
+  <p class="ds-note">Raised out of the card, never floating above it. At least 44px of touch area, the small ones too.</p>
+  <div class="ds-grid">
+    <div class="ds-panel"><h3>Sizes and kinds</h3>
+      <div class="ds-row"><button class="button" type="button">Save</button><button class="button button-secondary" type="button">Cancel</button></div>
+      <div class="ds-row"><button class="button button-danger" type="button">Delete this trip</button><button class="button-tertiary" type="button"><i data-icon="close"></i>Close</button></div>
+      <div class="ds-row"><a class="button button-small" href="#buttons"><i data-icon="plus"></i>Add a trip</a><a class="button button-small button-secondary" href="#buttons">Open</a></div>
+      <div class="ds-row"><a class="button button-xs button-secondary" href="#buttons"><i data-icon="pencil"></i>Edit</a><a class="button button-xs" href="#buttons">Follow today</a></div>
+      <div class="ds-row"><button class="button" type="button" aria-disabled="true">Proceed</button><span class="ds-label">aria-disabled: looks off, still reachable</span></div>
+    </div>
+    <div class="ds-panel"><h3>Bottom bar of a flow</h3>
+      <div class="actions actions-stack">
+        <button class="button button-secondary" type="button">Skip</button>
+        <button class="button" type="button">Proceed</button>
+      </div>
+    </div>
+    <div class="ds-panel"><h3>Back</h3>
+      <button class="button-tertiary back" type="button"><span class="back-arrow" aria-hidden="true"></span>Back to Trips</button>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="fields">
+  <h2>Fields</h2>
+  <p class="ds-note">Pills, white, a hairline and a faint inner shadow. The error under the field, 2px away, in small red type. The hairline of the fields is 1.2:1 on white, under the 3:1 of WCAG 1.4.11 (A11Y-49): to be darkened before Hairline goes into the prototype.</p>
+  <div class="ds-grid">
+    <div class="ds-panel ds-phone"><h3>Text</h3>
+      <div class="fields">
+        <label>First name<input type="text" value="Alex"></label>
+        <label>Email<input type="email" value="alex.bianchi@" aria-invalid="true"></label>
+        <p class="field-error">Write the email as mail@domain, for example alex@example.com.</p>
+        <label>Name (optional)<input type="text" placeholder="To Milan apartment"></label>
+      </div>
+    </div>
+    <div class="ds-panel ds-phone"><h3>Date and list</h3>
+      <div class="fields">
+        <label>Date<input type="date" value="2026-11-17"></label>
+        <label>Repeat<select><option>Does not repeat</option><option>Every weekday</option></select></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="choices">
+  <h2>Choices</h2>
+  <div class="ds-grid">
+    <div class="ds-panel ds-phone"><h3>Checkbox, radio, switch</h3>
+      <div class="fields">
+        <label class="check"><input type="checkbox" checked><span>Delay</span></label>
+        <label class="check"><input type="checkbox"><span>Platform change</span></label>
+        <label class="repeat-kind"><input type="radio" name="ds-r"> Just once</label>
+        <label class="repeat-kind"><input type="radio" name="ds-r" checked> On set days</label>
+        <label class="switch"><input type="checkbox" role="switch" checked><span>Share position</span></label>
+      </div>
+    </div>
+    <div class="ds-panel ds-phone"><h3>Chips</h3>
+      <div class="chips">
+        <label class="chip"><input type="checkbox"><span>Mon</span></label>
+        <label class="chip"><input type="checkbox" checked><span>Tue</span></label>
+        <label class="chip"><input type="checkbox" checked><span>Wed</span></label>
+        <label class="chip"><input type="checkbox"><span>Thu</span></label>
+        <label class="chip"><input type="checkbox"><span>Fri</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="badges">
+  <h2>Badges and lines</h2>
+  <div class="ds-grid">
+    <div class="ds-panel"><h3>Badges</h3>
+      <div class="ds-row"><span class="badge badge-active">Followed today</span><span class="badge badge-active">Best for you</span><span class="badge">Arrives after 09:30</span><span class="badge badge-done">Done</span></div>
+      <div class="ds-row"><span class="state state-on-time">On time</span><span class="state state-late">5 min late</span><span class="state state-cancelled">Cancelled</span></div>
+    </div>
+    <div class="ds-panel"><h3>Lines and the chain of a trip</h3>
+      <div class="ds-row">
+        <span class="chain-mark" style="background:#fff;color:#c8102e">FS</span>
+        <span class="chain-line key-train" style="background:#c8102e;color:#fff">FR</span>
+        <span class="chain-line key-train" style="background:#1a7f3c;color:#fff">RV</span>
+        <span class="chain-line key-underground" style="background:#1a7f3c;color:#fff">M2</span>
+        <span class="chain-line" style="background:#e4002b;color:#fff">ATM</span>
+      </div>
+      <way-chain role="img" aria-label="Car 15 min, train, underground, on foot 5 min">
+        <span class="chain-leg"><i data-icon="car" class="chain-icon"></i><sub class="chain-min">15</sub></span><span class="chain-sep">›</span>
+        <span class="chain-leg"><i data-icon="train" class="chain-icon"></i><span class="chain-mark" style="background:#fff;color:#c8102e">FS</span><span class="chain-line key-train" style="background:#c8102e;color:#fff">FR</span></span><span class="chain-sep">›</span>
+        <span class="chain-leg"><i data-icon="subway-variant" class="chain-icon"></i><span class="chain-line key-underground" style="background:#1a7f3c;color:#fff">M2</span></span><span class="chain-sep">›</span>
+        <span class="chain-leg"><i data-icon="walk" class="chain-icon"></i><sub class="chain-min">5</sub></span>
+      </way-chain>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="cards">
+  <h2>Cards</h2>
+  <p class="ds-note">20px corners, concentric with the 4px buttons inside at 16px.</p>
+  <div class="ds-grid">
+    <div class="ds-phone">
+      <trip-card class="card">
+        <div class="trip-head"><h3><a href="#cards">Verona to Milan apartment</a> <span class="badge badge-active">Followed today</span></h3><a class="button button-xs button-secondary" href="#cards"><i data-icon="pencil"></i>Edit</a></div>
+        <way-chain role="img" aria-label="Car, train, underground, on foot">
+          <span class="chain-leg"><i data-icon="car" class="chain-icon"></i><sub class="chain-min">15</sub></span><span class="chain-sep">›</span>
+          <span class="chain-leg"><i data-icon="train" class="chain-icon"></i><span class="chain-line key-train" style="background:#c8102e;color:#fff">FR</span></span><span class="chain-sep">›</span>
+          <span class="chain-leg"><i data-icon="walk" class="chain-icon"></i><sub class="chain-min">5</sub></span>
+        </way-chain>
+        <p class="meta">Made on Tuesday, Wednesday.</p>
+        <a class="button button-small" href="#cards">Follow today</a>
+      </trip-card>
+    </div>
+    <div class="ds-phone">
+      <section class="card"><h2>Your data</h2><p>Alex Bianchi</p><p class="meta">alex.bianchi@example.com</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="feedback">
+  <h2>Notices and messages</h2>
+  <div class="ds-grid">
+    <div class="ds-panel ds-phone"><p class="notice">No real times recorded for this way yet: only the planned times are shown.</p></div>
+    <div class="ds-panel ds-phone"><div class="message">Strike on Wednesday 25 Nov, 09:00 – 17:00: your 7:45 is guaranteed.</div></div>
+  </div>
+</section>
+
+<section class="ds-section" id="navigation">
+  <h2>Navigation</h2>
+  <div class="ds-grid">
+    <div class="ds-panel ds-phone"><h3>Page head</h3>
+      <button class="button-tertiary back" type="button"><span class="back-arrow" aria-hidden="true"></span>Back to the search</button>
+      <div class="page-title" style="position:static;margin:0;padding-left:0"><h1>Ways found</h1></div>
+      <p class="meta">Home → Milan apartment · Tuesday 17 Nov · Arrive by 09:30</p>
+    </div>
+    <div class="ds-panel ds-phone"><h3>Tabs</h3>
+      <div class="way-tabs" role="tablist">
+        <button class="way-tab" type="button" role="tab" aria-selected="true"><span class="way-tab-name">Public transport</span><span class="way-tab-time">2 h 3 min</span></button>
+        <button class="way-tab" type="button" role="tab" aria-selected="false"><span class="way-tab-name">Cars</span><span class="way-tab-time">2 h 10 min</span></button>
+        <button class="way-tab" type="button" role="tab" aria-selected="false"><span class="way-tab-name">Bikes</span><span class="way-tab-time">2 h 40 min</span></button>
+      </div>
+      <h3 style="margin-top:24px">Steps of a flow</h3>
+      <ol class="stepper" aria-hidden="true"><li class="stepper-done"></li><li class="stepper-done"></li><li></li><li></li><li></li><li></li></ol>
+      <p class="stepper-label">Step 2 / 6 · Your trips</p>
+    </div>
+    <div class="ds-panel ds-phone"><h3>Tab bar</h3>
+      <tab-bar style="position:static"><nav class="tab-bar" aria-label="Sections"><ul>
+        <li><a href="#navigation" aria-current="page"><i data-icon="map-marker-path"></i><span>Plan</span></a></li>
+        <li><a href="#navigation"><i data-icon="bookmark-multiple"></i><span>Trips</span></a></li>
+        <li><a href="#navigation"><i data-icon="ticket-confirmation"></i><span>Tickets</span></a></li>
+        <li><a href="#navigation"><i data-icon="bell"></i><span>Alerts</span></a></li>
+      </ul></nav></tab-bar>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="plan">
+  <h2>Plan</h2>
+  <p class="ds-note">On Today and Way detail, over the map and in the drawer, fields and buttons have 20px corners.</p>
+  <main class="home ds-plan">
+    <div class="ds-grid">
+      <div class="ds-map ds-phone ds-static">
+        <div class="ds-row"><a class="next-trip" href="#plan">Next trip · Tue 17 Nov · Verona to Milan apartment</a></div>
+        <div class="ds-row"><span class="next-trip next-ok"><span class="ok-dot" aria-hidden="true"></span><span>On time</span></span></div>
+        <div class="ds-row"><button class="ends-to-button" type="button" style="width:100%">Milan apartment</button></div>
+        <div class="ds-row"><button class="dest-cta" type="button" style="width:100%"><i data-icon="magnify"></i>Search destination</button><button class="map-recenter" type="button" aria-label="Back to your position"><i data-icon="crosshairs-gps"></i></button></div>
+        <div class="ds-row"><button class="drawer-back" type="button"><i data-icon="chevron-left"></i>Back to search</button></div>
+      </div>
+      <div class="ds-panel ds-phone"><h3>The drawer</h3>
+        <div class="drawer-actions">
+          <button class="drawer-action" type="button"><i data-icon="star-plus"></i><span>Save to favourites</span></button>
+          <button class="drawer-action" type="button"><i data-icon="tune-variant"></i><span>Options</span></button>
+        </div>
+        <button class="when-button" type="button"><i data-icon="clock-time-four"></i><span>Leave now</span><i data-icon="chevron-down"></i></button>
+        <div class="actions" style="margin-top:16px"><a class="button" href="#plan">Start</a><a class="button button-secondary" href="#plan">Save to your trips</a></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="ds-section" id="dialog">
+  <h2>Dialog</h2>
+  <p class="ds-note">In the prototype it darkens and blurs the page under it; here shown in place.</p>
+  <div class="ds-phone">
+    <dialog class="modal ds-dialog" open>
+      <h2>Options</h2>
+      <p>Which means of transport the search may use.</p>
+      <div class="chips"><label class="chip"><input type="checkbox" checked><span>Train</span></label><label class="chip"><input type="checkbox" checked><span>Underground</span></label><label class="chip"><input type="checkbox"><span>Car</span></label></div>
+      <div class="actions"><button class="button button-secondary" type="button">Cancel</button><button class="button" type="button">Update</button></div>
+    </dialog>
+  </div>
+</section>
+
+</div>
+
+<script>
+  const root = getComputedStyle(document.documentElement);
+  // Swatches: each name is a --colour-<name> token, or --<name> when it has no colour- prefix (hair)
+  document.querySelectorAll("[data-swatches]").forEach(box => {
+    box.dataset.swatches.split(" ").forEach(n => {
+      const token = root.getPropertyValue("--colour-" + n) ? "--colour-" + n : "--" + n;
+      const v = root.getPropertyValue(token).trim();
+      box.insertAdjacentHTML("beforeend", `<div class="ds-swatch"><i style="background:${v}"></i><span>${token}<br>${v}</span></div>`);
+    });
+  });
+  // Space steps, drawn at their width
+  document.querySelectorAll("[data-spaces]").forEach(box => {
+    box.dataset.spaces.split(" ").forEach(n => {
+      const v = root.getPropertyValue("--space-" + n).trim();
+      box.insertAdjacentHTML("beforeend", `<div class="ds-space"><i style="width:var(--space-${n})"></i><span class="ds-label">--space-${n} · ${v} · ${parseFloat(v) * 16}px</span></div>`);
+    });
+  });
+  // Icons: <i data-icon="name"> becomes the inline SVG of the prototype's icon set, so that it takes currentColor
+  document.querySelectorAll("i[data-icon]").forEach(i => {
+    fetch(`../../05_Prototype/assets/icons/mdi/${i.dataset.icon}.svg`).then(r => r.text()).then(svg => {
+      const d = (svg.match(/ d="([^"]+)"/) || [])[1] || "";
+      i.outerHTML = `<svg viewBox="0 0 24 24"${i.className ? ` class="${i.className}"` : ""} aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+    });
+  });
+</script>
+</body>
+</html>

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 18:05
+
+- **Files:** `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/design-system.html`, `06_Design/02_Style_Comparison/design-system.png`, `06_Design/02_Style_Comparison/font-weights.html`, `06_Design/02_Style_Comparison/font-weights-*.png` (6 images), `06_Design/02_Style_Comparison/README.md`
+- **Change:** Files created: the Hairline CSS moved into `hairline.css` (the comparison now loads it); a design system page with every component in Hairline on one page; a font comparison with lighter weights (titles of pages and trip cards Semibold 600, buttons and text light) in Schibsted Grotesk 400, Hanken Grotesk 300 and Inter 300. The prototype is not changed.
+- **Why:** Marco: "Fai una pagina con tutti i componenti come fosse un design system, tutto nella stessa pagina"; "il font è sempre bold, fammi una pagina font comparison dove utilizzi anche altri tagli più leggeri"; "terrei con il font semibold il titolo delle pagine e delle card dei trip, ma su bottoni e testi userei qualcosa di light".
+
 ## 2026-12-18 18:00
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-today.png`, `06_Design/02_Style_Comparison/nothing-components-today-results.png`, `06_Design/02_Style_Comparison/nothing-components-way.png`, `06_Design/02_Style_Comparison/README.md`
