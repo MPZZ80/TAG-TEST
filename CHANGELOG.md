@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:58
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/README.md`
+- **Change:** Slide 5, How it works: the shared position is used where the operator gives no notice; the official notices (delays, cancellations, works) come first. New title and closing line. The quotes of the three solution slides replaced with ones that fit what the loops show, with their sources in the evidence file. Specifications and prototype unchanged: they already say it this way.
+- **Why:** "se non ci sono comunicazioni dal fornitore del servizio [...] si usa la posizione [...] così abbiamo sia delle notifiche ufficiali con lavori eccetera, ma anche quelle di ritardi calcolati sull'app"; "siccome non c'è nell'app una roba del genere, scegli un verbatim da una intervista [...] se non ci sono dei verbatim appropriati non metterli".
+- **Do not:** bring back the quote about the platform: the app does not show it at a glance.
+
 ## 2026-12-18 23:54
 
 - **Files:** `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/fields-alert-2026-12-18.html`, `06_Design/02_Style_Comparison/accessibility-2026-12-18.html`, `06_Design/02_Style_Comparison/README.md`, `06_Design/Style.md`, `05_Prototype/css/style.css`, `05_Prototype/js/today.js`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`
