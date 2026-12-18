@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:35
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** The new style named "Hairline" (title, heading, third column, README). The corners of Save to favourites, Options and Leave now on the ways found measured and written in the README; screenshots retaken with the map drawn, plus Today with the ways found (`nothing-components-today-results.png`).
+- **Why:** Marco: "In questo nuovo style, diamogli un nome, i bottoni dei results, Save, options e leave hanno la stessa roundness dei bottoni vecchio stile, credo fossero 8 px, ma verifica", reason not stated.
+
 ## 2026-12-18 17:29
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png` (15 images), `06_Design/02_Style_Comparison/README.md`
