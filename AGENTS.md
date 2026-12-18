@@ -170,6 +170,7 @@ This section is the running list of the standing instructions Marco gives during
 | 69 | 2026-12-14 | After every change, commit and push to GitHub, so that the prototype on GitHub Pages is always up to date. Replaces 49. Commit messages as in 56. | So that the prototype on GitHub Pages updates without Marco pushing from his PC |
 | 70 | 2026-12-14 | List the Markdown files of `07_Test/` in `Index.md` too, as those of the research, analysis, ideation and specifications folders. Details under "Index" above. | Not stated; Marco asked to update the Index for the test files |
 | 71 | 2026-12-14 | Name the files of `07_Test/` with a progressive number at the start, in the order they were created (`01_script.md`, `02_script_it.md`, …), in each folder; the `README.md` files keep their names. | Not stated; Marco asked to rename the test files in the order of their creation |
+| 72 | 2026-12-18 | When the prototype changes, record again the loops of the pitch deck (`08_Pitch/media/`) from the current prototype, and set again the times of the steps beside them, with `08_Pitch/recorder/`. Details in `08_Pitch/README.md`. | So that the pitch always shows the prototype as it is |
 
 ### Language
 

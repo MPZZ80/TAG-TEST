@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 21:13
+date: 2026-12-18 21:54
 method: synthesis
 status: draft
 grade: C
@@ -23,11 +23,12 @@ Revised the same day on Marco's request: six slides, the pain points without nam
 | --- | --- | --- |
 | 1 Cover | Name, payoff, author | — |
 | 2 Context | The usual trip of the prototype's persona as a chain: car, wait, high-speed train, underground, walk | [00_Intro/Brief/brief.md](../00_Intro/Brief/brief.md); the mock way W1 of the prototype |
-| 3 What we found | Six pain points, no sources named on the slide | "The problem, in numbers" and sections 1–6 below: too late (F-01, F-03, survey Q18), alone when it breaks (F-02, survey Q19–Q20), the change (F-06, survey Q10), one app per means (F-04 + F-10, GR-006), not at a glance (F-11), own rules (interview, Como–Lugano commuter: the 12-minute threshold; pain-point tag `workarounds`) |
-| 4 Solution 1: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
-| 5 Solution 2: when the trip breaks | Loop: the train late, the yellow card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
-| 6 Solution 3: book it all at once (to decide) | Loop: Way detail → Book → Confirm and pay → Tickets | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
-| 7 Thank you | Marco's name and the link to the project book, `../09_Project_Book/index.html` | No evidence: closing slide |
+| 3 The research | 132 published sources, 3 interviews, 18 survey answers, 109 moments of the commute, 26 features | [Doc_Notes/README.md](../01_Research/03_Desk_Research/Doc_Notes/README.md) (132 sources, seven languages); [04_Interviews/README.md](../01_Research/04_Interviews/README.md); [07_survey_results.md](../01_Research/05_Survey/07_survey_results.md) (18 kept, 17 from Belgium); [00_Touchpoints_index.md](../02_Analysis/01_Touchpoints/00_Touchpoints_index.md) (109); [00_Features_index.md](../02_Analysis/02_Features/00_Features_index.md) (26) |
+| 4 What we found | Six pain points, no sources named on the slide | "The problem, in numbers" and sections 1–6 below: too late (F-01, F-03, survey Q18), alone when it breaks (F-02, survey Q19–Q20), the change (F-06, survey Q10), one app per means (F-04 + F-10, GR-006), not at a glance (F-11), own rules (interview, Como–Lugano commuter: the 12-minute threshold; pain-point tag `workarounds`) |
+| 5 Solution 1: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
+| 6 Solution 2: when the trip breaks | Loop: the train late, the yellow card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
+| 7 Solution 3: book it all at once (still under evaluation) | Loop: Way detail → Book → Confirm and pay → Tickets | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
+| 8 Thank you | Marco's name, the course, the links to the prototype (with its QR code) and to the project book | No evidence: closing slide |
 
 The alerts before leaving (F-03, section 6) are no longer a slide of their own; their evidence stays below because it backs "You find out too late".
 

@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:55
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/recorder/record-loops.mjs` and `08_Pitch/recorder/loops.json` (created), `AGENTS.md`
+- **Change:** The deck is written to be read without a speaker: a line on the cover saying what the app and the deck are, a closing line on the context, a new slide on the research (132 sources, 3 interviews, 18 survey answers, 109 moments of the commute), a line under the steps of each solution, and the steps light up as the loop reaches them. The cover has a pattern of the app's signs on the right fading to white, and the course, Digital Product Design in the AI Era, in place of "Discovery and prototype", also on the closing slide. The last pain point is rewritten ("So people build their own safety rules"). The phone has less round corners (22px); the page around the slides is white. The three loops are recorded again from `05_Prototype/hairline_prototype/`, with shorter pauses at the end, and loaded with `?v=2` so that the browser does not show the old ones. Solution 3 is marked "Still under evaluation". The recording script and its steps are kept in `08_Pitch/recorder/`. Instruction 72 in `AGENTS.md`.
+- **Why:** "Fai in modo che il pitch sia autoesplicativo io non sarò presente per parlarci sopra"; the cover "un micro patternino di iconcine sulla destra [...] fade verso il bianco"; "metti il nome del corso [...] Digital Product Design in the AI Era"; "prima di where it hurts [...] numeri sulla ricerca"; "so people build their own rules [...] non lo capisco bene"; "fallo un po' meno round"; "when the trip breaks non è un loop [...] ha ancora lo stile quello vecchio"; "non mi piace vedere le bande nere di fianco, fai tutto bianco"; "book it all at once [...] il loop non corrisponde al prototipo"; "quando ti rendi conto che il prototipo cambia, aggiorna ovviamente il prototipo nel pitch".
+
 ## 2026-12-18 21:54
 
 - **Files:** `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/Accessibility_report.md`
