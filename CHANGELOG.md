@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 22:53
+
+- **Files:** `08_Pitch/index.html`
+- **Change:** Back on a slide with a loop, the video is reloaded (`load()`, then `play()`) instead of only set to 0, and its steps go back to the first at once. Tested in Chrome in real time: the loop already started again before this change; the reload is kept for browsers that do not resume a hidden video after a seek.
+- **Why:** Marco: going away from a slide and back, the loop and its steps must start again from zero; he saw them static ("se ho sbagliato non cambierà niente").
+
 ## 2026-12-18 22:29
 
 - **Files:** `AGENTS.md`

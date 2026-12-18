@@ -344,7 +344,12 @@ function show(i) {
   slides.forEach(function (el, n) {
     el.classList.toggle("on", n === current);
     el.querySelectorAll("video").forEach(function (v) {
-      if (n === current) { v.currentTime = 0; v.play().catch(function () {}); } else v.pause();
+      // Back on a slide, its loop and its steps start again from the first (Marco, 2026-12-18): load() goes back to 0
+      // even where seeking a paused, hidden video does not resume.
+      if (n === current) {
+        el.querySelectorAll(".steps.synced li").forEach(function (li, k) { li.classList.toggle("on", k === 0); });
+        v.load(); v.play().catch(function () {});
+      } else v.pause();
     });
   });
   history.replaceState(null, "", "#" + (current + 1));
