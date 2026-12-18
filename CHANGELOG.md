@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:35
+
+- **Files:** `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/README.md`
+- **Change:** The three loops of the deck recorded again, with the same steps, from `05_Prototype/hairline_prototype/` instead of `05_Prototype/html/`, so they show the prototype in the Hairline look; the project book shows the new loop of the trip at a glance too.
+- **Why:** "cosa sarebbe il loop del prototipo con lo stile hairline", after the deck and the book took the Hairline look.
+
 ## 2026-12-18 21:26
 
 - **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `09_Project_Book/doc.html` and `09_Project_Book/book.css` (created), `08_Pitch/index.html`, `08_Pitch/README.md`, `.nojekyll` (created), `AGENTS.md`

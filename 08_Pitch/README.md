@@ -10,5 +10,5 @@ The pitch of the app for the course jury: the deck and the research evidence beh
 | `media/loop-book.mp4` | Loop of solution 3, book it all at once (to decide): Way detail → Book → Confirm and pay → Tickets (about 18 s) |
 | `01_pitch_evidence.md` | What backs each slide, and the chain from each feature back to its touchpoints, notes and quotes, with the grades and the limits. Read it before changing a slide |
 
-- The loops were recorded from the prototype in `../05_Prototype/html/` (mobile, 390 × 844, `view=app`) with headless Chrome; they show the prototype of 2026-12-18. Record them again when the screens change.
+- The loops were recorded from the Hairline copy of the prototype, `../05_Prototype/hairline_prototype/` (mobile, 390 × 844, `view=app`), with headless Chrome; they show the prototype of 2026-12-18 in the Hairline look. Record them again when the screens change.
 - Open the deck through a web server or GitHub Pages, so that the font of the prototype loads.
