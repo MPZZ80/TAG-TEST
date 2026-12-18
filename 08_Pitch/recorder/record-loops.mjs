@@ -1,11 +1,11 @@
 // Records the loops of the pitch deck from the prototype (Marco, 2026-12-18; instruction 72 of AGENTS.md).
 // Serve the repository root on port 8791 (python3 -m http.server 8791), then, from the repository root:
 //   node 08_Pitch/recorder/record-loops.mjs 08_Pitch/recorder/loops.json <a folder outside the repository>
-// It writes loop-glance.mp4, loop-disruption.mp4 and loop-book.mp4 there (copy them into 08_Pitch/media/), and prints
+// It writes loop-setup.mp4, loop-glance.mp4, loop-disruption.mp4 and loop-book.mp4 there (copy them into 08_Pitch/media/), and prints
 // a MARK line with the second at which each step starts: set those as the data-at of the steps in index.html.
 // Needs Node 22 or later (WebSocket), Google Chrome and ffmpeg.
 // Minimal CDP driver: node record-loops.mjs steps.json outdir
-// steps: {go,ms} {eval} {tap:selector,text?} {click} {scroll:selector|"page",to,ms} {swipe:selector,to} {wait}
+// steps: {go,ms} {eval} {tap:selector,text?} {click} {scroll:selector|"page",to,ms} {swipe:selector,to} {type:selector,value} {wait}
 //        {shot:name} {rec:true} {stop:name}
 import { spawn, execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
@@ -45,8 +45,9 @@ for (const s of steps) {
     let v = await ev(`${TAP}(${find(s)})`); if (v === "NOTAP") { console.log("NOTAP", s.tap, s.text || ""); continue; }
     if (v === "SCROLLED") await sleep(900);
     await ev(`${RING}(${find(s)})`); await sleep(450);
-    await ev(`${find(s)}.click()`); await sleep(s.ms || 1500);
+    await ev(`(function(e){ e.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true})); e.click(); })(${find(s)})`); await sleep(s.ms || 1500); // the suggestions of a search answer to mousedown
   }
+  if (s.type) { for (let i = 1; i <= s.value.length; i++) { await ev(`(function(e){ e.value=${JSON.stringify(s.value.slice(0, i))}; e.dispatchEvent(new Event("input",{bubbles:true})); })(document.querySelector(${JSON.stringify(s.type)}))`); await sleep(45); } await sleep(s.ms || 500); }
   if (s.click) { await ev(`${find(s)}.click()`); await sleep(s.ms || 1200); }
   if (s.scroll) { await ev(`(function(){const e=${s.scroll === "page" ? "document.scrollingElement" : `document.querySelector(${JSON.stringify(s.scroll)})`}; e.scrollTo({top:${s.to},behavior:"smooth"});})()`); await sleep(s.ms || 1400); }
   if (s.swipe) { await ev(`(function(){const e=document.querySelector(${JSON.stringify(s.swipe)}); e.scrollTo({left:${s.to},behavior:"smooth"});})()`); await sleep(s.ms || 1400); }

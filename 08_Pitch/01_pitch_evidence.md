@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 23:58
+date: 2026-12-19 00:20
 method: synthesis
 status: draft
 grade: C
@@ -26,10 +26,11 @@ Revised the same day on Marco's request: six slides, the pain points without nam
 | 3 The research | 132 published sources, 3 interviews, 18 survey answers, 109 moments of the commute, 26 features | [Doc_Notes/README.md](../01_Research/03_Desk_Research/Doc_Notes/README.md) (132 sources, seven languages); [04_Interviews/README.md](../01_Research/04_Interviews/README.md); [07_survey_results.md](../01_Research/05_Survey/07_survey_results.md) (18 kept, 17 from Belgium); [00_Touchpoints_index.md](../02_Analysis/01_Touchpoints/00_Touchpoints_index.md) (109); [00_Features_index.md](../02_Analysis/02_Features/00_Features_index.md) (26) |
 | 4 What we found | Six pain points, no sources named on the slide | "The problem, in numbers" and sections 1–6 below: too late (F-01, F-03, survey Q18), alone when it breaks (F-02, survey Q19–Q20), the change (F-06, survey Q10), one app per means (F-04 + F-10, GR-006), not at a glance (F-11), own rules (interview, Como–Lugano commuter: the 12-minute threshold; pain-point tag `workarounds`) |
 | 5 How it works | Two sources: the official notices first (delays, cancellations, works) and, where there are none, the delay worked out from the positions that commuters share on board, compared with where the train should be; the alert to the others | Asked by Marco on 2026-12-18 as the base of the features. In the product: the Position step of the registration, "Shared anonymously, it also tells other travellers how late a bus or train really is when the operator gives no live data" ([SPEC-01](../04_Specifications/SPEC-01_foundation.md), Account and first opening). A way of working, not a research finding; simulated in the prototype, whose delays come from mock data |
-| 6 Solution 1: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
-| 7 Solution 2: when the trip breaks | Loop: a locked phone, the notification of the delay, the alert card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
-| 8 Solution 3: book it all at once (still under evaluation) | Loop: Way detail → Book → Confirm and pay → Tickets, scrolled | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
-| 9 Thank you | Marco's name, the course, the links to the prototype (with its QR code) and to the project book | No evidence: closing slide |
+| 6 Solution 1: set up your trip | Loop: Search destination → a way → Save to your trips, with a name → Repeat, the days → Trip saved | Asked by Marco on 2026-12-19. Section 5 (F-11): saved trips are what regular travellers of OR-008 use most; SPEC-01 (Save to your trips), SPEC-17 |
+| 7 Solution 2: your trip at a glance | Loop: Today → Next trip → the whole trip → Start → the legs as cards | Section 5 (F-11); SPEC-04, SPEC-17 |
+| 8 Solution 3: when the trip breaks | Loop: a locked phone, the notification of the delay, the alert card → Search for alternatives → a way → Switch | Sections 1, 2, 3 (F-01, F-06, F-02); SPEC-02, SPEC-05, SPEC-07 |
+| 9 Solution 4: book it all at once (still under evaluation) | Loop: Way detail → Book → Confirm and pay → Tickets, scrolled | Section 4 (F-04; F-08 for the tickets); SPEC-10 |
+| 10 Thank you | Marco's name, the course, the links to the prototype (with its QR code) and to the project book | No evidence: closing slide |
 
 The alerts before leaving (F-03, section 6) are no longer a slide of their own; their evidence stays below because it backs "You find out too late".
 
@@ -39,9 +40,10 @@ Chosen again on 2026-12-18, so that each fits what its loop shows.
 
 | Slide | Quote | Source |
 | --- | --- | --- |
-| 6 Solution 1 | 'The only good thing about the NS app is that you can save trips and get updates to plan your day' (shortened on the slide) | [OR-008](../01_Research/03_Desk_Research/Doc_Notes/Online_Reviews/OR-008_apple-app-store_2026_ns-app-nl.md) (C), in English in the original |
-| 7 Solution 2 | "Non capisco perché un'app non ufficiale te lo possa dire prima, e tu no" (EN: I do not understand why an unofficial app can tell me earlier and you cannot) | Interview, Como–Lugano commuter ([notes](../01_Research/04_Interviews/Matteo_Rizzetto_notes.md), n/a) |
-| 8 Solution 3 | 'I find it rather complicated navigating multiple websites for each type of transport to find my journey': about finding the trip, not about paying for it | [AP-015](../01_Research/03_Desk_Research/Doc_Notes/Academic_Papers/AP-015_mcilroy_2023_this-where-public-transport.md) (A) |
+| 6 Solution 1: set up your trip | 'The only good thing about the NS app is that you can save trips and get updates to plan your day' (shortened on the slide) | [OR-008](../01_Research/03_Desk_Research/Doc_Notes/Online_Reviews/OR-008_apple-app-store_2026_ns-app-nl.md) (C), in English in the original |
+| 7 Solution 2: at a glance | 'Als ik na een uur de app weer open om te zien welke overstap ik moest hebben, dan ... moet ik alles opnieuw invoeren' (EN: when I open the app again after an hour to see which change I had, I have to enter everything again) | [OR-008](../01_Research/03_Desk_Research/Doc_Notes/Online_Reviews/OR-008_apple-app-store_2026_ns-app-nl.md) (C) |
+| 8 Solution 3 | "Non capisco perché un'app non ufficiale te lo possa dire prima, e tu no" (EN: I do not understand why an unofficial app can tell me earlier and you cannot) | Interview, Como–Lugano commuter ([notes](../01_Research/04_Interviews/Matteo_Rizzetto_notes.md), n/a) |
+| 9 Solution 4 | 'I find it rather complicated navigating multiple websites for each type of transport to find my journey': about finding the trip, not about paying for it | [AP-015](../01_Research/03_Desk_Research/Doc_Notes/Academic_Papers/AP-015_mcilroy_2023_this-where-public-transport.md) (A) |
 
 ## The features first chosen
 

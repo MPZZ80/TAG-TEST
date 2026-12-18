@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 00:20
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/media/loop-setup.mp4` (created), `08_Pitch/recorder/loops.json`, `08_Pitch/recorder/record-loops.mjs`
+- **Change:** The pitch has 10 slides: a new Solution 1, "Set up your trip, once", with its loop (a destination searched, a way saved with a name and its days); the others become Solutions 2 to 4. The quote about saving trips moves to it; "Your trip, at a glance" takes another from the same reviews. The recorder can type in a field.
+- **Why:** "aggiungi una slide alle solutions. Prima di tutte quante magari facciamo la configurazione della trip, quindi the user ha la possibilità di impostare [...] la sua trip frequente, e poi la storia va avanti [...] set up your trip".
+
 ## 2026-12-19 00:16
 
 - **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
