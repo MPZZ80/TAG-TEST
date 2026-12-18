@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:38
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** In the Hairline column every button has 8px corners in place of the pill: buttons, the main button, Save to favourites, Options, Leave now, Back to search, Search destination, Next trip, the days, the chips, the filters of the means, the button back to the position. Fields stay pills. Screenshots retaken.
+- **Why:** Marco: "Metti 8px a tutti i bottoni del nuovo stile", reason not stated.
+
 ## 2026-12-18 17:35
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
