@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:10
+
+- **Files:** `05_Prototype/hairline_prototype/` (19 pages and `README.md`, created), `05_Prototype/README.md`, `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/README.md`, `06_Design/02_Style_Comparison/nothing-components-*.png` (16)
+- **Change:** A copy of every page of `05_Prototype/html/` in `05_Prototype/hairline_prototype/`, each with `hairline.css` loaded after `style.css`; scripts, components and data shared with the prototype, nothing else changed. In `hairline.css` the rule that removes the underline of links is now `!important`, as the underline rule of `style.css` won on some links (trip titles, Next trip); the Hairline images are redone.
+- **Why:** "fai una copia del prototipo con questo nuovo stile [...] così la provo con le stesse dinamiche del prototipo [...] quello con plan, trips, tickets e alerts".
+
 ## 2026-12-18 18:27
 
 - **Files:** created `05_Prototype/html/alert.html`, `05_Prototype/js/alert.js`, `05_Prototype/components/alert-detail.js`; changed `05_Prototype/components/announced-list.js`, `05_Prototype/js/common.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`
