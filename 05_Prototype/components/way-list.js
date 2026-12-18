@@ -10,7 +10,7 @@
  *   a card with the time it takes and its price, its times and its chain of means (no walks: they are in the timeline); under them its own timeline, each leg
  *   and wait with its name and minutes always written and the time it starts above it, the arrival at the right end;
  *   the timeline scrolls sideways and stops at its end; under it, when it runs past the card, a small "Swipe to explore
- *   the timeline" (Marco, 2026-12-14), gone once it is moved
+ *   the timeline" (Marco, 2026-12-14), kept when it is moved (Marco, 2026-12-18)
  *   With the attribute `way` (an id), that way alone, its card not a link: the top of its detail (<way-drawer> with `way`)
  *   In the search of alternatives (?exclude=), when no way fits the means: "No other way with the means ticked in Options.
  *   Do you want to see every way, by every means?" and "Show all ways", which shows every way, by every means, for this search only (Marco, 2026-12-16)
@@ -133,7 +133,6 @@
         hint.insertAdjacentHTML("beforeend", P.icon("chevron-right"));
         hint.hidden = true;
         requestAnimationFrame(function () { hint.hidden = lane.scrollWidth <= lane.clientWidth + 2; });
-        lane.addEventListener("scroll", function () { hint.hidden = true; }, { once: true, passive: true });
       });
       this.dispatchEvent(new CustomEvent("way-choose", { bubbles: true, detail: { way: ways[0] || null } }));
     }

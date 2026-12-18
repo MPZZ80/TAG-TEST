@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:18
+
+- **Files:** `05_Prototype/components/way-list.js`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Swipe to explore the timeline" under a way's timeline stays when the timeline is swiped; it no longer disappears.
+- **Why:** Marco: "quando lo swipe non farla sparire, mantienila perché fa un po' brutto".
+- **Do not:** hide the hint on the first swipe.
+
 ## 2026-12-18 21:13
 
 - **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `09_Project_Book/media/nycta-*.jpg` (6) (created), `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `AGENTS.md`, `06_Design/01_Moodboard/New/` (4 images, added to Git)
