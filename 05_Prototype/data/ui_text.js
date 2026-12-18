@@ -232,7 +232,7 @@ DATA.ui_text = {
     book_total: "Total",
     book_estimate: "Estimated prices: each service confirms its own before you are charged.",
     book_pay: "Pay with",
-    book_no_pay: "Add a payment method in Profile",
+    book_no_pay: "Add a payment method", back_booking: "Back to booking",
     book_need_pay: "A payment method is needed to book.",
     book_pay_button: "Confirm and pay {price}",
     book_asking: "Confirming with the services…",
@@ -428,7 +428,7 @@ DATA.ui_text = {
     pin: "PIN",
     // The PIN is not changed here: a new one is asked for by email (Marco, 2026-12-18).
     pin_hint: "Forgot it, or want another? We will send you an email with a link to set a new PIN.",
-    pin_request: "Request a new PIN", pin_sending: "Sending the email…",
+    pin_request: "Request a new PIN", pin_resend: "Send a new link", pin_sending: "Sending the email…",
     pin_sent: "We sent you an email. The link in it is valid for {time}.",
     pin_expired: "The link has expired. You can ask for a new one."
   },

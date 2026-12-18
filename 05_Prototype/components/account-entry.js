@@ -12,7 +12,7 @@
  *   is kept in this browser (Proto.saveRegistration) and shown by the other pages; logging in opens the mock commuter
  */
 (function () {
-  const P = Proto, A = P.T.account, S = P.T.setup;
+  const P = Proto, A = P.T.account, S = P.T.setup, TD = P.T.today;
 
   // <account-entry>: log in or register, as chosen on the splash; after registering, a payment method (or later), then the set-up of doors and trips.
   class AccountEntry extends HTMLElement {
@@ -40,7 +40,7 @@
         if (edit) {
           // Opened from Profile: the same screen, with no "Create an account" and no stepper; the name of the step as
           // its title, then the step's own question, if any (Marco, 2026-12-13).
-          h = card.appendChild(P.el("h1", "account-title", title === A.pin_again_title ? title : EDIT_TITLE[edit]));
+          h = card.appendChild(P.el("h1", "account-title", title === A.pin_again_title ? title : fromBook ? TD.book_no_pay : EDIT_TITLE[edit]));
           if (title && title !== A.pin_again_title) card.appendChild(P.el("h2", "account-question", title)); // looks as the h3 of the registration
         } else if (n) {
           card.appendChild(P.el("h1", "account-title", A.register_title));
@@ -87,7 +87,7 @@
       function back(fn, to) {
         // From Profile, the first screen goes back to Profile (the second screen of the PIN goes back to the first).
         const home = edit && fn !== choosePin;
-        const b = make(home ? P.fill(S.back_to, { name: P.T.profile.title }) : to === undefined ? A.back_start : P.fill(S.back_to, { name: A.steps[to] }),
+        const b = make(home ? (fromBook ? TD.back_booking : P.fill(S.back_to, { name: P.T.profile.title })) : to === undefined ? A.back_start : P.fill(S.back_to, { name: A.steps[to] }),
           "button-tertiary back", home ? toProfile : fn);
         const arrow = P.el("span", "back-arrow", "←");
         arrow.setAttribute("aria-hidden", "true");
@@ -163,7 +163,11 @@
           doors: pr.doors.map(function (x) { return { name: x.name, place: x.place }; }), channels: pr.channels.slice(),
           payment: pr.payments[0] ? { name: pr.payments[0].name, kind: pr.payments[0].kind } : null });
       }
-      function toProfile() { location.href = P.href("profile.html"); }
+      // Opened from the booking (?from=book&way=&dest=, Marco, 2026-12-18): Back and Save return to it.
+      const fromBook = edit === "pay" && P.params.get("from") === "book";
+      function toProfile() {
+        location.href = fromBook ? P.href("book.html", { way: P.params.get("way"), dest: P.params.get("dest") }) : P.href("profile.html");
+      }
       // Everything entered, kept in this browser and shown by the other pages; at the end of the registration, then Today
       // with no trip yet (Marco, 2026-12-02); from Profile, then Profile.
       function finish() {
@@ -365,10 +369,43 @@
           finish();
         });
       }
+      // From Profile, the PIN is not typed again: a new one is asked for by email (Marco, 2026-12-18). A moment, then "We
+      // sent you an email", the link valid for 15 minutes, counted down, and "Send a new link", which starts it again.
+      // Nothing is sent: a prototype.
+      function newPin() {
+        step(null, null, 9);
+        back(toProfile); // Back to Profile
+        card.appendChild(P.el("p", "", PF.pin_hint));
+        const status = card.appendChild(P.el("p", "meta pin-status"));
+        status.setAttribute("role", "status");
+        const time = card.appendChild(P.el("p", "pin-count"));
+        time.setAttribute("aria-hidden", "true"); // the status says it once; the seconds are not read out
+        let tick = null;
+        const go = button(PF.pin_request, "button", function () {
+          if (go.getAttribute("aria-busy") === "true") return;
+          go.setAttribute("aria-busy", "true");
+          clearInterval(tick);
+          time.textContent = "";
+          status.textContent = PF.pin_sending;
+          setTimeout(function () {
+            go.removeAttribute("aria-busy");
+            go.textContent = PF.pin_resend;
+            status.textContent = P.fill(PF.pin_sent, { time: "15:00" });
+            const end = Date.now() + 15 * 60000;
+            const show = function () {
+              const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+              time.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+              if (!s) { clearInterval(tick); time.textContent = ""; status.textContent = PF.pin_expired; }
+            };
+            show();
+            tick = setInterval(show, 1000);
+          }, 1200);
+        }, true);
+      }
       // ?step= opens the prototype on a step: login, register, position, prefs, access, doors, notify, pay, recap, pin, confirm (for review).
       const steps = { login: login, register: register, position: position, prefs: prefs, access: access, doors: doors,
         notify: notify, pay: pay, recap: recap, pin: choosePin, confirm: confirmPin };
-      (edit ? steps[edit] : steps[P.params.get("step")] || register)();
+      (edit === "pin" ? newPin : edit ? steps[edit] : steps[P.params.get("step")] || register)();
     }
   }
 

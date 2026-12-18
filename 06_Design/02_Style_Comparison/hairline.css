@@ -69,3 +69,6 @@ label:has(> input:not([type="checkbox"]):not([type="radio"]), > select):not(.con
 way-drawer { border-top: 1px solid var(--hair); border-radius: 24px 24px 0 0; box-shadow: var(--soft-up); }
 /* The dots of the legs of a trip under way: the long bar and the dots in one white pill, no relief on each (Marco, 2026-12-18) */
 .live-dots { border: 1px solid var(--hair); box-shadow: var(--soft); }
+/* The alert on a trip under way: no black edge, the yellow is enough; the title Semibold (Marco, 2026-12-18) */
+.live-alert { border: 0; }
+body :is(.live-alert-title, .live-alert-title *):not(.chain-line):not(.badge) { font-weight: 600 !important; } /* as strong as the Light rule */

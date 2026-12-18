@@ -31,9 +31,11 @@
       no.addEventListener("click", function () { d.close(); if (more.onNo) more.onNo(); });
       // more.yesRight: "no" on the left, "yes" on the right (Marco, 2026-12-14: the switch).
       const order = more.yesRight ? [no, yes] : [yes, no];
-      d.appendChild(order[0]);
-      d.appendChild(document.createTextNode(" "));
-      d.appendChild(order[1]);
+      // With "yes" on the right (the switch), the two side by side across the whole width (Marco, 2026-12-18).
+      const row = more.yesRight ? d.appendChild(P.el("div", "confirm-wide")) : d;
+      row.appendChild(order[0]);
+      if (!more.yesRight) row.appendChild(document.createTextNode(" "));
+      row.appendChild(order[1]);
       d.showModal();
     }
   }

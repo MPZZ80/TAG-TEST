@@ -7,7 +7,8 @@
  * Holds: "← Back to trip" and the profile on one row at the top, no band (as Save a trip); the title, the destination and
  *   the day; the card of the way (<way-list> with `way`); what is booked, leg by leg, with its estimated price and what
  *   booking gives (a ticket with a QR code, a booking confirmed in the service's own app, or nothing booked here: paid on
- *   the spot); the total; the payment method; "Confirm and pay <total>" at the bottom. Then, once the services confirm:
+ *   the spot); the total; the payment method; "Confirm and pay <total>" at the bottom, or, with no payment method, "Add a payment method" (Marco,
+ *   2026-12-18: no "Pay with" row, one card only). Then, once the services confirm:
  *   "Booked", the legs booked, "See your tickets" and "Start the trip" (Marco, 2026-12-13)
  * Reacts to: "Confirm and pay", which asks the services (a moment, said aloud), then keeps the booking in this browser
  *   (`Proto.addBooked`: the tickets of Tickets) and shows that it is booked. Nothing is paid
@@ -78,19 +79,19 @@
       page.appendChild(P.el("p", "meta", TD.book_estimate));
 
       // The payment method entered at registration; with none, it is added in Profile first.
+      // One card only in this prototype: no "Pay with" row (Marco, 2026-12-18). With none, the button adds one, on a page
+      // of its own with the form of the card, and Save comes back here (welcome.html?edit=pay&from=book).
       const pay = P.profile.payments.find(function (p) { return p.first; }) || P.profile.payments[0];
-      page.appendChild(P.el("h2", "book-h", TD.book_pay));
-      const payRow = page.appendChild(P.el("p", "book-pay"));
-      payRow.insertAdjacentHTML("afterbegin", P.icon("credit-card"));
-      if (pay) payRow.appendChild(P.el("span", "", pay.name));
-      else payRow.appendChild(P.link("profile.html", TD.book_no_pay));
-
       const bar = page.appendChild(P.el("div", "actions actions-stack save-bar"));
+      if (!pay) {
+        bar.appendChild(P.link("welcome.html", TD.book_no_pay, { edit: "pay", from: "book", way: id, dest: to })).className = "button";
+        return;
+      }
       const go = bar.appendChild(P.el("button", "button", P.fill(TD.book_pay_button, { price: "€ " + total })));
       go.type = "button";
       const status = page.appendChild(P.el("p", "meta book-status"));
       status.setAttribute("role", "status");
-      if (!pay || !P.signal) { go.setAttribute("aria-disabled", "true"); status.textContent = !pay ? TD.book_need_pay : P.T.tickets.book_wait; }
+      if (!P.signal) { go.setAttribute("aria-disabled", "true"); status.textContent = P.T.tickets.book_wait; }
       go.addEventListener("click", function () {
         if (go.getAttribute("aria-disabled") === "true" || go.getAttribute("aria-busy") === "true") return;
         // The services confirm each leg; a moment, then booked. shortcut: always confirmed; a real one can refuse a leg.
@@ -115,8 +116,9 @@
         page.textContent = "";
         const ok = page.appendChild(P.el("div", "book-done"));
         // The title alone, on the left (Marco, 2026-12-18: no centred text, no icon, no list); the tickets are on Tickets.
-        const h = ok.appendChild(P.el("h1", "", TD.book_done));
+        const h = ok.appendChild(P.el("h1", "book-done-title", TD.book_done));
         h.tabIndex = -1;
+        h.insertAdjacentHTML("afterbegin", P.icon("check-circle", "book-done-icon")); // a green tick beside it (Marco, 2026-12-18)
         const acts = page.appendChild(P.el("div", "actions actions-stack save-bar"));
         acts.appendChild(P.link("today.html", TD.start_trip, { live: id, dest: to, from: "way" })).className = "button button-secondary";
         const see = acts.appendChild(P.link("tickets.html", TD.book_see, { trip: b.id }));

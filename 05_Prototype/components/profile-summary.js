@@ -8,47 +8,14 @@
  * Holds: one card each (Marco, 2026-12-14): Your data; Means of transport (preferences and getting around together);
  *   Favourite addresses, as a count ("2 saved addresses"); Notifications; Position ("Shared" or "Not shared"); Payment
  *   method; PIN. No line on how the prototype keeps them
- * Reacts to: "Manage" on each card (a small button; none on Your data, read only, nor on the PIN; Marco, 2026-12-18),
+ * Reacts to: "Manage" on each card (a small button; none on Your data, read only; Marco, 2026-12-18; on the PIN, the
+ *   request of a new PIN by email),
  *   which opens the step of the registration that holds it, as it is there but with no
  *   title "Create an account" and no stepper (welcome.html?edit=…); own rules, from the data only, not changed (the
- *   set-up was removed on 2026-12-14, Marco), and no card when there are none; "Request a new PIN", which says an email
- *   was sent and counts down the 15 minutes its link is valid (nothing is sent)
+ *   set-up was removed on 2026-12-14, Marco), and no card when there are none
  */
 (function () {
   const P = Proto;
-
-  // The PIN asked for again (Marco, 2026-12-18): a moment, then "We sent you an email", the link valid for 15 minutes,
-  // counted down; then it can be asked for again. Nothing is sent: a prototype.
-  function newPin(card) {
-    const PF = P.T.profile;
-    card.appendChild(P.el("p", "meta", PF.pin_hint));
-    const go = card.appendChild(P.el("button", "button button-small button-secondary", PF.pin_request));
-    go.type = "button";
-    const status = card.appendChild(P.el("p", "meta pin-status"));
-    status.setAttribute("role", "status");
-    go.addEventListener("click", function () {
-      if (go.getAttribute("aria-busy") === "true") return;
-      go.setAttribute("aria-busy", "true");
-      status.textContent = PF.pin_sending;
-      setTimeout(function () {
-        go.hidden = true;
-        go.removeAttribute("aria-busy");
-        const end = Date.now() + 15 * 60000, time = card.appendChild(P.el("p", "pin-count"));
-        time.setAttribute("aria-hidden", "true"); // the status says it once; the seconds are not read out
-        status.textContent = P.fill(PF.pin_sent, { time: "15:00" });
-        const tick = setInterval(function () {
-          const s = Math.max(0, Math.round((end - Date.now()) / 1000));
-          time.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-          if (s) return;
-          clearInterval(tick);
-          time.remove();
-          status.textContent = PF.pin_expired;
-          go.hidden = false;
-        }, 1000);
-      }, 1200);
-    });
-  }
-
 
   // <profile-summary>: everything entered at registration and in the set-up, one card each, each changed in the set-up
   // (Marco, 2026-11-30: "l'icona per andare al profilo dove troveremo tutte le cose che inseriremo durante la registrazione").
@@ -77,8 +44,8 @@
         const head = card.appendChild(P.el("div", "profile-head"));
         head.appendChild(P.el("h2", "", c[0]));
         // Manage, a small button as "See more" (Marco, 2026-12-18); none on Your data, read only (name and surname do not
-        // change, a new email would lock the commuter out), none on the PIN, asked for again by email.
-        if (["rules", "register", "pin"].indexOf(c[2]) === -1) {
+        // change, a new email would lock the commuter out). Manage of the PIN asks for a new one by email.
+        if (["rules", "register"].indexOf(c[2]) === -1) {
           const m = head.appendChild(P.link("welcome.html", PF.manage, { edit: c[2] }));
           m.className = "button button-small button-secondary";
           m.insertAdjacentHTML("afterbegin", P.icon("pencil"));
@@ -87,7 +54,6 @@
         if (!c[1].length) { card.appendChild(P.el("p", "muted", S.missing)); return; }
         const ul = card.appendChild(P.el("ul", "profile-values"));
         c[1].forEach(function (v) { ul.appendChild(P.el("li", "", v)); });
-        if (c[2] === "pin") newPin(card);
       }, this);
     }
   }
