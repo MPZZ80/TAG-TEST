@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:45
+
+- **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** In Hairline the cards (and the messages, lock-screen and live cards, with the same 16px padding) have 20px corners in place of 24px: the 4px of the buttons plus the padding, so that card and button corners are concentric. Screenshots retaken.
+- **Why:** Marco: "diminuisci la roundness delle card in modo che siano equidistanti dal bottone".
+
 ## 2026-12-18 17:52
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/README.md` (created), `AGENTS.md`
