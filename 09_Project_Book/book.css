@@ -112,8 +112,15 @@ th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: v
 .back { display: inline-block; margin-bottom: 24px; border: 0; font-size: 15px; }
 
 @media (max-width: 900px) {
-  .wrap { grid-template-columns: 1fr; }
-  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--hair); }
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone the contents become a bar at the top with the chapters only, scrolled sideways (Marco, 2026-12-18: the
+     knowledge base read on mobile from the QR code of the pitch) */
+  nav.toc { position: sticky; top: 0; z-index: 5; height: auto; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--hair); background: #fff; overflow-x: auto; white-space: nowrap; }
+  nav.toc b, nav.toc ol ol { display: none; }
+  nav.toc > ol { display: flex; gap: 18px; }
+  nav.toc > ol > li { margin: 0; }
+  main table { display: block; overflow-x: auto; }
+  section, [id] { scroll-margin-top: 52px; }
   main { padding: 28px 20px 72px; }
   h1 { font-size: 44px; }
   .demo { flex-direction: column; }

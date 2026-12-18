@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 22:22
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/media/qr-project-book.svg` (created), `08_Pitch/README.md`, `09_Project_Book/book.css`, `09_Project_Book/README.md`
+- **Change:** Pitch: the cover loses "This deck shows what we found and three solutions, with the prototype in use."; its pattern is made of small signs (30px, a quarter of the area of the 62px ones) on a 12 × 14 grid, with no fade and some cells left empty, more towards the edges; the loops get the phone's status bar (the hour of the scenario, signal, wifi, battery) drawn over them; solution 3 loses "Still under evaluation"; the closing slide has a smaller thank you, the pattern in the same place with other signs and holes, the prototype link (mobile view on a computer) and the knowledge base link in the middle, each with a small QR code for phones, and the name at the bottom. Project book: on phones the contents become a bar of chapters at the top and the page no longer overflows sideways.
+- **Why:** Marco's review of the pitch: smaller signs ("un pallozzo è almeno un quarto di quelli che ci sono adesso"), no fade and not a full rectangle, the clock and system icons on the loops, the closing slide rearranged with a QR code of the knowledge base too, "se vogliono vedersela su mobile", and the project book responsive.
+- **Do not:** fade the pattern to white; put back "Still under evaluation" on solution 3.
+
 ## 2026-12-18 22:11
 
 - **Files:** `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/css/style.css`, `05_Prototype/components/place-field.js`, `05_Prototype/components/pin-field.js`, `05_Prototype/components/dest-search.js`, `05_Prototype/components/home-map.js`, `05_Prototype/components/README.md`, `05_Prototype/data/map.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `AGENTS.md`
