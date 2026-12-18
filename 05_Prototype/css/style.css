@@ -1206,3 +1206,8 @@ alert-detail > .news-date { color: var(--colour-muted); margin-bottom: var(--spa
 .news-trip { position: relative; padding-right: 2.75rem; }
 .news-trip::after { content: ""; position: absolute; right: 1.1rem; top: 50%; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(-45deg); }
 .news-trip .meta { margin: 0; }
+/* Profile, the PIN asked for again (Marco, 2026-12-18): the minutes left of the link, large. */
+.pin-status:empty { display: none; }
+.pin-count { margin: var(--space-1) 0 0; font-size: var(--size-title); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* No line under the last switch of a list, as after "Platform change" in Notifications (Marco, 2026-12-18). */
+.list li:not(.card):last-child { border-bottom: 0; }

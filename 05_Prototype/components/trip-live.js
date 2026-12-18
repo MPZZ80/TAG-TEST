@@ -213,7 +213,7 @@
       // The test, after the switch (Marco, 2026-12-14): 3 seconds later the dot moves by itself along the way, leg by
       // leg, the card in sight following it, then "You have arrived" and "End trip". No real position then.
       const act = P.activeTrip();
-      if (P.test && act && act.simulate && act.way === w.id) {
+      if (P.drill && act && act.simulate && act.way === w.id) {
         const frames = [];
         w.legs.forEach(function (l, n) {
           const pts = line(n), step = Math.max(1, Math.floor(pts.length / 8)); // about 8 moves a leg

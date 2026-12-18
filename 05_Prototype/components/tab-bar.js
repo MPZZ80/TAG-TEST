@@ -30,7 +30,7 @@
         a.innerHTML = P.icon(ICONS[n.file]);
         a.appendChild(P.el("span", "", (P.test && n.label_test) || (!P.travelDay && n.label_off) || n.label));
         // The test: a red badge on the bell while a notification of the trip under way is unread (Marco, 2026-12-14, a number since 2026-12-18).
-        if (P.test && n.file === "alerts.html") {
+        if (P.drill && n.file === "alerts.html") {
           const dot = function () {
             const act = P.activeTrip(), on = !!(act && act.cancelled != null && !act.seen);
             a.querySelectorAll(".tab-count, .tab-new").forEach(function (x) { x.remove(); });
@@ -42,7 +42,7 @@
           document.addEventListener("trip-seen", dot); // read in Notifications
         }
         // Outside the test: the number of news not read yet, in a red badge on the bell (Marco, 2026-12-18).
-        if (!P.test && n.file === "alerts.html") {
+        if (!P.drill && n.file === "alerts.html") {
           const count = function () {
             const k = P.alertsUnread();
             a.querySelectorAll(".tab-count, .tab-new").forEach(function (x) { x.remove(); });

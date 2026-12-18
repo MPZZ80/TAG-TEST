@@ -1,7 +1,7 @@
 /*
  * Component: <trip-notices>
  * Defined in: SPEC-01 (Architecture, the test prototype)
- * Used by: Notifications (alerts.html) of the test prototype
+ * Used by: Notifications (alerts.html) of the test prototype, and Alerts where nothing is set up (`Proto.drill`, 2026-12-18)
  * Reads: the trip under way (`Proto.activeTrip()`) and the leg cancelled on it
  * Reacts to: "trip-problem" (drawn again); tapping a notification, which opens the trip of today on that leg
  *

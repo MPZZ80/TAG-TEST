@@ -24,6 +24,9 @@
   const dataKey = travelDay ? (base.data || scenarioKey) : "on_time";
   // The scenario, with the hour of the mock clock where the configurator puts the commuter.
   const scenario = Object.assign({}, base, { now: (travelDay && base.times && base.times[at]) || base.now });
+  // The drill of the test, also where nothing is set up (the scenario Registration, the QR code of the pitch; Marco,
+  // 2026-12-18): a leg of the trip started is cancelled 10 seconds later, with its notification on Alerts.
+  const drill = test || !scenario.setup;
   const built = DATA.screens.map(function (s) { return s.file; });
 
   // Fill {name} placeholders of an interface text.
@@ -427,7 +430,7 @@
   // In the test, the leg cancelled 10 seconds after the trip is started (`cancelled` of the trip under way), on that
   // way only; `i` and `legs`, as given by legs.map(legProblem), tell which leg it is.
   function legProblem(l, i, legs) {
-    if (test) {
+    if (drill) {
       const a = activeTrip(), w = a && a.cancelled != null && DATA.ways && DATA.ways.search.ways.find(function (x) { return x.id === a.way; });
       if (!w || legs !== w.legs || i !== a.cancelled) return null;
       const name = l.text.replace(/\s+[\d.]+\s*km$/, "");
@@ -579,7 +582,7 @@
   // timetables of Europe, no key), the car from OSRM (router.project-osrm.org); the places from Transitous' geocoder.
   // Converted into ways of the shape of ways.js, so that the detail, the trip started and saving work on them; kept in
   // this browser (commute.found) with the mock ways, and the last search for the visit (commute.results). No price is
-  // known: none is said, and none can be booked. shortcut: public demo services for light use; the date is today's
+  // known: an estimate is given, by the minutes of each ride, so that they can be booked (Marco, 2026-12-18). shortcut: public demo services for light use; the date is today's
   // real date (the timetables are real), the hour the mock clock's or the one chosen.
   const FOUND_KEY = "commute.found", RESULTS_KEY = "commute.results", PLACES_KEY = "commute.places2"; // 2: by address, not by the name of a favourite
   function realSearch() { return !scenario.setup; }
@@ -715,10 +718,18 @@
     const rides = legs.filter(function (l) { return l.mode !== "walk"; });
     const modes = []; rides.forEach(function (l) { if (modes.indexOf(l.kind) === -1) modes.push(l.kind); });
     const ops = []; rides.forEach(function (l) { if (l.agency && ops.indexOf(l.agency) === -1) ops.push(l.agency); });
+    // A price for each ride, so that the way can be booked as the mock ones (Marco, 2026-12-18: "Book for" on the QR code
+    // of the pitch). shortcut: an estimate, a flat urban fare and a train by its minutes; real fares need the operators' APIs.
+    rides.forEach(function (l) {
+      const eur = l.mode === "train" ? Math.max(2.5, Math.round(l.minutes * 2.2) / 10) : l.minutes > 60 ? Math.round(l.minutes) / 10 : 1.7;
+      l.fare = "€ " + eur.toFixed(2); l.ticket = "qr";
+    });
+    const cost = rides.reduce(function (s, l) { return s + Number(l.fare.slice(2)); }, 0);
+    const price = rides.length ? "€ " + cost.toFixed(2) : null;
     return { id: "R" + hash(fromName + "|" + toText + "|" + it.startTime + "|" + legs.map(function (l) { return l.text; }).join()),
       real: true, to: toText, source: "Timetable (Transitous)", label: rides.map(function (l) { return l.text; }).join(", ") || T.ways.walk_only,
       modes: modes, legs: legs, route: route, dep: clock(it.startTime), arr_door: clock(it.endTime), minutes: Math.round(it.duration / 60),
-      fare: null, price: null, operators: ops.join(", "), back_home: null, fullness: null };
+      fare: price, price: price, operators: ops.join(", "), back_home: null, fullness: null };
   }
   function carWay(r, a, b, fromName, toText, at, arriveBy) {
     const minutes = Math.round(r.duration / 60), km = Math.round(r.distance / 1000);
@@ -781,7 +792,7 @@
     DATA.ways.search.ways = DATA.ways.search.ways.filter(function (x) { return x.id !== c.id; }).concat([c]);
     if (trip === "active") {
       const a = activeTrip();
-      setActive({ way: c.id, dest: a.dest, from: a.from, started: Date.now(), simulate: test });
+      setActive({ way: c.id, dest: a.dest, from: a.from, started: Date.now(), simulate: drill });
     } else saveTrips(savedTrips().map(function (t) { return t.id === trip ? Object.assign(t, { switch: { day: day, way: c.id } }) : t; }));
     return href("save.html", { trip: trip, on: day, from: trip === "active" ? "" : "map" });
   }
@@ -830,7 +841,7 @@
   // first ride after the first leg (else the first ride, else the car); the pages showing it are told ("trip-problem").
   let problemSet = false;
   function scheduleProblem() {
-    const a = test && DATA.ways && activeTrip();
+    const a = drill && DATA.ways && activeTrip();
     if (problemSet || !a || !a.started || a.cancelled != null || a.simulate) return;
     problemSet = true;
     setTimeout(function () {
@@ -849,7 +860,7 @@
   }
   scheduleProblem();
 
-  window.Proto = { T: T, test: test, tripById: tripById, laterRun: laterRun, takeNext: takeNext, onTimeBadge: onTimeBadge, lookup: lookup, lookedUp: lookedUp, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
+  window.Proto = { T: T, test: test, drill: drill, tripById: tripById, laterRun: laterRun, takeNext: takeNext, onTimeBadge: onTimeBadge, lookup: lookup, lookedUp: lookedUp, takeNextButton: takeNextButton, endTrip: endTrip, scheduleProblem: scheduleProblem, params: params, scenarioKey: scenarioKey, scenario: scenario,
     dataKey: dataKey, at: at, travelDay: travelDay, signal: signal, view: view, tripState: tripState, passenger: passenger, nextTravelDay: nextTravelDay,
     configBar: configBar, head: head, fill: fill, el: el, icon: icon, link: link, href: href, ticketLine: ticketLine, runState: runState, stateClass: stateClass, shell: shell,
     disagreeing: disagreeing, trip: trip, followedTrip: followedTrip,

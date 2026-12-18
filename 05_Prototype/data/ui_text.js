@@ -425,7 +425,12 @@ DATA.ui_text = {
     position_on: "Shared",
     position_off: "Not shared",
     manage: "Manage",
-    pin: "PIN"
+    pin: "PIN",
+    // The PIN is not changed here: a new one is asked for by email (Marco, 2026-12-18).
+    pin_hint: "Forgot it, or want another? We will send you an email with a link to set a new PIN.",
+    pin_request: "Request a new PIN", pin_sending: "Sending the email…",
+    pin_sent: "We sent you an email. The link in it is valid for {time}.",
+    pin_expired: "The link has expired. You can ask for a new one."
   },
   splash: {
     logo: "Logo",
@@ -525,7 +530,7 @@ DATA.ui_text = {
   alerts: {
     // The test prototype (Marco, 2026-12-14): the notifications of the trip under way.
     test_title: "Notifications", on_trip: "On your trip to {to}", none_yet: "All clear. Nothing to report on your trips right now: if anything changes, you'll find it here.", new_one: "new",
-    title: "Alerts on the usual trip",
+    title: "Alerts", // only "Alerts" (Marco, 2026-12-18)
     intro: "Told on your days of travel, only when something changes, early enough to change when you leave.",
     for_trip: "For {trip}, made {days}.",
     kinds: "What to be told about",

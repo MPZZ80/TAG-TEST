@@ -25,7 +25,10 @@
         const PF = P.T.profile, n = P.savedTrips().length;
         const head = card.appendChild(P.el("div", "profile-head"));
         head.appendChild(P.el("h2", "", TD.saved_trips));
-        head.appendChild(P.test ? P.link("trips.html", PF.manage) : P.link("profile.html", PF.manage, { show: "trips" })).setAttribute("aria-label", PF.manage + ": " + TD.saved_trips);
+        const m = head.appendChild(P.test ? P.link("trips.html", PF.manage) : P.link("profile.html", PF.manage, { show: "trips" }));
+        m.className = "button button-small button-secondary"; // as "See more" (Marco, 2026-12-18)
+        m.insertAdjacentHTML("afterbegin", P.icon("pencil"));
+        m.setAttribute("aria-label", PF.manage + ": " + TD.saved_trips);
         card.appendChild(P.el("ul", "profile-values")).appendChild(P.el("li", n ? "" : "muted", !n ? PF.trips_none : n === 1 ? PF.trips_one : P.fill(PF.trips_many, { n: n })));
         return;
       }

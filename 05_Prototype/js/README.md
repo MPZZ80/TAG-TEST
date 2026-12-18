@@ -17,7 +17,7 @@ One script per screen, with the same name as its HTML file, plus `common.js` for
 | `results.js` | Fills the Ways found page (SPEC-08) from the search in the address; `<way-results>` orders the ways and marks the best |
 | `way.js` | Fills the Way detail page (SPEC-09, SPEC-10) |
 | `tickets.js` | Fills the Tickets page (SPEC-10, SPEC-11) |
-| `alerts.js` | Fills the Alerts page (SPEC-03) |
+| `alerts.js` | Fills the Alerts page (SPEC-03); where nothing is set up, the notifications of the trip under way (`<trip-notices>`, 2026-12-18) |
 | `alert.js` | Fills the page of one notification (SPEC-03) |
 | `connection.js` | Fills the Connection page (SPEC-07) |
 | `lockscreen.js` | Fills the lock screen with the messages of the scenario |

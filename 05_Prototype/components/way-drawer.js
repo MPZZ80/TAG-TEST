@@ -92,7 +92,7 @@
           // The trip under way goes on by this way, from now: its live view, the dot moving along it (the test).
           if (sw.id === "active") {
             const a = P.activeTrip();
-            P.setActive({ way: w.id, dest: to, from: a ? a.from : "", started: Date.now(), simulate: P.test });
+            P.setActive({ way: w.id, dest: to, from: a ? a.from : "", started: Date.now(), simulate: P.drill });
             location.href = P.href("today.html", { live: w.id, dest: to });
             return;
           }
