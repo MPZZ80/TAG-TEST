@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 00:16
+
+- **Files:** `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** "Report a problem" stays in sight at the bottom of the card of a leg while its details scroll above it; on a long leg it was below the visible part of the card.
+- **Why:** "Non vedo queste modifiche nel prototipo".
+
 ## 2026-12-19 00:11
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/README.md`, `09_Project_Book/index.html`

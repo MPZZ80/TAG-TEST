@@ -1249,7 +1249,8 @@ way-drawer.high:has(.drawer-back) { height: max(45%, min(80%, calc(100% - 11.5re
 .profile-reset .button { width: 100%; }
 
 /* "Report a problem", last in More details of a leg under way, and its dialog (<leg-report>, Marco, 2026-12-19). */
-.live-report { margin-top: var(--space-3); }
+/* Always in sight at the bottom of the card while its stops scroll above: on a long leg it was under the fold (Marco, 2026-12-19). */
+.live-report { position: sticky; z-index: 1; bottom: calc(-1 * var(--space-3)); margin: var(--space-2) 0 calc(-1 * var(--space-3)); padding: var(--space-2) 0 var(--space-3); background: #ffffff; }
 .live-report p { margin: 0 0 var(--space-2); }
 .live-report p:empty { display: none; }
 .leg-report { width: 100%; }
