@@ -162,8 +162,9 @@ main, .tab-bar { overflow-wrap: break-word; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 3.5rem;
   color: var(--colour-muted); font-size: var(--size-caption); font-weight: 500;
 }
+.tab-bar a { font-size: min(var(--size-caption), 6.5vw); } /* a label stays on one line with large text on a narrow phone (Marco, 2026-12-18); 14px at normal size */
 .tab-bar a > span { max-width: 100%; } /* "Notifications" breaks inside its tab with large text, not past the screen (1.4.10, A11Y-76) */
-.tab-bar svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.tab-bar svg { width: 1.25rem; height: 1.25rem; fill: currentColor; } /* smaller (Marco, 2026-12-18; 1.5rem before) */
 .tab-bar a:hover { text-decoration: none; }
 .tab-bar a[aria-current] { color: var(--colour-accent); font-weight: 600; }
 /* The phone's home indicator, iPhone: 134 × 5pt, 8pt from the bottom, in a safe area of 34pt. */
@@ -1010,7 +1011,7 @@ main.routing next-trip, main.home:has(.dest-page:not([hidden])) next-trip { disp
 .next-head { display: flex; align-items: flex-start; gap: var(--space-2); }
 .next-head svg { margin-top: calc((1lh - 1.25rem) / 2); }
 .next-trip svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.next-trip::after { content: ""; position: absolute; inset: calc((2.5rem - var(--target)) / 2) 0; } /* 44px to tap */
+.next-trip::after { content: ""; position: absolute; inset: min(0px, calc((100% - var(--target)) / 2)) 0; } /* 44px to tap */
 /* Back from the trip under way, a pill at the top left of the map, where the next trip is on the search (Marco, 2026-12-14). */
 .live-back { position: absolute; z-index: 7; top: var(--pill-top); left: var(--space-3); flex-direction: row; align-items: center; gap: var(--space-1); }
 
@@ -1021,7 +1022,8 @@ trip-live .live-track { padding-bottom: var(--space-1); }
 .live-track { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--space-3); scroll-padding: 0 var(--space-3); }
 .live-track::-webkit-scrollbar { display: none; }
 .live-card { flex: none; width: calc(100% - 2 * var(--space-3)); box-sizing: border-box; scroll-snap-align: start; position: relative; padding: var(--space-3) var(--space-3) var(--space-3) 2.25rem; border: 1px solid #d0d0d0; border-radius: 1rem; background: #ffffff; max-height: 50vh; overflow-y: auto; }
-.live-card.wl-ride::before { left: 0.5rem; top: 1rem; }
+.live-card.wl-ride::before { left: 0.5rem; top: calc(var(--space-3) + 0.875rem - 0.5rem); } /* in the middle of the row of "Leg n of N" (Marco, 2026-12-18) */
+.live-card > .wl-head { min-height: 1.75rem; }
 .live-card.wl-ride::after { display: none; }
 .live-card > p { margin: 0; }
 .live-count { font-size: var(--size-small); color: var(--colour-muted); }
@@ -1146,25 +1148,26 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .repeat-end label[hidden] { display: none; }
 .repeat-summary { margin: var(--space-3) 0; }
 .repeat-on .field-error[hidden] { display: none; }
-/* A leg that can no longer be made: a yellow card under Back, as wide as the map, hard to miss (Marco, 2026-12-16, test
-   finding #4; a small white pill until then). Dark text on the yellow 8.5:1. */
-.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); right: var(--space-3); box-sizing: border-box; padding: var(--space-3); border: 2px solid #000000; border-radius: 16px; background: var(--colour-warn-fill); color: var(--colour-text); }
+/* A leg that can no longer be made: a card under Back, as wide, as round and with the type of the cards of the legs, white
+   with a red edge, the title and the triangle red, 4.7:1 (Marco, 2026-12-18; a larger yellow card from 2026-12-16, test
+   finding #4; a small white pill until then). */
+.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); width: calc(100% - 4 * var(--space-3)); box-sizing: border-box; padding: var(--space-3); border: 2px solid var(--colour-bad); border-radius: 16px; background: #ffffff; color: var(--colour-text); }
 /* Never past the bottom of the map or the screen (the map is at least 32rem high): with large text the card scrolls inside, its buttons still reachable (1.4.4, 1.4.10, A11Y-77). */
 .live-alert { max-height: calc(min(100%, 100dvh - var(--tab-h, 4.5rem)) - var(--pill-top) - 2.5rem - var(--space-2) - var(--space-3)); overflow-y: auto; }
-.live-alert-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-card-title); font-weight: 700; overflow-wrap: anywhere; color: #ffffff; } /* white, heavier (Marco, 2026-12-18; 2.0:1 on the yellow, under WCAG 1.4.3) */
+.live-alert-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-text); font-weight: 700; text-transform: none; letter-spacing: normal; overflow-wrap: anywhere; color: var(--colour-bad); }
 .live-alert-title > span { flex: 1 1 8em; min-width: 0; } /* under the icon when fewer than 8em are left beside it (A11Y-77) */
-.live-alert-title svg { flex: none; width: 2rem; height: 2rem; fill: currentColor; }
-.live-alert-text { margin: var(--space-1) 0 var(--space-3); }
-.live-alert-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.live-alert-actions .button { flex: 1 1 auto; margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: center; } /* inside the card at 320px with 200% text (A11Y-77) */
+.live-alert-title svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.live-alert-text { margin: var(--space-1) 0 var(--space-2); font-size: var(--size-small); }
+.live-alert-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); }
+.live-alert-actions .button { flex: 0 1 auto; margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: center; } /* inside the card at 320px with 200% text (A11Y-77) */
 /* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
    search and the button back to the position always over the tab bar (Marco, 2026-12-14). */
-body:has(> main.home) { height: 100vh; height: 100dvh; overflow: hidden; }
-body > main.home { flex: 1 1 auto; min-height: 0; }
-/* Fixed to the screen, not to the page: the map down to the top of the tab bar (--tab-h, measured by common.js), the tab
-   bar on the bottom edge, above the phone's own bar (safe area). */
-body:has(> main.home) > main.home { position: fixed; top: 0; left: 0; right: 0; bottom: var(--tab-h, 4.5rem); }
-body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+body:has(> main.home) { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
+body > main.home { flex: 1 1 auto; min-height: 0; width: 100%; }
+/* The page fixed to the screen, and in it the map and the tab bar one under the other: they always touch, whatever the
+   height of the bar, whose safe area changes while the browser's own bars come and go on Android (Marco, 2026-12-18: an
+   empty strip between the two; the map ended at a height measured once, --tab-h). */
+body:has(> main.home) > tab-bar { position: relative; flex: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
 /* Profile: no dark line under the title, and twice the side margin before the first card (Marco, 2026-12-14). */
 .profile-page .page-title { border-bottom: 0; margin-bottom: calc(2 * var(--space-3)); }
 /* The test prototype: a new version is out (<update-banner>, Marco, 2026-12-14). */
@@ -1217,3 +1220,26 @@ alert-detail > .news-date { color: var(--colour-muted); margin-bottom: var(--spa
 /* A choice confirmed in a dialog whose "yes" is on the right (the switch): the two buttons share the whole width (Marco, 2026-12-18). */
 .confirm-wide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
 .confirm-wide > button { width: 100%; margin: 0; }
+
+/* The accessibility check of 2026-12-18, the fixes Marco approved the same night (A11Y-89 to A11Y-92, A11Y-95). */
+/* A11Y-90: the "i" of the map out from under the drawer and the cards of the legs; out of the Tab order under the raised drawer. */
+main.routing .map-credit { right: var(--space-3); bottom: calc(45% + var(--space-2)); }
+main.routing:has(way-drawer.high) .map-credit { visibility: hidden; }
+main.routing:has(trip-live) .map-credit { z-index: 5; bottom: 1.5rem; }
+main.routing:has(.live-arrived) .map-credit { bottom: auto; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); }
+/* A11Y-91: 44px to tap, the circle stays 24px. */
+.map-credit > summary { position: relative; }
+.map-credit > summary::after { content: ""; position: absolute; inset: -14px -11px -8px; }
+/* A11Y-92: the raised drawer stops where "Back to results" clears From and To. */
+way-drawer.high:has(.drawer-back) { height: max(45%, min(80%, calc(100% - 11.5rem))); }
+/* A11Y-95: with text at 200% the buttons wrap, never cut; at normal size nothing changes. */
+.confirm-wide { grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); }
+.page-title > .back { max-width: 100%; }
+.head-row { flex-wrap: wrap; }
+.head-row > p { flex: 1 1 8em; }
+.trip-head { flex-wrap: wrap; }
+.trip-head > h3 { flex: 1 1 5em; }
+
+/* Profile: "Reset prototype", the last thing on the page (Marco, 2026-12-18). */
+.profile-reset { margin: var(--space-4) 0 0; }
+.profile-reset .button { width: 100%; }

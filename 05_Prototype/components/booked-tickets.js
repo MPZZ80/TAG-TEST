@@ -52,7 +52,7 @@
     self.appendChild(P.el("p", "meta", day(t) + (t.from ? " · " + P.fill(K.trip_route, { from: t.from, to: city(t.to) }) : "")));
     self.appendChild(P.el("p", "meta", P.fill(K.trip_paid, { price: t.total, pay: t.pay })));
     const ul = self.appendChild(P.el("ul", "booked-legs"));
-    t.legs.forEach(function (l) {
+    t.legs.forEach(function (l, n) {
       const li = ul.appendChild(P.el("li"));
       const op = DATA.operators[l.operator];
       const card = li.appendChild(P.el(l.ticket === "app" ? "div" : "button", "card booked-leg"));
@@ -65,6 +65,11 @@
       if (l.fare) top.appendChild(P.el("span", "booked-leg-fare", l.fare));
       card.appendChild(P.el("span", "wl-name", name(l)));
       if (l.from) card.appendChild(P.el("span", "meta", P.fill(K.leg_times, { from: l.from, to: l.to, dep: l.dep, arr: l.arr })));
+      if (l.ticket !== "app") { // the name of the button hides its content: times and price as its description (A11Y-94)
+        const told = [].slice.call(card.querySelectorAll(":scope > .meta, .booked-leg-fare")).reverse();
+        told.forEach(function (e, k) { e.id = "booked-leg-" + n + "-" + k; });
+        if (told.length) card.setAttribute("aria-describedby", told.map(function (e) { return e.id; }).join(" "));
+      }
       if (l.ticket === "app") {
         card.appendChild(P.el("p", "", P.fill(TD.booked_app, { service: op ? op.name : "" })));
         card.appendChild(P.el("p", "meta", P.fill(TD.booked_ref, { code: l.code })));

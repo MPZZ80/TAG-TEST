@@ -30,7 +30,7 @@
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
     // A leg that can no longer be made (Marco, 2026-12-14: the test, a leg cancelled 10 seconds after the start): under
-    // Back, a yellow card with a large triangle, what happened, a line that says what it means, and the way out at once,
+    // Back, a white card with a red edge (Marco, 2026-12-18; yellow before), a triangle, what happened, a line that says what it means, and the way out at once,
     // "Search for alternatives", with "See the trip" beside it; announced to screen readers and, on a phone, a vibration
     // (Marco, 2026-12-16, test finding #4: the small white pill was not noticed, "se non ci sono le iconcine io non leggo").
     // Announced (role="alert") and the phone vibrating only when the problem happens (the event); on opening the page
@@ -54,8 +54,8 @@
       head.appendChild(P.el("span", "", problem.text));
       a.appendChild(P.el("p", "live-alert-text", TD.alert_text));
       const acts = a.appendChild(P.el("div", "live-alert-actions"));
-      acts.appendChild(P.link("today.html", TD.search_alts, { dest: dest, exclude: live.id, switch: "active" })).className = "button";
-      acts.appendChild(P.link("save.html", TD.alert_trip, { trip: "active", on: DATA.clock.iso })).className = "button button-secondary";
+      acts.appendChild(P.link("today.html", TD.search_alts, { dest: dest, exclude: live.id, switch: "active" })).className = "button button-small";
+      acts.appendChild(P.link("save.html", TD.alert_trip, { trip: "active", on: DATA.clock.iso })).className = "button button-small button-secondary";
       if (e && navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
     alertPill();

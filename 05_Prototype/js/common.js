@@ -126,11 +126,10 @@
     const page = document.querySelector(".device") || document.body;
     page.insertBefore(document.createElement("app-bar"), page.querySelector("main"));
     const tabs = page.insertBefore(document.createElement("tab-bar"), page.querySelector("main").nextSibling);
-    // On a real phone the page of the map ends where the tab bar starts, measured, so that nothing of it is ever under
-    // the bar (Marco, 2026-12-14: the search and the position were covered); --tab-h is read by style.css.
+    // On a real phone the height of the tab bar, --tab-h, read by style.css for the tallest the alert over the map can be.
     if (view === "app" && window.ResizeObserver) new ResizeObserver(function () {
       document.documentElement.style.setProperty("--tab-h", tabs.offsetHeight + "px");
-    }).observe(tabs);
+    }).observe(tabs, { box: "border-box" }); // the safe area is its padding, which the default box does not watch
   }
 
   // The head of a page, <page-head>: way back, title, intro, notes (see the component).
@@ -830,6 +829,12 @@
     w.route.forEach(function (p, i) { if (p.path && w.route[i + 1]) p.path = sane(p.path, p, w.route[i + 1]); }); // kept before the check
     return w;
   }));
+  // The recent searches of the tester: none the first time, then those made in this visit (Marco, 2026-12-18); the mock
+  // ones of recents.js belong to the commuter already set up.
+  const RECENTS_KEY = "commute.recents";
+  if (fresh) { try { sessionStorage.removeItem(RECENTS_KEY); } catch (e) {} }
+  if (!scenario.setup) DATA.recents = readJSON(sessionStorage, RECENTS_KEY, []);
+  function setRecents(list) { DATA.recents = list; if (!scenario.setup) writeJSON(sessionStorage, RECENTS_KEY, list); }
   if (fresh) { try { localStorage.removeItem(FOUND_KEY); sessionStorage.removeItem(RESULTS_KEY); sessionStorage.removeItem(PLACES_KEY); } catch (e) {} }
 
   // The means and the needs offered in the set-up and at registration (Marco, 2026-11-30).
@@ -872,5 +877,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, setRecents: setRecents, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
 })();

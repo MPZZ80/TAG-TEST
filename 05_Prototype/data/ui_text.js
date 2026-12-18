@@ -430,7 +430,10 @@ DATA.ui_text = {
     pin_hint: "Forgot it, or want another? We will send you an email with a link to set a new PIN.",
     pin_request: "Request a new PIN", pin_resend: "Send a new link", pin_sending: "Sending the email…",
     pin_sent: "We sent you an email. The link in it is valid for {time}.",
-    pin_expired: "The link has expired. You can ask for a new one."
+    pin_valid: "15 minutes",
+    pin_expired: "The link has expired. You can ask for a new one.",
+    // "Reset prototype", at the bottom of Profile (Marco, 2026-12-18)
+    reset: "Reset prototype", reset_q: "Reset the prototype?", reset_text: "Everything you entered, saved and booked here is deleted, and the prototype starts again from the beginning.", reset_yes: "Reset", reset_no: "Cancel"
   },
   splash: {
     name: "Commute",

@@ -379,7 +379,7 @@
         const status = card.appendChild(P.el("p", "meta pin-status"));
         status.setAttribute("role", "status");
         const time = card.appendChild(P.el("p", "pin-count"));
-        time.setAttribute("aria-hidden", "true"); // the status says it once; the seconds are not read out
+        time.setAttribute("role", "timer"); // found by a screen reader when wanted, not read out every second (A11Y-93)
         let tick = null;
         const go = button(PF.pin_request, "button", function () {
           if (go.getAttribute("aria-busy") === "true") return;
@@ -390,7 +390,7 @@
           setTimeout(function () {
             go.removeAttribute("aria-busy");
             go.textContent = PF.pin_resend;
-            status.textContent = P.fill(PF.pin_sent, { time: "15:00" });
+            status.textContent = P.fill(PF.pin_sent, { time: PF.pin_valid });
             const end = Date.now() + 15 * 60000;
             const show = function () {
               const s = Math.max(0, Math.round((end - Date.now()) / 1000));

@@ -6,8 +6,9 @@
  * Used by: <dest-search> (today.html)
  * Fields: recents[{text, kind}]; text as the search writes a place ("name, city"), kind as in places.js ("street",
  *   "station", "bus station", "area", "place")
- * Source: mock; the places are real ones of places.js. A destination chosen is put first for the visit, not kept.
- * Updated: 2026-12-13
+ * Source: mock; the places are real ones of places.js. Shown only with the commuter set up; a tester starts
+ *   with none and finds the searches of the visit (common.js, Marco, 2026-12-18). A destination chosen is put first.
+ * Updated: 2026-12-18
  */
 window.DATA = window.DATA || {};
 DATA.recents = [

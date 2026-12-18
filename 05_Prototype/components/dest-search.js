@@ -2,7 +2,8 @@
  * Component: <dest-search>
  * Defined in: SPEC-01 (Start page: Today with no trip in progress)
  * Used by: SPEC-01, Today (PG-01) with no trip in progress, over <home-map>
- * Reads: the favourite addresses (`Proto.profile.doors`), `DATA.recents` (the last destinations), `DATA.places` (real
+ * Reads: the favourite addresses (`Proto.profile.doors`), `DATA.recents` (the last destinations; none for a
+ *   tester until the first search, then those of the visit: Marco, 2026-12-18), `DATA.places` (real
  *   places from OpenStreetMap)
  * Holds: "Search destination", a button at the bottom of the map beside the button back to the position, as the address
  *   bar of Safari (Marco, 2026-12-13); the page of the search it opens, growing out of the button: Back to the map, the
@@ -119,9 +120,9 @@
       function pick(i) {
         const s = items[i];
         if (s.at) P.rememberPlace(s.text, s.at); // found by the address search: its point, not searched again
-        // The place chosen first among the recent ones, for the visit (not kept).
-        DATA.recents = [{ text: s.text, kind: s.kind === "recent" ? (DATA.recents.find(function (r) { return r.text === s.text; }) || {}).kind || "place" : s.kind === "favourite" ? "place" : s.kind }]
-          .concat(DATA.recents.filter(function (r) { return r.text !== s.text; })).slice(0, 6);
+        // The place chosen first among the recent ones, kept for the visit (Proto.setRecents).
+        P.setRecents([{ text: s.text, kind: s.kind === "recent" ? (DATA.recents.find(function (r) { return r.text === s.text; }) || {}).kind || "place" : s.kind === "favourite" ? "place" : s.kind }]
+          .concat(DATA.recents.filter(function (r) { return r.text !== s.text; })).slice(0, 6));
         close();
         self.dispatchEvent(new CustomEvent("destination", { bubbles: true, detail: { text: s.text, kind: s.kind, name: s.name } }));
       }

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Compare: the prototype now and with the accessibility fixes proposed on 2026-12-18 (A11Y-86 to A11Y-96 of
-     05_Prototype/Accessibility_report.md). NOT applied: the fixes are injected into the frames, the prototype is not touched.
+     05_Prototype/Accessibility_report.md). Decided the same night, see the first paragraph. The fixes are injected into the frames.
      Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/accessibility-2026-12-18.html;
      ?pair=<n> shows one pair only. The frames share the browser storage of the prototype, as card-shadows.html. -->
 <html lang="en">
@@ -23,7 +23,7 @@
 </head>
 <body>
 <h1>Accessibility fixes, now and proposed (2026-12-18)</h1>
-<p>Nothing here is applied to the prototype. Left, the page as it is; right, the same page with every fix proposed. The numbers are those of 05_Prototype/Accessibility_report.md. What a caption does not name does not change. A11Y-96 (pills over the map with text at 200%) has no fix drawn yet.</p>
+<p><b>Decided by Marco on 2026-12-18.</b> Applied to the prototype: A11Y-88 to A11Y-95. Not applied as drawn here: A11Y-86 (the alert is now a white card with a red edge) and A11Y-87 (no darker edge; a stronger inner shadow, tried in <a href="fields-alert-2026-12-18.html">fields-alert-2026-12-18.html</a>). The frames load the prototype as it is today, so "Now" already shows the fixes applied. The numbers are those of 05_Prototype/Accessibility_report.md.</p>
 <div id="pairs"></div>
 <script>
   // The proposed CSS, all of it in every "With the fixes" frame (it would go in hairline.css and style.css).

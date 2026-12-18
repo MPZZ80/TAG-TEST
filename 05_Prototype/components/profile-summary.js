@@ -13,6 +13,8 @@
  *   which opens the step of the registration that holds it, as it is there but with no
  *   title "Create an account" and no stepper (welcome.html?edit=…); own rules, from the data only, not changed (the
  *   set-up was removed on 2026-12-14, Marco), and no card when there are none
+ *   "Reset prototype", at the bottom: after a confirmation (<confirm-choice>) it deletes what the prototype keeps in
+ *   this browser (every key "commute.…") and opens the splash, from the registration (Marco, 2026-12-18)
  */
 (function () {
   const P = Proto;
@@ -55,6 +57,21 @@
         const ul = card.appendChild(P.el("ul", "profile-values"));
         c[1].forEach(function (v) { ul.appendChild(P.el("li", "", v)); });
       }, this);
+      // "Reset prototype", last on the page: everything kept in this browser deleted, then the splash and the registration,
+      // as the first time (Marco, 2026-12-18). Not in the archived test, which keeps its data under other keys.
+      if (P.test) return;
+      const foot = this.appendChild(P.el("p", "profile-reset"));
+      const reset = foot.appendChild(P.el("button", "button button-secondary", PF.reset));
+      reset.type = "button";
+      const ask = this.appendChild(document.createElement("confirm-choice"));
+      reset.addEventListener("click", function () {
+        ask.ask(PF.reset_q, PF.reset_text, function () {
+          [localStorage, sessionStorage].forEach(function (s) {
+            Object.keys(s).forEach(function (k) { if (k.indexOf("commute.") === 0) s.removeItem(k); });
+          });
+          location.replace(P.href("splash.html", { scenario: "registration", nochoice: 1 }));
+        }, { yes: PF.reset_yes, no: PF.reset_no, yesRight: true });
+      });
     }
   }
 
