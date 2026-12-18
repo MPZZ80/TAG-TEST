@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:23
+
+- **Files:** `06_Design/02_Style_Comparison/accessibility-2026-12-18.html` (created), `06_Design/02_Style_Comparison/README.md`, `05_Prototype/Accessibility_report.md`
+- **Change:** Accessibility check of the changes of the day: findings A11Y-86 to A11Y-96 and Doubts 45 to 50 in the report, and a comparison page with each screen now and with the fixes proposed. Nothing is applied to the prototype.
+- **Why:** "Fai andare il controllo dell'agente di accessibilità, però creami il solito file comparison, così vedo cosa cambia e cosa non cambia [...] e poi ti darò io la conferma".
+
 ## 2026-12-18 23:13
 
 - **Files:** `06_Design/03_Logo/commute-mark.svg`, `06_Design/03_Logo/README.md`, `08_Pitch/index.html`, `08_Pitch/README.md`, `09_Project_Book/index.html`, `06_Design/02_Style_Comparison/logo-comparison.html`, `06_Design/02_Style_Comparison/README.md`, `05_Prototype/components/splash-screen.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/hairline_prototype/splash.html`, `04_Specifications/SPEC-01_foundation.md`

@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Compare: the prototype now and with the accessibility fixes proposed on 2026-12-18 (A11Y-86 to A11Y-96 of
+     05_Prototype/Accessibility_report.md). NOT applied: the fixes are injected into the frames, the prototype is not touched.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/accessibility-2026-12-18.html;
+     ?pair=<n> shows one pair only. The frames share the browser storage of the prototype, as card-shadows.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility fixes, now and proposed (2026-12-18)</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  h2 { margin: 0 0 4px; font-size: 18px; }
+  p { margin: 0 0 16px; color: #55555a; max-width: 70rem; }
+  section { margin: 0 0 48px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  figure { margin: 0; width: 392px; }
+  figcaption { margin-bottom: 6px; font-size: 14px; min-height: 3.6em; }
+  figcaption b { display: block; font-size: 16px; }
+  iframe { width: 390px; height: 844px; border: 1px solid #c8c8cc; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<h1>Accessibility fixes, now and proposed (2026-12-18)</h1>
+<p>Nothing here is applied to the prototype. Left, the page as it is; right, the same page with every fix proposed. The numbers are those of 05_Prototype/Accessibility_report.md. What a caption does not name does not change. A11Y-96 (pills over the map with text at 200%) has no fix drawn yet.</p>
+<div id="pairs"></div>
+<script>
+  // The proposed CSS, all of it in every "With the fixes" frame (it would go in hairline.css and style.css).
+  const FIX = `
+  /* A11Y-86, option (a): the title stays white on yellow; a deeper yellow (3.1:1) and 24px, large text */
+  .live-alert { background: #c28700; }
+  .live-alert-title { font-size: var(--size-title); }
+  /* A11Y-87: the edge of what is typed in or chosen from, the grey already in style.css (3.6:1) */
+  select, input:not([type="checkbox"]):not([type="radio"]), .pin-cell, .ends-to-button, .repeat-button { border-color: var(--colour-field-border); }
+  /* A11Y-88: the red edge of a field at fault, lost under the Hairline rule */
+  input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]), .pin-wrap:has(.pin-input[aria-invalid]) .pin-cell { border-color: var(--colour-bad); }
+  /* A11Y-89: a link inside a sentence is underlined; every other link stays without */
+  label.check a, label.check a:hover { text-decoration: underline !important; text-underline-offset: 0.2em; }
+  /* A11Y-90: the "i" of the map out from under the drawer and the cards of the legs */
+  main.routing .map-credit { right: var(--space-3); bottom: calc(45% + var(--space-2)); }
+  main.routing:has(way-drawer.high) .map-credit { visibility: hidden; }
+  main.routing:has(trip-live) .map-credit { z-index: 5; bottom: 1.5rem; }
+  main.routing:has(.live-arrived) .map-credit { bottom: auto; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); }
+  /* A11Y-91: 44px to tap, nothing changes on screen */
+  .map-credit > summary { position: relative; }
+  .map-credit > summary::after { content: ""; position: absolute; inset: -14px -11px -8px; }
+  .next-trip::after { inset: min(0px, calc((100% - var(--target)) / 2)) 0; }
+  /* A11Y-92: the raised drawer stops where "Back to results" clears From and To */
+  way-drawer.high:has(.drawer-back) { height: max(45%, min(80%, calc(100% - 11.5rem))); }
+  /* A11Y-95: large text (200%) */
+  .confirm-wide { grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); }
+  .page-title > .back { max-width: 100%; }
+  .head-row { flex-wrap: wrap; }
+  .head-row > p { flex: 1 1 8em; }
+  .trip-head { flex-wrap: wrap; }
+  .trip-head > h3 { flex: 1 1 5em; }`;
+  // A11Y-86, option (b): the yellow as it is, the white title on a dark strip.
+  const STRIP = `
+  .live-alert { background: var(--colour-warn-fill); }
+  .live-alert-title { font-size: var(--size-card-title); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-2); padding: var(--space-2) var(--space-3); background: #1c1c1e; }`;
+
+  // A11Y-93 and A11Y-94: what a screen reader gets (it would go in account-entry.js and booked-tickets.js).
+  function script(doc) {
+    doc.querySelectorAll(".pin-count").forEach(t => { t.removeAttribute("aria-hidden"); t.setAttribute("role", "timer"); });
+    doc.querySelectorAll(".pin-status").forEach(s => { if (/15:00/.test(s.textContent)) s.textContent = s.textContent.replace("15:00", "15 minutes"); });
+    doc.querySelectorAll("button.booked-leg").forEach((b, i) => {
+      const ids = [...b.querySelectorAll(":scope > .meta, .booked-leg-fare")].map((e, k) => (e.id = `leg-${i}-${k}`));
+      b.setAttribute("aria-describedby", ids.reverse().join(" "));
+    });
+  }
+  const click = text => doc => { const b = [...doc.querySelectorAll("a, button, summary")].find(e => e.checkVisibility() && ((e.getAttribute("aria-label") || "") + e.textContent).includes(text)); if (b) b.click(); };
+  const save = doc => [...doc.querySelectorAll("button")].find(b => b.textContent === "Save").click();
+
+  const TRIP = "&dest=Milan+apartment";
+  // [title, what changes, page, steps done in both frames, options]
+  const pairs = [
+    ["A trip under way, with an alert", "<b>A11Y-86</b> (Doubt 45): title and triangle white on yellow 2.0:1 → 3.1:1 on a deeper yellow, title 21 → 24px; or (b) same yellow, the title on a dark strip, 17:1 (recommended). <b>A11Y-90</b>: the map's “i” back in sight, beside the dots. Text, buttons and cards stay.",
+      "today.html?live=W1" + TRIP + "&from=trip&trip=T1&via=map&scenario=late&at=leg-2", [], { strip: true }],
+    ["A way, step by step", "<b>A11Y-87</b> (Doubt 46): the edge of From and To 1.3:1 → 3.6:1. <b>A11Y-90</b>: the “i” above the drawer. The drawer and its legs stay.",
+      "way.html?way=W1" + TRIP + "&scenario=on_time", []],
+    ["A way, the drawer raised", "<b>A11Y-92</b>: the drawer stops a little lower, so “Back to results” no longer covers To.",
+      "way.html?way=W1" + TRIP + "&scenario=on_time", [doc => doc.querySelector(".drawer-handle").click()]],
+    ["The switch", "<b>A11Y-87</b>, <b>A11Y-90</b>, as on a way. The sticky “Switch to this for today” does not change.",
+      "way.html?way=W5" + TRIP + "&scenario=late&switch=active", []],
+    ["A payment method, saved empty", "<b>A11Y-87</b> (Doubt 46): the edge of the fields 1.3:1 → 3.6:1. <b>A11Y-88</b>: the fields at fault red-edged again. Labels, corners and errors stay.",
+      "welcome.html?edit=pay&from=book", [save]],
+    ["Log in", "<b>A11Y-87</b> (Doubt 46): the email field and the six boxes of the PIN.", "welcome.html?step=login", []],
+    ["Registration, your details", "<b>A11Y-87</b> and <b>A11Y-89</b> (Doubt 47): “Terms of Use” and “Privacy Notice” underlined inside their sentence; no other link is.",
+      "welcome.html?step=register", [doc => doc.querySelector("label.check a").scrollIntoView({ block: "center" })]],
+    ["PIN, after “Request a new PIN”", "<b>A11Y-93</b> (Doubt 48): “valid for 15:00” → “valid for 15 minutes”; the countdown can be reached by a screen reader (not seen).",
+      "welcome.html?edit=pin", [click("Request a new PIN")], { wait: 1600 }],
+    ["Tickets of a trip", "<b>A11Y-94</b>: nothing changes on screen; a screen reader also hears from, to, times and price of each ticket.",
+      "tickets.html?trip=TT1&scenario=on_time", []],
+    ["Today", "<b>A11Y-91</b>: nothing changes on screen; the “i” and the pills are 44px to tap.", "today.html?scenario=late", []],
+    ["Text at 200%: the switch dialog", "<b>A11Y-95</b>: “Switch” cut at the edge → the two buttons one under the other. At normal size they stay side by side. Shown on a 320px phone.",
+      "way.html?way=W5" + TRIP + "&scenario=late&switch=active", [click("Switch to this")], { large: true }],
+    ["Text at 200%: Trips", "<b>A11Y-95</b> (was A11Y-79): “Add a trip” and “Edit” past the screen → under their text. Shown on a 320px phone.",
+      "trips.html", [], { large: true }],
+  ];
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const only = new URLSearchParams(location.search).get("pair");
+  const jobs = [];
+  pairs.forEach(([title, note, page, steps, o = {}], n) => {
+    if (only && +only !== n + 1) return;
+    const sec = document.getElementById("pairs").appendChild(document.createElement("section"));
+    sec.innerHTML = `<h2>${n + 1}. ${title}</h2><p>${note}</p><div class="grid"></div>`;
+    const kinds = [["Now", "As it is", ""], ["With the fixes", o.strip ? "Option (a): a deeper yellow" : "The proposal, not applied", FIX]];
+    if (o.strip) kinds.push(["With the fixes, option (b)", "The same yellow, the title on a dark strip", FIX + STRIP]);
+    kinds.forEach(([name, sub, css]) => {
+      const fig = sec.querySelector(".grid").appendChild(document.createElement("figure"));
+      fig.innerHTML = `<figcaption><b>${name}</b>${sub}</figcaption>`;
+      const frame = fig.appendChild(document.createElement("iframe"));
+      frame.title = `${title}: ${name}`;
+      if (o.large) frame.style.width = "320px";
+      jobs.push({ frame, page, steps, css, o });
+    });
+  });
+  // One after the other: the maps are heavy, and the pages share the storage (the trip under way the switch belongs to).
+  (async () => {
+    for (const { frame, page, steps, css, o } of jobs) {
+      if (/switch=active/.test(page)) localStorage.setItem("commute.active", JSON.stringify({ way: "W1", dest: "Milan apartment", from: "", started: Date.now() }));
+      await new Promise(r => { frame.onload = r; frame.src = `../../05_Prototype/hairline_prototype/${page}${page.includes("?") ? "&" : "?"}view=app`; });
+      const doc = frame.contentDocument;
+      if (o.large) doc.documentElement.style.fontSize = "200%";
+      if (css) doc.head.appendChild(doc.createElement("style")).textContent = css;
+      await wait(600);
+      for (const step of steps) { step(doc); await wait(o.wait || 300); }
+      if (css) script(doc);
+      frame.dataset.ready = "1";
+    }
+    document.body.dataset.ready = "1";
+  })();
+</script>
+</body>
+</html>
