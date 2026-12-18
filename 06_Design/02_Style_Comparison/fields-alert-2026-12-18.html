@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Compare: a stronger inner shadow on every field, and the alert of a trip under way in red (Marco, 2026-12-18). The
-     shadows are NOT applied: they are injected into the frames. Serve the repository root (python3 -m http.server) and
+     looks not chosen are injected into the frames. Serve the repository root (python3 -m http.server) and
      open /06_Design/02_Style_Comparison/fields-alert-2026-12-18.html; ?pair=<n> shows one row only. The frames share the
      browser storage of the prototype. -->
 <html lang="en">
@@ -23,14 +23,14 @@
 </head>
 <body>
 <h1>Fields with a stronger inner shadow, and the red alert (2026-12-18)</h1>
-<p>Rows 1 to 4: the edge of the fields stays the light grey #e4e4e4 and the inner shadow gets darker, in two strengths. Not applied to the prototype: choose one. Row 5: the alert, white with a red edge (in the prototype now) or all red.</p>
+<p>Rows 1 to 4: the edge of the fields stays the light grey #e4e4e4 and the inner shadow gets darker, in two strengths. Row 5: the alert, white with a red edge or all red. <b>Marco chose B, strong, and all red (2026-12-18): both are in the prototype.</b></p>
 <div id="pairs"></div>
 <script>
   const FIELDS = 'select, input:not([type="checkbox"]):not([type="radio"]), .pin-cell, .ends-to-button, .repeat-button';
   const A = FIELDS + " { box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.22); }";
-  const B = FIELDS + " { box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.38); }";
-  const RED = `.live-alert { background: var(--colour-bad); } .live-alert, .live-alert-title { color: #ffffff; }`;
-  const shadows = [["Now", "Inner shadow at 6%", ""], ["A, soft", "Inner shadow at 22%", A], ["B, strong", "Inner shadow at 38%", B]];
+  const OLD = FIELDS + " { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); }";
+  const WHITE = `.live-alert { background: #ffffff; color: var(--colour-text); } .live-alert-title { color: var(--colour-bad); } button.live-alert-close { color: var(--colour-text); }`;
+  const shadows = [["Before", "Inner shadow at 6%", OLD], ["A, soft", "Inner shadow at 22%", A], ["B, strong", "Inner shadow at 38%, chosen", ""]];
   const save = doc => [...doc.querySelectorAll("button")].find(b => b.textContent === "Save").click();
   const TRIP = "&dest=Milan+apartment";
   // [title, page, step done in every frame, the columns]
@@ -40,7 +40,7 @@
     ["A payment method, saved empty: red edges", "welcome.html?edit=pay&from=book", save, shadows],
     ["A way: From and To over the map", "way.html?way=W1" + TRIP + "&scenario=on_time", null, shadows],
     ["The alert on a trip under way", "today.html?live=W1" + TRIP + "&from=trip&trip=T1&via=map&scenario=late&at=leg-2", null,
-      [["White, red edge", "In the prototype now", ""], ["All red", "White text on red, 4.8:1", RED]]]
+      [["White, red edge", "Not chosen", WHITE], ["All red", "White text on red, 4.8:1, chosen", ""]]]
   ];
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const only = new URLSearchParams(location.search).get("pair");

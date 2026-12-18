@@ -8,7 +8,7 @@ The pitch of the app for the course jury: the deck and the research evidence beh
 | `media/qr-project-book.svg` | QR code of the project book, `09_Project_Book/index.html` on GitHub Pages, for reading it on a phone; made with `segno` and checked by decoding it (2026-12-18) |
 | `media/qr-prototype.svg` | QR code of the prototype starting from the registration, for phones: `05_Prototype/hairline_prototype/splash.html?scenario=registration&view=app` on GitHub Pages; made with `segno` and checked by decoding it (2026-12-18) |
 | `media/loop-glance.mp4` | Loop of solution 1, the trip at a glance: Today → Next trip → the whole trip → Start → the legs as cards (about 20 s) |
-| `media/loop-disruption.mp4` | Loop of solution 2, when the trip breaks: a locked phone, the notification of the delay → the trip with the alert, a white card with a red edge → Search for alternatives → a way → Switch (about 22 s) |
+| `media/loop-disruption.mp4` | Loop of solution 2, when the trip breaks: a locked phone, the notification of the delay → the trip with the alert, a red card → Search for alternatives → a way → Switch (about 22 s) |
 | `media/loop-book.mp4` | Loop of solution 3, book it all at once (to decide): Way detail → Book → Confirm and pay → Tickets, scrolled through (about 20 s) |
 | `recorder/` | `record-loops.mjs`, the script that records the loops with headless Chrome and ffmpeg, and `loops.json`, the taps of each loop, and `lock.html`, the generic lock screen where the disruption loop starts; how to run it is at the top of the script |
 | `Archive/` | The deck before the Hairline look, in Schibsted Grotesk, with its loops; see its README |

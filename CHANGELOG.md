@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:54
+
+- **Files:** `06_Design/02_Style_Comparison/hairline.css`, `06_Design/02_Style_Comparison/fields-alert-2026-12-18.html`, `06_Design/02_Style_Comparison/accessibility-2026-12-18.html`, `06_Design/02_Style_Comparison/README.md`, `06_Design/Style.md`, `05_Prototype/css/style.css`, `05_Prototype/js/today.js`, `05_Prototype/Accessibility_report.md`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`
+- **Change:** Every field has the strong inner shadow (B of the comparison page); the alert of a trip under way is all red with white text. The two loops that show them recorded again.
+- **Why:** "come ombretta scelgo la B, dai, quella strong [...] Ha un effetto più carino"; "per quanto riguarda il banner, no, dai, facciamo il 5".
+- **Do not:** bring back the white alert with the red edge.
+
 ## 2026-12-18 23:48
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/components/way-drawer.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/map_style.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`

@@ -30,7 +30,7 @@
     back.classList.add("next-trip", "live-back");
     back.insertBefore(P.el("span", "back-arrow", "←"), back.firstChild).setAttribute("aria-hidden", "true");
     // A leg that can no longer be made (Marco, 2026-12-14: the test, a leg cancelled 5 seconds after the start): under
-    // Back, a white card with a red edge (Marco, 2026-12-18; yellow before), a triangle, what happened, a line that says what it means, and the way out at once,
+    // Back, a red card (Marco, 2026-12-18; yellow before), a triangle, what happened, a line that says what it means, and the way out at once,
     // "Search for alternatives", with "See the trip" beside it; announced to screen readers and, on a phone, a vibration
     // (Marco, 2026-12-16, test finding #4: the small white pill was not noticed, "se non ci sono le iconcine io non leggo").
     // Announced (role="alert") and the phone vibrating only when the problem happens (the event); on opening the page

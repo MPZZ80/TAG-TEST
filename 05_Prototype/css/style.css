@@ -1148,13 +1148,13 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .repeat-end label[hidden] { display: none; }
 .repeat-summary { margin: var(--space-3) 0; }
 .repeat-on .field-error[hidden] { display: none; }
-/* A leg that can no longer be made: a card under Back, as wide, as round and with the type of the cards of the legs, white
-   with a red edge, the title and the triangle red, 4.7:1 (Marco, 2026-12-18; a larger yellow card from 2026-12-16, test
+/* A leg that can no longer be made: a card under Back, as wide, as round and with the type of the cards of the legs, all
+   red with white text, 4.8:1 (Marco, 2026-12-18; a larger yellow card from 2026-12-16, test
    finding #4; a small white pill until then). */
-.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); width: calc(100% - 4 * var(--space-3)); box-sizing: border-box; padding: var(--space-3); border: 2px solid var(--colour-bad); border-radius: 16px; background: #ffffff; color: var(--colour-text); }
+.live-alert { position: absolute; z-index: 7; top: calc(var(--pill-top) + 2.5rem + var(--space-2)); left: var(--space-3); width: calc(100% - 4 * var(--space-3)); box-sizing: border-box; padding: var(--space-3); border: 2px solid var(--colour-bad); border-radius: 16px; background: var(--colour-bad); color: #ffffff; }
 /* Never past the bottom of the map or the screen (the map is at least 32rem high): with large text the card scrolls inside, its buttons still reachable (1.4.4, 1.4.10, A11Y-77). */
 .live-alert { max-height: calc(min(100%, 100dvh - var(--tab-h, 4.5rem)) - var(--pill-top) - 2.5rem - var(--space-2) - var(--space-3)); overflow-y: auto; }
-.live-alert-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-text); font-weight: 700; text-transform: none; letter-spacing: normal; overflow-wrap: anywhere; color: var(--colour-bad); }
+.live-alert-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--size-text); font-weight: 700; text-transform: none; letter-spacing: normal; overflow-wrap: anywhere; color: #ffffff; }
 .live-alert-title > span { flex: 1 1 8em; min-width: 0; } /* under the icon when fewer than 8em are left beside it (A11Y-77) */
 .live-alert-title svg { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
 .live-alert-text { margin: var(--space-1) 0 var(--space-2); font-size: var(--size-small); }
@@ -1162,7 +1162,7 @@ repeat-pick { position: relative; display: flex; flex-direction: column; gap: 2p
 .live-alert-actions .button { flex: 0 1 auto; margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: center; } /* inside the card at 320px with 200% text (A11Y-77) */
 /* Its X, at the top right, 44px to tap (Marco, 2026-12-18). */
 .live-alert-title { padding-right: 1.75rem; }
-button.live-alert-close { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; margin: 0; padding: 0; }
+button.live-alert-close { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; margin: 0; padding: 0; color: #ffffff; }
 .live-alert-close svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 /* On a real phone (the app view, no frame) the page of the map is as tall as the screen: the profile at the top, the
    search and the button back to the position always over the tab bar (Marco, 2026-12-14). */
