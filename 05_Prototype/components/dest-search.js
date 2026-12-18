@@ -7,7 +7,7 @@
  * Holds: "Search destination", a button at the bottom of the map beside the button back to the position, as the address
  *   bar of Safari (Marco, 2026-12-13); the page of the search it opens, growing out of the button: Back to the map, the
  *   field, then the favourites and the recent destinations, or, typing, the favourites and the places that match
- * Reacts to: the button, which opens the page and puts the focus in the field; typing, which updates the list; a place
+ * Reacts to: the button, which opens the page and puts the focus in the field; Enter on a phone, which hides the keyboard; typing, which updates the list; a place
  *   tapped (or chosen with the arrow keys and Enter), which closes the page and sends "destination" {text, kind};
  *   "Back to the map" and Escape, which close it. `.open()` opens it from outside (To of <trip-ends>)
  */
@@ -162,6 +162,8 @@
         else if (e.key === "ArrowUp") { e.preventDefault(); mark((active - 1 + items.length) % items.length); }
         else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(active); }
       });
+      // On a phone (or the mobile view), Enter is the key that closes the keyboard: the field lets go of the focus (Marco, 2026-12-18).
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter" && active < 0 && (P.view === "mobile" || matchMedia("(hover: none)").matches)) input.blur(); });
     }
   }
 

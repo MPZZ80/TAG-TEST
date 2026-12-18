@@ -171,6 +171,7 @@ This section is the running list of the standing instructions Marco gives during
 | 70 | 2026-12-14 | List the Markdown files of `07_Test/` in `Index.md` too, as those of the research, analysis, ideation and specifications folders. Details under "Index" above. | Not stated; Marco asked to update the Index for the test files |
 | 71 | 2026-12-14 | Name the files of `07_Test/` with a progressive number at the start, in the order they were created (`01_script.md`, `02_script_it.md`, …), in each folder; the `README.md` files keep their names. | Not stated; Marco asked to rename the test files in the order of their creation |
 | 72 | 2026-12-18 | When the prototype changes, record again the loops of the pitch deck (`08_Pitch/media/`) from the current prototype, and set again the times of the steps beside them, with `08_Pitch/recorder/`. Details in `08_Pitch/README.md`. | So that the pitch always shows the prototype as it is |
+| 73 | 2026-12-18 | Fields of the prototype (Hairline look) have corners rounder than the buttons and squarer than 20px (12px), and their label starts where the corner ends, not over the curve: addresses, card, PIN, destination. On a phone, Enter in a field that has nothing to choose (the PIN, the search of a destination) hides the keyboard. Details in `06_Design/Style.md` ("Spacing and grid") and `04_Specifications/SPEC-01_foundation.md` (`<phone-keyboard>`). | The labels sat on nothing over the round corner; the keyboard stayed up after Enter |
 
 ### Language
 

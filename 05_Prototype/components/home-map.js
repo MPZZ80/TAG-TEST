@@ -8,7 +8,7 @@
  *   Schibsted Grotesk and not pictures
  * Reacts to: dragging, which moves the map; pinching, the wheel and a double click, which zoom; the arrow keys, + and -
  *   when the map has the focus; "Back to your position", the round button at the bottom right, which centres it again on
- *   the blue dot; "ⓘ", the small button at the bottom left, which shows the credit of the map and its data (Marco,
+ *   the blue dot; "i", the small round button just above the one back to the position, which shows the credit of the map and its data (Marco,
  *   2026-12-13: hidden, not removed, since OpenStreetMap's licence asks for it). The map fills the page from the top of
  *   the phone to the tab bar, as a map app.
  * Methods: `.route(points)` draws a way on the map, a line per means between its points ({lat, lon, mode, line, road}),
@@ -70,7 +70,7 @@
 
       // The credit, behind a small button (Marco, 2026-12-13).
       const credit = this.appendChild(P.el("details", "map-credit"));
-      const sum = credit.appendChild(P.el("summary", "", "ⓘ"));
+      const sum = credit.appendChild(P.el("summary", "", "i"));
       sum.setAttribute("aria-label", TD.map_credit);
       credit.appendChild(P.el("span", "", M.credit));
       const recenter = this.appendChild(P.el("button", "map-recenter"));

@@ -850,11 +850,13 @@ home-map { position: absolute; inset: 0; display: block; }
 .map-marker-box { width: 0; height: 0; } /* a MapLibre marker: the dot or the pin drawn around its point */
 /* The commuter: a blue dot with a white edge and a pale halo, as in map apps (blue for now, Marco). */
 .map-here { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #1a73e8; border: 3px solid #ffffff; box-shadow: 0 0 0 8px rgba(26, 115, 232, 0.2), 0 1px 3px rgba(0, 0, 0, 0.4); }
-.map-credit { position: absolute; left: var(--space-1); bottom: var(--space-1); max-width: calc(100% - 2 * var(--space-1) - var(--target)); margin: 0; font-size: var(--size-caption); } /* behind "ⓘ" (Marco, 2026-12-13) */
-.map-credit > summary { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; list-style: none; border-radius: 50%; background: rgba(255, 255, 255, 0.85); font-size: 1rem; line-height: 1; cursor: pointer; }
+/* behind "i", just above the button back to the position, in the middle of it (Marco, 2026-12-18; at the bottom left before) */
+.map-credit { position: absolute; right: calc(var(--space-3) + (var(--target) - 24px) / 2); bottom: calc(var(--space-4) + var(--target) + var(--space-2)); max-width: calc(100% - 2 * var(--space-3)); margin: 0; font-size: var(--size-caption); }
+/* a plain "i" in the middle of its circle, the same room all round (the ⓘ glyph sat off centre) */
+.map-credit > summary { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 24px; height: 24px; min-height: 0; padding: 0; list-style: none; border: 1px solid #e4e4e4; border-radius: 50%; background: rgba(255, 255, 255, 0.9); font-size: 0.875rem; line-height: 1; cursor: pointer; }
 .map-credit > summary::-webkit-details-marker { display: none; }
-.map-credit[open] { padding: 0 var(--space-1) 0 0; border-radius: 12px; background: rgba(255, 255, 255, 0.9); }
-.map-credit[open] > summary { float: left; margin-right: var(--space-1); }
+.map-credit[open] { padding: 0 0 0 var(--space-1); border-radius: 12px; background: rgba(255, 255, 255, 0.9); }
+.map-credit[open] > summary { float: right; margin-left: var(--space-1); }
 .map-credit > span { display: block; padding: 2px 0; }
 .map-recenter { position: absolute; right: var(--space-3); bottom: var(--space-4); display: flex; align-items: center; justify-content: center; width: var(--target); height: var(--target); min-height: 0; padding: 0; border-radius: 50%; background: #ffffff; }
 .map-recenter svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }

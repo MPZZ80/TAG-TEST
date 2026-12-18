@@ -4,7 +4,7 @@
  *   the commuter is, the blue dot in its middle. What the map draws and how is in map_style.js, its letters in
  *   map_glyphs.js.
  * Used by: <home-map> (today.html, way.html)
- * Fields: credit (the attribution the map and its data require, behind the "ⓘ" of the map), zoom (14 to 18, as raster
+ * Fields: credit (the attribution the map and its data require, behind the "i" of the map), zoom (14 to 18, as raster
  *   maps count it), here{lat, lon, place}, cities{name: {lat, lon}} (where a destination falls, by its city)
  * Source: OpenFreeMap's vector tiles of OpenStreetMap, style Positron, a light grey map (map_style.js), drawn by MapLibre
  *   so that its labels are in the font of the app (Marco, 2026-12-13); free with the attribution, no key. Before, Esri's

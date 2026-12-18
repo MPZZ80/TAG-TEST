@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 22:11
+
+- **Files:** `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/css/style.css`, `05_Prototype/components/place-field.js`, `05_Prototype/components/pin-field.js`, `05_Prototype/components/dest-search.js`, `05_Prototype/components/home-map.js`, `05_Prototype/components/README.md`, `05_Prototype/data/map.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/Style.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `AGENTS.md`
+- **Change:** Fields of the Hairline look have 12px corners (were pills, 999px; 20px on Plan), the destination and PIN boxes too, and their labels and errors start 12px in, where the corner ends. In a dialog, the suggestions of an address scroll into sight as they appear, above the phone's keyboard too. On a phone, Enter in the PIN and in the destination search hides the keyboard. The credit of the map is a plain "i" centred in a 24px circle, just above the position button (was "ⓘ" at the bottom left, off centre). Pitch loops recorded again, step times and `?v=3` updated. Instruction 73 in `AGENTS.md`.
+- **Why:** "Non vedo i risultati, mi tocca scrollare"; "non mi piace la roundness degli input field [...] più grande dei bottoni, ma più piccola di 20 pixel"; "le label [...] esattamente al limite della roundness, in modo che non stiano appoggiate sul niente"; "quando digito il codice e premo invio [...] sparisca la tastiera"; the "i" "poco sopra il pin per centrare la posizione [...] la stessa distanza dalla I sia sopra che sotto".
+
 ## 2026-12-18 21:55
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/recorder/record-loops.mjs` and `08_Pitch/recorder/loops.json` (created), `AGENTS.md`

@@ -3,7 +3,7 @@
  * Defined in: SPEC-01 (Account and first opening)
  * Used by: SPEC-01, <account-entry>: the PIN chosen and confirmed at registration (step 5), and typed to log in
  * Reads: its `label` and `autocomplete` attributes (`new-password` or `current-password`)
- * Reacts to: typing, deleting and pasting in its one field; the six boxes show what is typed. `.value` is the PIN typed
+ * Reacts to: typing, deleting and pasting in its one field; Enter on a phone, which hides the keyboard; the six boxes show what is typed. `.value` is the PIN typed
  *   (set it to prefill); `.invalid = true` marks it wrong; `.focus()` goes to the field, at the end of what is typed
  */
 (function () {
@@ -36,6 +36,8 @@
       i.addEventListener("input", function () { i.removeAttribute("aria-invalid"); draw(); });
       i.addEventListener("focus", toEnd);
       i.addEventListener("click", toEnd);
+      // On a phone (or the mobile view), Enter is the key that closes the keyboard: the field lets go of the focus (Marco, 2026-12-18).
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter" && (P.view === "mobile" || matchMedia("(hover: none)").matches)) i.blur(); });
       this.draw = draw;
       if (this._value) i.value = this._value;
       draw();
