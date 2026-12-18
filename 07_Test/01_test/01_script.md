@@ -15,9 +15,9 @@ related: [02_script_it.md, 01_session_01_notes.md, SPEC-01_foundation.md, SPEC-0
 
 **Length:** 12 minutes, with the tester thinking aloud. Intro 1 min · Task 1 3½ min · Task 2 1½ min · Task 3 2 min · Task 4 2½ min · Follow-up 1½ min.
 
-**Link for the tester:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/test_prototype/index.html>. To start from nothing, add `?reset`: <https://mpzz80.github.io/TAG-TEST/05_Prototype/test_prototype/index.html?reset>
+**Link for the tester:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/archive/test_prototype/index.html>. To start from nothing, add `?reset`: <https://mpzz80.github.io/TAG-TEST/05_Prototype/archive/test_prototype/index.html?reset>
 
-**Build tested:** the tester build, `05_Prototype/test_prototype/index.html` (SPEC-01, Architecture, "The test prototype"), on a phone, online. It finds real routes for any place (Transitous, OSRM), so the tester can use a real trip of their own. It has no fares, and it cancels one leg 10 seconds after a trip is started.
+**Build tested:** the tester build, `05_Prototype/archive/test_prototype/index.html` (SPEC-01, Architecture, "The test prototype"), on a phone, online. It finds real routes for any place (Transitous, OSRM), so the tester can use a real trip of their own. It has no fares, and it cancels one leg 10 seconds after a trip is started.
 
 **Before the session (moderator, not timed):** open the `?reset` link above on the tester's phone, complete the registration and allow the position, so that the tester starts on the map. Ask the tester to think of a trip they make often that takes at least one bus, tram, underground or train. A trip made only on foot or by car gets no cancelled leg in Task 3.
 
@@ -119,7 +119,7 @@ The specifications promise these, but the tester build cannot show them. No task
 - **A late run in the tester build:** the test only simulates a cancellation. "Late" exists only in the mock scenarios of the main prototype.
 - **A message outside the app when the trip breaks** (SPEC-05, "The user receives"): there is no push or email. There is only the red dot on Notifications (and the fake lock screen of the main prototype).
 
-**Built in the main prototype only (`05_Prototype/html/`, mock data), not in the tester build:**
+**Built in the main prototype only (`05_Prototype/archive/nycta_prototype/`, mock data), not in the tester build:**
 
 - **The list of trips with "Follow today", and Edit trip** (SPEC-17, PG-16 and PG-22, `trips.html`, `trip.html`): not among the tester build's pages, and no link to them from its navigation.
 - **Cost, ticket validity and how full each way is expected to be** (SPEC-05 rules 2 and 7, alternatives on Run, `run.html`): the real ways of the tester build have no price, no ticket and no fullness.

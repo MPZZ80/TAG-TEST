@@ -1,7 +1,7 @@
 /* Hairline: the look built on 2026-12-18 from the Nothing image of 06_Design/01_Moodboard/New/ (Marco).
    An override on top of 05_Prototype/css/style.css: hairline edges (#e4e4e4), thin soft shadows, round corners, no heavy
    black lines; buttons raised out of the card. Icons and colours stay as in style.css; the type is Hanken Grotesk Light (below). Not used by the prototype in
-   05_Prototype/html/: loaded by its copy 05_Prototype/hairline_prototype/, by nothing-components.html (third column), design-system.html
+   05_Prototype/archive/nycta_prototype/: loaded by its copy 05_Prototype/hairline_prototype/, by nothing-components.html (third column), design-system.html
    and font-weights.html. */
 @import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;600&display=swap");
 

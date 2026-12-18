@@ -17,9 +17,9 @@ Versione italiana di [01_script.md](01_script.md), che resta la versione di rife
 
 **Durata:** 12 minuti, con il tester che pensa ad alta voce. Introduzione 1 min · Compito 1 3½ min · Compito 2 1½ min · Compito 3 2 min · Compito 4 2½ min · Domande finali 1½ min.
 
-**Link per il tester:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/test_prototype/index.html>. Per ripartire da zero, aggiungere `?reset`: <https://mpzz80.github.io/TAG-TEST/05_Prototype/test_prototype/index.html?reset>
+**Link per il tester:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/archive/test_prototype/index.html>. Per ripartire da zero, aggiungere `?reset`: <https://mpzz80.github.io/TAG-TEST/05_Prototype/archive/test_prototype/index.html?reset>
 
-**Versione testata:** il prototipo per i tester, `05_Prototype/test_prototype/index.html` (SPEC-01, Architecture, "The test prototype"), su un telefono, online. Trova percorsi reali per qualsiasi luogo (Transitous, OSRM), quindi il tester può usare un suo viaggio vero. Non mostra prezzi e cancella una tratta 10 secondi dopo l'avvio del viaggio.
+**Versione testata:** il prototipo per i tester, `05_Prototype/archive/test_prototype/index.html` (SPEC-01, Architecture, "The test prototype"), su un telefono, online. Trova percorsi reali per qualsiasi luogo (Transitous, OSRM), quindi il tester può usare un suo viaggio vero. Non mostra prezzi e cancella una tratta 10 secondi dopo l'avvio del viaggio.
 
 **Prima della sessione (moderatore, fuori dal tempo):** aprire il link con `?reset` sul telefono del tester, completare la registrazione e consentire la posizione, così il tester parte dalla mappa. Chiedere al tester di pensare a un viaggio che fa spesso e che includa almeno un autobus, tram, metropolitana o treno. Un viaggio solo a piedi o in auto non riceve la tratta cancellata nel Compito 3.
 
@@ -121,7 +121,7 @@ Le specifiche promettono queste cose, ma la versione per i tester non può mostr
 - **Un treno in ritardo nella versione per i tester:** il test simula solo una cancellazione. "Late" esiste solo negli scenari simulati del prototipo principale.
 - **Un messaggio fuori dall'app quando il viaggio si interrompe** (SPEC-05, "The user receives"): non c'è né push né email. C'è solo il punto rosso su Notifications (e la finta schermata di blocco del prototipo principale).
 
-**Costruito solo nel prototipo principale (`05_Prototype/html/`, dati simulati), non nella versione per i tester:**
+**Costruito solo nel prototipo principale (`05_Prototype/archive/nycta_prototype/`, dati simulati), non nella versione per i tester:**
 
 - **L'elenco dei viaggi con "Follow today", e Edit trip** (SPEC-17, PG-16 e PG-22, `trips.html`, `trip.html`): non sono tra le pagine della versione per i tester, e la sua navigazione non vi porta.
 - **Costo, validità del biglietto e affollamento previsto di ogni percorso** (SPEC-05 regole 2 e 7, alternative su Run, `run.html`): i percorsi reali della versione per i tester non hanno prezzo, biglietto né affollamento.

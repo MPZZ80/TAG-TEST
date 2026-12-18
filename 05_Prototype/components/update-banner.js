@@ -2,7 +2,7 @@
  * Components: <update-banner> and <update-check>
  * Defined in: SPEC-01 (Architecture, the test prototype)
  * Used by: every page of the test prototype (<update-banner>) and its Profile (<update-check>), placed by test.js
- * Reads: test_prototype/version.json, written at each commit that changes the prototype
+ * Reads: archive/test_prototype/version.json, written at each commit that changes the prototype
  * Reacts to: the page shown again, every minute; "Update"
  *
  * A new version of the test is out: a banner says so, with "Update", which loads the same page again with the new code.
@@ -12,7 +12,7 @@
  */
 (function () {
   const P = Proto;
-  const base = new URL("../test_prototype/", document.currentScript.src).href, url = base + "version.json";
+  const base = new URL("../archive/test_prototype/", document.currentScript.src).href, url = base + "version.json";
   const PAGES = ["splash", "welcome", "today", "way", "save", "profile", "alerts"];
 
   // Every file of the test asked again of the server, so that the browser keeps the new ones (fetch with "reload"

@@ -6,11 +6,8 @@ The frontend-only prototype of the product: interface, flows and interactions, i
 | --- | --- |
 | `instructions/` | The rules for building the prototype. Read `Prototype_Instructions.md` first |
 | `data/` | The mock datasets and the interface texts, kept from the first draft |
-| `archive/` | Pages, scripts, components and datasets taken out of the prototype and kept for later (set-up, single tickets, claims, fare advice); see its README |
-| `html/` | One file per screen: `splash.html` and `welcome.html` (the first opening, SPEC-01), `index.html`, `today.html` (SPEC-04), `run.html` and `alternative.html` (SPEC-02), `trips.html` (SPEC-17), `alerts.html` (SPEC-03), `connection.html` (SPEC-07), `ways.html` and `results.html` (SPEC-08), `setup.html` (SPEC-01), `way.html` (SPEC-09, SPEC-10), `tickets.html` (SPEC-10, SPEC-11), `claims.html` (SPEC-12), `lockscreen.html` (the messages) so far |
-| `hairline_prototype/` | A copy of every page of `html/` in the Hairline look (`06_Design/02_Style_Comparison/hairline.css` on top of `style.css`), same scripts, components and data, for Marco to try (2026-12-18); see its README |
-| `hairline_schibsted_prototype/` | The same copy in the Hairline look with the font of the prototype, Schibsted Grotesk, at the new weights (400 for text, 600 for titles; `hairline-schibsted.css` after `hairline.css`), for Marco to try (2026-12-18); not chosen, Marco kept Hanken Grotesk; see its README |
-| `test_prototype/` | The test prototype for testers: copies of six pages of `html/` with `test.js` first; see its README and SPEC-01, Architecture |
+| `archive/` | Pages, scripts, components and datasets taken out of the prototype and kept for later (set-up, single tickets, claims, fare advice); see its README; since 2026-12-18 also the earlier prototypes, which still open: the NYCTA screens (`nycta_prototype/`, formerly `html/`), the test build of the first user test (`test_prototype/`) and the Hairline copy with Schibsted Grotesk (`hairline_schibsted_prototype/`) |
+| `hairline_prototype/` | The screens of the prototype, one file per screen, in the Hairline look (`06_Design/02_Style_Comparison/hairline.css` on top of `style.css`, Hanken Grotesk); open `index.html` for the list of screens. Made on 2026-12-18 as a copy of the NYCTA screens and kept by Marco; see its README |
 | `js/` | One script per screen, plus `common.js` with the app bar, the tab bar and the shared helpers |
 | `components/` | The web components, one file per component |
 | `css/` | `style.css`, the style of `06_Design/Style.md` |

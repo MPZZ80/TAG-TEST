@@ -61,7 +61,7 @@
     const fig = document.createElement("figure");
     fig.innerHTML = `<figcaption><b>${name}</b>${bg} · text ${fg} ${ratio}</figcaption>`;
     const frame = document.createElement("iframe");
-    frame.src = `../../05_Prototype/html/${page}?view=app`;
+    frame.src = `../../05_Prototype/archive/nycta_prototype/${page}?view=app`;
     frame.onload = () => {
       const s = sign || bg;
       const css = frame.contentDocument.createElement("style");

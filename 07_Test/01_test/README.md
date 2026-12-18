@@ -1,6 +1,6 @@
 # User Test: Frequent Trip and Alternative
 
-The first user test of the prototype, 12 minutes, on the tester build (`05_Prototype/test_prototype/`, link in the script). Goal, Marco's own: "Can a commuter configure his frequent trip[s] and select an alternative when a problem comes up?"
+The first user test of the prototype, 12 minutes, on the tester build (`05_Prototype/archive/test_prototype/`, link in the script). Goal, Marco's own: "Can a commuter configure his frequent trip[s] and select an alternative when a problem comes up?"
 
 Files are numbered in the order they were created, in each folder.
 

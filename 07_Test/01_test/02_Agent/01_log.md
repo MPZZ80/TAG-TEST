@@ -1,7 +1,7 @@
 # Test Log: Agent as Tester
 
 - **Date:** 2026-12-14 20:28
-- **Link:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/test_prototype/splash.html?scenario=registration>
+- **Link:** <https://mpzz80.github.io/TAG-TEST/05_Prototype/archive/test_prototype/splash.html?scenario=registration>
 - **Script:** `07_Test/test/script.md`, metadata date 2026-12-14 19:20 (commit `7f7092ec`). App version shown in Profile: 20261214191244.
 - **Device:** headless Chrome, mobile view 390 × 844, touch on, made-up position set in Monza (IT), position allowed.
 - **Data entered:** made up (Test User, test@example.com, PIN abc123). No real personal data.

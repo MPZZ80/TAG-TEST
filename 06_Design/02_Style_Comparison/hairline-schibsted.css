@@ -1,6 +1,6 @@
 /* Hairline with the old face: loaded after hairline.css, it puts back Schibsted Grotesk, the font of the prototype, with the
    new weights (Marco, 2026-12-18): text, buttons and links at Regular 400, its lightest (the font spans 400 to 900, no Light
    300); the titles of the pages and of the cards stay Semibold 600 from hairline.css. Loaded by
-   05_Prototype/hairline_schibsted_prototype/. */
+   05_Prototype/archive/hairline_schibsted_prototype/. */
 :root { --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
 body, body *:not(.chain-line):not(.chain-mark) { font-weight: 400 !important; }

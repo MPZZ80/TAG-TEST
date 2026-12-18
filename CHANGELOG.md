@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:42
+
+- **Files:** `05_Prototype/html/` → `05_Prototype/archive/nycta_prototype/`, `05_Prototype/test_prototype/` → `05_Prototype/archive/test_prototype/`, `05_Prototype/hairline_schibsted_prototype/` → `05_Prototype/archive/hairline_schibsted_prototype/` (moved, their `../` paths made `../../` so they still open; `test.js`); `05_Prototype/components/update-banner.js` (path of `version.json`); `05_Prototype/README.md`, `05_Prototype/archive/README.md`, the READMEs of the three moved folders and of `05_Prototype/hairline_prototype/` (and the comment on its pages), `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/js/common.js` (comment), `AGENTS.md` (layout table), `.claude/agents/accessibility.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/02_Style_Comparison/` (`README.md`, `hairline.css`, `hairline-schibsted.css`, and the comparison pages, which now load the NYCTA pages from the archive), `07_Test/README.md`, `07_Test/01_test/README.md`, `07_Test/01_test/01_script.md`, `07_Test/01_test/02_script_it.md`, `07_Test/01_test/02_Agent/01_log.md`, `08_Pitch/Archive/README.md`, `09_Project_Book/index.html`, `09_Project_Book/Archive/index.html`
+- **Change:** The prototypes without Hanken Grotesk are archived in `05_Prototype/archive/`: the NYCTA screens, the test build of the first user test and the Hairline copy with Schibsted Grotesk. `05_Prototype/hairline_prototype/` is now the prototype; the links that mean the prototype (project book, instructions, accessibility agent) point to it, the links to the old builds (tests, comparisons, pitch archive) point to the archive. The local pre-commit hook now writes `05_Prototype/archive/test_prototype/version.json`. `Accessibility_report.md` keeps the paths of its passes.
+- **Why:** "archivia i prototipi senza hanken in una cartella Archivio dentro a prototype", then "Sposta tutto e aggiorna i link che puntano verso di essi".
+
 ## 2026-12-18 21:39
 
 - **Files:** `08_Pitch/Archive/index.html`, `08_Pitch/Archive/media/loop-glance.mp4`, `08_Pitch/Archive/media/loop-disruption.mp4`, `08_Pitch/Archive/media/loop-book.mp4`, `08_Pitch/Archive/README.md`, `09_Project_Book/Archive/index.html`, `09_Project_Book/Archive/README.md` (created), `08_Pitch/README.md`, `09_Project_Book/README.md`

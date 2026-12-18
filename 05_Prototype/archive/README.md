@@ -1,6 +1,6 @@
 # Archive
 
-Pages, scripts, components and datasets taken out of the prototype from 2026-12-14 on and kept here in case they are used again (Marco: "tienile in una cartella Archivio che si sa mai che le riutilizzeremo"). Nothing in the prototype loads them. The folders mirror those of `05_Prototype/`: to bring a file back, move it to the same path there and add its scripts to the page again; from here the pages do not open correctly, since their relative paths point inside `archive/`.
+Pages, scripts, components and datasets taken out of the prototype from 2026-12-14 on and kept here in case they are used again (Marco: "tienile in una cartella Archivio che si sa mai che le riutilizzeremo"). Nothing in the prototype loads them. Since 2026-12-18 it also keeps whole earlier prototypes (Marco: "archivia i prototipi senza hanken"), which still open, since their paths were moved two folders up: `nycta_prototype/` (the NYCTA screens, formerly `05_Prototype/html/`), `test_prototype/` (the build of the first user test) and `hairline_schibsted_prototype/` (the Hairline copy with Schibsted Grotesk, not chosen). The folders mirror those of `05_Prototype/`: to bring a file back, move it to the same path there and add its scripts to the page again; from here the pages do not open correctly, since their relative paths point inside `archive/`.
 
 | File | What it was | Removed because |
 | --- | --- | --- |

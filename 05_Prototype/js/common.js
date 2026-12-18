@@ -7,7 +7,7 @@
   const T = DATA.ui_text;
   const params = new URLSearchParams(location.search);
   // What the prototype shows: from the address if the configurator set it, otherwise from config.js.
-  // The test prototype (05_Prototype/test_prototype/, test.js sets PROTO_TEST; Marco, 2026-12-14): a tester registers and
+  // The test prototype (05_Prototype/archive/test_prototype/, test.js sets PROTO_TEST; Marco, 2026-12-14): a tester registers and
   // uses the real search, with no configurator, no payment and no prices; nothing set up from the mock data.
   const test = !!window.PROTO_TEST;
   const scenarioKey = DATA.scenarios.list[params.get("scenario")] ? params.get("scenario") : test ? "none" : DATA.config.scenario;
