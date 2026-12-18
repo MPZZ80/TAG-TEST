@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 18:27
+
+- **Files:** created `05_Prototype/html/alert.html`, `05_Prototype/js/alert.js`, `05_Prototype/components/alert-detail.js`; changed `05_Prototype/components/announced-list.js`, `05_Prototype/js/common.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/screens.js`, `05_Prototype/css/style.css`, `05_Prototype/html/README.md`, `05_Prototype/js/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`
+- **Change:** The cards of Alerts no longer open in place: date, title, when sent and a "See more" button, which opens a page of its own with the card's title, the whole text (written for the strike and the works, built from the run for a disruption), the trips affected and when it was sent; a red dot of 8px at the top right of each card not read.
+- **Why:** Marco: "non voglio la freccina che mostra i dettagli, ma voglio una cta che dice see more e vado in una pagina apposita con il testo intero della notifica … le notifiche non lette avranno un pallino rosso di 8 px di diametro in alto a destra nella card".
+- **Do not:** open the details inside the card with an arrow.
+
 ## 2026-12-18 18:24
 
 - **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/announced-list.js`, `05_Prototype/components/tab-bar.js`, `05_Prototype/components/trip-save.js`, `05_Prototype/data/alerts.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/css/style.css`, `05_Prototype/html/*.html` (pages with the tab bar: `data/ways.js`, `data/runs.js`), `05_Prototype/data/README.md`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-03_alerts-on-the-usual-trip.md`, `04_Specifications/SPEC-01_foundation.md`

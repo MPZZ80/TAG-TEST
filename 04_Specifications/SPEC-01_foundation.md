@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 18:24
+date: 2026-12-18 18:27
 method: synthesis
 status: draft
 grade: n/a
@@ -222,7 +222,7 @@ How the product is built for testing UX, UI and flows. Stories: all 24. Used by:
 | PG-10 | **Stop** | Not a page since 2026-11-29 (Marco): the stops still to come are on the leg in progress of Today, as a map app shows them | — | [SPEC-14](SPEC-14_stop-approaching.md) |
 | PG-11 | **Drive** | Not a page since 2026-11-29 (Marco): the road and the tolls of a driven way are by its price in the ways found and on Way detail; the faster route is a question sent as a notification | — | [SPEC-15](SPEC-15_the-route-stays-with-the-driver.md) |
 | PG-12 | **Sessions** (paused on 2026-11-30, with SPEC-16) | A parking session or a shared ride still running, and where a shared vehicle can be returned | Today; the reminder message | [SPEC-16](SPEC-16_sessions-still-running.md) the whole page |
-| PG-13 | **Alerts** | The news on the usual trip, works and strikes announced, one card each, a dot on those not read (Marco, 2026-12-18); what the commuter is told about and when is set on Profile, Notifications | The navigation; an alert message | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) the whole page |
+| PG-13 | **Alerts** | The notifications on the saved trips, a leg late or cancelled and works and strikes announced, one card each with "See more" to the page of the notification (`alert.html`), a dot on those not read (Marco, 2026-12-18); what the commuter is told about and when is set on Profile, Notifications | The navigation; an alert message | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) the whole page |
 | PG-14 | **Contacts** | Not a page since 2026-11-22 (Marco): the trip is shared from the phone's share sheet with "Share updates" on Today and on every leg of Run | — | [SPEC-06](SPEC-06_those-waiting-are-told.md) |
 | PG-15 | ~~**Set-up**~~ | Removed on 2026-12-14 (Marco: "basta il flusso": a trip is made by searching a destination and saving the way, not in another way). Its elements: preferences, getting around, favourite addresses, channels, position and payment at registration (PG-20) and changed from Profile; the trip and how often on Save a trip (PG-23) | none | none |
 | PG-16 | **Trips** | The commuter's trips door to door, as a free list, and the one followed today; in the test prototype, the trips saved, as the saved trips of Profile (Marco, 2026-12-16) | The navigation, its own tab since 2026-12-16; in the test, "Manage" of Saved trips in Profile; the invitation to set up the first trip | [SPEC-17](SPEC-17_trips.md) the whole page |

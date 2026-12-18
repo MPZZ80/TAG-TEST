@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 18:24
+date: 2026-12-18 18:27
 method: synthesis
 status: draft
 grade: n/a
@@ -64,13 +64,14 @@ Tells the commuter, on their days of travel and only when something changes, of 
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Alerts** (PG-13): only the news, one card each (Marco, 2026-12-18); **Profile** (PG-21), the screen "Notifications" opened by its "Manage" (`welcome.html?edit=notify`): under the channels, what to be told about and when news may reach the commuter (Marco, 2026-12-18). The registration asks only the channels.
 - **Components:**
   - `<alert-settings>`: the kinds of event the commuter is told about ("What to be told about") and the moments of a travel day ("When news may reach you"), each with a switch, on the screen Notifications of Profile only; reads `alerts.kinds`, `alerts.moments`; reacts to a switch being turned (the change is shown, not kept).
-  - `<announced-list>`: the notifications of Alerts, one card each (Marco, 2026-12-18): first a leg late or cancelled on the next day of a saved trip, from the scenario, the same the trip shows ("High-speed 9707 late 18 min", sent today at the hour of the mock clock), then the news announced; the date in regular type, the title under it in heavier type, a red dot while it is not read; tapped, the card opens on its details and on "Trips affected", a small card for each trip it touches (a strike: every saved trip; works: the trips whose way runs on that line), which opens the trip, on the day and scrolled to the leg for a disruption, with "← Back to Alerts"; at the bottom, in small capitals, when it was sent ("Sent 13 Nov, 18:02"); no source and no "when you are told"; opening a card marks it read, kept in this browser until the scenario Registration; reads `alerts.announced`, the news read; reacts to a card being opened.
+  - `<announced-list>`: the notifications of Alerts, one card each (Marco, 2026-12-18): first a leg late or cancelled on the next day of a saved trip, from the scenario, the same the trip shows ("High-speed 9707 late 18 min", sent today at the hour of the mock clock), then the news announced; on the card the date in regular type, the title under it in heavier type, when it was sent in small capitals ("Sent 13 Nov, 18:02"), and a "See more" button; a red dot of 8px at the top right of the card while it is not read; no details on the card and no source; reads `alerts.announced`, the runs of the scenario, the notifications read; reacts to "See more".
+  - `<alert-detail>`: the page of one notification (`alert.html?id=`, part of PG-13), opened by "See more" (Marco, 2026-12-18): "← Back to Alerts", the title of the card as the title of the page, the date, the whole text (for a disruption made from the run: the delay or the cancellation and its reason, the expected times and platform, what to do; for the news, `body`), "Trips affected", a small card for each trip it touches (a strike: every saved trip; works: the trips whose way runs on that line), which opens the trip, on the day and scrolled to the leg for a disruption, with "← Back to Alerts", and when it was sent; opening it marks the notification read, kept in this browser until the scenario Registration.
   - The bell of Alerts in `<tab-bar>` ([SPEC-01](SPEC-01_foundation.md)) carries the number of notifications not read, disruptions included, in a round red badge with a white border over the top right of the bell (Marco's reference, 2026-12-18); none with no usual trip. The test prototype has no news announced: only the notification of the trip under way (`<trip-notices>`).
   - `<alert-log>` (the alerts sent today) was taken out of Alerts on 2026-12-18 (Marco: "non voglio neanche sent today") and kept in `05_Prototype/archive/`.
   - `<message-preview>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused.
   - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused when no trip is saved, leading to the search (`<missing-setup>` removed on 2026-12-14).
 - **Datasets:**
-  - `alerts` (defined here): `kinds[{id, label, on}]`, `moments[{id, label, from, to}]`, `announced[{id, date, title, text, sent, affects}]`, `affects` "all" or a line of the routes of `ways` (`sent.<scenario>` was removed with `<alert-log>`, 2026-12-18).
+  - `alerts` (defined here): `kinds[{id, label, on}]`, `moments[{id, label, from, to}]`, `announced[{id, date, title, text, body[], sent, affects}]`, `affects` "all" or a line of the routes of `ways` (`sent.<scenario>` was removed with `<alert-log>`, 2026-12-18).
   - `profile` (defined in the foundation): `trips` (the trip followed today), `days`, `channels`.
   - `runs` (defined in the foundation): the runs of the usual trip and their state.
   - `notifications` (defined in the foundation): `alerts.<scenario>[]`.

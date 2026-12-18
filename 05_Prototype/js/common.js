@@ -553,7 +553,11 @@
       const d = nextDay(t.repeat, t.done), iso = d && d.toISOString().slice(0, 10), w = d && wayOf(t, iso);
       (w ? w.legs : []).forEach(function (l, i, legs) {
         const p = legProblem(l, i, legs);
-        if (p) items.push({ id: ["leg", scenarioKey, t.id, iso, i].join("-"), date: dayName(d), title: p.text, text: fill(p.state === "late" ? A.leg_late_text : A.leg_cancelled_text, { trip: t.name }),
+        if (!p) return;
+        const run = DATA.runs[l.run], s = run.by_scenario[scenario.data || scenarioKey];
+        const v = Object.assign({}, run, s, { usual: run.usual_platform, reason: (s.reason || "").toLowerCase(), trip: t.name });
+        items.push({ id: ["leg", scenarioKey, t.id, iso, i].join("-"), date: dayName(d), title: p.text, text: fill(p.state === "late" ? A.leg_late_text : A.leg_cancelled_text, { trip: t.name }),
+          body: (p.state === "late" ? A.late_body : A.cancelled_body).map(function (x) { return fill(x, v); }),
           sent: fill(A.sent_today, { time: scenario.now }), trips: [{ t: t, on: iso, leg: i }] });
       });
     });

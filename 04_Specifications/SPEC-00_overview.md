@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-18 18:20
+date: 2026-12-18 18:27
 method: synthesis
 status: draft
 grade: n/a
@@ -114,6 +114,7 @@ One row per web component and per dataset in `data/`. Those defined in the found
 | `<leg-problem>` | [SPEC-01](SPEC-01_foundation.md) | [SPEC-02](SPEC-02_real-state-of-the-run.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<alert-settings>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<announced-list>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
+| `<alert-detail>` | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) | [SPEC-03](SPEC-03_alerts-on-the-usual-trip.md) |
 | `<today-trip>` (archived on 2026-12-14, not in the prototype) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) | [SPEC-04](SPEC-04_todays-trip-at-a-glance.md) |
 | `<share-updates>` | [SPEC-06](SPEC-06_those-waiting-are-told.md) | [SPEC-06](SPEC-06_those-waiting-are-told.md), [SPEC-04](SPEC-04_todays-trip-at-a-glance.md), [SPEC-05](SPEC-05_ways-out-when-the-trip-breaks.md) |
 | `<connection-state>` | [SPEC-07](SPEC-07_the-connection-ahead.md) | [SPEC-07](SPEC-07_the-connection-ahead.md) |

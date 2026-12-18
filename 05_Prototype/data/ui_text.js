@@ -51,7 +51,7 @@ DATA.ui_text = {
     { file: "today.html", label: "Plan", also: ["run.html", "connection.html", "alternative.html", "results.html", "way.html", "save.html", "book.html"] },
     { file: "trips.html", label: "Trips", also: ["trip.html", "ways.html"] },
     { file: "tickets.html", label: "Tickets" },
-    { file: "alerts.html", label: "Alerts", label_test: "Notifications" } // "Notifications" in the test prototype (Marco, 2026-12-14)
+    { file: "alerts.html", label: "Alerts", label_test: "Notifications", also: ["alert.html"] } // "Notifications" in the test prototype (Marco, 2026-12-14)
   ],
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   channel_options: ["Notification", "Email"],
@@ -544,6 +544,11 @@ DATA.ui_text = {
     leg_late_text: "On {trip}. The rest of the trip may not hold: open it to see what still works.",
     leg_cancelled_text: "On {trip}. This part of the trip can't be made: open it to find another way.",
     affected: "Trips affected",
+    see_more: "See more",
+    gone: "This notification is no longer there.",
+    // The whole text of a disruption, from the run in the scenario (Marco, 2026-12-18: "testo realistico a corredo").
+    late_body: ["{service} from {from} to {to} is {delay} minutes late: {reason}.", "It is now expected to leave {from} at {exp_dep} from platform {platform}, instead of {dep} from platform {usual}, and to reach {to} at {exp_arr} instead of {arr}.", "The platform may still change: check the departure board when you get to the station. If the delay grows, the connections after it may not hold: open the trip to see what still works."],
+    cancelled_body: ["{service} from {from} to {to}, due to leave at {dep}, is cancelled today: {reason}.", "The rest of {trip} can't be made as planned. Open the trip to see the ways that still get you there and when they arrive.", "Keep your ticket: a cancelled train may give the right to a refund or to another train of the same day."],
     none_affected: "None of your saved trips is affected.",
     back_alerts: "Back to Alerts",
     no_channel: "No channel is set: alerts stay inside the product.",
