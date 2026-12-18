@@ -6,6 +6,12 @@ This file only tracks file history. It is not a source for the project's analysi
 
 ## 2026-12-18 23:13
 
+- **Files:** `06_Design/03_Logo/commute-mark.svg`, `06_Design/03_Logo/README.md`, `08_Pitch/index.html`, `08_Pitch/README.md`, `09_Project_Book/index.html`, `06_Design/02_Style_Comparison/logo-comparison.html`, `06_Design/02_Style_Comparison/README.md`, `05_Prototype/components/splash-screen.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/hairline_prototype/splash.html`, `04_Specifications/SPEC-01_foundation.md`
+- **Change:** The logo chosen, C of legs, saved as a file in the new folder `06_Design/03_Logo/`. In the pitch, beside the name on the cover (the name from 132 to 112px to make room) and above the thank you on the closing slide; in the project book, beside the title and in "The logo"; in the prototype, on the splash in place of the dashed "Logo" placeholder, whose two texts are removed. The component is shared, so the archived prototypes show it too. SPEC-01 updated; the comparison marked as decided.
+- **Why:** "teniamo la C of legs, mettila anche nel pitch"; "Mettila anche nel prototipo, nella splash page iniziale".
+
+## 2026-12-18 23:13
+
 - **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/recorder/loops.json`, `08_Pitch/media/loop-disruption.mp4`
 - **Change:** Entry for commit 8278534d (2026-12-18 23:03), left out of it by mistake: "Switch to this for <day>" moved from the pinned bar to the end of the legs, and the disruption loop of the pitch scrolls the drawer to it before the tap. The button was made sticky again on the bottom edge of the drawer, without the gap, in the entry of 23:04.
 - **Why:** Marco saw a gap between the Switch button and the tab bar in the disruption loop.

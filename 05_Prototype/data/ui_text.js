@@ -433,8 +433,6 @@ DATA.ui_text = {
     pin_expired: "The link has expired. You can ask for a new one."
   },
   splash: {
-    logo: "Logo",
-    logo_alt: "Commute logo, to be designed",
     name: "Commute",
     payoff: "Your trips door to door, with the real state of every run.",
     register: "Create an account",
