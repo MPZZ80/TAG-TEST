@@ -85,7 +85,7 @@ scenario-switch, flow-nav, fact-line, run-card, usual-delay, message-preview, mi
 first-trip-cta, trip-card, leg-alternatives, today-trip, leg-problem, route-map, confirm-choice, run-stops, leg-map,
 alert-settings, alert-log, announced-list, connection-state, way-search, mode-picker, way-actions, way-facts, claim-list, claim-conditions, lock-trip-card, splash-screen, account-entry, payment-method, way-summary, stop-track, trip-repeat, setup-flow, fare-advice,
 works-note, leg-timing, change-tightness, way-booking,
-app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, screen-index, lock-phone, place-field, profile-summary, legal-page, door-list { display: block; }
+leg-report, app-bar, tab-bar, page-head, trip-list, leg-card, sources-dialog, alternative-detail, way-results, screen-index, lock-phone, place-field, profile-summary, legal-page, door-list { display: block; }
 share-updates { display: block; margin: var(--space-3) 0; }
 
 body {
@@ -1247,3 +1247,16 @@ way-drawer.high:has(.drawer-back) { height: max(45%, min(80%, calc(100% - 11.5re
 /* Profile: "Reset prototype", the last thing on the page (Marco, 2026-12-18). */
 .profile-reset { margin: var(--space-4) 0 0; }
 .profile-reset .button { width: 100%; }
+
+/* "Report a problem", last in More details of a leg under way, and its dialog (<leg-report>, Marco, 2026-12-19). */
+.live-report { margin-top: var(--space-3); }
+.live-report p { margin: 0 0 var(--space-2); }
+.live-report p:empty { display: none; }
+.leg-report { width: 100%; }
+.leg-report .door-dialog-head { margin-bottom: 0; }
+.leg-report .door-dialog-head button { margin: 0; padding-right: 0; }
+.modal.leg-report button.back { margin: 0 0 var(--space-2); padding-left: 0; }
+.leg-report h2:focus { outline: none; } /* focused by the script, to be read out, not a control */
+.report-stack { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+.report-stack .button { width: 100%; margin: 0; text-align: center; justify-content: center; }
+.report-time { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6.5rem, 100%), 1fr)); gap: var(--space-3); margin-top: var(--space-3); }

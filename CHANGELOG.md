@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 00:11
+
+- **Files:** `05_Prototype/components/leg-report.js` (created), `05_Prototype/components/trip-live.js`, `05_Prototype/components/README.md`, `05_Prototype/css/style.css`, `05_Prototype/data/ui_text.js`, `05_Prototype/hairline_prototype/today.html`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-00_overview.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`
+- **Change:** On a trip under way, "Report a problem" last in More details of every leg but those on foot: late (with hours and minutes), cancelled, or waiting and it has not come; then the thanks, with "Search for alternatives" and, unless cancelled, "I'll wait". Legs by car have More details too. The two loops that show the cards of the legs recorded again.
+- **Why:** "quando una trip è attiva [...] per ogni leg, quando clicco more details in fondo [...] dammi la possibilità di fare una segnalazione [...] la modalina si trasforma in grazie della segnalazione e search for alternatives [...] oppure aspetto".
+
 ## 2026-12-19 00:05
 
 - **Files:** `05_Prototype/components/booked-tickets.js`, `05_Prototype/components/README.md`, `05_Prototype/js/tickets.js`, `05_Prototype/data/ui_text.js`, `05_Prototype/data/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-10_tickets-that-work-when-needed.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-book.mp4`

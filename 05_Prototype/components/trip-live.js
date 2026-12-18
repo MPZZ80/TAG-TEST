@@ -10,7 +10,8 @@
  *   state, the marks of its means (<way-chain> of one leg), its name, from → to, its times; "More details", which opens
  *   the run's departure, arrival, platform and stops with their planned and expected times, where the prototype has
  *   them. The card in sight is the leg where the commuter is (at home, the first); after the last, "You have arrived"
- *   "More details" only on a leg with stops (not on foot, not by car): the card grows upwards and its stops, from where
+ *   "Report a problem" last in More details, on every leg but those on foot (<leg-report>, Marco, 2026-12-19)
+ *   The stops in More details only on a leg that has them: the card grows upwards and its stops, from where
  *   the leg starts to where it ends, scroll inside it, those passed in grey; then "Less details" (Marco, 2026-12-14)
  * Reacts to: swiping, or a dot, which shows its leg, and sends "live-leg" with its number, for the map to zoom on it
  *   (`.legPoints(n)`); "More details"; the phone's position, where the browser already grants it: the legs follow it in
@@ -210,6 +211,40 @@
       }
       flag();
       document.addEventListener("trip-problem", flag);
+      // "Report a problem", last in More details of every leg but those on foot (made for a leg with none): what was
+      // reported is kept with the trip under way and said above the button (Marco, 2026-12-19).
+      if (customElements.get("leg-report")) {
+        const ask = this.appendChild(document.createElement("leg-report")), RT = P.T.report;
+        w.legs.forEach(function (l, n) {
+          if (l.mode === "walk") return;
+          let more = cards[n].querySelector(".live-more");
+          if (!more) {
+            more = cards[n].appendChild(P.el("details", "live-more"));
+            const s = more.appendChild(P.el("summary", "", TD.more_details));
+            more.addEventListener("toggle", function () { s.textContent = more.open ? TD.less_details : TD.more_details; });
+          }
+          const box = more.appendChild(P.el("div", "live-report"));
+          const said = box.appendChild(P.el("p", "meta"));
+          said.setAttribute("role", "status");
+          const show = function () {
+            const r = ((P.activeTrip() || {}).reports || {})[n];
+            said.textContent = r ? P.fill(RT.done[r.kind], { time: duration(r.minutes || 0) }) : "";
+          };
+          show();
+          const b = box.appendChild(P.el("button", "button button-small button-secondary", RT.cta));
+          b.type = "button";
+          b.setAttribute("aria-haspopup", "dialog");
+          b.addEventListener("click", function () {
+            ask.ask({ leg: name(l), own: l.mode === "scooter" || l.mode === "bike" || (l.mode === "car" && !l.operator),
+              alts: { dest: to, exclude: w.id, switch: "active" },
+              done: function (r) {
+                const a = P.activeTrip();
+                if (a) { a.reports = Object.assign({}, a.reports); a.reports[n] = r; P.setActive(a); }
+                show();
+              } });
+          });
+        });
+      }
       // The test, after the switch (Marco, 2026-12-14): 3 seconds later the dot moves by itself along the way, leg by
       // leg, the card in sight following it, then "You have arrived" and "End trip". No real position then.
       const act = P.activeTrip();

@@ -179,6 +179,16 @@ DATA.ui_text = {
     rule_weekdays: "every weekday", rule_month: "every month on day {day}", rule_months: "every {n} months on day {day}",
     rule_year: "every year on {date}", rule_years: "every {n} years on {date}", rule_until: "until {date}"
   },
+  // "Report a problem" on a leg of the trip under way (<leg-report>, Marco, 2026-12-19)
+  report: {
+    cta: "Report a problem", what: "What's wrong?",
+    kinds: { late: "It's late", cancelled: "It's cancelled", waiting: "I'm waiting and it hasn't come", longer: "It takes longer", closed: "The road is closed" },
+    how_long: "How late is it?", how_long_wait: "How long have you been waiting?", hours: "Hours", minutes: "Minutes",
+    need_time: "Choose how long.", send: "Send report",
+    thanks: "Thanks for your report", thanks_over: "It helps the other travellers. Now find another way.", thanks_wait: "It helps the other travellers. Do you want another way, or will you wait?",
+    wait: "I'll wait",
+    done: { late: "You reported: {time} late", cancelled: "You reported: cancelled", waiting: "You reported: not here after {time}", longer: "You reported: {time} longer", closed: "You reported: road closed" }
+  },
   today: {
     // The start page with no trip in progress: the map, then From and To of a destination (Marco, 2026-12-13).
     home_title: "Today",
