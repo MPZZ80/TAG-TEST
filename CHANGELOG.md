@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:13
+
+- **Files:** `05_Prototype/components/way-drawer.js`, `05_Prototype/css/style.css`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/recorder/loops.json`, `08_Pitch/media/loop-disruption.mp4`
+- **Change:** Entry for commit 8278534d (2026-12-18 23:03), left out of it by mistake: "Switch to this for <day>" moved from the pinned bar to the end of the legs, and the disruption loop of the pitch scrolls the drawer to it before the tap. The button was made sticky again on the bottom edge of the drawer, without the gap, in the entry of 23:04.
+- **Why:** Marco saw a gap between the Switch button and the tab bar in the disruption loop.
+
 ## 2026-12-18 23:14
 
 - **Files:** `05_Prototype/hairline_prototype/index.html`, `05_Prototype/archive/nycta_prototype/index.html`, `05_Prototype/archive/hairline_schibsted_prototype/index.html`, `.gitignore`, `05_Prototype/components/screen-index.js`, `05_Prototype/js/index.js`, `05_Prototype/data/screens.js`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, the READMEs of `05_Prototype/` and of its folders, `AGENTS.md`
