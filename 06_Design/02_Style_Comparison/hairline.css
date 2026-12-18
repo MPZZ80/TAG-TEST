@@ -44,7 +44,7 @@ select, input:not([type="checkbox"]):not([type="radio"]), .pin-cell, .ends-to-bu
    address, name, card, PIN, destination. The field itself stays full width under its label. */
 label:has(> input:not([type="checkbox"]):not([type="radio"]), > select):not(.config-bar label) { padding-left: var(--field-radius); }
 label:has(> input:not([type="checkbox"]):not([type="radio"]), > select):not(.config-bar label) > :is(input, select) {
-  margin-left: calc(-1 * var(--field-radius)); width: calc(100% + var(--field-radius)); }
+  margin-left: calc(-1 * var(--field-radius)); width: calc(100% + var(--field-radius)); max-width: none; } /* max-width: style.css caps fields at 100% */
 .place-label, .dest-label, label.pin > span:first-child, .field-error { padding-left: var(--field-radius); }
 /* Pills and chips */
 .chip, .next-trip, .drawer-back, .dest-cta, .map-recenter, .drawer-action, .mode-filter {

@@ -97,17 +97,7 @@
         });
         if (!items.length && input.value.trim().length >= 2) list.appendChild(P.el("li", "place-none", T.none));
         open(true);
-        reveal();
-      }
-      // In a dialog (a favourite address), the suggestions are scrolled into the part of the dialog the commuter sees,
-      // above the phone's own keyboard too (visualViewport), the field kept in sight (Marco, 2026-12-18).
-      function reveal() {
-        const dialog = input.closest("dialog[open]");
-        if (!dialog || box.hidden) return;
-        const vv = window.visualViewport, seen = vv ? vv.offsetTop + vv.height : innerHeight;
-        const ir = input.getBoundingClientRect(), br = box.getBoundingClientRect(), dr = dialog.getBoundingClientRect();
-        const down = Math.min(br.bottom + 8 - Math.min(seen, dr.bottom), ir.top - dr.top - 8);
-        if (down > 0) dialog.scrollTop += down;
+        if (P.frame) P.frame(input); // in a dialog, the field and its suggestions framed above the keys (<phone-keyboard>)
       }
       function open(on) {
         box.hidden = !on;

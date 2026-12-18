@@ -118,6 +118,36 @@
     input.scrollIntoView({ block: input.closest("place-field") ? "start" : "center" });
   };
 
+  // On a real phone, with its own keyboard, a dialog is fitted in the part of the screen left above the
+  // keys, 40px from the edges of the screen, and scrolls there: the field typed in is framed, and with the suggestions
+  // of an address open, it goes to the top, so that they show under it (Marco, 2026-12-18). The drawn keys have their
+  // own placing, above.
+  const EDGE = 40;
+  P.frame = function (input) {
+    const vv = window.visualViewport, dialog = input && input.closest("dialog[open]");
+    if (!vv || !dialog || !touch) return; // a real phone only: the drawn keys place the dialog themselves
+    if (!dialog.classList.contains("kb-up")) {
+      dialog.classList.add("kb-up");
+      dialog.addEventListener("close", function () {
+        dialog.classList.remove("kb-up");
+        ["margin", "minHeight", "maxHeight", "top", "bottom", "left"].forEach(function (k) { dialog.style[k] = ""; });
+      }, { once: true });
+    }
+    Object.assign(dialog.style, { margin: "0", minHeight: "0", bottom: "auto", maxHeight: (vv.height - 2 * EDGE) + "px", top: (vv.offsetTop + EDGE) + "px" });
+    dialog.style.left = (vv.offsetLeft + (vv.width - dialog.offsetWidth) / 2) + "px";
+    const place = input.closest("place-field"), box = place && place.querySelector(".place-box:not([hidden])");
+    const label = (input.labels && input.labels[0]) || input;
+    const lr = label.getBoundingClientRect(), ir = input.getBoundingClientRect(), dr = dialog.getBoundingClientRect();
+    if (box) dialog.scrollTop += lr.top - dr.top - 8; // the label and the field at the top, the suggestions under them
+    else if (ir.bottom > dr.bottom - 8) dialog.scrollTop += ir.bottom - dr.bottom + 8;
+    else if (lr.top < dr.top + 8) dialog.scrollTop -= dr.top + 8 - lr.top;
+  };
+  // The keys of the phone come up after the focus, and change the room: the field is framed again.
+  if (window.visualViewport) visualViewport.addEventListener("resize", function () {
+    const a = document.activeElement;
+    if (a && a.tagName === "INPUT" && a.closest("dialog[open]")) P.frame(a);
+  });
+
   // Every text field of the page, not only the addresses: the keys come up with the focus and go with it.
   function field(e) { const t = e.target; return t.tagName === "INPUT" && TEXT.indexOf(t.type) !== -1 && !t.readOnly && !t.disabled ? t : null; }
   document.addEventListener("focusin", function (e) { const t = field(e); if (t) P.keyboard(t, true); });

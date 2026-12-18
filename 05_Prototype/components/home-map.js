@@ -51,6 +51,9 @@
         attributionControl: false, pitchWithRotate: false, dragRotate: false, touchPitch: false, maxZoom: 19
       });
       map.touchZoomRotate.disableRotation();
+      // The map follows its box, not only the window: the box ends where the tab bar starts, measured after the map is
+      // drawn (--tab-h), and a strip of white page showed between them (Marco, 2026-12-18).
+      if (window.ResizeObserver) new ResizeObserver(function () { map.resize(); }).observe(view);
       const canvas = map.getCanvas(); // moved with the keys too (WCAG 2.1.1), by MapLibre's keyboard handler
       canvas.setAttribute("role", "region");
       canvas.setAttribute("aria-roledescription", "map");
