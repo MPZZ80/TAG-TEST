@@ -260,11 +260,11 @@ html[data-input="pointer"] .chip:has(input:focus-visible) { outline: none; }
 .button:hover { text-decoration: none; }
 /* The small button: 32px high, smaller text, the icon at text size; its touch area still 44px high (WCAG 2.5.8). */
 .button-small { position: relative; min-height: 2rem; padding: var(--space-1) var(--space-3); font-size: var(--size-small); }
-.button-small::after { content: ""; position: absolute; left: 0; right: 0; top: calc((2rem - var(--target)) / 2); bottom: calc((2rem - var(--target)) / 2); }
+.button-small::after { content: ""; position: absolute; left: 0; right: 0; top: calc((100% - var(--target)) / 2); bottom: calc((100% - var(--target)) / 2); } /* 44px from the real height of the button, not from 2rem (Marco, 2026-12-18, Doubt 42) */
 .button-small svg { flex: none; width: 1.125rem; height: 1.125rem; fill: currentColor; }
 /* The extra-small button, smaller than the small one: 28px high, caption text; its touch area still 44px high. */
 .button-xs { position: relative; min-height: 1.75rem; padding: 0 var(--space-2); font-size: var(--size-caption); gap: var(--space-1); }
-.button-xs::after { content: ""; position: absolute; left: 0; right: 0; top: calc((1.75rem - var(--target)) / 2); bottom: calc((1.75rem - var(--target)) / 2); }
+.button-xs::after { content: ""; position: absolute; left: 0; right: 0; top: calc((100% - var(--target)) / 2); bottom: calc((100% - var(--target)) / 2); } /* as .button-small (Doubt 42) */
 .button-xs svg { flex: none; width: 1rem; height: 1rem; fill: currentColor; }
 .button.button-secondary { background: var(--colour-surface); color: var(--colour-text); }
 /* A trip on Trips: its name and "Edit" on one row; "Follow today" under it, when the trip is not followed. */
@@ -1171,16 +1171,15 @@ body:has(> main.home) > tab-bar { position: fixed; left: 0; right: 0; bottom: 0;
 /* "Switch to this for <day>" pinned at the bottom of the drawer, the legs scrolling under it (Marco, 2026-12-14). */
 .drawer-ctas.drawer-pinned { position: sticky; z-index: 2; bottom: calc(-1 * var(--space-3)); margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-3); background: #ffffff; border-top: 1px solid #d0d0d0; }
 /* Alerts: the number of news not read on the bell (Marco, 2026-12-18). */
-.tab-count { position: absolute; top: calc(50% - 1.6rem); left: min(calc(50% + 0.05rem), calc(100% - 1.25rem)); min-width: 1.25rem; height: 1.25rem; padding: 0 0.2rem; box-sizing: border-box; border-radius: 999px; background: var(--colour-bad); color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; } /* round, over the top right of the bell, as Marco's reference (2026-12-18); the red of --colour-bad, white 4.8:1 (was #e53935, 4.2:1), kept inside its tab with large text (1.4.3, 1.4.10, A11Y-80, A11Y-81) */
+.tab-count { position: absolute; top: calc(50% - 1.6rem); left: min(calc(50% + 0.05rem), calc(100% - 1.25rem)); min-width: 1.25rem; height: 1.25rem; padding: 0 0.2rem; box-sizing: border-box; border-radius: 999px; background: #d32f2f; color: #ffffff; border: 2px solid #ffffff; font-size: 0.75rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; } /* round, over the top right of the bell, as Marco's reference (2026-12-18); #d32f2f, the hue of the reference, white 5.0:1 (Marco, 2026-12-18, Doubt 41; was #e53935, 4.2:1), kept inside its tab with large text (1.4.3, 1.4.10, A11Y-80, A11Y-81) */
 /* Alerts: one card per notification; the date regular, the title heavier, when it was sent in small capitals, "See more";
    a red dot of 8px at the top right while not read (Marco, 2026-12-18). */
 .news-card { position: relative; }
 .news-date { margin: 0; }
 .card h2.news-title, .news-title { margin: 0; padding-right: var(--space-3); font-size: var(--size-text); font-weight: 600; } /* not below the body and the date above it (was 16px, A11Y-82) */
-.news-dot { position: absolute; top: var(--space-3); right: var(--space-3); width: 8px; height: 8px; border-radius: 50%; background: var(--colour-bad); } /* the same red as the badge, 4.8:1 on white (1.4.11) */
-.news-sent { margin: var(--space-2) 0 0; font-size: var(--size-small); color: var(--colour-muted); font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
+.news-dot { position: absolute; top: var(--space-3); right: var(--space-3); width: 8px; height: 8px; border-radius: 50%; background: #d32f2f; } /* the same red as the badge, 5.0:1 on white (1.4.11) */
+.news-sent { margin: var(--space-2) 0 0; font-size: var(--size-text); /* 17px small capitals (Doubt 43) */ color: var(--colour-muted); font-variant-caps: all-small-caps; letter-spacing: 0.03em; }
 .news-more { margin-top: var(--space-3); }
-.news-more::after { top: calc((100% - var(--target)) / 2); bottom: calc((100% - var(--target)) / 2); } /* the touch area 44px from the real height of the button (33px with its border); the shared 2rem rule gives 41px (2.5.8, A11Y-83) */
 alert-detail { display: block; }
 alert-detail > p { margin: 0 0 var(--space-3); }
 alert-detail > .news-date { color: var(--colour-muted); margin-bottom: var(--space-2); }
@@ -1189,4 +1188,7 @@ alert-detail > .news-date { color: var(--colour-muted); margin-bottom: var(--spa
 .news-trips { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .news-trip { display: flex; flex-direction: column; min-height: var(--target); justify-content: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--colour-line); border-radius: 0.5rem; color: var(--colour-text); text-decoration: none; }
 .news-trip-name { font-weight: 600; }
+/* A chevron on the right: the card opens the trip (Marco, 2026-12-18, Doubt 44). */
+.news-trip { position: relative; padding-right: 2.75rem; }
+.news-trip::after { content: ""; position: absolute; right: 1.1rem; top: 50%; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(-45deg); }
 .news-trip .meta { margin: 0; }

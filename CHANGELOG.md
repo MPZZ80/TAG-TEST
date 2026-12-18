@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:54
+
+- **Files:** `05_Prototype/css/style.css`, `06_Design/02_Style_Comparison/hairline.css`, `05_Prototype/Accessibility_report.md`
+- **Change:** The four accessibility doubts 41–44 applied: the bell badge and the unread dot in `#d32f2f`; every small button (`.button-small`, `.button-xs`) with a 44px touch area from its real height; "Sent …" in small capitals at 17px; a chevron on the right of the "Trips affected" cards. In Hairline, the number of the badge and the name of a trip affected in Semibold 600.
+- **Why:** Marco: "applica tutti e quattro … usa lo stile Hairline, quello nuovo con il font Hanken … le modifiche che hai proposto con lo stile Hanken, applicale pure".
+
 ## 2026-12-18 21:52
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/media/qr-prototype.svg` (created), `08_Pitch/README.md`

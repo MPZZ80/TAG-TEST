@@ -11,6 +11,8 @@
 body, button, input, select, textarea { font-family: var(--font); }
 body, body *:not(.chain-line):not(.chain-mark) { font-weight: 300 !important; }
 body :is(.page-title, .page-title h1, trip-card h3, trip-card h3 a, .card h2):not(.chain-line):not(.badge) { font-weight: 600 !important; }
+/* The number on the bell and the name of a trip affected, Semibold too (Marco, 2026-12-18): the reference badge is bold, the name is the title of its card. */
+body :is(.tab-count, .news-trip-name):not(.chain-line):not(.badge) { font-weight: 600 !important; } /* as strong as the Light rule above, which wins otherwise */
 /* Links: no underline, at rest or on hover (Marco, 2026-12-18); they keep the accent colour. */
 a, a:hover, a * { text-decoration: none !important; } /* !important: style.css underlines links in main with a long :not() chain */
 
