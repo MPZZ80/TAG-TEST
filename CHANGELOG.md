@@ -6,6 +6,12 @@ This file only tracks file history. It is not a source for the project's analysi
 
 ## 2026-12-18 21:37
 
+- **Files:** `06_Design/02_Style_Comparison/README.md`
+- **Change:** The row of `pitch-fonts.html` records the choice: Hanken Grotesk stays the font of the pitch deck and the project book, which already use it; nothing else changes.
+- **Why:** "teniamo hanken grotesk", after the comparison with Schibsted Grotesk.
+
+## 2026-12-18 21:37
+
 - **Files:** `05_Prototype/hairline_schibsted_prototype/README.md`, `05_Prototype/README.md`, `06_Design/02_Style_Comparison/README.md`
 - **Change:** Recorded Marco's choice: the Hairline look keeps the new font, Hanken Grotesk (Light 300, titles Semibold 600); the copy with Schibsted Grotesk at 400 is marked as not chosen and kept as a record.
 - **Why:** "Ok teniamo il nuovo font", after trying the two copies of the prototype.
