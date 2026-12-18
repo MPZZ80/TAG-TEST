@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:33
+
+- **Files:** `05_Prototype/hairline_schibsted_prototype/` (19 pages and `README.md`, created), `06_Design/02_Style_Comparison/hairline-schibsted.css` (created), `05_Prototype/README.md`, `06_Design/02_Style_Comparison/README.md`
+- **Change:** A second copy of every page of `05_Prototype/html/` in the Hairline look, with `hairline-schibsted.css` after `hairline.css`: Schibsted Grotesk in place of Hanken Grotesk, text, buttons and links at Regular 400 (the lightest of the font), titles at Semibold 600. The prototype and the first copy are unchanged.
+- **Why:** "Fai una copia usando i pesi nuovi dei font ma il vecchio font", reason not stated.
+
 ## 2026-12-18 21:35
 
 - **Files:** `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/README.md`
