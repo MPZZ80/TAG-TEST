@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 17:52
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/README.md` (created), `AGENTS.md`
+- **Change:** New folder `08_Pitch/` with the pitch deck in plain HTML (13 slides, the prototype's style, the live prototype pages inside the feature slides) and the chain from the six chosen features (F-01, F-06, F-02, F-04 + F-10, F-11, F-03) back to touchpoints, notes and quotes, every quote checked against its note; a row for the folder in the layout table of `AGENTS.md`.
+- **Why:** Marco: "Prepariamo una presentazione per fare il pitch dell'app: selezioniamo le features da mostrare e poi a ritroso ripercorriamo e recuperiamo le evidenze dalla ricerca"; for the course jury; "Fai un HTML per la presentazione come abbiamo fatto il prototipo".
+
 ## 2026-12-18 17:43
 
 - **Files:** `06_Design/02_Style_Comparison/nothing-components.html`, `06_Design/02_Style_Comparison/nothing-components-*.png`, `06_Design/02_Style_Comparison/README.md`
