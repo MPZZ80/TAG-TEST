@@ -7,7 +7,8 @@
 <!--
   The pitch deck for the course jury (Marco, 2026-12-18): plain HTML, CSS and JavaScript, as the prototype.
   Seven slides: cover, context, what we found, one slide per solution with a short loop recorded from the prototype
-  (media/*.mp4), and the closing slide with the link to the project book (../09_Project_Book/index.html). The evidence behind each slide is in 01_pitch_evidence.md.
+  (media/*.mp4), and the closing slide with the link to the prototype, from the registration, with its QR code
+  (media/qr-prototype.svg, for phones: view=app), and to the project book (../09_Project_Book/index.html). The evidence behind each slide is in 01_pitch_evidence.md.
   Arrows, space or a click move between slides; the address keeps the slide (#3); F for full screen.
 -->
 <style>
@@ -93,6 +94,15 @@ a { color: inherit; text-decoration: none; }
 .end h1 { font-size: 104px; font-weight: 600; }
 .book { display: inline-block; align-self: flex-start; margin-top: 44px; padding: 18px 28px; background: var(--ink); color: #fff; font-size: 26px; font-weight: 600; text-decoration: none; border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.5), 1px 1px 2px rgba(0,0,0,.18); }
 .book:hover, .book:focus-visible { background: #333; }
+/* The two ways on from the closing slide, and the QR code of the prototype on the right (Marco, 2026-12-18) */
+.end .body { padding-right: 420px; }
+.ways { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
+.ways .book { margin-top: 0; }
+.book.second { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: inset 0 1px 0 #fff, -1px -1px 2px #fff, 1px 1px 2px rgba(0,0,0,.12); }
+.book.second:hover, .book.second:focus-visible { background: #f4f4f4; }
+.qr { position: absolute; right: 72px; top: 50%; transform: translateY(-50%); width: 300px; margin: 0; text-align: center; }
+.qr img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.qr figcaption { margin-top: 14px; font-size: 18px; color: var(--muted); }
 @media print {
   html, body { background: #fff; }
   .deck { position: static; display: block; }
@@ -207,9 +217,13 @@ a { color: inherit; text-decoration: none; }
   <div class="body">
     <h1>Thank you for your attention</h1>
     <p class="author">Marco Palermo<span>Commute · Discovery and prototype · December 2026</span></p>
-    <a class="book" href="../09_Project_Book/index.html">Take a look at the project's knowledge base →</a>
-    <p class="foot">The whole project, from the brief to the user test, in the project book.</p>
+    <div class="ways">
+      <a class="book" href="../05_Prototype/hairline_prototype/splash.html?scenario=registration">Navigate the prototype →</a>
+      <a class="book second" href="../09_Project_Book/index.html">Take a look at the project's knowledge base →</a>
+    </div>
+    <p class="foot">The prototype starts from the registration. The whole project, from the brief to the user test, in the project book.</p>
   </div>
+  <figure class="qr"><img src="media/qr-prototype.svg" alt="QR code of the prototype, starting from the registration"><figcaption>Scan to try the prototype on your phone</figcaption></figure>
 </section>
 
 </main>

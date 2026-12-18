@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:52
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/media/qr-prototype.svg` (created), `08_Pitch/README.md`
+- **Change:** The closing slide gets "Navigate the prototype →" (the prototype from the registration, `05_Prototype/hairline_prototype/splash.html?scenario=registration`) beside the existing link to the knowledge base, now a white button, and a QR code of the same start for phones (`&view=app`) on the right, with "Scan to try the prototype on your phone". The texts already on the slide are kept.
+- **Why:** Marco: in the pitch only the version that starts from the registration, "perché alla fine quello lì è il prototipo migliore"; at the end the thank you with the link to the prototype and its QR code, and the way to the knowledge base, with the same texts as the slide.
+
 ## 2026-12-18 21:42
 
 - **Files:** `05_Prototype/html/` → `05_Prototype/archive/nycta_prototype/`, `05_Prototype/test_prototype/` → `05_Prototype/archive/test_prototype/`, `05_Prototype/hairline_schibsted_prototype/` → `05_Prototype/archive/hairline_schibsted_prototype/` (moved, their `../` paths made `../../` so they still open; `test.js`); `05_Prototype/components/update-banner.js` (path of `version.json`); `05_Prototype/README.md`, `05_Prototype/archive/README.md`, the READMEs of the three moved folders and of `05_Prototype/hairline_prototype/` (and the comment on its pages), `05_Prototype/instructions/Prototype_Instructions.md`, `05_Prototype/js/common.js` (comment), `AGENTS.md` (layout table), `.claude/agents/accessibility.md`, `04_Specifications/SPEC-01_foundation.md`, `06_Design/02_Style_Comparison/` (`README.md`, `hairline.css`, `hairline-schibsted.css`, and the comparison pages, which now load the NYCTA pages from the archive), `07_Test/README.md`, `07_Test/01_test/README.md`, `07_Test/01_test/01_script.md`, `07_Test/01_test/02_script_it.md`, `07_Test/01_test/02_Agent/01_log.md`, `08_Pitch/Archive/README.md`, `09_Project_Book/index.html`, `09_Project_Book/Archive/index.html`
