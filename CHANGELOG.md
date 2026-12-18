@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 21:36
+
+- **Files:** `06_Design/02_Style_Comparison/pitch-fonts.html` and `06_Design/02_Style_Comparison/pitch-fonts.png` (created), `06_Design/02_Style_Comparison/README.md`, `09_Project_Book/index.html`
+- **Change:** A comparison page of the fonts of the pitch and the project book: four slides and two pages of the book, each in Hanken Grotesk (now) and in Schibsted Grotesk (before), with the new weights, Light 300 and Semibold 600, in both; the font is swapped inside the frame, the deck and the book are not changed. A card for it among the comparisons of the project book.
+- **Why:** "mi fai una pagina di style comparison con le slide del pitch e un paio di pagine del project book con il font nuovo e il font vecchio? teniamo i nuovi pesi dei font".
+
 ## 2026-12-18 21:33
 
 - **Files:** `05_Prototype/hairline_schibsted_prototype/` (19 pages and `README.md`, created), `06_Design/02_Style_Comparison/hairline-schibsted.css` (created), `05_Prototype/README.md`, `06_Design/02_Style_Comparison/README.md`

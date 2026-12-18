@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Compare (book pages at 1280 px, shown at half size): the font of the pitch deck (08_Pitch/) and of the project book (09_Project_Book/), Hanken Grotesk now and
+     Schibsted Grotesk before, with the new weights kept: text Light 300, titles Semibold 600 (Marco, 2026-12-18).
+     Each slide and page is loaded as it is; in the right column the font is swapped inside the frame, nothing else
+     changes. Schibsted Grotesk goes no lighter than Regular 400, so its text shows at 400.
+     Serve the repository root (python3 -m http.server) and open /06_Design/02_Style_Comparison/pitch-fonts.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fonts of the pitch and the project book</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f0f0f2; font: 500 15px "Helvetica Neue", Arial, sans-serif; color: #1c1c1e; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  h2 { margin: 32px 0 12px; font-size: 18px; }
+  p { margin: 0 0 20px; color: #6d6d72; max-width: 80rem; }
+  .row { display: grid; grid-template-columns: repeat(2, max-content); gap: 24px; margin-bottom: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 6px; font-size: 14px; }
+  figcaption b { font-size: 16px; }
+  iframe { display: block; border: 1px solid #c8c8cc; background: #fff; }
+  .slide { width: 640px; height: 360px; }
+  /* The book at a desktop width, 1280 px, shown at half size */
+  .shrink { width: 640px; height: 820px; overflow: hidden; border: 1px solid #c8c8cc; background: #fff; }
+  .page { width: 1280px; height: 1640px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<h1>Fonts of the pitch and the project book</h1>
+<p>Left, Hanken Grotesk, the font of the Hairline look now. Right, Schibsted Grotesk, the font of the prototype before Hairline. The weights are the new ones in both: text Light 300, titles Semibold 600. Schibsted Grotesk has no Light: its text shows at Regular 400, the lightest it has.</p>
+<div id="all"></div>
+<script>
+  const items = [
+    ["Pitch", "1 · Cover", "../../08_Pitch/index.html#1", "slide"],
+    ["Pitch", "3 · What we found", "../../08_Pitch/index.html#3", "slide"],
+    ["Pitch", "4 · Solution 1", "../../08_Pitch/index.html#4", "slide"],
+    ["Pitch", "7 · Thank you", "../../08_Pitch/index.html#7", "slide"],
+    ["Project book", "The start", "../../09_Project_Book/index.html", "page"],
+    ["Project book", "A file in the reader: the features", "../../09_Project_Book/doc.html?f=02_Analysis%2F02_Features%2F00_Features_index.md", "page"]
+  ];
+  // The old font, inside the frame: deck and book both sit one folder under the root, so the path of the font is the same.
+  const old = `
+    @font-face { font-family: "Schibsted Grotesk"; src: url("../05_Prototype/assets/fonts/SchibstedGrotesk[wght].ttf") format("truetype"); font-weight: 400 900; }
+    :root { --font: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
+    .controls { display: none !important; }`;
+  const hideControls = ".controls { display: none !important; }";
+  let group = "";
+  const all = document.getElementById("all");
+  items.forEach(function (it) {
+    if (it[0] !== group) { group = it[0]; all.insertAdjacentHTML("beforeend", "<h2>" + group + "</h2>"); }
+    const row = document.createElement("div");
+    row.className = "row";
+    [["Hanken Grotesk (now)", hideControls], ["Schibsted Grotesk (before)", old]].forEach(function (look) {
+      const fig = document.createElement("figure");
+      fig.innerHTML = "<figcaption><b>" + it[1] + "</b> · " + look[0] + "</figcaption>";
+      const frame = document.createElement("iframe");
+      frame.className = it[3];
+      frame.src = it[2];
+      frame.title = it[1] + ", " + look[0];
+      frame.addEventListener("load", function () {
+        const style = frame.contentDocument.createElement("style");
+        style.textContent = look[1];
+        frame.contentDocument.head.appendChild(style);
+      });
+      if (it[3] === "page") { const box = document.createElement("div"); box.className = "shrink"; box.appendChild(frame); fig.appendChild(box); }
+      else fig.appendChild(frame);
+      row.appendChild(fig);
+    });
+    all.appendChild(row);
+  });
+</script>
+</body>
+</html>
