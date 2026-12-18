@@ -10,7 +10,7 @@ This file only tracks file history. It is not a source for the project's analysi
 - **Change:** A second copy of every page of `05_Prototype/html/` in the Hairline look, with `hairline-schibsted.css` after `hairline.css`: Schibsted Grotesk in place of Hanken Grotesk, text, buttons and links at Regular 400 (the lightest of the font), titles at Semibold 600. The prototype and the first copy are unchanged.
 - **Why:** "Fai una copia usando i pesi nuovi dei font ma il vecchio font", reason not stated.
 
-## 2026-12-18 21:35
+## 2026-12-18 21:33
 
 - **Files:** `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`, `08_Pitch/README.md`
 - **Change:** The three loops of the deck recorded again, with the same steps, from `05_Prototype/hairline_prototype/` instead of `05_Prototype/html/`, so they show the prototype in the Hairline look; the project book shows the new loop of the trip at a glance too.
