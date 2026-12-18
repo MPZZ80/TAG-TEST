@@ -167,6 +167,9 @@
 
   // The configurator alone, at the very top: every screen has it, the lock screen without the app bar.
   // In the mobile view the page goes inside a phone frame (.device) under the configurator; called before the page is drawn.
+  // The configurator and the bar of the registration flow only on Marco's computer (file:// or localhost), never on the
+  // published site (Marco, 2026-12-18).
+  const local = ["", "localhost", "127.0.0.1"].indexOf(location.hostname) !== -1;
   function configBar() {
     if (view === "app") return;
     if (test) { // the frame only: no configurator, no bar of the registration flow
@@ -184,6 +187,7 @@
       document.body.appendChild(device);
       frameDialogs(device);
     }
+    if (!local) return;
     const config = document.body.insertBefore(document.createElement("scenario-switch"), document.body.firstChild);
     // The bar of the registration flow, outside the frame, on the pages that load <flow-nav> (Marco, 2026-12-09).
     if (customElements.get("flow-nav")) config.after(document.createElement("flow-nav"));

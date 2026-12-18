@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-18 23:24
+
+- **Files:** `05_Prototype/js/common.js`, `05_Prototype/components/README.md`, `05_Prototype/instructions/Prototype_Instructions.md`, `04_Specifications/SPEC-01_foundation.md`, `AGENTS.md`
+- **Change:** The configurator (the grey bar at the top, with the link to the lock screen) and the bar of the registration flow show only when the prototype is opened on Marco's computer (`file://` or `localhost`), not on the published site. AGENTS instruction 77 extended.
+- **Why:** "Nascondi la barra grigia per tutti, te l'ho detto nell'altro prompt".
+- **Do not:** show the configurator on the published site.
+
 ## 2026-12-18 23:23
 
 - **Files:** `06_Design/02_Style_Comparison/accessibility-2026-12-18.html` (created), `06_Design/02_Style_Comparison/README.md`, `05_Prototype/Accessibility_report.md`
