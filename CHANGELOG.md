@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 10:03
+
+- **Files:** `08_Pitch/index.html`, `08_Pitch/01_pitch_evidence.md`
+- **Change:** On the slide "How it works", "Nobody has to report anything." becomes "Nobody has to report anything, but anyone can."
+- **Why:** "sì, cambia la seconda frase della slide "How it works"", on the agent's proposal: the prototype has "Report a problem" since 2026-12-19.
+
 ## 2026-12-19 10:01
 
 - **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `08_Pitch/README.md`, `05_Prototype/components/README.md`
