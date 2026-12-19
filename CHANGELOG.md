@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 09:58
+
+- **Files:** `05_Prototype/js/trips.js`, `05_Prototype/hairline_prototype/trips.html`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`
+- **Change:** While a trip is under way, Trips shows it first: "Trip in progress · <destination>", with "On time" or its problem under it, as on the map of Plan; it goes back into the trip. With no trip saved it takes the place of "No trip saved yet".
+- **Why:** "sì, metti il viaggio in corso anche nella lista Trips", in answer to the agent's question: from the list there was no way back into the trip under way.
+
 ## 2026-12-19 05:50
 
 - **Files:** `05_Prototype/components/tab-bar.js`, `05_Prototype/components/README.md`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-setup.mp4`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`

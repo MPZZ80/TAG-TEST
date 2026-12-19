@@ -1,6 +1,6 @@
 ---
 source: Claude
-date: 2026-12-16 22:18
+date: 2026-12-19 09:58
 method: synthesis
 status: draft
 grade: n/a
@@ -64,10 +64,11 @@ Keeps the commuter's trips door to door as a free list: each trip has a name, th
 - **Pages** (from the information architecture of [SPEC-01](SPEC-01_foundation.md)): **Trips** (PG-16): the whole page; **Edit trip** (PG-22): the whole page; **Today** (PG-01): the other trips, as a section under the trip of the day.
 - **Components:**
   - `<trip-list>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, each trip a `<trip-card>` (name, the chain of its legs in `<way-chain>`, how often) with "Edit" by the name (an extra-small secondary button with a pencil, to Edit trip) and the mark "Followed today" or, on the other trips, the small button "Follow today", and "Add a trip", a small button with a plus beside the line under the title (`<page-head>`, its action), leading to the trip step of the set-up; the doors, rules and channels are on Profile (PG-21, [SPEC-01](SPEC-01_foundation.md)), no longer on Trips (Marco, 2026-11-30).
+  - `<next-trip>`: defined in the foundation; reused, first on Trips only while a trip is under way: "Trip in progress · <destination>", which goes back into it, with "On time" or its problem under it (Marco, 2026-12-19).
   - `<way-chain>`: defined in the foundation; reused, the legs of each trip as in the ways found, on Trips and on Edit trip.
   - `<trip-edit>`: defined here; on Edit trip (PG-22): the name in a field, the way (`<way-chain>` and "Change the way" to Ways with the trip's doors), how often (`<trip-repeat>`), "Save", and at the bottom "Delete this trip", asked first with `<confirm-choice>`; shown, not kept.
   - `<trip-repeat>`, `<confirm-choice>`: defined in the foundation; reused in `<trip-edit>`.
-  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when no trip is saved, leading to the search.
+  - `<first-trip-cta>`: defined in the foundation ([SPEC-01](SPEC-01_foundation.md), Architecture); reused, in place of the list when no trip is saved and none is under way, leading to the search.
 - **Datasets:**
   - `profile` (defined in the foundation): `trips[{id, name, from, to, monitored, repeat{kind, days[], n, date}, legs[{mode, from, to, run, operator, line, colour, minutes, stage}]}]`, `doors`; `operators`, for the marks.
 - **Simulated events:** None: what the commuter changes is shown, not kept; the trips come from `profile.trips`.

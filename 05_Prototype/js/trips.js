@@ -1,7 +1,7 @@
 /*
  * Script: trips (page PG-16, Trips). Shows SPEC-17, the commuter's trips.
  * The free list of trips door to door; the commuter chooses which one to follow today.
- * Uses the components <page-head>, <saved-trips> (the trips saved in this browser, first), <trip-list> and <first-trip-cta>;
+ * Uses the components <page-head>, <next-trip> (the trip under way, only while there is one), <saved-trips> (the trips saved in this browser, first), <trip-list> and <first-trip-cta>;
  *   in the test prototype <saved-trips> alone.
  */
 (function () {
@@ -26,8 +26,11 @@
   // With the mock trips listed (scenarios set up), the saved copy of the usual one is left out: it is in the list already.
   const skip = P.scenario.setup ? DATA.profile.trips.map(function (t) { return t.id; }) : [];
   const mine = P.savedTrips().some(function (t) { return skip.indexOf(t.id) === -1; });
-  const any = P.scenario.setup || mine;
+  const active = P.travelDay && P.activeTrip();
+  const any = P.scenario.setup || mine || active;
   P.head(main, { title: TR.title, intro: any ? TR.intro : null, action: any ? ["today.html", TR.add, {}, "plus"] : null });
+  // The trip under way, first, as on the map of Plan: the way back into it (Marco, 2026-12-19).
+  if (active) main.appendChild(document.createElement("next-trip"));
   if (mine) {
     const saved = document.createElement("saved-trips");
     saved.setAttribute("list", "");
@@ -36,7 +39,7 @@
   }
 
   if (!P.scenario.setup) {
-    if (mine) return;
+    if (mine || active) return;
     const cta = document.createElement("first-trip-cta");
     main.appendChild(cta);
     return;

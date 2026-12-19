@@ -280,7 +280,7 @@ trip-card > .button-small { margin-top: var(--space-2); }
 .head-row { display: flex; align-items: center; gap: var(--space-3); }
 .head-row > p { flex: 1; margin: 0; }
 .head-row > .button { flex: none; }
-page-head:has(.head-row) + saved-trips { display: block; margin: var(--space-3) 0; } /* the saved trips on Trips, under the line of the title (Marco, 2026-12-18) */
+page-head:has(.head-row) + saved-trips, page-head + next-trip + saved-trips { display: block; margin: var(--space-3) 0; } /* the saved trips on Trips, under the line of the title (Marco, 2026-12-18) */
 .cta { text-align: left; }
 .cta .button { margin-top: var(--space-2); }
 .share { background: var(--colour-surface); color: var(--colour-text); }
@@ -999,6 +999,7 @@ when-pick { display: block; margin: 0 0 var(--space-1); }
 
 /* The next trip saved, or the saved trips: a white pill at the top of the map, left of the profile (Marco, 2026-12-13). */
 next-trip { position: absolute; z-index: 7; top: var(--pill-top); left: var(--space-3); right: calc(2 * var(--space-3) + var(--target)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+page-head + next-trip { position: static; margin: var(--space-3) 0; } /* on Trips, the trip under way, under the line of the title (Marco, 2026-12-19) */
 /* The pill of a problem on the next trip, under it (Marco, 2026-12-14): the yellow triangle, the same white pill. */
 .next-alert .next-head svg, .leg-alert svg, .chain-alert { fill: #b26a00; }
 .chain-alert { flex: none; width: 1.125rem; height: 1.125rem; margin-left: 2px; }
