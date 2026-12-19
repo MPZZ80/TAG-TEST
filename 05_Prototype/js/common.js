@@ -854,6 +854,12 @@
     w.route.forEach(function (p, i) { if (p.path && w.route[i + 1]) p.path = sane(p.path, p, w.route[i + 1]); }); // kept before the check
     return w;
   }));
+  // The page of Plan seen last, the results of a destination or a way opened from them, so that the tab Plan goes back to
+  // it from another section, as from Tickets after a booking (Marco, 2026-12-19): {file, q} or null, for the visit.
+  const PLAN_KEY = "commute.plan_page";
+  if (fresh) { try { sessionStorage.removeItem(PLAN_KEY); } catch (e) {} }
+  function planPage() { return readJSON(sessionStorage, PLAN_KEY, null); }
+  function keepPlan(p) { writeJSON(sessionStorage, PLAN_KEY, p); }
   // The recent searches of the tester: none the first time, then those made in this visit (Marco, 2026-12-18); the mock
   // ones of recents.js belong to the commuter already set up.
   const RECENTS_KEY = "commute.recents";
@@ -902,5 +908,5 @@
     tripDays: tripDays, repeatText: repeatText, repeatDays: repeatDays, legRide: legRide,
     profile: profile, avatar: avatar, registered: registered, saveRegistration: saveRegistration, options: options, modeName: modeName,
     savedTrips: savedTrips, saveTrips: saveTrips, activeTrip: activeTrip, setActive: setActive, tripWay: tripWay, legProblem: legProblem, withSwitch: withSwitch, nextDay: nextDay, dayName: dayName, history: history, addHistory: addHistory,
-    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, setRecents: setRecents, savedLike: savedLike, freeName: freeName, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
+    realHere: realHere, locate: locate, realRoute: realRoute, placeOf: placeOf, addressOf: addressOf, rememberPlace: rememberPlace, setRecents: setRecents, planPage: planPage, keepPlan: keepPlan, savedLike: savedLike, freeName: freeName, realSearch: realSearch, findWays: findWays, results: results, start: start, setStart: setStart, needStart: needStart, when: when, setWhen: setWhen, whenDay: whenDay, booked: booked, addBooked: addBooked, alertsRead: alertsRead, readAlert: readAlert, alertItems: alertItems, alertsUnread: alertsUnread };
 })();

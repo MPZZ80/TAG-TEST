@@ -4,6 +4,13 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 05:50
+
+- **Files:** `05_Prototype/components/tab-bar.js`, `05_Prototype/components/README.md`, `05_Prototype/js/common.js`, `05_Prototype/js/today.js`, `04_Specifications/SPEC-01_foundation.md`, `08_Pitch/index.html`, `08_Pitch/media/loop-setup.mp4`, `08_Pitch/media/loop-glance.mp4`, `08_Pitch/media/loop-disruption.mp4`, `08_Pitch/media/loop-book.mp4`
+- **Change:** The tab Plan is marked while planning (search, results, way, save, book); Trips from "Start the trip" to the arrival and on every trip saved. From another section Plan goes back to the results or the way seen last, as after "See your tickets"; with a trip under way it opens the empty map with "Trip in progress". From a trip, the tab Trips opens the list of the trips. The four loops of the pitch recorded again.
+- **Why:** "finché sono a pianificare qualcosa va bene plan, poi [...] da start a trip in poi, oppure in cui vado a vedermi le mie trip, è trips"; "se ripremo plan [...] devo ritornare alla pagina che ho premuto prima di premere book"; "durante una trip io premo su plan, arrivo a una pagina vuota dove c'è tipo in alto la tua trip è in corso".
+- **Do not:** mark Plan on a trip under way.
+
 ## 2026-12-19 00:20
 
 - **Files:** `08_Pitch/index.html`, `08_Pitch/README.md`, `08_Pitch/01_pitch_evidence.md`, `08_Pitch/media/loop-setup.mp4` (created), `08_Pitch/recorder/loops.json`, `08_Pitch/recorder/record-loops.mjs`

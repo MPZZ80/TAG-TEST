@@ -114,6 +114,7 @@
       map.route(null);
     }
     main.addEventListener("destination", function (e) {
+      if (!P.params.get("switch")) P.keepPlan({ file: "today.html", q: { dest: e.detail.text } }); // the tab Plan comes back to these results
       clear();
       main.classList.add("routing");
       ends = document.createElement("trip-ends");
