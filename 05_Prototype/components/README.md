@@ -50,6 +50,7 @@ The web components of the prototype, one file per component, named after its tag
 | `profile-summary.js` | "Reset prototype" at the bottom (2026-12-18); Manage as a small button, Your data read only (2026-12-18); `<profile-summary>`: on Profile, one card per element entered at registration, each with "Manage" to its screen of the registration (`welcome.html?edit=`), own rules to the set-up | SPEC-01 | SPEC-01 |
 | `trip-edit.js` | `<trip-edit>`: one trip's name in a field, its way (`<way-chain>`, "Change the way" to Ways), how often (`<trip-repeat>`), "Save", and "Delete this trip" at the bottom, asked first with `<confirm-choice>` (not kept) | SPEC-17 | SPEC-17 (Edit trip) |
 | `trip-list.js` | `<trip-list>`: the trips as `<trip-card>`s; with `manage`, "Edit" by each name, the trip followed today and "Follow today" on the others (not kept) | SPEC-17 | SPEC-04, SPEC-17 |
+| `leg-problem.js` | `<leg-problem>`: what changes a leg made on one's own: traffic or an accident by car, works or a closed street on foot | SPEC-01 | SPEC-02, SPEC-04 |
 | `leg-card.js` | `<leg-card>`: a leg with no run of the schedule: on one's own (with `<leg-problem>`) or from a chosen alternative | SPEC-02 | SPEC-02 |
 | `sources-dialog.js` | `<sources-dialog>`: the dialog with what each source says, opened from the info button of `<run-card>` | SPEC-02 | SPEC-02 |
 | `alternative-detail.js` | `<alternative-detail>`: an alternative's details, its route, the trip with it, the arrival at the door, "Choose this way" | SPEC-02 | SPEC-02 |

@@ -10,6 +10,6 @@ The whole project on one page, as a wiki: what was done in each folder, how, the
 | `Archive/` | The book before the Hairline look, in Schibsted Grotesk; see its README |
 | `media/nycta-*.jpg` | Six pages of the NYCTA Graphics Standards Manual (`../06_Design/01_Moodboard/NYCTransit/NYCTAGSM.pdf`), rendered small for the Design section: cover, alphabet, line discs, arrow, signs, station sign |
 
-- The numbers are taken from the indexes of each folder on 2026-12-18. When a folder changes substantially, update its section.
+- The numbers are taken from the indexes of each folder on 2026-12-18, those of the prototype on 2026-12-19. When a folder changes substantially, update its section.
 - The moodboard images are shown from `../06_Design/01_Moodboard/`, the loop of the prototype from `../08_Pitch/media/`.
 - Open it through a web server or GitHub Pages, so that the font and the images load.

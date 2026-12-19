@@ -73,7 +73,7 @@
   <li><a href="#ideation">Ideation</a><span>27 questions, 330 concepts, 27 families</span></li>
   <li><a href="#specs">Specifications</a><span>18 specifications, 39 open questions</span></li>
   <li><a href="#design">Design</a><span>2 moodboards, 1 manual, 1 style</span></li>
-  <li><a href="#prototype">Prototype</a><span>19 screens, 73 components</span></li>
+  <li><a href="#prototype">Prototype</a><span>18 screens, 74 components</span></li>
   <li><a href="#test">Test</a><span>1 human tester, 1 agent, 24 findings</span></li>
 </ol>
 <p>The work was done with AI agents, under rules written down as the project went: every file in English, a metadata block with its source, grade and confidence on each, one change log for the whole project, and a guide in every folder.</p>
@@ -339,7 +339,7 @@
 <div class="demo">
   <div class="phone"><video src="../08_Pitch/media/loop-glance.mp4" muted loop autoplay playsinline aria-label="Recording of the prototype: from the next trip to the trip under way"></video></div>
   <div>
-    <p>Nineteen screens, built one specification at a time: registration, the map with the next trip, the ways found, the trip under way leg by leg, the state of a run, alerts, trips, tickets, profile. A scenario switch shows the same morning on time, late or cancelled.</p>
+    <p>Eighteen screens, built one specification at a time: registration, the map with the next trip, the ways found, the trip under way leg by leg, the state of a run, alerts, trips, booking, tickets, profile. Opened from here, it starts from the registration; five seconds after a trip is started one of its legs is cancelled, to try what happens when the trip breaks.</p>
     <p>Every screen is made of web components, and every content comes from mock datasets that real data could replace. It is checked against WCAG 2.2 AA on the phone screen it is designed for.</p>
     <ul class="files"><li><a href="../05_Prototype/hairline_prototype/index.html">Open the prototype</a></li><li><a href="../05_Prototype/archive/test_prototype/index.html">The build for testers</a></li><li><a href="../05_Prototype/README.md">How it is made</a></li></ul>
   </div>
@@ -347,14 +347,14 @@
 
 <h3 id="components">Components</h3>
 <p>The design system on one page: colours, type, space, shape and elevation, then buttons, fields, choices, badges and lines, cards, notices, navigation and a dialog, in the markup and classes of the prototype's own components.</p>
-<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The style guide: every component</a></li><li><a href="../05_Prototype/components/README.md">The 73 components</a></li><li><a href="../05_Prototype/Accessibility_report.md">The accessibility report</a></li></ul>
+<ul class="files"><li><a href="../06_Design/02_Style_Comparison/design-system.html">The style guide: every component</a></li><li><a href="../05_Prototype/components/README.md">The 74 components</a></li><li><a href="../05_Prototype/Accessibility_report.md">The accessibility report</a></li></ul>
 
 <!-- 8 · Test -->
 <h2 id="test"><span class="n">8</span>Test</h2>
 <p class="lead">Can a commuter set up their frequent trip, and pick another way when something goes wrong?</p>
 
 <h3 id="test-how">How it was run</h3>
-<p>A twelve-minute moderated session, thinking aloud, on the build for testers, which finds real routes for any place so the tester can use a trip of their own, and breaks one leg ten seconds after the trip starts. Four tasks: save a frequent trip, find it again, notice that something went wrong, take another way. The same script was run by one human tester, on 14 December 2026, and by an AI agent acting as a tester.</p>
+<p>A twelve-minute moderated session, thinking aloud, on the build for testers, which finds real routes for any place so the tester can use a trip of their own, and, in that session, broke one leg ten seconds after the trip started. Four tasks: save a frequent trip, find it again, notice that something went wrong, take another way. The same script was run by one human tester, on 14 December 2026, and by an AI agent acting as a tester.</p>
 <ul class="files"><li><a href="../07_Test/01_test/01_script.md">The script</a></li><li><a href="../07_Test/01_test/02_script_it.md">The script in Italian</a></li><li><a href="../07_Test/01_test/01_Human/01_session_01_notes.md">The designer's notes</a></li><li><a href="../07_Test/01_test/02_Agent/01_log.md">The agent's log</a></li></ul>
 
 <h3 id="test-results">Results</h3>

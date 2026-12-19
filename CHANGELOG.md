@@ -4,6 +4,12 @@ History of the changes made to the files of this project and why they were reque
 
 This file only tracks file history. It is not a source for the project's analysis or content.
 
+## 2026-12-19 10:01
+
+- **Files:** `09_Project_Book/index.html`, `09_Project_Book/README.md`, `08_Pitch/README.md`, `05_Prototype/components/README.md`
+- **Change:** Coherence check of prototype, pitch and project book. In the book: 18 screens (the entry page only redirects) and 74 components; the prototype opened from there starts from the registration and breaks a leg after five seconds, in place of the scenario switch, which is not published; the ten seconds are told as those of the test session. The README of the pitch dates its loops 2026-12-19; the README of the components has the missing row of `<leg-problem>`.
+- **Why:** "fai un utimo check di coerenza tra prototipo, pitch e project book".
+
 ## 2026-12-19 09:58
 
 - **Files:** `05_Prototype/js/trips.js`, `05_Prototype/hairline_prototype/trips.html`, `05_Prototype/css/style.css`, `05_Prototype/components/README.md`, `04_Specifications/SPEC-01_foundation.md`, `04_Specifications/SPEC-17_trips.md`
